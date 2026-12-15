@@ -6,7 +6,7 @@ When a referenced skill applies with this project's tweaks, the local `<name>.md
 this process is documented in the upstream repo's [local tweaks pattern](https://github.com/bevry-vibes/skills#local-tweaks-pattern).
 
 - https://github.com/bevry-vibes/skills/blob/main/policy.md — **applies.** Identify the agent with [agent-detect](https://github.com/bevry-vibes/agent-detect) and confirm reciprocity before working on this project.
-- https://github.com/bevry-vibes/skills/blob/main/secrets.md — **applies.** Use only documented secret locations: `GITHUB_TOKEN` for the data sync and Wrangler OAuth for deployment.
+- https://github.com/bevry-vibes/skills/blob/main/secrets.md — **applies.** This project needs no API keys or tokens. The sync uses public ecosyste.ms and npm APIs, and deployment uses Wrangler OAuth.
 - https://github.com/bevry-vibes/skills/blob/main/author.md — **applies.** Authorship, trailers, and signing.
 - https://github.com/bevry-vibes/skills/blob/main/commits.md — **applies.** Conventional Commits with generated trailers.
 - https://github.com/bevry-vibes/skills/blob/main/conventions.md — **applies.** The bevry/base config files stay verbatim above their CUSTOM segments.

@@ -11,7 +11,7 @@ Goals:
 
 - Generate SVG banners from live ecosystem data for the npm maintainers `bevryme` (own packages) and `balupton` (associated packages), and for owned GitHub repositories.
 - Show package count, monthly downloads, and all-time downloads, each with a graph over the years, on the npm banners.
-- Show repository count, stars, and contributors on the repository banner.
+- Show repository count, stars, and contributors, each with a graph over the years, on the repository banner.
 - Return JSON at matching URLs, and a complete snapshot at `/v1/snapshot.json`.
 - Adapt to light and dark mode with one automatic SVG URL, and with explicit `?theme=light` and `?theme=dark` variants for GitHub `<picture>` embeds.
 - Serve from `https://ecosystems-banner.bevry.me` on a Cloudflare Worker.
@@ -20,56 +20,48 @@ Goals:
 Non-goals:
 
 - Editing the profile README or the sponsors page before the owner selects a design.
+- Estimating all-time downloads. Every total must be a recorded value.
 - Authentication, user accounts, or per-request writes.
 - Serving raster images or client-side scripts in the banners.
 
-## architecture
+## decisions
 
-- `scripts/sync.mjs` collects the data and writes `data/snapshot.json`.
-- The Worker imports `data/snapshot.json` as a fallback and refreshes it from the raw GitHub URL with the Workers Cache API.
-- `src/render.js` renders SVG banners from the snapshot for each design, theme, and scope.
-- `src/api.js` builds JSON payloads from the snapshot.
-- `worker/index.js` routes requests, sets cache headers, and falls back to static assets.
-- `public/` holds the static landing page and design gallery.
-- `.github/workflows/sync.yml` refreshes the snapshot on a schedule and pushes the change.
+- Owner requirement: use ecosyste.ms services as the only non-npm API source, and query npm directly for official download data. Do not use npm-stat.com or the GitHub REST API.
+- Owner requirement: do not estimate all-time totals.
+- ecosyste.ms has no per-package download history or all-time download field. npm downloads API point queries return real totals for historical calendar years. The sync combines ecosyste.ms package metadata with npm yearly download totals.
+- ecosyste.ms repo and commit services supply repository, star, and contributor data. Coverage gaps stay recorded in the snapshot instead of filled from another API.
+- One Cloudflare Worker bundles the snapshot as a fallback and refreshes it from raw GitHub every 10 minutes. The landing page is static in `public/`.
 
 ## data sources
 
 | source | fields | reason |
 | --- | --- | --- |
-| ecosyste.ms packages API | maintainer package lists, last-month downloads, first and latest release dates | authoritative package metadata for both npm monikers |
-| npm-stat API | daily downloads per author from 2015-01-01 to today | historical monthly download series; npm only records downloads from 2015 |
-| GitHub REST API | public repositories, stargazers with timestamps, contributors | current repository, star, and contributor statistics across owned accounts |
+| packages.ecosyste.ms | maintainer package lists, last-month `downloads`, first and latest release dates, versions, dependent counts | package metadata and the monthly downloads data point |
+| npm downloads API (`api.npmjs.org/downloads/point`) | per-package totals for calendar years from 2015-01-10 to the latest complete month | yearly series, all-time totals, yearly monthly averages |
+| repos.ecosyste.ms | repositories, creation dates, stars, fork flags for 14 owned accounts | repository count, stars, creation-year series |
+| commits.ecosyste.ms | total and bot commits, committer lists per repository | human commits, unique human contributors |
 
 Rules:
 
 - Owned accounts are `balupton` and the organisations listed in the [bevry .github profile README](https://github.com/bevry/.github/blob/main/profile/README.md): `bevry`, `bevry-actions`, `bevry-archive`, `bevry-labs`, `bevry-trading`, `bevry-vibes`, `browserstate`, `chainyjs`, `docpad-archive`, `docpad`, `elegant-talk`, `farenessdev`, and `interconnectapp`.
-- Repository statistics count public source repositories that are not forks. Forks stay in the metadata count.
-- Contributors are unique non-bot GitHub accounts across those source repositories.
-- Stars over time use the real star timestamp from the GitHub stargazers API.
-- All-time downloads are the cumulative sum of recorded npm downloads from 2015-01-01. The banner labels this start date.
-- Monthly downloads use the latest complete month from the npm-stat series for the value and the graph, and ecosyste.ms last-month totals stay in the JSON metadata.
+- Repository statistics count public source repositories that are not forks.
+- Contributors are unique human GitHub accounts from commits.ecosyste.ms committer lists. Bots are excluded with the `[bot]` pattern.
+- All-time downloads cover 2015-01-10 through the latest complete month. npm records start on 2015-01-10.
+- Monthly downloads use the ecosyste.ms last-month sum for the value. The graph uses the yearly average monthly downloads from npm yearly totals.
 
-## visual designs
+## implementation steps
 
-Three options will be deployed for review:
-
-1. `aurora` — gradient glass cards with an accent colour and area chart per metric.
-2. `ledger` — editorial annual-report layout with serif numbers, hairline rules, and three ledger columns.
-3. `compact` — one short strip of three metrics with inline sparklines for smaller embeds.
-
-## delivery steps
-
-1. Scaffold the repository per Bevry skills and copy the bevry/base files.
-2. Write the sync script and generate the first snapshot.
-3. Render all three designs and test SVG and JSON output.
-4. Deploy the Worker to `ecosystems-banner.bevry.me`.
-5. Verify live SVG and JSON URLs, and screenshot each design in light and dark mode.
-6. Add the data refresh workflow and documentation.
-7. Present the designs to the owner and wait for approval before changing the profile or sponsors content.
+1. Scaffold the repository per Bevry skills and copy the bevry/base files. (done)
+2. Write the sync script and generate the first snapshot. (done)
+3. Render all three designs and test SVG and JSON output. (done)
+4. Deploy the Worker to `ecosystems-banner.bevry.me`. (done)
+5. Verify live SVG and JSON URLs and screenshot each design in light and dark mode. (done)
+6. Add the data refresh workflow and documentation. (in progress)
+7. Present the designs to the owner and wait for approval before changing the profile or sponsors content. (pending)
 
 ## open items
 
 - Owner selects one design before the profile README and sponsors page change.
 - The sponsors page content is separate from the profile README and needs an edit path after approval.
 - A CI deploy step depends on a Cloudflare API token secret. The local deploy uses Wrangler OAuth.
+- ecosyste.ms has no data for `bevry-actions`, `farenessdev`, and 62 source repositories without commit data. `bevry-vibes` lists 10 repositories on ecosyste.ms.
