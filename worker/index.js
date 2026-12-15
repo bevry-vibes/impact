@@ -64,7 +64,7 @@ function parseScope(pathname) {
   if (match) {
     return { type: "npm", id: match[1], format: match[2] };
   }
-  match = pathname.match(/^\/v1\/repos\/(owned)\.(svg|json)$/);
+  match = pathname.match(/^\/v1\/repos\/(owned|bevry-creations|balupton-contributions)\.(svg|json)$/);
   if (match) {
     return { type: "repos", id: match[1], format: match[2] };
   }
@@ -138,11 +138,11 @@ export async function handleRequest(request, env = {}) {
     }
     if (!REPO_SCOPES.includes(scope.id)) return finish(errorResponse(404, `Unknown repository scope "${scope.id}"`));
     if (scope.format === "json") {
-      const payload = buildReposPayload(snapshot);
+      const payload = buildReposPayload(snapshot, scope.id);
       if (!payload) return finish(errorResponse(404, "Snapshot has no data for this scope"));
       return finish(jsonResponse(payload));
     }
-    const model = buildReposModel(snapshot);
+    const model = buildReposModel(snapshot, scope.id);
     if (!model) return finish(errorResponse(404, "Snapshot has no data for this scope"));
     const etag = `W/"${snapshot.generatedAt}-${scope.type}-${scope.id}-${options.design}-${options.theme}"`;
     const headers = baseHeaders("image/svg+xml; charset=utf-8", { ETag: etag });

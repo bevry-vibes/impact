@@ -25,34 +25,70 @@ function areaGradients(accents) {
     .join("");
 }
 
-function tickYears(points, count) {
+// Timeline markers: a short tick for every year, a guide and label every 5 years,
+// and a stronger guide and bold label every 10 years.
+function buildTimelineMarkers(points) {
   if (!points.length) return [];
   const first = Number(points[0].label);
   const last = Number(points[points.length - 1].label);
-  if (!Number.isFinite(first) || !Number.isFinite(last) || first === last) return [points[0].label];
-  if (count <= 2) return [String(first), String(last)];
-  const years = [];
-  for (let index = 0; index < count; index += 1) {
-    const year = String(Math.round(first + ((last - first) * index) / (count - 1)));
-    if (years[years.length - 1] !== year) years.push(year);
+  if (!Number.isFinite(first) || !Number.isFinite(last)) return [];
+  if (first === last) {
+    return [{ year: String(first), fraction: 0.5, kind: "single", labeled: true }];
   }
-  return years;
+  const markers = [];
+  for (let year = first; year <= last; year += 1) {
+    const kind = year % 10 === 0 ? "ten" : year % 5 === 0 ? "five" : "year";
+    markers.push({ year: String(year), fraction: (year - first) / (last - first), kind, labeled: kind !== "year" });
+  }
+  const byYear = new Map(markers.map((marker) => [Number(marker.year), marker]));
+  // Keep edge years readable when they collide with a 5-year or 10-year marker.
+  if (first % 5 !== 0) {
+    const next = byYear.get(first + 1);
+    if (!next || next.kind === "year") byYear.get(first).labeled = true;
+  }
+  if (last % 5 !== 0) {
+    const previous = byYear.get(last - 1);
+    if (previous && previous.kind === "five") previous.labeled = false;
+    if (!previous || previous.kind !== "ten") byYear.get(last).labeled = true;
+  }
+  return markers;
 }
 
-function renderTicks(points, box, { count, offset, size, className, fill = "var(--faint)" }) {
-  const years = tickYears(points, count);
-  if (!years.length) return "";
-  const first = Number(points[0].label);
-  const last = Number(points[points.length - 1].label);
-  const span = last - first;
-  return years
-    .map((year, index) => {
-      const fraction = span > 0 ? (Number(year) - first) / span : 0.5;
-      const x = box.x + fraction * box.width;
-      const anchor = index === 0 && span > 0 ? "start" : index === years.length - 1 && span > 0 ? "end" : "middle";
-      return `<text x="${x.toFixed(1)}" y="${(box.y + box.height + offset).toFixed(1)}" class="${className}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${esc(year)}</text>`;
+function renderTimelineGuides(markers, box) {
+  return markers
+    .filter((marker) => marker.kind === "five" || marker.kind === "ten")
+    .map((marker) => {
+      const x = box.x + marker.fraction * box.width;
+      const ten = marker.kind === "ten";
+      return `<line x1="${x.toFixed(1)}" y1="${box.y}" x2="${x.toFixed(1)}" y2="${(box.y + box.height).toFixed(1)}" stroke="${ten ? "var(--rule)" : "var(--grid)"}" stroke-width="1"${ten ? "" : ' stroke-dasharray="2 3"'}/>`;
     })
     .join("");
+}
+
+function renderTimelineAxis(markers, box, { offset, size, className }) {
+  const baseline = box.y + box.height;
+  const ticks = markers
+    .map((marker) => {
+      const x = box.x + marker.fraction * box.width;
+      const length = marker.kind === "ten" ? 7.5 : marker.kind === "five" ? 5.5 : 3.5;
+      const color = marker.kind === "ten" ? "var(--text)" : marker.kind === "five" ? "var(--muted)" : "var(--faint)";
+      const opacity = marker.kind === "year" ? "0.65" : marker.kind === "ten" ? "0.8" : "1";
+      return `<line x1="${x.toFixed(1)}" y1="${baseline.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(baseline + length).toFixed(1)}" stroke="${color}" stroke-width="${marker.kind === "ten" ? "1.4" : "1"}" stroke-opacity="${opacity}" stroke-linecap="round"/>`;
+    })
+    .join("");
+  const labels = markers
+    .filter((marker) => marker.labeled)
+    .map((marker) => {
+      const x = box.x + marker.fraction * box.width;
+      const anchor = marker.fraction <= 0.02 ? "start" : marker.fraction >= 0.98 ? "end" : "middle";
+      const ten = marker.kind === "ten";
+      const edge = marker.kind === "year" || marker.kind === "single";
+      const fontSize = edge ? Math.max(8.5, size - 1) : size;
+      const fill = ten ? "var(--text)" : edge ? "var(--faint)" : "var(--muted)";
+      return `<text x="${x.toFixed(1)}" y="${(baseline + offset).toFixed(1)}" class="${className}" font-size="${fontSize}"${ten ? ' font-weight="700"' : ""} fill="${fill}" text-anchor="${anchor}">${esc(marker.year)}</text>`;
+    })
+    .join("");
+  return ticks + labels;
 }
 
 function renderBars(points, box, accent) {
@@ -86,6 +122,7 @@ function renderArea(points, box, accent, { lineWidth, dotRadius, dotFill, areaFi
 
 function renderPanelChart(panel, box, style) {
   if (!panel.points.length) return "";
+  const markers = buildTimelineMarkers(panel.points);
   const common = {
     lineWidth: style.lineWidth,
     dotRadius: style.dotRadius,
@@ -102,10 +139,10 @@ function renderPanelChart(panel, box, style) {
       )
       .join("");
   }
+  chart += renderTimelineGuides(markers, box);
   if (panel.chart === "bars") chart += renderBars(panel.points, box, panel.accent);
   else chart += renderArea(panel.points, box, panel.accent, common);
-  chart += renderTicks(panel.points, box, {
-    count: style.tickCount,
+  chart += renderTimelineAxis(markers, box, {
     offset: style.tickOffset,
     size: style.tickSize,
     className: style.tickClass,
@@ -151,7 +188,6 @@ function renderAurora(model, height) {
         lineWidth: 2.5,
         dotRadius: 4,
         dotFill: "var(--surface)",
-        tickCount: 2,
         tickOffset: 17,
         tickSize: 11,
         tickClass: "sans",
@@ -216,7 +252,6 @@ function renderLedger(model, height) {
         dotFill: "var(--bg)",
         areaFill: `var(--accent-${panel.accent})`,
         grid: true,
-        tickCount: 3,
         tickOffset: 20,
         tickSize: 10.5,
         tickClass: "mono",
@@ -238,7 +273,7 @@ function renderLedger(model, height) {
       <rect x="0.75" y="0.75" width="1198.5" height="${height - 1.5}" rx="16" fill="var(--bg)" stroke="var(--frame)" stroke-width="1.5"/>
       ${avatarMarkup(model, 36, 32, 44, 12, "avatar-clip")}
       <text x="36" y="108" class="sans" font-size="11" font-weight="700" letter-spacing="2" fill="var(--accent-a)">${esc(model.kicker)}</text>
-      <text x="36" y="148" class="serif" font-size="${fitFontSize(model.name, 270, 32, { factor: 0.64, min: 24 })}" font-weight="700" fill="var(--text)">${esc(model.name)}</text>
+      <text x="36" y="148" class="serif" font-size="${fitFontSize(model.name, 266, 32, { factor: 0.66, min: 18 })}" font-weight="700" fill="var(--text)">${esc(model.name)}</text>
       ${description}
       ${meta}
       <line x1="${dividerX}" y1="28" x2="${dividerX}" y2="292" stroke="var(--rule)" stroke-width="1"/>
@@ -254,8 +289,8 @@ function renderCompact(model, height) {
     <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" style="stop-color:var(--accent-a)"/><stop offset="50%" style="stop-color:var(--accent-b)"/><stop offset="100%" style="stop-color:var(--accent-c)"/></linearGradient>
     ${areaGradients(["a", "b", "c"])}
   `;
-  const brandWidth = 244;
-  const metricsX = 266;
+  const brandWidth = 296;
+  const metricsX = 316;
   const colWidth = (1200 - metricsX - 20) / 3;
   const columns = model.panels
     .map((panel, index) => {
@@ -268,7 +303,6 @@ function renderCompact(model, height) {
         lineWidth: 2,
         dotRadius: 3,
         dotFill: "var(--bg)",
-        tickCount: 2,
         tickOffset: 21,
         tickSize: 10,
         tickClass: "mono",
@@ -292,7 +326,7 @@ function renderCompact(model, height) {
       </g>
       <rect x="0.75" y="0.75" width="1198.5" height="${height - 1.5}" rx="15.25" fill="none" stroke="var(--frame)" stroke-width="1.5"/>
       ${avatarMarkup(model, 24, 26, 40, 12, "avatar-clip")}
-      <text x="76" y="47" class="sans" font-size="20.5" font-weight="700" fill="var(--text)">${esc(model.name)}</text>
+      <text x="76" y="47" class="sans" font-size="${fitFontSize(model.name, 210, 20.5, { factor: 0.58, min: 14 })}" font-weight="700" fill="var(--text)">${esc(model.name)}</text>
       <text x="76" y="67" class="sans" font-size="12.5" fill="var(--muted)">${esc(model.compactSubtitle)}</text>
       <text x="76" y="86" class="sans" font-size="11" fill="var(--faint)">${esc(model.metaRight[0])}</text>
       <line x1="${brandWidth}" y1="26" x2="${brandWidth}" y2="${height - 26}" stroke="var(--rule)" stroke-width="1"/>
@@ -316,4 +350,4 @@ export function renderBanner(model, options = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" viewBox="0 0 1200 ${height}" role="img" aria-labelledby="banner-title banner-desc"><title id="banner-title">${esc(model.ariaTitle)}</title><desc id="banner-desc">${esc(model.ariaDescription)}</desc><style>${style}</style><defs>${rendered.defs}</defs>${rendered.body}</svg>`;
 }
 
-export { renderArea, renderBars, tickYears };
+export { renderArea, renderBars, buildTimelineMarkers };

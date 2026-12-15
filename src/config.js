@@ -32,7 +32,7 @@ export const DEFAULT_THEME = "auto";
 export const BANNER_WIDTH = 1200;
 
 export const NPM_SCOPES = ["bevryme", "balupton"];
-export const REPO_SCOPES = ["owned"];
+export const REPO_SCOPES = ["owned", "bevry-creations", "balupton-contributions"];
 
 export function findDesign(id) {
   return DESIGNS.find((design) => design.id === id) || null;

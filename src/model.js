@@ -103,11 +103,51 @@ export function buildNpmModel(snapshot, id) {
   };
 }
 
-export function buildReposModel(snapshot) {
-  const data = snapshot?.repos?.owned;
-  if (!data) return null;
+const REPO_SCOPE_META = {
+  owned: {
+    name: "Benjamin Lupton",
+    monogram: null,
+    avatar: AVATARS.balupton,
+    kicker: "GITHUB ECOSYSTEM",
+    subtitle: (data) => `Public source repositories across ${data.metrics.owners} owned GitHub accounts.`,
+    compactSubtitle: "owned GitHub ecosystem",
+    repositoryCaption: "public source repos · cumulative",
+    ariaTitle: "Owned GitHub ecosystem statistics",
+    ariaDescription: (data) =>
+      `${formatNumber(data.metrics.repositories)} public source repositories, ${formatNumber(data.metrics.stars)} stars, and ${formatNumber(data.metrics.contributors)} contributors across owned GitHub accounts.`,
+  },
+  "bevry-creations": {
+    name: "Bevry creations",
+    monogram: "B",
+    avatar: null,
+    kicker: "GITHUB ORGANISATIONS",
+    subtitle: (data) => `Public source repositories across ${data.metrics.owners} Bevry GitHub organisations.`,
+    compactSubtitle: (data) => `${data.metrics.owners} GitHub organisations`,
+    repositoryCaption: "public source repos · cumulative",
+    ariaTitle: "Bevry creations statistics",
+    ariaDescription: (data) =>
+      `${formatNumber(data.metrics.repositories)} public source repositories, ${formatNumber(data.metrics.stars)} stars, and ${formatNumber(data.metrics.contributors)} contributors across ${data.metrics.owners} Bevry GitHub organisations.`,
+  },
+  "balupton-contributions": {
+    name: "balupton contributions",
+    monogram: null,
+    avatar: AVATARS.balupton,
+    kicker: "GITHUB CONTRIBUTIONS",
+    subtitle: () => "Public repositories that @balupton has contributed commits to.",
+    compactSubtitle: "repositories contributed to",
+    repositoryCaption: "contributed repos · cumulative",
+    ariaTitle: "balupton contributions statistics",
+    ariaDescription: (data) =>
+      `${formatNumber(data.metrics.repositories)} repositories with @balupton commits, ${formatNumber(data.metrics.stars)} stars, and ${formatNumber(data.metrics.contributors)} contributors.`,
+  },
+};
+
+export function buildReposModel(snapshot, scopeId = "owned") {
+  const data = snapshot?.repos?.[scopeId];
+  const meta = REPO_SCOPE_META[scopeId];
+  if (!data || !meta) return null;
   const updatedLabel = formatDate(snapshot.generatedAt);
-  const packageSeries = toPoints(data.series?.repositories, "count");
+  const repositorySeries = toPoints(data.series?.repositories, "count");
   const starsSeries = toPoints(data.series?.stars, "stars");
   const contributorsSeries = toPoints(data.series?.contributors, "contributors");
   const panels = [
@@ -115,11 +155,11 @@ export function buildReposModel(snapshot) {
       id: "repositories",
       label: "REPOSITORIES",
       value: formatNumber(data.metrics.repositories),
-      caption: "public source repos · cumulative",
-      points: packageSeries,
+      caption: meta.repositoryCaption,
+      points: repositorySeries,
       chart: "area",
       accent: "a",
-      seriesLabel: "cumulative public source repositories by creation year",
+      seriesLabel: "cumulative repositories by creation year",
     },
     {
       id: "stars",
@@ -142,22 +182,23 @@ export function buildReposModel(snapshot) {
       seriesLabel: "unique human contributors by earliest repository creation year",
     },
   ];
-  const subtitle = `Public source repositories across ${data.metrics.owners} owned GitHub accounts.`;
+  const subtitle = meta.subtitle(data);
+  const compactSubtitle = typeof meta.compactSubtitle === "function" ? meta.compactSubtitle(data) : meta.compactSubtitle;
   return {
     kind: "repos",
-    scope: "owned",
-    name: "Benjamin Lupton",
-    kicker: "GITHUB ECOSYSTEM",
+    scope: scopeId,
+    name: meta.name,
+    kicker: meta.kicker,
     subtitle,
     descriptionLines: wrapWords(subtitle, 33),
-    avatar: AVATARS.balupton,
-    monogram: null,
+    avatar: meta.avatar,
+    monogram: meta.monogram,
     updatedLabel,
-    compactSubtitle: "owned GitHub ecosystem",
+    compactSubtitle,
     metaRight: [`Updated ${updatedLabel}`, "ecosyste.ms · commits"],
     panels,
-    ariaTitle: "Owned GitHub ecosystem statistics",
-    ariaDescription: `${formatNumber(data.metrics.repositories)} public source repositories, ${formatNumber(data.metrics.stars)} stars, and ${formatNumber(data.metrics.contributors)} contributors across owned GitHub accounts.`,
+    ariaTitle: meta.ariaTitle,
+    ariaDescription: meta.ariaDescription(data),
     ledgerMeta: [`Updated ${updatedLabel}`, "Sources: repos + commits.ecosyste.ms"],
   };
 }
