@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T16:35:52.374Z",
+  "generatedAt": "2026-12-15T16:50:28.275Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -50,8 +50,8 @@
     },
     {
       "id": "thanks.dev",
-      "url": "https://api.thanks.dev/v1/vip/dependee/github/bevry",
-      "note": "ThanksDev sponsor lookup using the default account from @bevry/github-api"
+      "url": "https://api.thanks.dev/v1/vip/dependee/gh/bevry",
+      "note": "ThanksDev public dependee donors for gh/bevry using the default account and platform code from @bevry/github-api (rolling 30-day and 365-day windows)"
     },
     {
       "id": "liberapay.com",
@@ -4211,7 +4211,7 @@
         "repositories": 397,
         "stars": 23121,
         "contributors": 655,
-        "commits": 29376,
+        "commits": 29367,
         "archived": 12,
         "owners": 14,
         "availableOwners": 14,
@@ -4352,7 +4352,7 @@
           "archived": 0,
           "stars": 7,
           "contributors": 1,
-          "commits": 743
+          "commits": 734
         },
         {
           "login": "elegant-talk",
@@ -4807,7 +4807,7 @@
         "repositories": 364,
         "stars": 22931,
         "contributors": 649,
-        "commits": 26544,
+        "commits": 26535,
         "archived": 11,
         "owners": 13,
         "availableOwners": 13,
@@ -4936,7 +4936,7 @@
           "archived": 0,
           "stars": 7,
           "contributors": 1,
-          "commits": 743
+          "commits": 734
         },
         {
           "login": "elegant-talk",
@@ -5389,14 +5389,14 @@
       "title": "balupton contributions",
       "metrics": {
         "repositories": 940,
-        "stars": 680912,
+        "stars": 680888,
         "contributors": 46204,
         "commits": 2537634,
         "archived": 64,
         "owners": 570,
         "availableOwners": 570,
         "repositoriesWithContributorData": 940,
-        "commitsByBalupton": 43918,
+        "commitsByBalupton": 43903,
         "issuesByBalupton": 969,
         "committerRecordCommits": 28015,
         "contributedRepositories": 951,
@@ -5472,7 +5472,7 @@
           "repositories": 2,
           "forks": 0,
           "archived": 0,
-          "stars": 41459,
+          "stars": 41435,
           "contributors": 1726,
           "commits": 24741
         },
@@ -11751,8 +11751,8 @@
         {
           "fullName": "hashicorp/vault",
           "owner": "hashicorp",
-          "stars": 36641,
-          "forks": 4850,
+          "stars": 36617,
+          "forks": 4846,
           "contributors": 1546,
           "commits": 22523,
           "createdAt": "2015-02-25",
@@ -11925,73 +11925,73 @@
           },
           {
             "year": "2015",
-            "stars": 486559,
-            "added": 52280,
+            "stars": 486535,
+            "added": 52256,
             "repositories": 54
           },
           {
             "year": "2016",
-            "stars": 493296,
+            "stars": 493272,
             "added": 6737,
             "repositories": 58
           },
           {
             "year": "2017",
-            "stars": 496305,
+            "stars": 496281,
             "added": 3009,
             "repositories": 39
           },
           {
             "year": "2018",
-            "stars": 619524,
+            "stars": 619500,
             "added": 123219,
             "repositories": 86
           },
           {
             "year": "2019",
-            "stars": 665510,
+            "stars": 665486,
             "added": 45986,
             "repositories": 60
           },
           {
             "year": "2020",
-            "stars": 665637,
+            "stars": 665613,
             "added": 127,
             "repositories": 89
           },
           {
             "year": "2021",
-            "stars": 667568,
+            "stars": 667544,
             "added": 1931,
             "repositories": 71
           },
           {
             "year": "2022",
-            "stars": 669055,
+            "stars": 669031,
             "added": 1487,
             "repositories": 41
           },
           {
             "year": "2023",
-            "stars": 680754,
+            "stars": 680730,
             "added": 11699,
             "repositories": 54
           },
           {
             "year": "2024",
-            "stars": 680766,
+            "stars": 680742,
             "added": 12,
             "repositories": 25
           },
           {
             "year": "2025",
-            "stars": 680782,
+            "stars": 680758,
             "added": 16,
             "repositories": 21
           },
           {
             "year": "2026",
-            "stars": 680912,
+            "stars": 680888,
             "added": 130,
             "repositories": 18
           }
@@ -12176,8 +12176,8 @@
           },
           {
             "year": "2026",
-            "added": 1479,
-            "count": 43918
+            "added": 1464,
+            "count": 43903
           }
         ],
         "issuesByBalupton": [
@@ -12348,7 +12348,7 @@
         },
         {
           "year": "2026",
-          "commits": 1479
+          "commits": 1464
         }
       ]
     }
@@ -12357,7 +12357,7 @@
     "github": {
       "label": "GitHub Sponsors revenue",
       "title": "GitHub Sponsors revenue",
-      "generatedAt": "2026-12-15T16:26:49.330Z",
+      "generatedAt": "2026-12-15T16:50:28.275Z",
       "metrics": {
         "activeSponsors": 3,
         "monthlySponsorshipCents": 900,
@@ -12724,13 +12724,12 @@
           "endedAt": "2023-09-15",
           "privacy": "PUBLIC"
         }
-      ],
-      "reusedPreviousSnapshot": true
+      ]
     },
     "opencollective": {
       "label": "Open Collective",
       "title": "Open Collective",
-      "generatedAt": "2026-12-15T16:35:52.374Z",
+      "generatedAt": "2026-12-15T16:50:28.275Z",
       "source": {
         "platform": "opencollective",
         "slug": "bevry",
@@ -12952,12 +12951,107 @@
     "thanksdev": {
       "label": "ThanksDev",
       "account": "bevry",
-      "url": "https://thanks.dev/u/gh/bevry",
+      "platform": "gh",
+      "url": "https://thanks.dev/d/gh/bevry",
       "defaultKey": "badges.config.thanksdevGithubUsername",
-      "status": "unavailable",
+      "status": "available",
       "history": false,
-      "error": "HTTP 500 for https://api.thanks.dev/v1/vip/dependee/github/bevry?age=30: {\"code\":\"UNKNOWN\",\"description\":\"failed to find github/bevry\",\"error\":true}",
-      "note": "ThanksDev API rejected the lookup for github/bevry."
+      "thresholdCents": 100,
+      "monthlySponsorshipCents": 1007,
+      "annualSponsorshipCents": 21974,
+      "windows": {
+        "last30Days": {
+          "thresholdCents": 100,
+          "totalCents": 1007,
+          "qualifyingCents": 1007,
+          "donorCount": 1,
+          "qualifyingDonorCount": 1,
+          "donors": [
+            {
+              "platform": "gh",
+              "login": "frontendmasters",
+              "cents": 1007,
+              "url": "https://thanks.dev/d/gh/frontendmasters"
+            }
+          ]
+        },
+        "last365Days": {
+          "thresholdCents": 100,
+          "totalCents": 21974,
+          "qualifyingCents": 21914,
+          "donorCount": 11,
+          "qualifyingDonorCount": 4,
+          "donors": [
+            {
+              "platform": "gh",
+              "login": "frontendmasters",
+              "cents": 11089,
+              "url": "https://thanks.dev/d/gh/frontendmasters"
+            },
+            {
+              "platform": "gh",
+              "login": "canonical",
+              "cents": 8673,
+              "url": "https://thanks.dev/d/gh/canonical"
+            },
+            {
+              "platform": "gh",
+              "login": "getsentry",
+              "cents": 2002,
+              "url": "https://thanks.dev/d/gh/getsentry"
+            },
+            {
+              "platform": "gh",
+              "login": "cashapp",
+              "cents": 150,
+              "url": "https://thanks.dev/d/gh/cashapp"
+            },
+            {
+              "platform": "gh",
+              "login": "square",
+              "cents": 32,
+              "url": "https://thanks.dev/d/gh/square"
+            },
+            {
+              "platform": "gh",
+              "login": "serviejs",
+              "cents": 9,
+              "url": "https://thanks.dev/d/gh/serviejs"
+            },
+            {
+              "platform": "gh",
+              "login": "blakeembrey",
+              "cents": 8,
+              "url": "https://thanks.dev/d/gh/blakeembrey"
+            },
+            {
+              "platform": "gh",
+              "login": "block",
+              "cents": 6,
+              "url": "https://thanks.dev/d/gh/block"
+            },
+            {
+              "platform": "gh",
+              "login": "typestrong",
+              "cents": 2,
+              "url": "https://thanks.dev/d/gh/typestrong"
+            },
+            {
+              "platform": "gh",
+              "login": "tzhousensei",
+              "cents": 2,
+              "url": "https://thanks.dev/d/gh/tzhousensei"
+            },
+            {
+              "platform": "gh",
+              "login": "akaienso",
+              "cents": 1,
+              "url": "https://thanks.dev/d/gh/akaienso"
+            }
+          ]
+        }
+      },
+      "note": "ThanksDev public dependee API for gh/bevry using the gh platform code from @bevry/github-api. age=30 is the last 30 days and age=365 the last year; the API exposes rolling windows only, not per-year history."
     },
     "liberapay": {
       "label": "Liberapay",
@@ -13022,7 +13116,7 @@
   "discourse": {
     "label": "Discourse community",
     "title": "Discourse community",
-    "generatedAt": "2026-12-15T16:35:52.374Z",
+    "generatedAt": "2026-12-15T16:50:28.275Z",
     "source": {
       "url": "https://discourse.bevry.me",
       "title": "Bevry's Discourse",

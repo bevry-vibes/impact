@@ -277,6 +277,8 @@ test("JSON payload builders return documented fields", () => {
   assert.ok(index.metrics.discourse);
   assert.ok(index.metrics.sponsorSources.github);
   assert.ok(index.metrics.sponsorSources.opencollective);
+  assert.equal(index.metrics.sponsorSources.thanksdev.status, "available");
+  assert.equal(index.metrics.sponsorSources.thanksdev.windows.last30Days.totalCents, 1007);
   assert.ok(index.metrics.repos["bevry-creations"]);
   assert.ok(index.metrics.repos["balupton-contributions"]);
   assert.ok(index.metrics.repos["balupton-contributions"].commitsByBalupton > 0);

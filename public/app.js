@@ -108,7 +108,12 @@ async function loadSummary() {
         .map(([, source]) => {
           const status = source.status === "available" ? "available" : source.status === "unavailable" ? "unavailable" : "no revenue history API";
           const detail = source.note || source.error || "";
-          const extra = source.patrons != null ? ` · ${source.patrons} patrons` : source.error ? ` · ${source.error}` : "";
+          const extras = [];
+          if (source.patrons != null) extras.push(`${source.patrons} patrons`);
+          if (source.windows?.last30Days) extras.push(`${formatCurrencyCents(source.windows.last30Days.totalCents)} last 30d`);
+          if (source.windows?.last365Days) extras.push(`${formatCurrencyCents(source.windows.last365Days.totalCents)} last 365d`);
+          if (source.error) extras.push(source.error);
+          const extra = extras.length ? ` · ${extras.join(" · ")}` : "";
           return `<li><strong>${escapeHtml(source.label)}</strong> (${escapeHtml(source.account || "link")}) — ${escapeHtml(status)}${escapeHtml(extra)}. ${escapeHtml(detail)}</li>`;
         })
         .join("");

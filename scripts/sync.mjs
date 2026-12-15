@@ -25,7 +25,7 @@ const DISCOURSE_BASE = "https://discourse.bevry.me";
 const SPONSOR_SOURCE_DEFAULTS = {
   github: { label: "GitHub Sponsors", account: "balupton", url: "https://github.com/sponsors/balupton", defaultKey: "badges.config.githubSponsorsUsername" },
   opencollective: { label: "Open Collective", account: "bevry", url: "https://opencollective.com/bevry", defaultKey: "badges.config.opencollectiveUsername" },
-  thanksdev: { label: "ThanksDev", account: "bevry", url: "https://thanks.dev/u/gh/bevry", defaultKey: "badges.config.thanksdevGithubUsername" },
+  thanksdev: { label: "ThanksDev", account: "bevry", platform: "gh", url: "https://thanks.dev/d/gh/bevry", defaultKey: "badges.config.thanksdevGithubUsername" },
   patreon: { label: "Patreon", account: "bevry", url: "https://www.patreon.com/bevry", defaultKey: "badges.config.patreonUsername" },
   liberapay: { label: "Liberapay", account: "bevry", url: "https://liberapay.com/bevry", defaultKey: "badges.config.liberapayUsername" },
   buymeacoffee: { label: "Buy Me A Coffee", account: "balupton", url: "https://buymeacoffee.com/balupton", defaultKey: "badges.config.buymeacoffeeUsername" },
@@ -1719,6 +1719,34 @@ export async function syncOpenCollectiveSponsors(now = new Date(), previous = nu
   }
 }
 
+export function parseThanksDevDonors(data, { thresholdCents = 100 } = {}) {
+  const donors = (Array.isArray(data?.donors) ? data.donors : [])
+    .filter((row) => Array.isArray(row) && row.length >= 3)
+    .map(([platform, username, cents]) => ({
+      platform: String(platform || ""),
+      login: String(username || ""),
+      cents: Math.max(0, Math.round(Number(cents) || 0)),
+    }))
+    .filter((donor) => donor.platform && donor.login);
+  const positive = donors
+    .filter((donor) => donor.cents > 0)
+    .sort((a, b) => b.cents - a.cents || a.login.localeCompare(b.login));
+  const qualifying = positive.filter((donor) => donor.cents >= thresholdCents);
+  return {
+    thresholdCents,
+    totalCents: positive.reduce((sum, donor) => sum + donor.cents, 0),
+    qualifyingCents: qualifying.reduce((sum, donor) => sum + donor.cents, 0),
+    donorCount: positive.length,
+    qualifyingDonorCount: qualifying.length,
+    donors: positive.map((donor) => ({
+      platform: donor.platform,
+      login: donor.login,
+      cents: donor.cents,
+      url: `https://thanks.dev/d/${donor.platform}/${donor.login}`,
+    })),
+  };
+}
+
 export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {}, previous = null) {
   const sources = {};
   sources.github = {
@@ -1734,14 +1762,31 @@ export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {},
     note: "Open Collective public GraphQL orders and contributions for the bevry collective.",
   };
   try {
-    const { data } = await fetchJson("https://api.thanks.dev/v1/vip/dependee/github/bevry?age=30", { timeoutMs: 15_000, retries: 1 });
-    const donors = Array.isArray(data?.donors) ? data.donors : [];
+    const account = SPONSOR_SOURCE_DEFAULTS.thanksdev.account;
+    const platform = SPONSOR_SOURCE_DEFAULTS.thanksdev.platform;
+    const baseUrl = `https://api.thanks.dev/v1/vip/dependee/${platform}/${account}`;
+    const fetchWindow = (ageDays, label) =>
+      cachedFetch(ageDays ? `${baseUrl}?age=${ageDays}` : baseUrl, {
+        cacheTtlMs: 6 * HOUR_MS,
+        cacheKey: `thanksdev:${platform}:${account}:${label}`,
+        retries: 2,
+        timeoutMs: 20_000,
+      });
+    const [{ data: last30Data }, { data: last365Data }] = await Promise.all([
+      fetchWindow(30, "30d"),
+      fetchWindow(365, "365d"),
+    ]);
+    const last30Days = parseThanksDevDonors(last30Data);
+    const last365Days = parseThanksDevDonors(last365Data);
     sources.thanksdev = {
       ...SPONSOR_SOURCE_DEFAULTS.thanksdev,
       status: "available",
       history: false,
-      donors: donors.length,
-      note: "ThanksDev API responded with donor rows.",
+      thresholdCents: 100,
+      monthlySponsorshipCents: last30Days.totalCents,
+      annualSponsorshipCents: last365Days.totalCents,
+      windows: { last30Days, last365Days },
+      note: "ThanksDev public dependee API for gh/bevry using the gh platform code from @bevry/github-api. age=30 is the last 30 days and age=365 the last year; the API exposes rolling windows only, not per-year history.",
     };
   } catch (error) {
     sources.thanksdev = {
@@ -1749,7 +1794,7 @@ export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {},
       status: "unavailable",
       history: false,
       error: String(error?.message || error).replace(/\s+/g, " ").trim().slice(0, 180),
-      note: "ThanksDev API rejected the lookup for github/bevry.",
+      note: "ThanksDev API lookup failed for gh/bevry.",
     };
   }
   try {
@@ -1966,8 +2011,8 @@ export async function buildSnapshot(now = new Date(), options = {}) {
       },
       {
         id: "thanks.dev",
-        url: "https://api.thanks.dev/v1/vip/dependee/github/bevry",
-        note: "ThanksDev sponsor lookup using the default account from @bevry/github-api",
+        url: "https://api.thanks.dev/v1/vip/dependee/gh/bevry",
+        note: "ThanksDev public dependee donors for gh/bevry using the default account and platform code from @bevry/github-api (rolling 30-day and 365-day windows)",
       },
       {
         id: "liberapay.com",

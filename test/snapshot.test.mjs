@@ -168,7 +168,18 @@ test("sponsor source registry records defaults, availability, and caveats", () =
   assert.equal(sources.github.account, "balupton");
   assert.equal(sources.opencollective.status, "available");
   assert.equal(sources.opencollective.account, "bevry");
-  assert.equal(sources.thanksdev.status, "unavailable");
+  assert.equal(sources.thanksdev.status, "available");
+  assert.equal(sources.thanksdev.account, "bevry");
+  assert.equal(sources.thanksdev.platform, "gh");
+  assert.equal(sources.thanksdev.history, false);
+  assert.equal(sources.thanksdev.monthlySponsorshipCents, 1007);
+  assert.equal(sources.thanksdev.annualSponsorshipCents, 21974);
+  assert.equal(sources.thanksdev.windows.last30Days.donorCount, 1);
+  assert.equal(sources.thanksdev.windows.last30Days.totalCents, 1007);
+  assert.equal(sources.thanksdev.windows.last30Days.donors[0].login, "frontendmasters");
+  assert.equal(sources.thanksdev.windows.last365Days.donorCount, 11);
+  assert.equal(sources.thanksdev.windows.last365Days.totalCents, 21974);
+  assert.ok(sources.thanksdev.windows.last365Days.donors.every((donor) => donor.cents > 0));
   assert.equal(sources.liberapay.status, "available");
   assert.equal(sources.liberapay.patrons, 0);
   for (const id of ["patreon", "buymeacoffee", "flattr", "crypto", "paypal"]) {
