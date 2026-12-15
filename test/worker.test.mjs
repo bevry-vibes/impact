@@ -80,7 +80,8 @@ test("serves both new GitHub repository scopes", async () => {
     assert.equal(svg.status, 200, scope);
     assert.equal(svg.headers.get("content-type"), "image/svg+xml; charset=utf-8");
     const body = await svg.text();
-    for (const label of ["REPOSITORIES", "STARS", "CONTRIBUTORS"]) assert.ok(body.includes(label), scope);
+    const expectedLabels = scope === "bevry-creations" ? ["REPOSITORIES", "STARS", "CONTRIBUTORS"] : ["REPOS", "COMMITS", "ISSUES"];
+    for (const label of expectedLabels) assert.ok(body.includes(label), scope);
     assert.ok(body.includes("<title id=\"banner-title\">"), scope);
     const json = await get(`/v1/repos/${scope}.json`);
     assert.equal(json.status, 200, scope);
@@ -111,6 +112,28 @@ test("ignores a remote snapshot older than the bundled snapshot", async () => {
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test("serves the sponsors banner and JSON", async () => {
+  for (const format of ["svg", "json"]) {
+    const response = await get(`/v1/sponsors.${format}?design=aurora&theme=dark`);
+    assert.equal(response.status, 200, format);
+    const body = await response.text();
+    if (format === "svg") {
+      assert.match(response.headers.get("content-type"), /image\/svg\+xml/);
+      for (const label of ["ACTIVE SPONSORS", "MONTHLY SPONSORSHIP", "TOTAL SPONSORSHIP"]) assert.ok(body.includes(label));
+    } else {
+      assert.match(response.headers.get("content-type"), /application\/json/);
+      const payload = JSON.parse(body);
+      assert.equal(payload.scope, "sponsors");
+      assert.equal(payload.id, "github");
+      assert.ok(Array.isArray(payload.sponsors));
+      assert.ok(payload.sponsors.every((sponsor) => sponsor.privacy === "PUBLIC"));
+    }
+  }
+  const index = await (await get("/v1/index.json")).json();
+  assert.equal(index.endpoints.sponsorsSvg, "/v1/sponsors.svg");
+  assert.ok(index.metrics.sponsors.monthlySponsorshipCents > 0);
 });
 
 test("validates query parameters and paths", async () => {

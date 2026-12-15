@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { buildIndexPayload, buildNpmPayload, buildReposPayload } from "../src/api.js";
+import { buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
 import { DESIGNS, THEMES } from "../src/config.js";
-import { formatNumber, fitFontSize, formatDate, escapeXml } from "../src/format.js";
-import { buildNpmModel, buildReposModel } from "../src/model.js";
+import { formatCurrencyCents, formatNumber, fitFontSize, formatDate, escapeXml } from "../src/format.js";
+import { buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { PALETTES, themeCss } from "../src/palettes.js";
 import { buildTimelineMarkers, renderBanner } from "../src/render.js";
 import { chartGeometry, stackedBarGeometry } from "../src/series.js";
@@ -17,11 +17,15 @@ const models = {
   "repos/owned": buildReposModel(snapshot, "owned"),
   "repos/bevry-creations": buildReposModel(snapshot, "bevry-creations"),
   "repos/balupton-contributions": buildReposModel(snapshot, "balupton-contributions"),
+  sponsors: buildSponsorsModel(snapshot),
 };
 
 test("format helpers produce stable output", () => {
   assert.equal(formatNumber(1234567), "1,234,567");
   assert.equal(formatNumber(0), "0");
+  assert.equal(formatCurrencyCents(900), "$9");
+  assert.equal(formatCurrencyCents(123456), "$1,234.56");
+  assert.equal(formatCurrencyCents(250000), "$2,500");
   assert.equal(formatDate("2026-12-15T11:00:00.000Z"), "15 Dec 2026");
   assert.equal(escapeXml(`<&>"'`), "&lt;&amp;&gt;&quot;&apos;");
   assert.equal(fitFontSize("12345", 100, 40), 33);
@@ -93,24 +97,37 @@ test("npm banner includes each metric label and graph in the model", () => {
   assert.ok(svg.includes(snapshot.npm.bevryme.packagesCount.toLocaleString("en-US")));
 });
 
-test("timeline markers mark years, 5 years, and 10 years", () => {
-  const markers = buildTimelineMarkers([{ label: "2015" }, { label: "2026" }]);
+test("timeline markers always emphasize start and end years", () => {
+  const markers = buildTimelineMarkers([{ label: "2015" }, { label: "2026" }], { x: 0, width: 333 }, { tickSize: 10 });
   assert.equal(markers.length, 12);
-  assert.equal(markers[0].kind, "five");
+  assert.equal(markers[0].year, "2015");
+  assert.equal(markers[0].labeled, true);
+  assert.equal(markers[0].emphasis, "edge");
+  assert.equal(markers.at(-1).year, "2026");
+  assert.equal(markers.at(-1).labeled, true);
+  assert.equal(markers.at(-1).emphasis, "edge");
   assert.equal(markers.find((marker) => marker.year === "2016").kind, "year");
   assert.equal(markers.find((marker) => marker.year === "2020").kind, "ten");
   assert.equal(markers.find((marker) => marker.year === "2020").labeled, true);
   assert.equal(markers.find((marker) => marker.year === "2025").kind, "five");
   assert.equal(markers.find((marker) => marker.year === "2025").labeled, false);
-  assert.equal(markers.find((marker) => marker.year === "2026").labeled, true);
-  const repoMarkers = buildTimelineMarkers([{ label: "2009" }, { label: "2026" }]);
-  assert.equal(repoMarkers.find((marker) => marker.year === "2010").kind, "ten");
-  assert.equal(repoMarkers.find((marker) => marker.year === "2010").labeled, true);
+
+  const narrow = buildTimelineMarkers([{ label: "2015" }, { label: "2026" }], { x: 0, width: 80 }, { tickSize: 10 });
+  assert.deepEqual(narrow.filter((marker) => marker.labeled).map((marker) => marker.year), ["2015", "2026"]);
+
+  const repoMarkers = buildTimelineMarkers([{ label: "2009" }, { label: "2026" }], { x: 0, width: 333 }, { tickSize: 10 });
+  assert.equal(repoMarkers[0].year, "2009");
+  assert.equal(repoMarkers.at(-1).year, "2026");
+  assert.equal(repoMarkers.find((marker) => marker.year === "2010").labeled, false);
+  assert.equal(repoMarkers.find((marker) => marker.year === "2015").labeled, true);
   assert.equal(repoMarkers.find((marker) => marker.year === "2025").labeled, false);
+
   const svg = renderBanner(models["npm/bevryme"], { design: "aurora", theme: "light" });
   assert.ok(svg.includes('stroke-dasharray="2 3"'));
-  assert.ok(svg.includes(">2020</text>"));
+  assert.ok(svg.includes(">2011</text>"));
   assert.ok(svg.includes(">2026</text>"));
+  assert.ok(svg.includes(">2020</text>"));
+  assert.ok(!svg.includes(">2025</text>"));
 });
 
 test("repository banners include each metric label and graph in the model", () => {
@@ -118,7 +135,8 @@ test("repository banners include each metric label and graph in the model", () =
     const model = models[`repos/${scope}`];
     assert.ok(model, scope);
     assert.equal(model.scope, scope);
-    assert.deepEqual(model.panels.map((panel) => panel.label), ["REPOSITORIES", "STARS", "CONTRIBUTORS"]);
+    const expectedLabels = scope === "balupton-contributions" ? ["REPOS", "COMMITS", "ISSUES"] : ["REPOSITORIES", "STARS", "CONTRIBUTORS"];
+    assert.deepEqual(model.panels.map((panel) => panel.label), expectedLabels);
     for (const panel of model.panels) {
       assert.ok(panel.points.length > 1, scope);
       assert.equal(panel.points.at(-1).value, Number(panel.value.replaceAll(",", "")), scope);
@@ -130,6 +148,20 @@ test("repository banners include each metric label and graph in the model", () =
   assert.equal(models["repos/balupton-contributions"].name, "balupton contributions");
   assert.ok(models["repos/balupton-contributions"].avatar.startsWith("data:image/jpeg;base64,"));
   assert.equal(buildReposModel(snapshot, "missing"), null);
+});
+
+test("sponsor banner uses active sponsors, monthly sponsorship, and total sponsorship panels", () => {
+  const model = models.sponsors;
+  assert.ok(model, "missing sponsors model");
+  assert.deepEqual(model.panels.map((panel) => panel.label), ["ACTIVE SPONSORS", "MONTHLY SPONSORSHIP", "TOTAL SPONSORSHIP"]);
+  assert.equal(model.panels[0].value, formatNumber(snapshot.sponsors.github.metrics.activeSponsors));
+  assert.equal(model.panels[1].value, formatCurrencyCents(snapshot.sponsors.github.metrics.monthlySponsorshipCents));
+  assert.equal(model.panels[2].value, formatCurrencyCents(snapshot.sponsors.github.metrics.totalSponsorshipCents));
+  for (const panel of model.panels) {
+    assert.ok(panel.points.length > 1);
+    assert.ok(panel.points.every((point) => Number.isFinite(point.value) && point.value >= 0));
+  }
+  assert.equal(buildSponsorsModel(snapshot) !== null, true);
 });
 
 test("renderBanner rejects unknown designs and themes", () => {
@@ -175,6 +207,14 @@ test("JSON payload builders return documented fields", () => {
   assert.ok(Array.isArray(contributionsPayload.unavailableRepositories));
   assert.equal(buildReposPayload(snapshot, "missing"), null);
 
+  const sponsorsPayload = buildSponsorsPayload(snapshot);
+  assert.equal(sponsorsPayload.scope, "sponsors");
+  assert.equal(sponsorsPayload.id, "github");
+  assert.equal(sponsorsPayload.metrics.activeSponsors, snapshot.sponsors.github.metrics.activeSponsors);
+  assert.ok(Array.isArray(sponsorsPayload.sponsors));
+  assert.ok(sponsorsPayload.sponsors.every((sponsor) => sponsor.privacy === "PUBLIC"));
+  assert.ok(sponsorsPayload.methodology.totalSponsorship.length > 0);
+
   const index = buildIndexPayload(snapshot);
   assert.equal(index.designs.length, 3);
   assert.equal(index.themes.length, 3);
@@ -182,6 +222,12 @@ test("JSON payload builders return documented fields", () => {
   assert.equal(index.endpoints.reposBevryCreationsSvg, "/v1/repos/bevry-creations.svg");
   assert.equal(index.endpoints.reposBaluptonContributionsSvg, "/v1/repos/balupton-contributions.svg");
   assert.equal(index.endpoints.reposSvg, "/v1/repos.svg");
+  assert.equal(index.endpoints.sponsorsSvg, "/v1/sponsors.svg");
+  assert.equal(index.endpoints.sponsorsJson, "/v1/sponsors.json");
   assert.ok(index.metrics.repos["bevry-creations"]);
   assert.ok(index.metrics.repos["balupton-contributions"]);
+  assert.ok(index.metrics.repos["balupton-contributions"].commitsByBalupton > 0);
+  assert.ok(typeof index.metrics.repos["balupton-contributions"].issuesByBalupton === "number");
+  assert.ok(index.metrics.sponsors);
+  assert.equal(index.metrics.sponsors.monthlySponsorshipCents, snapshot.sponsors.github.metrics.monthlySponsorshipCents);
 });

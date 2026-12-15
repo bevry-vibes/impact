@@ -104,5 +104,43 @@ test("repository scopes exist and agree with their series", () => {
   const contributions = snapshot.repos["balupton-contributions"];
   assert.ok(contributions.metrics.contributedRepositories >= contributions.metrics.repositories);
   assert.equal(contributions.metrics.unavailableRepositories, contributions.unavailableRepositories.length);
-  assert.ok(contributions.metrics.baluptonCommits > 0);
+  assert.ok(contributions.metrics.committerRecordCommits > 0);
+  assert.ok(contributions.metrics.commitsByBalupton > 0);
+  assert.ok(contributions.metrics.issuesByBalupton > 0);
+  assert.equal(contributions.metrics.issuesUnavailableRepositories, contributions.issuesUnavailableRepositories.length);
+  assert.equal(contributions.series.commitsByBalupton.at(-1).count, contributions.metrics.commitsByBalupton);
+  assert.equal(contributions.series.issuesByBalupton.at(-1).count, contributions.metrics.issuesByBalupton);
+  for (const key of ["commitsByBalupton", "issuesByBalupton"]) {
+    const series = contributions.series[key];
+    assert.ok(series.length > 1, key);
+    for (let index = 1; index < series.length; index += 1) {
+      assert.ok(series[index].count >= series[index - 1].count, key);
+      assert.equal(series[index].count, series[index - 1].count + series[index].added, key);
+    }
+  }
+  assert.ok(snapshot.fallbacks.github.ownerLists.length >= 0);
+  assert.ok(snapshot.fallbacks.github.commitDetails > 0);
+});
+
+test("sponsor metrics and series agree", () => {
+  const data = snapshot.sponsors.github;
+  const metrics = data.metrics;
+  assert.ok(metrics.activeSponsors > 0);
+  assert.ok(metrics.monthlySponsorshipCents > 0);
+  assert.ok(metrics.totalSponsorshipCents >= metrics.monthlySponsorshipCents);
+  assert.equal(metrics.monthlyRecurringSponsorshipCents + metrics.oneTimeSponsorshipCents, metrics.totalSponsorshipCents);
+  assert.equal(data.series.activeSponsors.at(-1).count, metrics.activeSponsors);
+  assert.equal(data.series.monthlySponsorship.at(-1).cents, metrics.monthlySponsorshipCents);
+  assert.equal(data.series.totalSponsorship.at(-1).cents, metrics.totalSponsorshipCents);
+  for (let index = 1; index < data.series.totalSponsorship.length; index += 1) {
+    assert.ok(data.series.totalSponsorship[index].cents >= data.series.totalSponsorship[index - 1].cents);
+  }
+  assert.ok(Array.isArray(data.sponsors));
+  assert.equal(data.sponsors.length, metrics.publicSponsors);
+  assert.ok(data.sponsors.every((sponsor) => sponsor.privacy === "PUBLIC"));
+  const activePublic = data.sponsors.filter((sponsor) => sponsor.active);
+  assert.ok(activePublic.length <= metrics.activeSponsors);
+  const monthlyFromPublicActive = activePublic.reduce((sum, sponsor) => sum + sponsor.monthlyCents, 0);
+  assert.ok(monthlyFromPublicActive <= metrics.monthlySponsorshipCents);
+  assert.ok(metrics.privateSponsorsCount >= 0);
 });
