@@ -1,0 +1,100 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { handleRequest } from "../worker/index.js";
+
+const env = {
+  SNAPSHOT_URL: "local",
+  ASSETS: {
+    async fetch(request) {
+      const path = new URL(request.url).pathname;
+      if (path === "/") return new Response("<!doctype html><title>landing</title>", { headers: { "Content-Type": "text/html" } });
+      return new Response("Not found\n", { status: 404 });
+    },
+  },
+};
+
+function get(path, init = {}) {
+  return handleRequest(new Request(`https://ecosystems-banner.bevry.me${path}`, init), env);
+}
+
+test("serves SVG banners with cache and resource headers", async () => {
+  const response = await get("/v1/npm/bevryme.svg?design=aurora&theme=auto");
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "image/svg+xml; charset=utf-8");
+  assert.match(response.headers.get("cache-control"), /max-age=300/);
+  assert.equal(response.headers.get("access-control-allow-origin"), "*");
+  assert.equal(response.headers.get("cross-origin-resource-policy"), "cross-origin");
+  assert.ok(response.headers.get("etag"));
+  const body = await response.text();
+  assert.ok(body.startsWith("<svg"));
+  assert.ok(body.includes("@media (prefers-color-scheme: dark)"));
+});
+
+test("supports explicit themes, repos scope, and default design", async () => {
+  const dark = await get("/v1/npm/balupton.svg?theme=dark");
+  assert.equal(dark.status, 200);
+  assert.ok(!(await dark.text()).includes("@media (prefers-color-scheme: dark)"));
+  const repos = await get("/v1/repos.svg?design=compact");
+  assert.equal(repos.status, 200);
+  assert.ok((await repos.text()).includes("CONTRIBUTORS"));
+  const reposAlias = await get("/v1/repos/owned.json");
+  assert.equal(reposAlias.status, 200);
+  assert.equal((await reposAlias.json()).scope, "repos");
+});
+
+test("returns ETag 304 for unchanged conditional requests", async () => {
+  const first = await get("/v1/repos.svg?design=ledger&theme=light");
+  const etag = first.headers.get("etag");
+  const second = await get("/v1/repos.svg?design=ledger&theme=light", { headers: { "If-None-Match": etag } });
+  assert.equal(second.status, 304);
+  assert.equal(await second.text(), "");
+});
+
+test("serves JSON payloads and index metadata", async () => {
+  const npm = await get("/v1/npm/bevryme.json");
+  assert.equal(npm.status, 200);
+  assert.equal(npm.headers.get("content-type"), "application/json; charset=utf-8");
+  const payload = await npm.json();
+  assert.equal(payload.scope, "npm");
+  assert.equal(payload.maintainer, "bevryme");
+  assert.ok(payload.packages.length > 0);
+
+  const index = await get("/v1/index.json");
+  assert.equal(index.status, 200);
+  const indexJson = await index.json();
+  assert.equal(indexJson.designs.length, 3);
+  assert.equal(indexJson.endpoints.npmBaluptonSvg, "/v1/npm/balupton.svg");
+
+  const snapshot = await get("/v1/snapshot.json");
+  assert.equal(snapshot.status, 200);
+  assert.equal((await snapshot.json()).schemaVersion, 1);
+
+  const health = await get("/healthz");
+  assert.deepEqual(await health.json().then((json) => json.ok), true);
+});
+
+test("validates query parameters and paths", async () => {
+  const badDesign = await get("/v1/repos.svg?design=nope");
+  assert.equal(badDesign.status, 400);
+  assert.match((await badDesign.json()).error, /Unknown design/);
+  const badTheme = await get("/v1/repos.svg?theme=sepia");
+  assert.equal(badTheme.status, 400);
+  assert.match((await badTheme.json()).error, /Unknown theme/);
+  const unknownMaintainer = await get("/v1/npm/nobody.svg");
+  assert.equal(unknownMaintainer.status, 404);
+  const unknownPath = await get("/v1/whatever.json");
+  assert.equal(unknownPath.status, 404);
+  const method = await get("/v1/repos.json", { method: "POST" });
+  assert.equal(method.status, 405);
+  const landing = await get("/");
+  assert.equal(landing.status, 200);
+  assert.match(await landing.text(), /landing/);
+});
+
+test("supports HEAD requests without a body", async () => {
+  const response = await get("/v1/npm/bevryme.svg", { method: "HEAD" });
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "");
+  assert.equal(response.headers.get("content-type"), "image/svg+xml; charset=utf-8");
+});
