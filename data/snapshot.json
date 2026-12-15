@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T12:33:41.556Z",
+  "generatedAt": "2026-12-15T13:48:52.801Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -24,11 +24,37 @@
       "note": "commits, human committers, committer repository lists, and bot commit counts per repository"
     },
     {
+      "id": "issues.ecosyste.ms",
+      "url": "https://issues.ecosyste.ms",
+      "note": "issue author records used to find repositories with issues authored by balupton"
+    },
+    {
       "id": "npm",
       "url": "https://api.npmjs.org/downloads/point",
       "note": "official npm download totals for every package and year from 2015-01-10 to the latest complete month"
+    },
+    {
+      "id": "sponsors.ecosyste.ms",
+      "url": "https://sponsors.ecosyste.ms",
+      "note": "historical sponsorship records used as fallback end dates for cancelled sponsorships"
+    },
+    {
+      "id": "api.github.com",
+      "url": "https://api.github.com",
+      "note": "fallback for ecosyste.ms gaps (organisation repositories, repository metadata, contributors, commits authored per year, issues authored in contributed repositories) and GitHub Sponsors GraphQL data (sponsorships, activities, monthly income, goal)"
     }
   ],
+  "fallbacks": {
+    "github": {
+      "ownerLists": [
+        "bevry-actions",
+        "farenessdev"
+      ],
+      "repositoryMetadata": 14,
+      "commitDetails": 65,
+      "issuesRepositories": 112
+    }
+  },
   "owners": [
     {
       "login": "balupton",
@@ -4162,85 +4188,19 @@
       "label": "Owned repositories",
       "title": "Owned GitHub ecosystem",
       "metrics": {
-        "repositories": 393,
-        "stars": 23118,
-        "contributors": 568,
-        "commits": 24540,
+        "repositories": 397,
+        "stars": 23121,
+        "contributors": 655,
+        "commits": 29367,
         "archived": 12,
         "owners": 14,
-        "availableOwners": 12,
-        "repositoriesWithContributorData": 331,
+        "availableOwners": 14,
+        "repositoriesWithContributorData": 397,
         "forksExcluded": 233,
-        "publicRepositories": 626
+        "publicRepositories": 630
       },
-      "unavailableOwners": [
-        "bevry-actions",
-        "farenessdev"
-      ],
-      "repositoriesMissingCommitData": [
-        "balupton/imdb-plex-sync",
-        "balupton/sublime-settings",
-        "balupton/atom-semicolons",
-        "bevry/dorothy-fixtures",
-        "bevry-archive/empty",
-        "bevry-archive/esnext-benchmarks",
-        "bevry-archive/startuphostel",
-        "bevry-archive/webwrite",
-        "bevry-archive/kagi-assistant-client",
-        "bevry-archive/jquery-syntaxhighlighter",
-        "bevry-archive/jquery-smarty",
-        "bevry-archive/documentation",
-        "bevry-archive/foundation-css-framework",
-        "bevry-archive/facebook-cleaner",
-        "bevry-archive/graveyard",
-        "bevry-archive/awesome-travis",
-        "bevry-archive/collabr",
-        "bevry-archive/balcms",
-        "bevry-labs/awesome-crypto",
-        "bevry-labs/kolibri-tutorial",
-        "bevry-labs/filters",
-        "bevry-labs/alfred-workflows",
-        "bevry-labs/tidelift-automations",
-        "bevry-trading/stepn-data-sync",
-        "bevry-trading/trading-data",
-        "bevry-trading/automated-trading",
-        "bevry-vibes/windows-battery-safety",
-        "bevry-vibes/macos-tcc",
-        "bevry-vibes/agent-detect",
-        "bevry-vibes/translation-comparison-en-id",
-        "bevry-vibes/skills",
-        "bevry-vibes/tts-comparison",
-        "bevry-vibes/windows-natural-scrolling",
-        "bevry-vibes/zig-sqlite-compare",
-        "chainyjs/website",
-        "chainyjs/talk",
-        "docpad-archive/website",
-        "docpad-archive/documentation",
-        "docpad-archive/docpad-skeleton-azure",
-        "docpad-archive/docpad-skeleton-nodechat",
-        "docpad-archive/docpad-plugin-ruby",
-        "docpad-archive/docpad-plugin-rest",
-        "docpad-archive/docpad-plugin-html2coffee",
-        "docpad-archive/docpad-plugin-heroku",
-        "docpad-archive/docpad-plugin-markdown",
-        "docpad-archive/docpad-plugin-authenticate",
-        "docpad-archive/docpad-plugin-html2jade",
-        "docpad-archive/docpad-admin-interface",
-        "docpad-archive/docpad-skeleton-zurb",
-        "docpad/docpad-skeleton-benchmark",
-        "docpad/docpad-plugin-raw",
-        "docpad/dockerfile",
-        "elegant-talk/elegant",
-        "elegant-talk/app-webpack",
-        "elegant-talk/app-rollup",
-        "elegant-talk/app-meteor",
-        "elegant-talk/app-browserify",
-        "interconnectapp/workshop",
-        "interconnectapp/app",
-        "interconnectapp/components",
-        "interconnectapp/website",
-        "interconnectapp/discuss"
-      ],
+      "unavailableOwners": [],
+      "repositoriesMissingCommitData": [],
       "owners": [
         {
           "login": "browserstate",
@@ -4264,7 +4224,7 @@
           "archived": 0,
           "stars": 5057,
           "contributors": 375,
-          "commits": 13428
+          "commits": 13456
         },
         {
           "login": "docpad",
@@ -4275,8 +4235,8 @@
           "forks": 2,
           "archived": 0,
           "stars": 3577,
-          "contributors": 135,
-          "commits": 3643
+          "contributors": 137,
+          "commits": 3729
         },
         {
           "login": "bevry-archive",
@@ -4287,8 +4247,8 @@
           "forks": 3,
           "archived": 11,
           "stars": 2221,
-          "contributors": 40,
-          "commits": 3377
+          "contributors": 54,
+          "commits": 4716
         },
         {
           "login": "bevry-trading",
@@ -4300,7 +4260,7 @@
           "archived": 0,
           "stars": 380,
           "contributors": 1,
-          "commits": 12
+          "commits": 108
         },
         {
           "login": "docpad-archive",
@@ -4311,8 +4271,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 244,
-          "contributors": 22,
-          "commits": 517
+          "contributors": 123,
+          "commits": 2552
         },
         {
           "login": "balupton",
@@ -4323,8 +4283,8 @@
           "forks": 226,
           "archived": 1,
           "stars": 190,
-          "contributors": 7,
-          "commits": 2681
+          "contributors": 8,
+          "commits": 2832
         },
         {
           "login": "chainyjs",
@@ -4335,8 +4295,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 92,
-          "contributors": 2,
-          "commits": 271
+          "contributors": 3,
+          "commits": 309
         },
         {
           "login": "bevry-labs",
@@ -4347,8 +4307,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 59,
-          "contributors": 2,
-          "commits": 187
+          "contributors": 4,
+          "commits": 354
         },
         {
           "login": "interconnectapp",
@@ -4359,8 +4319,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 35,
-          "contributors": 0,
-          "commits": 0
+          "contributors": 3,
+          "commits": 160
         },
         {
           "login": "bevry-vibes",
@@ -4372,7 +4332,7 @@
           "archived": 0,
           "stars": 7,
           "contributors": 1,
-          "commits": 72
+          "commits": 734
         },
         {
           "login": "elegant-talk",
@@ -4384,24 +4344,24 @@
           "archived": 0,
           "stars": 3,
           "contributors": 1,
-          "commits": 8
+          "commits": 53
         },
         {
           "login": "bevry-actions",
           "kind": "org",
-          "available": false,
-          "publicRepositories": 0,
-          "repositories": 0,
+          "available": true,
+          "publicRepositories": 4,
+          "repositories": 4,
           "forks": 0,
           "archived": 0,
-          "stars": 0,
-          "contributors": 0,
-          "commits": 0
+          "stars": 3,
+          "contributors": 1,
+          "commits": 20
         },
         {
           "login": "farenessdev",
           "kind": "org",
-          "available": false,
+          "available": true,
           "publicRepositories": 0,
           "repositories": 0,
           "forks": 0,
@@ -4494,8 +4454,8 @@
           "owner": "bevry-trading",
           "stars": 369,
           "forks": 98,
-          "contributors": 0,
-          "commits": 0,
+          "contributors": 1,
+          "commits": 55,
           "createdAt": "2017-10-04",
           "archived": false,
           "language": "JavaScript"
@@ -4582,37 +4542,37 @@
           },
           {
             "year": "2020",
-            "count": 339,
-            "added": 22
+            "count": 343,
+            "added": 26
           },
           {
             "year": "2021",
-            "count": 349,
+            "count": 353,
             "added": 10
           },
           {
             "year": "2022",
-            "count": 352,
+            "count": 356,
             "added": 3
           },
           {
             "year": "2023",
-            "count": 376,
+            "count": 380,
             "added": 24
           },
           {
             "year": "2024",
-            "count": 379,
+            "count": 383,
             "added": 3
           },
           {
             "year": "2025",
-            "count": 382,
+            "count": 386,
             "added": 3
           },
           {
             "year": "2026",
-            "count": 393,
+            "count": 397,
             "added": 11
           }
         ],
@@ -4685,43 +4645,43 @@
           },
           {
             "year": "2020",
-            "stars": 23031,
-            "added": 121,
-            "repositories": 22
+            "stars": 23034,
+            "added": 124,
+            "repositories": 26
           },
           {
             "year": "2021",
-            "stars": 23064,
+            "stars": 23067,
             "added": 33,
             "repositories": 10
           },
           {
             "year": "2022",
-            "stars": 23079,
+            "stars": 23082,
             "added": 15,
             "repositories": 3
           },
           {
             "year": "2023",
-            "stars": 23108,
+            "stars": 23111,
             "added": 29,
             "repositories": 24
           },
           {
             "year": "2024",
-            "stars": 23109,
+            "stars": 23112,
             "added": 1,
             "repositories": 3
           },
           {
             "year": "2025",
-            "stars": 23110,
+            "stars": 23113,
             "added": 1,
             "repositories": 3
           },
           {
             "year": "2026",
-            "stars": 23118,
+            "stars": 23121,
             "added": 8,
             "repositories": 11
           }
@@ -4734,87 +4694,87 @@
           },
           {
             "year": "2010",
-            "contributors": 7,
-            "added": 6
+            "contributors": 10,
+            "added": 9
           },
           {
             "year": "2011",
-            "contributors": 119,
-            "added": 112
+            "contributors": 123,
+            "added": 113
           },
           {
             "year": "2012",
-            "contributors": 174,
-            "added": 55
+            "contributors": 255,
+            "added": 132
           },
           {
             "year": "2013",
-            "contributors": 534,
-            "added": 360
+            "contributors": 616,
+            "added": 361
           },
           {
             "year": "2014",
-            "contributors": 538,
-            "added": 4
+            "contributors": 622,
+            "added": 6
           },
           {
             "year": "2015",
-            "contributors": 548,
-            "added": 10
+            "contributors": 631,
+            "added": 9
           },
           {
             "year": "2016",
-            "contributors": 548,
+            "contributors": 631,
             "added": 0
           },
           {
             "year": "2017",
-            "contributors": 548,
-            "added": 0
+            "contributors": 632,
+            "added": 1
           },
           {
             "year": "2018",
-            "contributors": 552,
+            "contributors": 636,
             "added": 4
           },
           {
             "year": "2019",
-            "contributors": 552,
+            "contributors": 636,
             "added": 0
           },
           {
             "year": "2020",
-            "contributors": 555,
-            "added": 3
+            "contributors": 641,
+            "added": 5
           },
           {
             "year": "2021",
-            "contributors": 555,
+            "contributors": 641,
             "added": 0
           },
           {
             "year": "2022",
-            "contributors": 556,
+            "contributors": 642,
             "added": 1
           },
           {
             "year": "2023",
-            "contributors": 568,
+            "contributors": 654,
             "added": 12
           },
           {
             "year": "2024",
-            "contributors": 568,
+            "contributors": 654,
             "added": 0
           },
           {
             "year": "2025",
-            "contributors": 568,
-            "added": 0
+            "contributors": 655,
+            "added": 1
           },
           {
             "year": "2026",
-            "contributors": 568,
+            "contributors": 655,
             "added": 0
           }
         ]
@@ -4824,82 +4784,19 @@
       "label": "Bevry creations",
       "title": "Bevry creations",
       "metrics": {
-        "repositories": 360,
-        "stars": 22928,
-        "contributors": 563,
-        "commits": 21859,
+        "repositories": 364,
+        "stars": 22931,
+        "contributors": 649,
+        "commits": 26535,
         "archived": 11,
         "owners": 13,
-        "availableOwners": 11,
-        "repositoriesWithContributorData": 301,
+        "availableOwners": 13,
+        "repositoriesWithContributorData": 364,
         "forksExcluded": 7,
-        "publicRepositories": 367
+        "publicRepositories": 371
       },
-      "unavailableOwners": [
-        "bevry-actions",
-        "farenessdev"
-      ],
-      "repositoriesMissingCommitData": [
-        "bevry/dorothy-fixtures",
-        "bevry-archive/empty",
-        "bevry-archive/esnext-benchmarks",
-        "bevry-archive/startuphostel",
-        "bevry-archive/webwrite",
-        "bevry-archive/kagi-assistant-client",
-        "bevry-archive/jquery-syntaxhighlighter",
-        "bevry-archive/jquery-smarty",
-        "bevry-archive/documentation",
-        "bevry-archive/foundation-css-framework",
-        "bevry-archive/facebook-cleaner",
-        "bevry-archive/graveyard",
-        "bevry-archive/awesome-travis",
-        "bevry-archive/collabr",
-        "bevry-archive/balcms",
-        "bevry-labs/awesome-crypto",
-        "bevry-labs/kolibri-tutorial",
-        "bevry-labs/filters",
-        "bevry-labs/alfred-workflows",
-        "bevry-labs/tidelift-automations",
-        "bevry-trading/stepn-data-sync",
-        "bevry-trading/trading-data",
-        "bevry-trading/automated-trading",
-        "bevry-vibes/windows-battery-safety",
-        "bevry-vibes/macos-tcc",
-        "bevry-vibes/agent-detect",
-        "bevry-vibes/translation-comparison-en-id",
-        "bevry-vibes/skills",
-        "bevry-vibes/tts-comparison",
-        "bevry-vibes/windows-natural-scrolling",
-        "bevry-vibes/zig-sqlite-compare",
-        "chainyjs/website",
-        "chainyjs/talk",
-        "docpad-archive/website",
-        "docpad-archive/documentation",
-        "docpad-archive/docpad-skeleton-azure",
-        "docpad-archive/docpad-skeleton-nodechat",
-        "docpad-archive/docpad-plugin-ruby",
-        "docpad-archive/docpad-plugin-rest",
-        "docpad-archive/docpad-plugin-html2coffee",
-        "docpad-archive/docpad-plugin-heroku",
-        "docpad-archive/docpad-plugin-markdown",
-        "docpad-archive/docpad-plugin-authenticate",
-        "docpad-archive/docpad-plugin-html2jade",
-        "docpad-archive/docpad-admin-interface",
-        "docpad-archive/docpad-skeleton-zurb",
-        "docpad/docpad-skeleton-benchmark",
-        "docpad/docpad-plugin-raw",
-        "docpad/dockerfile",
-        "elegant-talk/elegant",
-        "elegant-talk/app-webpack",
-        "elegant-talk/app-rollup",
-        "elegant-talk/app-meteor",
-        "elegant-talk/app-browserify",
-        "interconnectapp/workshop",
-        "interconnectapp/app",
-        "interconnectapp/components",
-        "interconnectapp/website",
-        "interconnectapp/discuss"
-      ],
+      "unavailableOwners": [],
+      "repositoriesMissingCommitData": [],
       "owners": [
         {
           "login": "browserstate",
@@ -4923,7 +4820,7 @@
           "archived": 0,
           "stars": 5057,
           "contributors": 375,
-          "commits": 13428
+          "commits": 13456
         },
         {
           "login": "docpad",
@@ -4934,8 +4831,8 @@
           "forks": 2,
           "archived": 0,
           "stars": 3577,
-          "contributors": 135,
-          "commits": 3643
+          "contributors": 137,
+          "commits": 3729
         },
         {
           "login": "bevry-archive",
@@ -4946,8 +4843,8 @@
           "forks": 3,
           "archived": 11,
           "stars": 2221,
-          "contributors": 40,
-          "commits": 3377
+          "contributors": 54,
+          "commits": 4716
         },
         {
           "login": "bevry-trading",
@@ -4959,7 +4856,7 @@
           "archived": 0,
           "stars": 380,
           "contributors": 1,
-          "commits": 12
+          "commits": 108
         },
         {
           "login": "docpad-archive",
@@ -4970,8 +4867,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 244,
-          "contributors": 22,
-          "commits": 517
+          "contributors": 123,
+          "commits": 2552
         },
         {
           "login": "chainyjs",
@@ -4982,8 +4879,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 92,
-          "contributors": 2,
-          "commits": 271
+          "contributors": 3,
+          "commits": 309
         },
         {
           "login": "bevry-labs",
@@ -4994,8 +4891,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 59,
-          "contributors": 2,
-          "commits": 187
+          "contributors": 4,
+          "commits": 354
         },
         {
           "login": "interconnectapp",
@@ -5006,8 +4903,8 @@
           "forks": 0,
           "archived": 0,
           "stars": 35,
-          "contributors": 0,
-          "commits": 0
+          "contributors": 3,
+          "commits": 160
         },
         {
           "login": "bevry-vibes",
@@ -5019,7 +4916,7 @@
           "archived": 0,
           "stars": 7,
           "contributors": 1,
-          "commits": 72
+          "commits": 734
         },
         {
           "login": "elegant-talk",
@@ -5031,24 +4928,24 @@
           "archived": 0,
           "stars": 3,
           "contributors": 1,
-          "commits": 8
+          "commits": 53
         },
         {
           "login": "bevry-actions",
           "kind": "org",
-          "available": false,
-          "publicRepositories": 0,
-          "repositories": 0,
+          "available": true,
+          "publicRepositories": 4,
+          "repositories": 4,
           "forks": 0,
           "archived": 0,
-          "stars": 0,
-          "contributors": 0,
-          "commits": 0
+          "stars": 3,
+          "contributors": 1,
+          "commits": 20
         },
         {
           "login": "farenessdev",
           "kind": "org",
-          "available": false,
+          "available": true,
           "publicRepositories": 0,
           "repositories": 0,
           "forks": 0,
@@ -5141,8 +5038,8 @@
           "owner": "bevry-trading",
           "stars": 369,
           "forks": 98,
-          "contributors": 0,
-          "commits": 0,
+          "contributors": 1,
+          "commits": 55,
           "createdAt": "2017-10-04",
           "archived": false,
           "language": "JavaScript"
@@ -5229,37 +5126,37 @@
           },
           {
             "year": "2020",
-            "count": 312,
-            "added": 20
+            "count": 316,
+            "added": 24
           },
           {
             "year": "2021",
-            "count": 319,
+            "count": 323,
             "added": 7
           },
           {
             "year": "2022",
-            "count": 321,
+            "count": 325,
             "added": 2
           },
           {
             "year": "2023",
-            "count": 344,
+            "count": 348,
             "added": 23
           },
           {
             "year": "2024",
-            "count": 347,
+            "count": 351,
             "added": 3
           },
           {
             "year": "2025",
-            "count": 349,
+            "count": 353,
             "added": 2
           },
           {
             "year": "2026",
-            "count": 360,
+            "count": 364,
             "added": 11
           }
         ],
@@ -5332,43 +5229,43 @@
           },
           {
             "year": "2020",
-            "stars": 22866,
-            "added": 114,
-            "repositories": 20
+            "stars": 22869,
+            "added": 117,
+            "repositories": 24
           },
           {
             "year": "2021",
-            "stars": 22876,
+            "stars": 22879,
             "added": 10,
             "repositories": 7
           },
           {
             "year": "2022",
-            "stars": 22890,
+            "stars": 22893,
             "added": 14,
             "repositories": 2
           },
           {
             "year": "2023",
-            "stars": 22918,
+            "stars": 22921,
             "added": 28,
             "repositories": 23
           },
           {
             "year": "2024",
-            "stars": 22919,
+            "stars": 22922,
             "added": 1,
             "repositories": 3
           },
           {
             "year": "2025",
-            "stars": 22920,
+            "stars": 22923,
             "added": 1,
             "repositories": 2
           },
           {
             "year": "2026",
-            "stars": 22928,
+            "stars": 22931,
             "added": 8,
             "repositories": 11
           }
@@ -5381,87 +5278,87 @@
           },
           {
             "year": "2010",
-            "contributors": 7,
-            "added": 6
+            "contributors": 10,
+            "added": 9
           },
           {
             "year": "2011",
-            "contributors": 119,
-            "added": 112
+            "contributors": 123,
+            "added": 113
           },
           {
             "year": "2012",
-            "contributors": 174,
-            "added": 55
+            "contributors": 255,
+            "added": 132
           },
           {
             "year": "2013",
-            "contributors": 534,
-            "added": 360
+            "contributors": 616,
+            "added": 361
           },
           {
             "year": "2014",
-            "contributors": 537,
-            "added": 3
+            "contributors": 621,
+            "added": 5
           },
           {
             "year": "2015",
-            "contributors": 547,
-            "added": 10
+            "contributors": 630,
+            "added": 9
           },
           {
             "year": "2016",
-            "contributors": 547,
+            "contributors": 630,
             "added": 0
           },
           {
             "year": "2017",
-            "contributors": 547,
-            "added": 0
+            "contributors": 631,
+            "added": 1
           },
           {
             "year": "2018",
-            "contributors": 548,
+            "contributors": 632,
             "added": 1
           },
           {
             "year": "2019",
-            "contributors": 548,
+            "contributors": 632,
             "added": 0
           },
           {
             "year": "2020",
-            "contributors": 551,
-            "added": 3
+            "contributors": 637,
+            "added": 5
           },
           {
             "year": "2021",
-            "contributors": 551,
+            "contributors": 637,
             "added": 0
           },
           {
             "year": "2022",
-            "contributors": 551,
+            "contributors": 637,
             "added": 0
           },
           {
             "year": "2023",
-            "contributors": 563,
+            "contributors": 649,
             "added": 12
           },
           {
             "year": "2024",
-            "contributors": 563,
+            "contributors": 649,
             "added": 0
           },
           {
             "year": "2025",
-            "contributors": 563,
+            "contributors": 649,
             "added": 0
           },
           {
             "year": "2026",
-            "contributors": 563,
+            "contributors": 649,
             "added": 0
           }
         ]
@@ -5471,18 +5368,24 @@
       "label": "balupton contributions",
       "title": "balupton contributions",
       "metrics": {
-        "repositories": 944,
-        "stars": 703354,
-        "contributors": 46181,
-        "commits": 2558347,
-        "archived": 65,
-        "owners": 568,
-        "availableOwners": 568,
-        "repositoriesWithContributorData": 944,
-        "contributedRepositories": 969,
-        "unavailableRepositories": 25,
-        "baluptonCommits": 29072,
-        "committerUpdatedAt": "2026-08-05T06:36:43.306Z"
+        "repositories": 940,
+        "stars": 680888,
+        "contributors": 46204,
+        "commits": 2537634,
+        "archived": 64,
+        "owners": 570,
+        "availableOwners": 570,
+        "repositoriesWithContributorData": 940,
+        "commitsByBalupton": 44769,
+        "issuesByBalupton": 969,
+        "committerRecordCommits": 28015,
+        "contributedRepositories": 951,
+        "unavailableRepositories": 11,
+        "committerRecords": 970,
+        "committerUpdatedAt": "2026-08-05T06:36:43.306Z",
+        "issueRepositoriesChecked": 112,
+        "issuesUnavailableRepositories": 0,
+        "baluptonCommits": 28015
       },
       "unavailableOwners": [],
       "repositoriesMissingCommitData": [],
@@ -5494,7 +5397,7 @@
           "repositories": 4,
           "forks": 0,
           "archived": 1,
-          "stars": 113100,
+          "stars": 113096,
           "contributors": 1835,
           "commits": 26133
         },
@@ -5530,17 +5433,6 @@
           "stars": 51295,
           "contributors": 405,
           "commits": 9515
-        },
-        {
-          "login": "meta",
-          "kind": "org",
-          "available": true,
-          "repositories": 2,
-          "forks": 0,
-          "archived": 0,
-          "stars": 44648,
-          "contributors": 1016,
-          "commits": 47032
         },
         {
           "login": "nushell",
@@ -5596,6 +5488,17 @@
           "stars": 22403,
           "contributors": 10736,
           "commits": 46780
+        },
+        {
+          "login": "meta",
+          "kind": "org",
+          "available": true,
+          "repositories": 1,
+          "forks": 0,
+          "archived": 0,
+          "stars": 22324,
+          "contributors": 1016,
+          "commits": 23516
         },
         {
           "login": "browserify",
@@ -5964,12 +5867,12 @@
           "login": "bevry-archive",
           "kind": "org",
           "available": true,
-          "repositories": 83,
+          "repositories": 80,
           "forks": 0,
           "archived": 4,
-          "stars": 1620,
+          "stars": 1608,
           "contributors": 33,
-          "commits": 3326
+          "commits": 3242
         },
         {
           "login": "dotfiles",
@@ -6104,17 +6007,6 @@
           "commits": 931
         },
         {
-          "login": "JTAmos",
-          "kind": "org",
-          "available": true,
-          "repositories": 2,
-          "forks": 0,
-          "archived": 0,
-          "stars": 456,
-          "contributors": 12,
-          "commits": 458
-        },
-        {
           "login": "deref",
           "kind": "org",
           "available": true,
@@ -6190,6 +6082,17 @@
           "stars": 262,
           "contributors": 23,
           "commits": 187
+        },
+        {
+          "login": "JTAmos",
+          "kind": "org",
+          "available": true,
+          "repositories": 1,
+          "forks": 0,
+          "archived": 0,
+          "stars": 228,
+          "contributors": 12,
+          "commits": 229
         },
         {
           "login": "MithrilJS",
@@ -6377,6 +6280,17 @@
           "stars": 107,
           "contributors": 284,
           "commits": 3450
+        },
+        {
+          "login": "nanoc",
+          "kind": "org",
+          "available": true,
+          "repositories": 1,
+          "forks": 0,
+          "archived": 0,
+          "stars": 102,
+          "contributors": 31,
+          "commits": 2565
         },
         {
           "login": "morganbarrett",
@@ -8172,17 +8086,6 @@
           "commits": 5524
         },
         {
-          "login": "rancher-archives",
-          "kind": "org",
-          "available": true,
-          "repositories": 2,
-          "forks": 0,
-          "archived": 2,
-          "stars": 0,
-          "contributors": 73,
-          "commits": 882
-        },
-        {
           "login": "SaraVieira",
           "kind": "org",
           "available": true,
@@ -8577,6 +8480,17 @@
           "stars": 0,
           "contributors": 1131,
           "commits": 13584
+        },
+        {
+          "login": "carlchrhaensel",
+          "kind": "org",
+          "available": true,
+          "repositories": 1,
+          "forks": 0,
+          "archived": 0,
+          "stars": 0,
+          "contributors": 55,
+          "commits": 992
         },
         {
           "login": "carpentries",
@@ -10746,6 +10660,17 @@
           "commits": 7947
         },
         {
+          "login": "rancher-archives",
+          "kind": "org",
+          "available": true,
+          "repositories": 1,
+          "forks": 0,
+          "archived": 1,
+          "stars": 0,
+          "contributors": 73,
+          "commits": 441
+        },
+        {
           "login": "rcowham",
           "kind": "org",
           "available": true,
@@ -11862,83 +11787,83 @@
           },
           {
             "year": "2011",
-            "count": 53,
-            "added": 32
+            "count": 54,
+            "added": 33
           },
           {
             "year": "2012",
-            "count": 114,
+            "count": 115,
             "added": 61
           },
           {
             "year": "2013",
-            "count": 249,
+            "count": 250,
             "added": 135
           },
           {
             "year": "2014",
             "count": 324,
-            "added": 75
+            "added": 74
           },
           {
             "year": "2015",
-            "count": 379,
-            "added": 55
+            "count": 378,
+            "added": 54
           },
           {
             "year": "2016",
-            "count": 438,
-            "added": 59
+            "count": 436,
+            "added": 58
           },
           {
             "year": "2017",
-            "count": 477,
+            "count": 475,
             "added": 39
           },
           {
             "year": "2018",
-            "count": 563,
+            "count": 561,
             "added": 86
           },
           {
             "year": "2019",
-            "count": 623,
+            "count": 621,
             "added": 60
           },
           {
             "year": "2020",
-            "count": 714,
-            "added": 91
+            "count": 710,
+            "added": 89
           },
           {
             "year": "2021",
-            "count": 786,
-            "added": 72
+            "count": 781,
+            "added": 71
           },
           {
             "year": "2022",
-            "count": 827,
+            "count": 822,
             "added": 41
           },
           {
             "year": "2023",
-            "count": 881,
+            "count": 876,
             "added": 54
           },
           {
             "year": "2024",
-            "count": 906,
+            "count": 901,
             "added": 25
           },
           {
             "year": "2025",
-            "count": 927,
+            "count": 922,
             "added": 21
           },
           {
             "year": "2026",
-            "count": 944,
-            "added": 17
+            "count": 940,
+            "added": 18
           }
         ],
         "stars": [
@@ -11956,99 +11881,99 @@
           },
           {
             "year": "2011",
-            "stars": 163869,
-            "added": 70623,
-            "repositories": 32
+            "stars": 163971,
+            "added": 70725,
+            "repositories": 33
           },
           {
             "year": "2012",
-            "stars": 251140,
+            "stars": 251242,
             "added": 87271,
             "repositories": 61
           },
           {
             "year": "2013",
-            "stars": 397764,
+            "stars": 397866,
             "added": 146624,
             "repositories": 135
           },
           {
             "year": "2014",
-            "stars": 456501,
-            "added": 58737,
-            "repositories": 75
+            "stars": 434279,
+            "added": 36413,
+            "repositories": 74
           },
           {
             "year": "2015",
-            "stars": 508767,
-            "added": 52266,
-            "repositories": 55
+            "stars": 486535,
+            "added": 52256,
+            "repositories": 54
           },
           {
             "year": "2016",
-            "stars": 515732,
-            "added": 6965,
-            "repositories": 59
+            "stars": 493272,
+            "added": 6737,
+            "repositories": 58
           },
           {
             "year": "2017",
-            "stars": 518741,
+            "stars": 496281,
             "added": 3009,
             "repositories": 39
           },
           {
             "year": "2018",
-            "stars": 641964,
-            "added": 123223,
+            "stars": 619500,
+            "added": 123219,
             "repositories": 86
           },
           {
             "year": "2019",
-            "stars": 687950,
+            "stars": 665486,
             "added": 45986,
             "repositories": 60
           },
           {
             "year": "2020",
-            "stars": 688078,
-            "added": 128,
-            "repositories": 91
+            "stars": 665613,
+            "added": 127,
+            "repositories": 89
           },
           {
             "year": "2021",
-            "stars": 690010,
-            "added": 1932,
-            "repositories": 72
+            "stars": 667544,
+            "added": 1931,
+            "repositories": 71
           },
           {
             "year": "2022",
-            "stars": 691497,
+            "stars": 669031,
             "added": 1487,
             "repositories": 41
           },
           {
             "year": "2023",
-            "stars": 703196,
+            "stars": 680730,
             "added": 11699,
             "repositories": 54
           },
           {
             "year": "2024",
-            "stars": 703208,
+            "stars": 680742,
             "added": 12,
             "repositories": 25
           },
           {
             "year": "2025",
-            "stars": 703224,
+            "stars": 680758,
             "added": 16,
             "repositories": 21
           },
           {
             "year": "2026",
-            "stars": 703354,
+            "stars": 680888,
             "added": 130,
-            "repositories": 17
+            "repositories": 18
           }
         ],
         "contributors": [
@@ -12064,83 +11989,257 @@
           },
           {
             "year": "2011",
-            "contributors": 1544,
-            "added": 449
+            "contributors": 1574,
+            "added": 479
           },
           {
             "year": "2012",
-            "contributors": 31552,
-            "added": 30008
+            "contributors": 31580,
+            "added": 30006
           },
           {
             "year": "2013",
-            "contributors": 33148,
-            "added": 1596
+            "contributors": 33174,
+            "added": 1594
           },
           {
             "year": "2014",
-            "contributors": 36350,
+            "contributors": 36376,
             "added": 3202
           },
           {
             "year": "2015",
-            "contributors": 38820,
-            "added": 2470
+            "contributors": 38845,
+            "added": 2469
           },
           {
             "year": "2016",
-            "contributors": 39023,
+            "contributors": 39048,
             "added": 203
           },
           {
             "year": "2017",
-            "contributors": 39166,
+            "contributors": 39191,
             "added": 143
           },
           {
             "year": "2018",
-            "contributors": 43692,
-            "added": 4526
+            "contributors": 43715,
+            "added": 4524
           },
           {
             "year": "2019",
-            "contributors": 44768,
+            "contributors": 44791,
             "added": 1076
           },
           {
             "year": "2020",
-            "contributors": 44805,
+            "contributors": 44828,
             "added": 37
           },
           {
             "year": "2021",
-            "contributors": 44961,
+            "contributors": 44984,
             "added": 156
           },
           {
             "year": "2022",
-            "contributors": 45036,
+            "contributors": 45059,
             "added": 75
           },
           {
             "year": "2023",
-            "contributors": 46000,
+            "contributors": 46023,
             "added": 964
           },
           {
             "year": "2024",
-            "contributors": 46035,
+            "contributors": 46058,
             "added": 35
           },
           {
             "year": "2025",
-            "contributors": 46053,
+            "contributors": 46076,
             "added": 18
           },
           {
             "year": "2026",
-            "contributors": 46181,
+            "contributors": 46204,
             "added": 128
+          }
+        ],
+        "commitsByBalupton": [
+          {
+            "year": "2009",
+            "added": 296,
+            "count": 296
+          },
+          {
+            "year": "2010",
+            "added": 1174,
+            "count": 1470
+          },
+          {
+            "year": "2011",
+            "added": 7114,
+            "count": 8584
+          },
+          {
+            "year": "2012",
+            "added": 8184,
+            "count": 16768
+          },
+          {
+            "year": "2013",
+            "added": 5821,
+            "count": 22589
+          },
+          {
+            "year": "2014",
+            "added": 2675,
+            "count": 25264
+          },
+          {
+            "year": "2015",
+            "added": 3023,
+            "count": 28287
+          },
+          {
+            "year": "2016",
+            "added": 1512,
+            "count": 29799
+          },
+          {
+            "year": "2017",
+            "added": 1868,
+            "count": 31667
+          },
+          {
+            "year": "2018",
+            "added": 1846,
+            "count": 33513
+          },
+          {
+            "year": "2019",
+            "added": 1351,
+            "count": 34864
+          },
+          {
+            "year": "2020",
+            "added": 2955,
+            "count": 37819
+          },
+          {
+            "year": "2021",
+            "added": 1018,
+            "count": 38837
+          },
+          {
+            "year": "2022",
+            "added": 792,
+            "count": 39629
+          },
+          {
+            "year": "2023",
+            "added": 1886,
+            "count": 41515
+          },
+          {
+            "year": "2024",
+            "added": 289,
+            "count": 41804
+          },
+          {
+            "year": "2025",
+            "added": 762,
+            "count": 42566
+          },
+          {
+            "year": "2026",
+            "added": 2203,
+            "count": 44769
+          }
+        ],
+        "issuesByBalupton": [
+          {
+            "year": "2011",
+            "added": 75,
+            "count": 75
+          },
+          {
+            "year": "2012",
+            "added": 82,
+            "count": 157
+          },
+          {
+            "year": "2013",
+            "added": 199,
+            "count": 356
+          },
+          {
+            "year": "2014",
+            "added": 115,
+            "count": 471
+          },
+          {
+            "year": "2015",
+            "added": 38,
+            "count": 509
+          },
+          {
+            "year": "2016",
+            "added": 84,
+            "count": 593
+          },
+          {
+            "year": "2017",
+            "added": 42,
+            "count": 635
+          },
+          {
+            "year": "2018",
+            "added": 51,
+            "count": 686
+          },
+          {
+            "year": "2019",
+            "added": 32,
+            "count": 718
+          },
+          {
+            "year": "2020",
+            "added": 51,
+            "count": 769
+          },
+          {
+            "year": "2021",
+            "added": 43,
+            "count": 812
+          },
+          {
+            "year": "2022",
+            "added": 21,
+            "count": 833
+          },
+          {
+            "year": "2023",
+            "added": 50,
+            "count": 883
+          },
+          {
+            "year": "2024",
+            "added": 35,
+            "count": 918
+          },
+          {
+            "year": "2025",
+            "added": 33,
+            "count": 951
+          },
+          {
+            "year": "2026",
+            "added": 18,
+            "count": 969
           }
         ]
       },
@@ -12149,27 +12248,462 @@
         "Beeketing/vault",
         "andrew/docs-1",
         "andrew/vmux",
-        "bevry-archive/eachr",
-        "bevry-archive/extract-opts",
-        "bevry-labs/aural-system-keyboard",
-        "bevry/github-commit",
-        "bevry/github-contributors",
-        "bevry/github-members",
-        "bevry/github-repos",
-        "bevry/macos-getplaytime",
-        "bevry/meetings",
-        "bevry/staticsitegenerators-list",
-        "denoland/deno_std",
         "groupon/cson-parser",
-        "kevrat/keystone-rus",
         "lemonlabsuk/slack-invite-page",
-        "nanoc/nanoc.app",
         "opencollective/eslint.github.io",
         "opencollective/fela",
         "opencollective/html2canvas",
         "opencollective/thanks",
-        "opencollective/website",
-        "springBriz/docpad-plugin-markdowntoc"
+        "opencollective/website"
+      ],
+      "issuesUnavailableRepositories": [],
+      "annualBaluptonCommits": [
+        {
+          "year": "2009",
+          "commits": 296
+        },
+        {
+          "year": "2010",
+          "commits": 1174
+        },
+        {
+          "year": "2011",
+          "commits": 7114
+        },
+        {
+          "year": "2012",
+          "commits": 8184
+        },
+        {
+          "year": "2013",
+          "commits": 5821
+        },
+        {
+          "year": "2014",
+          "commits": 2675
+        },
+        {
+          "year": "2015",
+          "commits": 3023
+        },
+        {
+          "year": "2016",
+          "commits": 1512
+        },
+        {
+          "year": "2017",
+          "commits": 1868
+        },
+        {
+          "year": "2018",
+          "commits": 1846
+        },
+        {
+          "year": "2019",
+          "commits": 1351
+        },
+        {
+          "year": "2020",
+          "commits": 2955
+        },
+        {
+          "year": "2021",
+          "commits": 1018
+        },
+        {
+          "year": "2022",
+          "commits": 792
+        },
+        {
+          "year": "2023",
+          "commits": 1886
+        },
+        {
+          "year": "2024",
+          "commits": 289
+        },
+        {
+          "year": "2025",
+          "commits": 762
+        },
+        {
+          "year": "2026",
+          "commits": 2203
+        }
+      ]
+    }
+  },
+  "sponsors": {
+    "github": {
+      "label": "GitHub Sponsors revenue",
+      "title": "GitHub Sponsors revenue",
+      "generatedAt": "2026-12-15T13:48:52.801Z",
+      "metrics": {
+        "activeSponsors": 3,
+        "monthlySponsorshipCents": 900,
+        "monthlyEstimatedSponsorsIncomeCents": 900,
+        "estimatedNextSponsorsPayoutCents": 100,
+        "totalSponsorshipCents": 1211400,
+        "oneTimeSponsorshipCents": 158300,
+        "monthlyRecurringSponsorshipCents": 1053100,
+        "totalSponsors": 30,
+        "publicSponsors": 22,
+        "privateSponsorsCount": 5,
+        "unknownPrivacySponsorsCount": 3,
+        "goal": {
+          "targetValue": 500,
+          "kind": "MONTHLY_SPONSORSHIP_AMOUNT",
+          "percentComplete": 1,
+          "title": "$500 per month"
+        }
+      },
+      "series": {
+        "activeSponsors": [
+          {
+            "year": "2019",
+            "count": 2
+          },
+          {
+            "year": "2020",
+            "count": 3
+          },
+          {
+            "year": "2021",
+            "count": 5
+          },
+          {
+            "year": "2022",
+            "count": 8
+          },
+          {
+            "year": "2023",
+            "count": 7
+          },
+          {
+            "year": "2024",
+            "count": 5
+          },
+          {
+            "year": "2025",
+            "count": 4
+          },
+          {
+            "year": "2026",
+            "count": 3
+          }
+        ],
+        "monthlySponsorship": [
+          {
+            "year": "2019",
+            "cents": 600
+          },
+          {
+            "year": "2020",
+            "cents": 2600
+          },
+          {
+            "year": "2021",
+            "cents": 12100
+          },
+          {
+            "year": "2022",
+            "cents": 13300
+          },
+          {
+            "year": "2023",
+            "cents": 11800
+          },
+          {
+            "year": "2024",
+            "cents": 1800
+          },
+          {
+            "year": "2025",
+            "cents": 1700
+          },
+          {
+            "year": "2026",
+            "cents": 900
+          }
+        ],
+        "totalSponsorship": [
+          {
+            "year": "2019",
+            "cents": 1200
+          },
+          {
+            "year": "2020",
+            "cents": 514800
+          },
+          {
+            "year": "2021",
+            "cents": 629600
+          },
+          {
+            "year": "2022",
+            "cents": 834600
+          },
+          {
+            "year": "2023",
+            "cents": 1029800
+          },
+          {
+            "year": "2024",
+            "cents": 1133700
+          },
+          {
+            "year": "2025",
+            "cents": 1171400
+          },
+          {
+            "year": "2026",
+            "cents": 1211400
+          }
+        ]
+      },
+      "sponsors": [
+        {
+          "login": "roboflow",
+          "name": "Roboflow",
+          "active": true,
+          "monthlyCents": 500,
+          "oneTimeCents": 0,
+          "totalCents": 14000,
+          "startedAt": "2024-08-19",
+          "endedAt": null,
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "km-Poonacha",
+          "name": "Poonacha Medappa",
+          "active": true,
+          "monthlyCents": 300,
+          "oneTimeCents": 5500,
+          "totalCents": 11800,
+          "startedAt": "2022-12-15",
+          "endedAt": null,
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "andrew",
+          "name": "Andrew Nesbitt",
+          "active": true,
+          "monthlyCents": 100,
+          "oneTimeCents": 0,
+          "totalCents": 4700,
+          "startedAt": "2023-02-02",
+          "endedAt": null,
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "Rob-Morris",
+          "name": "Rob Morris",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 370000,
+          "startedAt": "2021-08-13",
+          "endedAt": "2024-09-12",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "github",
+          "name": "GitHub",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 55000,
+          "totalCents": 55000,
+          "startedAt": "2022-06-24",
+          "endedAt": "2022-06-24",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "skunkteam",
+          "name": "Skunk Team",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 50000,
+          "totalCents": 50000,
+          "startedAt": "2023-11-20",
+          "endedAt": "2023-11-20",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "stackblitz",
+          "name": "StackBlitz",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 25000,
+          "totalCents": 25000,
+          "startedAt": "2026-08-13",
+          "endedAt": "2026-08-13",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "WriterJohnBuck",
+          "name": "WriterJohnBuck",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 22000,
+          "startedAt": "2020-10-01",
+          "endedAt": "2021-08-14",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "Armenm",
+          "name": "Armen Mkrtchian",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 20000,
+          "startedAt": "2019-11-13",
+          "endedAt": "2023-02-28",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "balsa",
+          "name": "Balsa",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 17000,
+          "startedAt": "2021-04-08",
+          "endedAt": "2024-01-19",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "Divinci-AI",
+          "name": "Divinci ™",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 13000,
+          "startedAt": "2024-12-05",
+          "endedAt": "2026-01-04",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "edmcman",
+          "name": "Edward J. Schwartz",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 12500,
+          "totalCents": 12500,
+          "startedAt": "2024-05-17",
+          "endedAt": "2025-11-27",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "syntaxfm",
+          "name": "Syntax",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 4800,
+          "startedAt": "2023-10-11",
+          "endedAt": "2024-09-11",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "dr-dimitru",
+          "name": "dr.dimitru",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 4100,
+          "startedAt": "2022-05-11",
+          "endedAt": "2023-10-06",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "cryptoquick",
+          "name": "Hunter Beast",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 4000,
+          "startedAt": "2021-01-31",
+          "endedAt": "2021-03-06",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "elliottditman",
+          "name": "Elliott Ditman",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 4000,
+          "startedAt": "2019-11-22",
+          "endedAt": "2023-03-21",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "rdeforest",
+          "name": "Robert de Forest",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 2000,
+          "totalCents": 2000,
+          "startedAt": "2021-07-23",
+          "endedAt": "2021-07-23",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "mrhenry",
+          "name": "Mr. Henry",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 1200,
+          "totalCents": 1200,
+          "startedAt": "2023-05-08",
+          "endedAt": "2026-09-18",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "pleo-io",
+          "name": "Pleo",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 1200,
+          "totalCents": 1200,
+          "startedAt": "2023-05-23",
+          "endedAt": "2023-05-23",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "hispanic",
+          "name": "Michael Harry Scepaniak",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 600,
+          "totalCents": 600,
+          "startedAt": "2021-07-26",
+          "endedAt": "2021-07-26",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "iBotPeaches",
+          "name": "Connor Tumbleson",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 200,
+          "totalCents": 200,
+          "startedAt": "2025-05-04",
+          "endedAt": "2025-05-04",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "nermalcat69",
+          "name": "Arjun Aditya",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 100,
+          "totalCents": 100,
+          "startedAt": "2023-09-15",
+          "endedAt": "2023-09-15",
+          "privacy": "PUBLIC"
+        }
       ]
     }
   }
