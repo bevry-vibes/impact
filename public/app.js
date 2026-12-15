@@ -18,16 +18,20 @@ async function loadSummary() {
     const data = await response.json();
     const bevry = data.metrics.npm.bevryme;
     const balupton = data.metrics.npm.balupton;
-    const repos = data.metrics.repos;
+    const creations = data.metrics.repos["bevry-creations"];
+    const contributions = data.metrics.repos["balupton-contributions"];
     setText("summary-bevryme-packages", formatNumber(bevry.packageCount));
     setText("summary-bevryme-monthly", formatNumber(bevry.monthlyDownloads));
     setText("summary-bevryme-alltime", formatNumber(bevry.allTimeDownloads));
     setText("summary-balupton-packages", formatNumber(balupton.packageCount));
     setText("summary-balupton-monthly", formatNumber(balupton.monthlyDownloads));
     setText("summary-balupton-alltime", formatNumber(balupton.allTimeDownloads));
-    setText("summary-repos-count", formatNumber(repos.repositories));
-    setText("summary-repos-stars", formatNumber(repos.stars));
-    setText("summary-repos-contributors", formatNumber(repos.contributors));
+    setText("summary-bevry-creations-repos", formatNumber(creations.repositories));
+    setText("summary-bevry-creations-stars", formatNumber(creations.stars));
+    setText("summary-bevry-creations-contributors", formatNumber(creations.contributors));
+    setText("summary-balupton-contributions-repos", formatNumber(contributions.repositories));
+    setText("summary-balupton-contributions-stars", formatNumber(contributions.stars));
+    setText("summary-balupton-contributions-contributors", formatNumber(contributions.contributors));
     const updated = new Date(data.generatedAt);
     const dateLabel = Number.isNaN(updated.getTime())
       ? data.generatedAt
