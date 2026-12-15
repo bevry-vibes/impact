@@ -1,0 +1,46 @@
+name: sync
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Refetch every download year instead of reusing complete past years"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync snapshot
+        run: node scripts/sync.mjs ${{ inputs.full == true && '--full' || '' }}
+
+      - name: Run tests
+        run: npm test
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          if git diff --cached --quiet; then
+            echo "No snapshot changes"
+            exit 0
+          fi
+          git commit --no-gpg-sign -m "chore(data): refresh ecosystem snapshot" -m "Regenerate data/snapshot.json from ecosyste.ms and the npm downloads API."
+          git push
