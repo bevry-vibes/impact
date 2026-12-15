@@ -11,6 +11,14 @@ function setText(id, value) {
   if (node) node.textContent = value;
 }
 
+function formatCurrencyCents(cents) {
+  const value = Math.round(Number(cents) || 0);
+  const dollars = Math.floor(Math.abs(value) / 100);
+  const remainder = Math.abs(value) % 100;
+  const sign = value < 0 ? "-" : "";
+  return remainder === 0 ? `${sign}$${formatNumber(dollars)}` : `${sign}$${formatNumber(dollars)}.${String(remainder).padStart(2, "0")}`;
+}
+
 async function loadSummary() {
   try {
     const response = await fetch("/v1/index.json");
@@ -20,6 +28,7 @@ async function loadSummary() {
     const balupton = data.metrics.npm.balupton;
     const creations = data.metrics.repos["bevry-creations"];
     const contributions = data.metrics.repos["balupton-contributions"];
+    const sponsors = data.metrics.sponsors;
     setText("summary-bevryme-packages", formatNumber(bevry.packageCount));
     setText("summary-bevryme-monthly", formatNumber(bevry.monthlyDownloads));
     setText("summary-bevryme-alltime", formatNumber(bevry.allTimeDownloads));
@@ -30,8 +39,13 @@ async function loadSummary() {
     setText("summary-bevry-creations-stars", formatNumber(creations.stars));
     setText("summary-bevry-creations-contributors", formatNumber(creations.contributors));
     setText("summary-balupton-contributions-repos", formatNumber(contributions.repositories));
-    setText("summary-balupton-contributions-stars", formatNumber(contributions.stars));
-    setText("summary-balupton-contributions-contributors", formatNumber(contributions.contributors));
+    setText("summary-balupton-contributions-commits", formatNumber(contributions.commitsByBalupton));
+    setText("summary-balupton-contributions-issues", formatNumber(contributions.issuesByBalupton));
+    if (sponsors) {
+      setText("summary-sponsors-monthly", formatCurrencyCents(sponsors.monthlySponsorshipCents));
+      setText("summary-sponsors-active", formatNumber(sponsors.activeSponsors));
+      setText("summary-sponsors-total", formatCurrencyCents(sponsors.totalSponsorshipCents));
+    }
     const updated = new Date(data.generatedAt);
     const dateLabel = Number.isNaN(updated.getTime())
       ? data.generatedAt
