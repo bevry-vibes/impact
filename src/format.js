@@ -15,6 +15,15 @@ export function formatCompact(value) {
   return String(Math.round(number));
 }
 
+export function formatCurrencyCents(cents) {
+  const value = Math.round(Number(cents) || 0);
+  const sign = value < 0 ? "-" : "";
+  const abs = Math.abs(value);
+  const dollars = Math.floor(abs / 100);
+  const remainder = abs % 100;
+  return remainder === 0 ? `${sign}$${formatNumber(dollars)}` : `${sign}$${formatNumber(dollars)}.${String(remainder).padStart(2, "0")}`;
+}
+
 function trimZero(value) {
   return value.endsWith(".0") ? value.slice(0, -2) : value;
 }

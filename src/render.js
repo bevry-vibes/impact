@@ -25,38 +25,72 @@ function areaGradients(accents) {
     .join("");
 }
 
-// Timeline markers: a short tick for every year, a guide and label every 5 years,
-// and a stronger guide and bold label every 10 years.
-function buildTimelineMarkers(points) {
+// Timeline markers: a short tick for every year, a guide every 5 and 10 years,
+// and labels that always state the start and end year first. Intermediate years
+// only get a label when the chart width leaves enough room and spacing.
+function buildTimelineMarkers(points, box = { x: 0, width: 0 }, style = {}) {
   if (!points.length) return [];
   const first = Number(points[0].label);
   const last = Number(points[points.length - 1].label);
   if (!Number.isFinite(first) || !Number.isFinite(last)) return [];
   if (first === last) {
-    return [{ year: String(first), fraction: 0.5, kind: "single", labeled: true }];
+    return [{ year: String(first), fraction: 0.5, kind: "single", emphasis: "edge", labeled: true }];
   }
   const markers = [];
   for (let year = first; year <= last; year += 1) {
     const kind = year % 10 === 0 ? "ten" : year % 5 === 0 ? "five" : "year";
-    markers.push({ year: String(year), fraction: (year - first) / (last - first), kind, labeled: kind !== "year" });
+    markers.push({
+      year: String(year),
+      fraction: (year - first) / (last - first),
+      kind,
+      emphasis: kind === "year" ? "minor" : "intermediate",
+      labeled: false,
+    });
   }
-  const byYear = new Map(markers.map((marker) => [Number(marker.year), marker]));
-  // Keep edge years readable when they collide with a 5-year or 10-year marker.
-  if (first % 5 !== 0) {
-    const next = byYear.get(first + 1);
-    if (!next || next.kind === "year") byYear.get(first).labeled = true;
+  const startMarker = markers[0];
+  const endMarker = markers[markers.length - 1];
+  startMarker.emphasis = "edge";
+  startMarker.labeled = true;
+  endMarker.emphasis = "edge";
+  endMarker.labeled = true;
+
+  const width = Number(box?.width) || 0;
+  const fontSize = Number(style?.tickSize) || 10;
+  const labelWidth = (marker) => String(marker.year).length * fontSize * 0.62;
+  const gap = Math.max(8, fontSize * 0.8);
+  const placed = [];
+  if (width > 0) {
+    placed.push({ left: 0, right: labelWidth(startMarker) });
+    placed.push({ left: width - labelWidth(endMarker), right: width });
   }
-  if (last % 5 !== 0) {
-    const previous = byYear.get(last - 1);
-    if (previous && previous.kind === "five") previous.labeled = false;
-    if (!previous || previous.kind !== "ten") byYear.get(last).labeled = true;
+  const canPlace = (marker) => {
+    if (width <= 0) return false;
+    const center = marker.fraction * width;
+    const widthOfLabel = labelWidth(marker);
+    const left = center - widthOfLabel / 2;
+    const right = center + widthOfLabel / 2;
+    if (left < 0 || right > width) return false;
+    for (const rect of placed) {
+      if (left < rect.right + gap && right + gap > rect.left) return false;
+    }
+    placed.push({ left, right });
+    return true;
+  };
+  const candidates = markers
+    .filter((marker) => marker.kind === "ten" || marker.kind === "five")
+    .sort((a, b) => {
+      if (a.kind !== b.kind) return a.kind === "ten" ? -1 : 1;
+      return a.fraction - b.fraction;
+    });
+  for (const marker of candidates) {
+    if (canPlace(marker)) marker.labeled = true;
   }
   return markers;
 }
 
 function renderTimelineGuides(markers, box) {
   return markers
-    .filter((marker) => marker.kind === "five" || marker.kind === "ten")
+    .filter((marker) => (marker.kind === "five" || marker.kind === "ten") && marker.emphasis !== "edge")
     .map((marker) => {
       const x = box.x + marker.fraction * box.width;
       const ten = marker.kind === "ten";
@@ -70,22 +104,25 @@ function renderTimelineAxis(markers, box, { offset, size, className }) {
   const ticks = markers
     .map((marker) => {
       const x = box.x + marker.fraction * box.width;
-      const length = marker.kind === "ten" ? 7.5 : marker.kind === "five" ? 5.5 : 3.5;
-      const color = marker.kind === "ten" ? "var(--text)" : marker.kind === "five" ? "var(--muted)" : "var(--faint)";
-      const opacity = marker.kind === "year" ? "0.65" : marker.kind === "ten" ? "0.8" : "1";
-      return `<line x1="${x.toFixed(1)}" y1="${baseline.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(baseline + length).toFixed(1)}" stroke="${color}" stroke-width="${marker.kind === "ten" ? "1.4" : "1"}" stroke-opacity="${opacity}" stroke-linecap="round"/>`;
+      const edge = marker.emphasis === "edge";
+      const length = edge ? 8.5 : marker.kind === "ten" ? 6.5 : marker.kind === "five" ? 5.5 : 3.5;
+      const color = edge ? "var(--text)" : marker.kind === "ten" ? "var(--muted)" : "var(--faint)";
+      const opacity = edge ? "0.9" : marker.kind === "year" ? "0.65" : "0.9";
+      const strokeWidth = edge ? "1.5" : marker.kind === "ten" ? "1.2" : "1";
+      return `<line x1="${x.toFixed(1)}" y1="${baseline.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(baseline + length).toFixed(1)}" stroke="${color}" stroke-width="${strokeWidth}" stroke-opacity="${opacity}" stroke-linecap="round"/>`;
     })
     .join("");
   const labels = markers
     .filter((marker) => marker.labeled)
     .map((marker) => {
       const x = box.x + marker.fraction * box.width;
-      const anchor = marker.fraction <= 0.02 ? "start" : marker.fraction >= 0.98 ? "end" : "middle";
+      const edge = marker.emphasis === "edge";
       const ten = marker.kind === "ten";
-      const edge = marker.kind === "year" || marker.kind === "single";
-      const fontSize = edge ? Math.max(8.5, size - 1) : size;
-      const fill = ten ? "var(--text)" : edge ? "var(--faint)" : "var(--muted)";
-      return `<text x="${x.toFixed(1)}" y="${(baseline + offset).toFixed(1)}" class="${className}" font-size="${fontSize}"${ten ? ' font-weight="700"' : ""} fill="${fill}" text-anchor="${anchor}">${esc(marker.year)}</text>`;
+      const anchor = marker.fraction <= 0.02 ? "start" : marker.fraction >= 0.98 ? "end" : "middle";
+      const fontSize = edge ? size + 0.5 : ten ? Math.max(8.5, size - 0.5) : Math.max(8.5, size - 1);
+      const fill = edge ? "var(--text)" : ten ? "var(--muted)" : "var(--faint)";
+      const weight = edge ? ' font-weight="700"' : ten ? ' font-weight="600"' : "";
+      return `<text x="${x.toFixed(1)}" y="${(baseline + offset).toFixed(1)}" class="${className}" font-size="${fontSize}"${weight} fill="${fill}" text-anchor="${anchor}">${esc(marker.year)}</text>`;
     })
     .join("");
   return ticks + labels;
@@ -122,7 +159,7 @@ function renderArea(points, box, accent, { lineWidth, dotRadius, dotFill, areaFi
 
 function renderPanelChart(panel, box, style) {
   if (!panel.points.length) return "";
-  const markers = buildTimelineMarkers(panel.points);
+  const markers = buildTimelineMarkers(panel.points, box, style);
   const common = {
     lineWidth: style.lineWidth,
     dotRadius: style.dotRadius,

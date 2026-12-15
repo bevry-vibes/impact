@@ -2,9 +2,9 @@
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
-import { buildIndexPayload, buildNpmPayload, buildReposPayload } from "../src/api.js";
+import { buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
 import { DEFAULT_DESIGN, DEFAULT_THEME, NPM_SCOPES, REPO_SCOPES, THEMES, findDesign } from "../src/config.js";
-import { buildNpmModel, buildReposModel } from "../src/model.js";
+import { buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
 
 const SNAPSHOT_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -74,6 +74,10 @@ function parseScope(pathname) {
   if (match) {
     return { type: "repos", id: "owned", format: match[1] };
   }
+  match = pathname.match(/^\/v1\/sponsors\.(svg|json)$/);
+  if (match) {
+    return { type: "sponsors", id: "github", format: match[1] };
+  }
   return null;
 }
 
@@ -136,6 +140,19 @@ export async function handleRequest(request, env = {}) {
       if (request.headers.get("if-none-match") === etag) {
         return finish(new Response(null, { status: 304, headers }));
       }
+      return finish(new Response(renderBanner(model, options), { status: 200, headers }));
+    }
+    if (scope.type === "sponsors") {
+      if (scope.format === "json") {
+        const payload = buildSponsorsPayload(snapshot);
+        if (!payload) return finish(errorResponse(404, "Snapshot has no data for this scope"));
+        return finish(jsonResponse(payload));
+      }
+      const model = buildSponsorsModel(snapshot);
+      if (!model) return finish(errorResponse(404, "Snapshot has no data for this scope"));
+      const etag = `W/"${snapshot.generatedAt}-${scope.type}-${scope.id}-${options.design}-${options.theme}"`;
+      const headers = baseHeaders("image/svg+xml; charset=utf-8", { ETag: etag });
+      if (request.headers.get("if-none-match") === etag) return finish(new Response(null, { status: 304, headers }));
       return finish(new Response(renderBanner(model, options), { status: 200, headers }));
     }
     if (!REPO_SCOPES.includes(scope.id)) return finish(errorResponse(404, `Unknown repository scope "${scope.id}"`));

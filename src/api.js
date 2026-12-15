@@ -46,7 +46,34 @@ export function buildReposPayload(snapshot, scopeId = "owned") {
     topRepositories: data.topRepositories,
     unavailableOwners: data.unavailableOwners || [],
     unavailableRepositories: data.unavailableRepositories || [],
+    issuesUnavailableRepositories: data.issuesUnavailableRepositories || [],
     repositoriesMissingCommitData: data.repositoriesMissingCommitData || [],
+    ...(data.annualBaluptonCommits ? { annualBaluptonCommits: data.annualBaluptonCommits } : {}),
+  };
+}
+
+export function buildSponsorsPayload(snapshot) {
+  const data = snapshot?.sponsors?.github;
+  if (!data) return null;
+  return {
+    scope: "sponsors",
+    id: "github",
+    label: "GitHub Sponsors revenue",
+    title: data.title || "GitHub Sponsors revenue",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    sourceUrls: {
+      sponsorsPage: "https://github.com/sponsors/balupton",
+      ecosystemsSponsors: "https://sponsors.ecosyste.ms/accounts/balupton",
+    },
+    metrics: data.metrics,
+    series: data.series,
+    sponsors: data.sponsors || [],
+    methodology: {
+      totalSponsorship:
+        "Sum of one-time sponsorship amounts plus monthly tier amounts for each elapsed billing month in the GitHub Sponsors activity history.",
+      sponsorsList:
+        "The sponsors array includes PUBLIC sponsorship records only. Private sponsors count toward aggregate metrics without disclosure.",
+    },
   };
 }
 
@@ -60,9 +87,19 @@ export function buildIndexPayload(snapshot) {
         contributors: data.metrics.contributors,
         commits: data.metrics.commits,
         owners: data.metrics.owners,
+        ...(data.metrics.commitsByBalupton != null
+          ? { commitsByBalupton: data.metrics.commitsByBalupton, issuesByBalupton: data.metrics.issuesByBalupton }
+          : {}),
       },
     ]),
   );
+  const sponsorsMetrics = snapshot.sponsors?.github
+    ? {
+        activeSponsors: snapshot.sponsors.github.metrics.activeSponsors,
+        monthlySponsorshipCents: snapshot.sponsors.github.metrics.monthlySponsorshipCents,
+        totalSponsorshipCents: snapshot.sponsors.github.metrics.totalSponsorshipCents,
+      }
+    : null;
   return {
     name: "ecosystems-banner",
     description: "Live SVG and JSON banners for npm package and GitHub repository ecosystem statistics.",
@@ -84,6 +121,8 @@ export function buildIndexPayload(snapshot) {
       reposOwnedJson: "/v1/repos/owned.json",
       reposSvg: "/v1/repos.svg",
       reposJson: "/v1/repos.json",
+      sponsorsSvg: "/v1/sponsors.svg",
+      sponsorsJson: "/v1/sponsors.json",
       snapshotJson: "/v1/snapshot.json",
     },
     queryParameters: {
@@ -103,6 +142,7 @@ export function buildIndexPayload(snapshot) {
         ]),
       ),
       repos: reposMetrics,
+      sponsors: sponsorsMetrics,
     },
   };
 }
