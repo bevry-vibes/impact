@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T16:26:49.330Z",
+  "generatedAt": "2026-12-15T16:35:52.374Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -4211,7 +4211,7 @@
         "repositories": 397,
         "stars": 23121,
         "contributors": 655,
-        "commits": 29367,
+        "commits": 29376,
         "archived": 12,
         "owners": 14,
         "availableOwners": 14,
@@ -4352,7 +4352,7 @@
           "archived": 0,
           "stars": 7,
           "contributors": 1,
-          "commits": 734
+          "commits": 743
         },
         {
           "login": "elegant-talk",
@@ -4807,7 +4807,7 @@
         "repositories": 364,
         "stars": 22931,
         "contributors": 649,
-        "commits": 26535,
+        "commits": 26544,
         "archived": 11,
         "owners": 13,
         "availableOwners": 13,
@@ -4936,7 +4936,7 @@
           "archived": 0,
           "stars": 7,
           "contributors": 1,
-          "commits": 734
+          "commits": 743
         },
         {
           "login": "elegant-talk",
@@ -5389,14 +5389,14 @@
       "title": "balupton contributions",
       "metrics": {
         "repositories": 940,
-        "stars": 680888,
+        "stars": 680912,
         "contributors": 46204,
         "commits": 2537634,
         "archived": 64,
         "owners": 570,
         "availableOwners": 570,
         "repositoriesWithContributorData": 940,
-        "commitsByBalupton": 43903,
+        "commitsByBalupton": 43918,
         "issuesByBalupton": 969,
         "committerRecordCommits": 28015,
         "contributedRepositories": 951,
@@ -5472,7 +5472,7 @@
           "repositories": 2,
           "forks": 0,
           "archived": 0,
-          "stars": 41435,
+          "stars": 41459,
           "contributors": 1726,
           "commits": 24741
         },
@@ -11751,8 +11751,8 @@
         {
           "fullName": "hashicorp/vault",
           "owner": "hashicorp",
-          "stars": 36617,
-          "forks": 4846,
+          "stars": 36641,
+          "forks": 4850,
           "contributors": 1546,
           "commits": 22523,
           "createdAt": "2015-02-25",
@@ -11925,73 +11925,73 @@
           },
           {
             "year": "2015",
-            "stars": 486535,
-            "added": 52256,
+            "stars": 486559,
+            "added": 52280,
             "repositories": 54
           },
           {
             "year": "2016",
-            "stars": 493272,
+            "stars": 493296,
             "added": 6737,
             "repositories": 58
           },
           {
             "year": "2017",
-            "stars": 496281,
+            "stars": 496305,
             "added": 3009,
             "repositories": 39
           },
           {
             "year": "2018",
-            "stars": 619500,
+            "stars": 619524,
             "added": 123219,
             "repositories": 86
           },
           {
             "year": "2019",
-            "stars": 665486,
+            "stars": 665510,
             "added": 45986,
             "repositories": 60
           },
           {
             "year": "2020",
-            "stars": 665613,
+            "stars": 665637,
             "added": 127,
             "repositories": 89
           },
           {
             "year": "2021",
-            "stars": 667544,
+            "stars": 667568,
             "added": 1931,
             "repositories": 71
           },
           {
             "year": "2022",
-            "stars": 669031,
+            "stars": 669055,
             "added": 1487,
             "repositories": 41
           },
           {
             "year": "2023",
-            "stars": 680730,
+            "stars": 680754,
             "added": 11699,
             "repositories": 54
           },
           {
             "year": "2024",
-            "stars": 680742,
+            "stars": 680766,
             "added": 12,
             "repositories": 25
           },
           {
             "year": "2025",
-            "stars": 680758,
+            "stars": 680782,
             "added": 16,
             "repositories": 21
           },
           {
             "year": "2026",
-            "stars": 680888,
+            "stars": 680912,
             "added": 130,
             "repositories": 18
           }
@@ -12176,8 +12176,8 @@
           },
           {
             "year": "2026",
-            "added": 1464,
-            "count": 43903
+            "added": 1479,
+            "count": 43918
           }
         ],
         "issuesByBalupton": [
@@ -12348,7 +12348,7 @@
         },
         {
           "year": "2026",
-          "commits": 1464
+          "commits": 1479
         }
       ]
     }
@@ -12724,12 +12724,13 @@
           "endedAt": "2023-09-15",
           "privacy": "PUBLIC"
         }
-      ]
+      ],
+      "reusedPreviousSnapshot": true
     },
     "opencollective": {
       "label": "Open Collective",
       "title": "Open Collective",
-      "generatedAt": "2026-12-15T16:26:49.330Z",
+      "generatedAt": "2026-12-15T16:35:52.374Z",
       "source": {
         "platform": "opencollective",
         "slug": "bevry",
@@ -12955,7 +12956,7 @@
       "defaultKey": "badges.config.thanksdevGithubUsername",
       "status": "unavailable",
       "history": false,
-      "error": "HTTP 500 for https://api.thanks.dev/v1/vip/dependee/github/bevry?age=30: {\"code\":\"UNKNOWN\",\"description\":\"failed to find github/bevry\",\"error\":true}\n",
+      "error": "HTTP 500 for https://api.thanks.dev/v1/vip/dependee/github/bevry?age=30: {\"code\":\"UNKNOWN\",\"description\":\"failed to find github/bevry\",\"error\":true}",
       "note": "ThanksDev API rejected the lookup for github/bevry."
     },
     "liberapay": {
@@ -13021,7 +13022,7 @@
   "discourse": {
     "label": "Discourse community",
     "title": "Discourse community",
-    "generatedAt": "2026-12-15T16:26:49.330Z",
+    "generatedAt": "2026-12-15T16:35:52.374Z",
     "source": {
       "url": "https://discourse.bevry.me",
       "title": "Bevry's Discourse",
