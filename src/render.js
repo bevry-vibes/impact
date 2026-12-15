@@ -1,0 +1,319 @@
+// SVG banner renderer for the npm and repository scopes across all designs and themes.
+
+import { BANNER_WIDTH, findDesign } from "./config.js";
+import { escapeXml, fitFontSize } from "./format.js";
+import { themeCss } from "./palettes.js";
+import { chartGeometry } from "./series.js";
+
+const FONT_CSS = [
+  ".sans{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif}",
+  ".serif{font-family:Georgia,\"Times New Roman\",serif}",
+  ".mono{font-family:ui-monospace,SFMono-Regular,\"SF Mono\",Menlo,Consolas,\"Liberation Mono\",monospace}",
+  "text{font-kerning:normal}",
+].join("");
+
+function esc(value) {
+  return escapeXml(value);
+}
+
+function areaGradients(accents) {
+  return accents
+    .map(
+      (accent) =>
+        `<linearGradient id="area-${accent}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--accent-${accent});stop-opacity:0.34"/><stop offset="100%" style="stop-color:var(--accent-${accent});stop-opacity:0.02"/></linearGradient>`,
+    )
+    .join("");
+}
+
+function tickYears(points, count) {
+  if (!points.length) return [];
+  const first = Number(points[0].label);
+  const last = Number(points[points.length - 1].label);
+  if (!Number.isFinite(first) || !Number.isFinite(last) || first === last) return [points[0].label];
+  if (count <= 2) return [String(first), String(last)];
+  const years = [];
+  for (let index = 0; index < count; index += 1) {
+    const year = String(Math.round(first + ((last - first) * index) / (count - 1)));
+    if (years[years.length - 1] !== year) years.push(year);
+  }
+  return years;
+}
+
+function renderTicks(points, box, { count, offset, size, className, fill = "var(--faint)" }) {
+  const years = tickYears(points, count);
+  if (!years.length) return "";
+  const first = Number(points[0].label);
+  const last = Number(points[points.length - 1].label);
+  const span = last - first;
+  return years
+    .map((year, index) => {
+      const fraction = span > 0 ? (Number(year) - first) / span : 0.5;
+      const x = box.x + fraction * box.width;
+      const anchor = index === 0 && span > 0 ? "start" : index === years.length - 1 && span > 0 ? "end" : "middle";
+      return `<text x="${x.toFixed(1)}" y="${(box.y + box.height + offset).toFixed(1)}" class="${className}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${esc(year)}</text>`;
+    })
+    .join("");
+}
+
+function renderBars(points, box, accent) {
+  const values = points.map((point) => point.value);
+  if (!values.length) return "";
+  const max = Math.max(...values, 1) * 1.08;
+  const n = values.length;
+  const slot = box.width / n;
+  const barWidth = Math.max(2.5, Math.min(11, slot * 0.58));
+  const baseline = box.y + box.height;
+  const rects = values
+    .map((value, index) => {
+      if (value <= 0) return "";
+      const height = Math.max(1.2, (value / max) * box.height);
+      const x = box.x + slot * index + (slot - barWidth) / 2;
+      const y = baseline - height;
+      const radius = Math.min(2.6, barWidth / 2, height);
+      const opacity = index === n - 1 ? "1" : "0.82";
+      return `<path d="M${x.toFixed(2)} ${baseline.toFixed(2)} L${x.toFixed(2)} ${(y + radius).toFixed(2)} Q${x.toFixed(2)} ${y.toFixed(2)} ${(x + radius).toFixed(2)} ${y.toFixed(2)} L${(x + barWidth - radius).toFixed(2)} ${y.toFixed(2)} Q${(x + barWidth).toFixed(2)} ${y.toFixed(2)} ${(x + barWidth).toFixed(2)} ${(y + radius).toFixed(2)} L${(x + barWidth).toFixed(2)} ${baseline.toFixed(2)} Z" fill="var(--accent-${accent})" fill-opacity="${opacity}"/>`;
+    })
+    .join("");
+  return rects;
+}
+
+function renderArea(points, box, accent, { lineWidth, dotRadius, dotFill, areaFill }) {
+  const geometry = chartGeometry(points.map((point) => point.value), box, { headroom: 0.12 });
+  if (!geometry) return "";
+  const area = areaFill ? `fill="${areaFill}" fill-opacity="0.10"` : `fill="url(#area-${accent})"`;
+  return `<path d="${geometry.area}" ${area}/><path d="${geometry.line}" fill="none" stroke="var(--accent-${accent})" stroke-width="${lineWidth}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${geometry.last[0].toFixed(2)}" cy="${geometry.last[1].toFixed(2)}" r="${dotRadius}" fill="${dotFill}" stroke="var(--accent-${accent})" stroke-width="${Math.max(2, lineWidth)}"/>`;
+}
+
+function renderPanelChart(panel, box, style) {
+  if (!panel.points.length) return "";
+  const common = {
+    lineWidth: style.lineWidth,
+    dotRadius: style.dotRadius,
+    dotFill: style.dotFill,
+    areaFill: style.areaFill,
+  };
+  let chart = "";
+  if (style.grid) {
+    const lines = [box.y, box.y + box.height / 2, box.y + box.height];
+    chart += lines
+      .map(
+        (y, index) =>
+          `<line x1="${box.x}" y1="${y.toFixed(1)}" x2="${(box.x + box.width).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${index === 2 ? "var(--rule)" : "var(--grid)"}" stroke-width="1"/>`,
+      )
+      .join("");
+  }
+  if (panel.chart === "bars") chart += renderBars(panel.points, box, panel.accent);
+  else chart += renderArea(panel.points, box, panel.accent, common);
+  chart += renderTicks(panel.points, box, {
+    count: style.tickCount,
+    offset: style.tickOffset,
+    size: style.tickSize,
+    className: style.tickClass,
+  });
+  return chart;
+}
+
+function avatarDefs(model, x, y, size, radius, clipId, options = {}) {
+  const base = `<clipPath id="${clipId}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${radius}"/></clipPath><rect x="${x - 0.5}" y="${y - 0.5}" width="${size + 1}" height="${size + 1}" rx="${radius + 0.5}" fill="var(--surface)" stroke="var(--avatar-ring)" stroke-width="1"/>`;
+  if (model.avatar) return base;
+  const end = options.solid ? "var(--accent-a)" : "var(--accent-b)";
+  return `${base}<linearGradient id="monogram" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:var(--accent-a)"/><stop offset="100%" style="stop-color:${end}"/></linearGradient>`;
+}
+
+function avatarMarkup(model, x, y, size, radius, clipId) {
+  if (model.avatar) {
+    return `<image href="${model.avatar}" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
+  }
+  const fontSize = Math.round(size * 0.52);
+  const cx = (x + size / 2).toFixed(2);
+  const baseline = (y + size / 2 + fontSize * 0.36).toFixed(2);
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${radius}" fill="url(#monogram)"/><text x="${cx}" y="${baseline}" text-anchor="middle" class="sans" font-size="${fontSize}" font-weight="700" fill="#FFFFFF">${esc(model.monogram || model.name.slice(0, 1))}</text>`;
+}
+
+function renderAurora(model, height) {
+  const defs = `
+    <clipPath id="frame-clip"><rect width="1200" height="${height}" rx="24"/></clipPath>
+    ${avatarDefs(model, 28, 24, 46, 14, "avatar-clip")}
+    <radialGradient id="glow-a" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:var(--glow-a);stop-opacity:var(--glow-a-opacity)"/><stop offset="100%" style="stop-color:var(--glow-a);stop-opacity:0"/></radialGradient>
+    <radialGradient id="glow-b" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:var(--glow-b);stop-opacity:var(--glow-b-opacity)"/><stop offset="100%" style="stop-color:var(--glow-b);stop-opacity:0"/></radialGradient>
+    ${areaGradients(["a", "b", "c"])}
+  `;
+  const cardGap = 16;
+  const cardWidth = (BANNER_WIDTH - 48 - cardGap * 2) / 3;
+  const cardY = 92;
+  const cardHeight = 204;
+  const cards = model.panels
+    .map((panel, index) => {
+      const x = 24 + index * (cardWidth + cardGap);
+      const valueSize = fitFontSize(panel.value, cardWidth - 40, 44, { factor: 0.6, min: 24 });
+      const chartBox = { x: x + 20, y: cardY + 128, width: cardWidth - 40, height: 52 };
+      const chart = renderPanelChart(panel, chartBox, {
+        lineWidth: 2.5,
+        dotRadius: 4,
+        dotFill: "var(--surface)",
+        tickCount: 2,
+        tickOffset: 17,
+        tickSize: 11,
+        tickClass: "sans",
+      });
+      return `
+        <rect x="${x.toFixed(2)}" y="${cardY}" width="${cardWidth.toFixed(2)}" height="${cardHeight}" rx="18" fill="var(--surface)" stroke="var(--surface-stroke)" stroke-width="1"/>
+        <circle cx="${(x + 26).toFixed(2)}" cy="${cardY + 27}" r="4" fill="var(--accent-${panel.accent})"/>
+        <text x="${(x + 36).toFixed(2)}" y="${cardY + 31}" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="var(--muted)">${esc(panel.label)}</text>
+        <text x="${(x + 20).toFixed(2)}" y="${cardY + 86}" class="sans" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
+        <text x="${(x + 20).toFixed(2)}" y="${cardY + 112}" class="sans" font-size="13" fill="var(--muted)">${esc(panel.caption)}</text>
+        ${chart}
+      `;
+    })
+    .join("");
+  return {
+    defs,
+    body: `
+      <g clip-path="url(#frame-clip)">
+        <rect width="1200" height="${height}" fill="var(--bg)"/>
+        <circle cx="130" cy="0" r="420" fill="url(#glow-a)"/>
+        <circle cx="1080" cy="${height}" r="460" fill="url(#glow-b)"/>
+      </g>
+      <rect x="0.5" y="0.5" width="1199" height="${height - 1}" rx="23.5" fill="none" stroke="var(--frame)" stroke-width="1"/>
+      ${avatarMarkup(model, 28, 24, 46, 14, "avatar-clip")}
+      <text x="88" y="46" class="sans" font-size="22" font-weight="700" fill="var(--text)">${esc(model.name)}</text>
+      <text x="88" y="68" class="sans" font-size="13.5" fill="var(--muted)">${esc(model.subtitle)}</text>
+      <text x="1172" y="44" class="sans" font-size="13" fill="var(--muted)" text-anchor="end">${esc(model.metaRight[0])}</text>
+      <text x="1172" y="66" class="sans" font-size="12.5" fill="var(--faint)" text-anchor="end">${esc(model.metaRight[1])}</text>
+      ${cards}
+    `,
+  };
+}
+
+function renderLedger(model, height) {
+  const defs = `
+    ${avatarDefs(model, 36, 32, 44, 12, "avatar-clip", { solid: true })}
+  `;
+  const dividerX = 330;
+  const colWidth = (1200 - dividerX - 24) / 3;
+  const description = model.descriptionLines
+    .map(
+      (line, index) =>
+        `<text x="36" y="${178 + index * 19}" class="sans" font-size="13" fill="var(--muted)">${esc(line)}</text>`,
+    )
+    .join("");
+  const meta = model.ledgerMeta
+    .map(
+      (line, index) =>
+        `<text x="36" y="${262 + index * 18}" class="sans" font-size="11.5" fill="var(--faint)">${esc(line)}</text>`,
+    )
+    .join("");
+  const columns = model.panels
+    .map((panel, index) => {
+      const colX = dividerX + index * colWidth;
+      const contentX = colX + 24;
+      const contentWidth = colWidth - 46;
+      const valueSize = fitFontSize(panel.value, contentWidth, 42, { factor: 0.56, min: 22 });
+      const chartBox = { x: contentX, y: 142, width: contentWidth, height: 96 };
+      const chart = renderPanelChart(panel, chartBox, {
+        lineWidth: 2.2,
+        dotRadius: 3.5,
+        dotFill: "var(--bg)",
+        areaFill: `var(--accent-${panel.accent})`,
+        grid: true,
+        tickCount: 3,
+        tickOffset: 20,
+        tickSize: 10.5,
+        tickClass: "mono",
+      });
+      const divider = index > 0 ? `<line x1="${colX.toFixed(1)}" y1="28" x2="${colX.toFixed(1)}" y2="292" stroke="var(--rule)" stroke-width="1"/>` : "";
+      return `
+        ${divider}
+        <text x="${contentX}" y="48" class="sans" font-size="11" font-weight="700" letter-spacing="1.7" fill="var(--muted)">${esc(panel.label)}</text>
+        <text x="${(colX + colWidth - 22).toFixed(1)}" y="48" class="mono" font-size="10.5" fill="var(--faint)" text-anchor="end">0${index + 1}</text>
+        <text x="${contentX}" y="100" class="serif" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
+        <text x="${contentX}" y="124" class="sans" font-size="12" fill="var(--muted)">${esc(panel.caption)}</text>
+        ${chart}
+      `;
+    })
+    .join("");
+  return {
+    defs,
+    body: `
+      <rect x="0.75" y="0.75" width="1198.5" height="${height - 1.5}" rx="16" fill="var(--bg)" stroke="var(--frame)" stroke-width="1.5"/>
+      ${avatarMarkup(model, 36, 32, 44, 12, "avatar-clip")}
+      <text x="36" y="108" class="sans" font-size="11" font-weight="700" letter-spacing="2" fill="var(--accent-a)">${esc(model.kicker)}</text>
+      <text x="36" y="148" class="serif" font-size="${fitFontSize(model.name, 270, 32, { factor: 0.64, min: 24 })}" font-weight="700" fill="var(--text)">${esc(model.name)}</text>
+      ${description}
+      ${meta}
+      <line x1="${dividerX}" y1="28" x2="${dividerX}" y2="292" stroke="var(--rule)" stroke-width="1"/>
+      ${columns}
+    `,
+  };
+}
+
+function renderCompact(model, height) {
+  const defs = `
+    ${avatarDefs(model, 24, 26, 40, 12, "avatar-clip")}
+    <clipPath id="frame-clip"><rect width="1200" height="${height}" rx="16"/></clipPath>
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" style="stop-color:var(--accent-a)"/><stop offset="50%" style="stop-color:var(--accent-b)"/><stop offset="100%" style="stop-color:var(--accent-c)"/></linearGradient>
+    ${areaGradients(["a", "b", "c"])}
+  `;
+  const brandWidth = 244;
+  const metricsX = 266;
+  const colWidth = (1200 - metricsX - 20) / 3;
+  const columns = model.panels
+    .map((panel, index) => {
+      const colX = metricsX + index * colWidth;
+      const contentX = colX + 16;
+      const contentWidth = colWidth - 32;
+      const valueSize = fitFontSize(panel.value, contentWidth, 36, { factor: 0.6, min: 20 });
+      const chartBox = { x: contentX, y: 112, width: contentWidth, height: 36 };
+      const chart = renderPanelChart(panel, chartBox, {
+        lineWidth: 2,
+        dotRadius: 3,
+        dotFill: "var(--bg)",
+        tickCount: 2,
+        tickOffset: 21,
+        tickSize: 10,
+        tickClass: "mono",
+      });
+      const divider = index > 0 ? `<line x1="${colX.toFixed(1)}" y1="26" x2="${colX.toFixed(1)}" y2="${height - 26}" stroke="var(--rule)" stroke-width="1"/>` : "";
+      return `
+        ${divider}
+        <text x="${contentX}" y="42" class="mono" font-size="11" font-weight="600" letter-spacing="1.3" fill="var(--muted)">${esc(panel.label)}</text>
+        <text x="${contentX}" y="82" class="sans" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
+        <text x="${contentX}" y="101" class="sans" font-size="12" fill="var(--muted)">${esc(panel.caption)}</text>
+        ${chart}
+      `;
+    })
+    .join("");
+  return {
+    defs,
+    body: `
+      <g clip-path="url(#frame-clip)">
+        <rect width="1200" height="${height}" fill="var(--bg)"/>
+        <rect x="0" y="0" width="1200" height="3" fill="url(#accent-bar)"/>
+      </g>
+      <rect x="0.75" y="0.75" width="1198.5" height="${height - 1.5}" rx="15.25" fill="none" stroke="var(--frame)" stroke-width="1.5"/>
+      ${avatarMarkup(model, 24, 26, 40, 12, "avatar-clip")}
+      <text x="76" y="47" class="sans" font-size="20.5" font-weight="700" fill="var(--text)">${esc(model.name)}</text>
+      <text x="76" y="67" class="sans" font-size="12.5" fill="var(--muted)">${esc(model.compactSubtitle)}</text>
+      <text x="76" y="86" class="sans" font-size="11" fill="var(--faint)">${esc(model.metaRight[0])}</text>
+      <line x1="${brandWidth}" y1="26" x2="${brandWidth}" y2="${height - 26}" stroke="var(--rule)" stroke-width="1"/>
+      ${columns}
+    `,
+  };
+}
+
+export function renderBanner(model, options = {}) {
+  if (!model) return null;
+  const design = findDesign(options.design ?? "aurora");
+  const theme = options.theme ?? "auto";
+  if (!design) throw new Error(`Unknown design: ${options.design}`);
+  if (!["auto", "light", "dark"].includes(theme)) throw new Error(`Unknown theme: ${theme}`);
+  const height = design.height;
+  let rendered;
+  if (design.id === "aurora") rendered = renderAurora(model, height);
+  else if (design.id === "ledger") rendered = renderLedger(model, height);
+  else rendered = renderCompact(model, height);
+  const style = `${themeCss(design.id, theme)}${FONT_CSS}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" viewBox="0 0 1200 ${height}" role="img" aria-labelledby="banner-title banner-desc"><title id="banner-title">${esc(model.ariaTitle)}</title><desc id="banner-desc">${esc(model.ariaDescription)}</desc><style>${style}</style><defs>${rendered.defs}</defs>${rendered.body}</svg>`;
+}
+
+export { renderArea, renderBars, tickYears };

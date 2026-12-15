@@ -1,0 +1,24 @@
+{
+  // ecosystems-banner — live SVG and JSON banners for npm and GitHub ecosystem statistics.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ecosystems-banner",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": false
+  },
+  "vars": {
+    // The worker refreshes the snapshot from this URL every 10 minutes and falls back to the bundled copy.
+    "SNAPSHOT_URL": "https://raw.githubusercontent.com/bevry-vibes/ecosystems-banner/main/data/snapshot.json"
+  },
+  "routes": [
+    { "pattern": "ecosystems-banner.bevry.me", "custom_domain": true },
+    { "pattern": "ecosystems-banner.bevry.me/*", "zone_name": "bevry.me" }
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  }
+}
