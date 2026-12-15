@@ -15,7 +15,7 @@ const env = {
 };
 
 function get(path, init = {}) {
-  return handleRequest(new Request(`https://ecosystems-banner.bevry.me${path}`, init), env);
+  return handleRequest(new Request(`https://impact.bevry.me${path}`, init), env);
 }
 
 test("serves SVG banners with cache and resource headers", async () => {
@@ -104,7 +104,7 @@ test("ignores a remote snapshot older than the bundled snapshot", async () => {
     globalThis.fetch = async () => new Response(JSON.stringify(stale), { status: 200, headers: { "Content-Type": "application/json" } });
     try {
       const response = await handleRequest(
-        new Request("https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg"),
+        new Request("https://impact.bevry.me/v1/repos/bevry-creations.svg"),
         { SNAPSHOT_URL: "https://example.test/stale-snapshot.json" },
       );
       assert.equal(response.status, 200);
@@ -133,7 +133,39 @@ test("serves the sponsors banner and JSON", async () => {
   }
   const index = await (await get("/v1/index.json")).json();
   assert.equal(index.endpoints.sponsorsSvg, "/v1/sponsors.svg");
+  assert.equal(index.endpoints.sponsorsGithubSvg, "/v1/sponsors/github.svg");
   assert.ok(index.metrics.sponsors.monthlySponsorshipCents > 0);
+});
+
+test("serves Open Collective and Discourse banners and JSON", async () => {
+  for (const format of ["svg", "json"]) {
+    const openCollective = await get(`/v1/sponsors/opencollective.${format}?design=compact&theme=light`);
+    assert.equal(openCollective.status, 200, `opencollective ${format}`);
+    if (format === "svg") {
+      assert.match(openCollective.headers.get("content-type"), /image\/svg\+xml/);
+      const body = await openCollective.text();
+      for (const label of ["ACTIVE SPONSORS", "MONTHLY SPONSORSHIP", "TOTAL SPONSORSHIP"]) assert.ok(body.includes(label));
+    } else {
+      const payload = await openCollective.json();
+      assert.equal(payload.scope, "sponsors");
+      assert.equal(payload.id, "opencollective");
+      assert.equal(payload.metrics.totalSponsorshipCents, 16000);
+      assert.ok(payload.sponsors.every((sponsor) => sponsor.privacy === "PUBLIC"));
+    }
+    const discourse = await get(`/v1/discourse.${format}?design=ledger&theme=dark`);
+    assert.equal(discourse.status, 200, `discourse ${format}`);
+    if (format === "svg") {
+      assert.match(discourse.headers.get("content-type"), /image\/svg\+xml/);
+      const body = await discourse.text();
+      for (const label of ["TOPICS", "POSTS", "VIEWS"]) assert.ok(body.includes(label));
+    } else {
+      const payload = await discourse.json();
+      assert.equal(payload.scope, "discourse");
+      assert.equal(payload.id, "community");
+      assert.equal(payload.metrics.topics, 648);
+      assert.ok(Array.isArray(payload.series.views));
+    }
+  }
 });
 
 test("validates query parameters and paths", async () => {

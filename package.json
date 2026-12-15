@@ -1,13 +1,13 @@
 {
-  "name": "ecosystems-banner",
+  "name": "impact",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Live SVG and JSON banners for npm package and GitHub repository ecosystem statistics",
-  "homepage": "https://ecosystems-banner.bevry.me",
+  "description": "Measurable impact of Bevry and Benjamin Lupton across npm, GitHub, sponsors, and community",
+  "homepage": "https://impact.bevry.me",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bevry-vibes/ecosystems-banner.git"
+    "url": "https://github.com/bevry-vibes/impact.git"
   },
   "license": "RPL-1.5",
   "scripts": {

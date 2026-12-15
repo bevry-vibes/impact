@@ -237,29 +237,46 @@ export function buildReposModel(snapshot, scopeId = "owned") {
   };
 }
 
-export function buildSponsorsModel(snapshot) {
-  const data = snapshot?.sponsors?.github;
-  if (!data) return null;
+const SPONSOR_META = {
+  github: {
+    name: "GitHub Sponsors",
+    monogram: null,
+    avatar: AVATARS.balupton,
+    kicker: "GITHUB SPONSORS",
+    subtitle: "Sponsorship revenue for Benjamin Lupton (@balupton).",
+    compactSubtitle: "@balupton · sponsors revenue",
+    metaRight: "github.com/sponsors/balupton",
+    ledgerMeta: "Sources: GitHub Sponsors · ecosyste.ms",
+  },
+  opencollective: {
+    name: "Open Collective",
+    monogram: "B",
+    avatar: null,
+    kicker: "OPEN COLLECTIVE",
+    subtitle: "Sponsorship revenue for Bevry (@bevry) on Open Collective.",
+    compactSubtitle: "@bevry · Open Collective",
+    metaRight: "opencollective.com/bevry",
+    ledgerMeta: "Source: Open Collective GraphQL",
+  },
+};
+
+export function buildSponsorsModel(snapshot, sourceId = "github") {
+  const data = snapshot?.sponsors?.[sourceId];
+  const meta = SPONSOR_META[sourceId];
+  if (!data || !meta) return null;
   const updatedLabel = formatDate(data.generatedAt || snapshot.generatedAt);
-  const activePoints = (data.series?.activeSponsors || []).map((point) => ({
-    label: String(point.year),
-    value: Math.max(0, Number(point.count) || 0),
-  }));
-  const monthlyPoints = (data.series?.monthlySponsorship || []).map((point) => ({
-    label: String(point.year),
-    value: Math.max(0, (Number(point.cents) || 0) / 100),
-  }));
-  const totalPoints = (data.series?.totalSponsorship || []).map((point) => ({
-    label: String(point.year),
-    value: Math.max(0, (Number(point.cents) || 0) / 100),
-  }));
+  const toPoints = (series, key, divisor = 1) =>
+    (series || []).map((point) => ({
+      label: String(point.year),
+      value: Math.max(0, (Number(point[key]) || 0) / divisor),
+    }));
   const panels = [
     {
       id: "activeSponsors",
       label: "ACTIVE SPONSORS",
       value: formatNumber(data.metrics.activeSponsors),
       caption: "current · by year",
-      points: activePoints,
+      points: toPoints(data.series?.activeSponsors, "count"),
       chart: "area",
       accent: "a",
       seriesLabel: "active monthly sponsors at each year end",
@@ -269,7 +286,7 @@ export function buildSponsorsModel(snapshot) {
       label: "MONTHLY SPONSORSHIP",
       value: formatCurrencyCents(data.metrics.monthlySponsorshipCents),
       caption: "per month · current",
-      points: monthlyPoints,
+      points: toPoints(data.series?.monthlySponsorship, "cents", 100),
       chart: "area",
       accent: "b",
       seriesLabel: "monthly recurring sponsorship at each year end",
@@ -279,29 +296,85 @@ export function buildSponsorsModel(snapshot) {
       label: "TOTAL SPONSORSHIP",
       value: formatCurrencyCents(data.metrics.totalSponsorshipCents),
       caption: "all-time · cumulative",
-      points: totalPoints,
+      points: toPoints(data.series?.totalSponsorship, "cents", 100),
       chart: "area",
       accent: "c",
       seriesLabel: "cumulative sponsorship value by year",
     },
   ];
-  const subtitle = "Sponsorship revenue for Benjamin Lupton (@balupton).";
   return {
     kind: "sponsors",
-    scope: "github",
-    name: "GitHub Sponsors",
-    kicker: "GITHUB SPONSORS",
+    scope: sourceId,
+    name: meta.name,
+    kicker: meta.kicker,
+    subtitle: meta.subtitle,
+    descriptionLines: wrapWords(meta.subtitle, 33),
+    avatar: meta.avatar,
+    monogram: meta.monogram,
+    updatedLabel,
+    compactSubtitle: meta.compactSubtitle,
+    metaRight: [`Updated ${updatedLabel}`, meta.metaRight],
+    panels,
+    ariaTitle: `${meta.name} revenue statistics`,
+    ariaDescription: `${formatNumber(data.metrics.activeSponsors)} active sponsors, ${formatCurrencyCents(data.metrics.monthlySponsorshipCents)} per month, and ${formatCurrencyCents(data.metrics.totalSponsorshipCents)} in all-time sponsorship on ${meta.name}.`,
+    ledgerMeta: [`Updated ${updatedLabel}`, meta.ledgerMeta],
+  };
+}
+
+export function buildDiscourseModel(snapshot) {
+  const data = snapshot?.discourse;
+  if (!data) return null;
+  const updatedLabel = formatDate(data.generatedAt || snapshot.generatedAt);
+  const seriesPoints = (key) => (data.series?.[key] || []).map((point) => ({ label: String(point.year), value: Math.max(0, Number(point.count) || 0) }));
+  const panels = [
+    {
+      id: "topics",
+      label: "TOPICS",
+      value: formatNumber(data.metrics.topics),
+      caption: "public topics · cumulative by year",
+      points: seriesPoints("topics"),
+      chart: "area",
+      accent: "a",
+      seriesLabel: "cumulative public forum topics by creation year",
+    },
+    {
+      id: "posts",
+      label: "POSTS",
+      value: formatNumber(data.metrics.posts),
+      caption: "in public topics · by topic year",
+      points: seriesPoints("posts"),
+      chart: "area",
+      accent: "b",
+      seriesLabel: "cumulative posts in public forum topics by topic creation year",
+    },
+    {
+      id: "views",
+      label: "VIEWS",
+      value: formatNumber(data.metrics.views),
+      caption: "topic views · by topic year",
+      points: seriesPoints("views"),
+      chart: "area",
+      accent: "c",
+      seriesLabel: "cumulative views on public forum topics by topic creation year",
+    },
+  ];
+  const subtitle = "Public community activity on Bevry's Discourse forum.";
+  return {
+    kind: "discourse",
+    scope: "community",
+    name: "Discourse community",
+    kicker: "DISCOURSE FORUM",
     subtitle,
     descriptionLines: wrapWords(subtitle, 33),
-    avatar: AVATARS.balupton,
-    monogram: null,
+    avatar: null,
+    monogram: "D",
     updatedLabel,
-    compactSubtitle: "@balupton · sponsors revenue",
-    metaRight: [`Updated ${updatedLabel}`, "github.com/sponsors/balupton"],
+    compactSubtitle: "discourse.bevry.me",
+    metaRight: [`Updated ${updatedLabel}`, "discourse.bevry.me"],
     panels,
-    ariaTitle: "GitHub Sponsors revenue statistics",
-    ariaDescription: `${formatNumber(data.metrics.activeSponsors)} active sponsors, ${formatCurrencyCents(data.metrics.monthlySponsorshipCents)} per month, and ${formatCurrencyCents(data.metrics.totalSponsorshipCents)} in all-time sponsorship.`,
-    ledgerMeta: [`Updated ${updatedLabel}`, "Sources: GitHub Sponsors · ecosyste.ms"],
+    ariaTitle: "Discourse community statistics",
+    ariaDescription: `${formatNumber(data.metrics.topics)} public topics, ${formatNumber(data.metrics.posts)} posts in public topics, and ${formatNumber(data.metrics.views)} topic views on Bevry's Discourse forum.`,
+    ledgerMeta: [`Updated ${updatedLabel}`, "Source: discourse.bevry.me API"],
   };
 }
 

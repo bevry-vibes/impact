@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ecosystems-banner · live npm, GitHub, and sponsor banners</title>
-  <meta name="description" content="Live SVG and JSON banners for npm package, GitHub repository, and GitHub Sponsors ecosystem statistics.">
+  <title>impact · measurable impact of Bevry and Benjamin Lupton</title>
+  <meta name="description" content="Live SVG, JSON, and interactive impact banners for npm packages, GitHub repositories, sponsor sources, and the Bevry Discourse community.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-row">
       <div>
-        <p class="eyebrow">bevry-vibes · ecosystems-banner</p>
-        <h1>Live ecosystem banners for GitHub</h1>
-        <p class="lede">SVG and JSON banners generated from ecosyste.ms, the official npm downloads API, and GitHub. Choose a design, then embed it in a profile README or sponsors page.</p>
+        <p class="eyebrow">bevry-vibes · impact</p>
+        <h1>Measurable impact of Bevry and Benjamin Lupton</h1>
+        <p class="lede">Live SVG, JSON, and interactive banners for npm packages, GitHub repositories, sponsor sources, and the Bevry Discourse forum. Choose a design, then embed it in a profile README or sponsors page.</p>
       </div>
       <nav class="header-links" aria-label="Project links">
-        <a href="https://github.com/bevry-vibes/ecosystems-banner">Repository</a>
+        <a href="https://github.com/bevry-vibes/impact">Repository</a>
         <a href="/v1/index.json">API index</a>
         <a href="/v1/snapshot.json">Snapshot</a>
       </nav>
@@ -47,6 +48,16 @@
         <p class="summary-value" id="summary-sponsors-monthly">$9</p>
         <p class="summary-caption">per month · <span id="summary-sponsors-active">3</span> active sponsors · <span id="summary-sponsors-total">$12,114</span> all-time</p>
       </article>
+      <article class="summary-card accent-f">
+        <p class="summary-label">Open Collective</p>
+        <p class="summary-value" id="summary-opencollective-total">$160</p>
+        <p class="summary-caption">all-time · <span id="summary-opencollective-active">0</span> active sponsors · <span id="summary-opencollective-monthly">$0</span> per month</p>
+      </article>
+      <article class="summary-card accent-g">
+        <p class="summary-label">Discourse community</p>
+        <p class="summary-value" id="summary-discourse-topics">648</p>
+        <p class="summary-caption">public topics · <span id="summary-discourse-posts">1,392</span> posts · <span id="summary-discourse-views">1,133,159</span> views</p>
+      </article>
     </div>
   </header>
 
@@ -59,6 +70,7 @@
           <button type="button" data-theme-choice="light">Light</button>
           <button type="button" data-theme-choice="dark">Dark</button>
         </div>
+        <span class="toolbar-hint">Hover a graph to inspect any year · use ← → when a graph is focused</span>
       </div>
       <p class="toolbar-note" id="data-updated">Fetching snapshot metadata…</p>
     </section>
@@ -69,47 +81,63 @@
           <p class="design-number">01</p>
           <h2>Aurora</h2>
         </div>
-        <p class="design-tagline">Gradient glass cards with an accent colour and area chart per metric. 1200 × 320 px.</p>
+        <p class="design-tagline">Gradient glass cards with one accent colour, a 100%/50% left legend, and interactive hover totals. 1200 × 320 px.</p>
       </div>
       <div class="banner-grid">
         <article class="banner-card">
           <div class="banner-meta"><h3>Bevry · npm</h3><div class="banner-links"><a href="/v1/npm/bevryme.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/bevryme.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="npm/bevryme" data-design="aurora" src="/v1/npm/bevryme.svg?design=aurora&theme=auto" width="1200" height="320" alt="Bevry npm ecosystem statistics (Aurora design)"></div>
+          <div class="preview" data-scope="npm/bevryme" data-design="aurora" data-json="/v1/npm/bevryme.json" tabindex="-1"><img src="/v1/npm/bevryme.svg?design=aurora&theme=auto" width="1200" height="320" alt="Bevry npm ecosystem statistics (Aurora design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=aurora&amp;theme=dark"&gt;
-  &lt;img alt="Bevry npm ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=aurora&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/npm/bevryme.svg?design=aurora&amp;theme=dark"&gt;
+  &lt;img alt="Bevry npm ecosystem statistics" src="https://impact.bevry.me/v1/npm/bevryme.svg?design=aurora&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>Benjamin Lupton · npm</h3><div class="banner-links"><a href="/v1/npm/balupton.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/balupton.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="npm/balupton" data-design="aurora" src="/v1/npm/balupton.svg?design=aurora&theme=auto" width="1200" height="320" alt="Benjamin Lupton npm ecosystem statistics (Aurora design)"></div>
+          <div class="preview" data-scope="npm/balupton" data-design="aurora" data-json="/v1/npm/balupton.json" tabindex="-1"><img src="/v1/npm/balupton.svg?design=aurora&theme=auto" width="1200" height="320" alt="Benjamin Lupton npm ecosystem statistics (Aurora design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/npm/balupton.svg?design=aurora&amp;theme=dark"&gt;
-  &lt;img alt="Benjamin Lupton npm ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/npm/balupton.svg?design=aurora&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/npm/balupton.svg?design=aurora&amp;theme=dark"&gt;
+  &lt;img alt="Benjamin Lupton npm ecosystem statistics" src="https://impact.bevry.me/v1/npm/balupton.svg?design=aurora&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>Bevry creations · GitHub</h3><div class="banner-links"><a href="/v1/repos/bevry-creations.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/bevry-creations.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="repos/bevry-creations" data-design="aurora" src="/v1/repos/bevry-creations.svg?design=aurora&theme=auto" width="1200" height="320" alt="Bevry creations GitHub ecosystem statistics (Aurora design)"></div>
+          <div class="preview" data-scope="repos/bevry-creations" data-design="aurora" data-json="/v1/repos/bevry-creations.json" tabindex="-1"><img src="/v1/repos/bevry-creations.svg?design=aurora&theme=auto" width="1200" height="320" alt="Bevry creations GitHub ecosystem statistics (Aurora design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg?design=aurora&amp;theme=dark"&gt;
-  &lt;img alt="Bevry creations GitHub ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg?design=aurora&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/repos/bevry-creations.svg?design=aurora&amp;theme=dark"&gt;
+  &lt;img alt="Bevry creations GitHub ecosystem statistics" src="https://impact.bevry.me/v1/repos/bevry-creations.svg?design=aurora&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>balupton contributions · GitHub</h3><div class="banner-links"><a href="/v1/repos/balupton-contributions.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/balupton-contributions.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="repos/balupton-contributions" data-design="aurora" src="/v1/repos/balupton-contributions.svg?design=aurora&theme=auto" width="1200" height="320" alt="balupton contributions GitHub statistics (Aurora design)"></div>
+          <div class="preview" data-scope="repos/balupton-contributions" data-design="aurora" data-json="/v1/repos/balupton-contributions.json" tabindex="-1"><img src="/v1/repos/balupton-contributions.svg?design=aurora&theme=auto" width="1200" height="320" alt="balupton contributions GitHub statistics (Aurora design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/repos/balupton-contributions.svg?design=aurora&amp;theme=dark"&gt;
-  &lt;img alt="balupton contributions GitHub statistics" src="https://ecosystems-banner.bevry.me/v1/repos/balupton-contributions.svg?design=aurora&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/repos/balupton-contributions.svg?design=aurora&amp;theme=dark"&gt;
+  &lt;img alt="balupton contributions GitHub statistics" src="https://impact.bevry.me/v1/repos/balupton-contributions.svg?design=aurora&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>GitHub Sponsors revenue</h3><div class="banner-links"><a href="/v1/sponsors.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="sponsors" data-design="aurora" src="/v1/sponsors.svg?design=aurora&theme=auto" width="1200" height="320" alt="GitHub Sponsors revenue statistics (Aurora design)"></div>
+          <div class="preview" data-scope="sponsors" data-design="aurora" data-json="/v1/sponsors.json" tabindex="-1"><img src="/v1/sponsors.svg?design=aurora&theme=auto" width="1200" height="320" alt="GitHub Sponsors revenue statistics (Aurora design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/sponsors.svg?design=aurora&amp;theme=dark"&gt;
-  &lt;img alt="GitHub Sponsors revenue statistics" src="https://ecosystems-banner.bevry.me/v1/sponsors.svg?design=aurora&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/sponsors.svg?design=aurora&amp;theme=dark"&gt;
+  &lt;img alt="GitHub Sponsors revenue statistics" src="https://impact.bevry.me/v1/sponsors.svg?design=aurora&amp;theme=light"&gt;
+&lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
+        </article>
+        <article class="banner-card">
+          <div class="banner-meta"><h3>Open Collective revenue</h3><div class="banner-links"><a href="/v1/sponsors/opencollective.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors/opencollective.json" target="_blank" rel="noreferrer">JSON</a></div></div>
+          <div class="preview" data-scope="sponsors/opencollective" data-design="aurora" data-json="/v1/sponsors/opencollective.json" tabindex="-1"><img src="/v1/sponsors/opencollective.svg?design=aurora&theme=auto" width="1200" height="320" alt="Open Collective revenue statistics (Aurora design)"></div>
+          <div class="snippet"><code>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/sponsors/opencollective.svg?design=aurora&amp;theme=dark"&gt;
+  &lt;img alt="Open Collective revenue statistics" src="https://impact.bevry.me/v1/sponsors/opencollective.svg?design=aurora&amp;theme=light"&gt;
+&lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
+        </article>
+        <article class="banner-card">
+          <div class="banner-meta"><h3>Discourse community</h3><div class="banner-links"><a href="/v1/discourse.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/discourse.json" target="_blank" rel="noreferrer">JSON</a></div></div>
+          <div class="preview" data-scope="discourse" data-design="aurora" data-json="/v1/discourse.json" tabindex="-1"><img src="/v1/discourse.svg?design=aurora&theme=auto" width="1200" height="320" alt="Discourse community statistics (Aurora design)"></div>
+          <div class="snippet"><code>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/discourse.svg?design=aurora&amp;theme=dark"&gt;
+  &lt;img alt="Discourse community statistics" src="https://impact.bevry.me/v1/discourse.svg?design=aurora&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
       </div>
@@ -126,42 +154,58 @@
       <div class="banner-grid">
         <article class="banner-card">
           <div class="banner-meta"><h3>Bevry · npm</h3><div class="banner-links"><a href="/v1/npm/bevryme.svg?design=ledger" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/bevryme.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="npm/bevryme" data-design="ledger" src="/v1/npm/bevryme.svg?design=ledger&theme=auto" width="1200" height="320" alt="Bevry npm ecosystem statistics (Ledger design)"></div>
+          <div class="preview" data-scope="npm/bevryme" data-design="ledger" data-json="/v1/npm/bevryme.json" tabindex="-1"><img src="/v1/npm/bevryme.svg?design=ledger&theme=auto" width="1200" height="320" alt="Bevry npm ecosystem statistics (Ledger design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=ledger&amp;theme=dark"&gt;
-  &lt;img alt="Bevry npm ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=ledger&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/npm/bevryme.svg?design=ledger&amp;theme=dark"&gt;
+  &lt;img alt="Bevry npm ecosystem statistics" src="https://impact.bevry.me/v1/npm/bevryme.svg?design=ledger&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>Benjamin Lupton · npm</h3><div class="banner-links"><a href="/v1/npm/balupton.svg?design=ledger" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/balupton.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="npm/balupton" data-design="ledger" src="/v1/npm/balupton.svg?design=ledger&theme=auto" width="1200" height="320" alt="Benjamin Lupton npm ecosystem statistics (Ledger design)"></div>
+          <div class="preview" data-scope="npm/balupton" data-design="ledger" data-json="/v1/npm/balupton.json" tabindex="-1"><img src="/v1/npm/balupton.svg?design=ledger&theme=auto" width="1200" height="320" alt="Benjamin Lupton npm ecosystem statistics (Ledger design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/npm/balupton.svg?design=ledger&amp;theme=dark"&gt;
-  &lt;img alt="Benjamin Lupton npm ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/npm/balupton.svg?design=ledger&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/npm/balupton.svg?design=ledger&amp;theme=dark"&gt;
+  &lt;img alt="Benjamin Lupton npm ecosystem statistics" src="https://impact.bevry.me/v1/npm/balupton.svg?design=ledger&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>Bevry creations · GitHub</h3><div class="banner-links"><a href="/v1/repos/bevry-creations.svg?design=ledger" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/bevry-creations.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="repos/bevry-creations" data-design="ledger" src="/v1/repos/bevry-creations.svg?design=ledger&theme=auto" width="1200" height="320" alt="Bevry creations GitHub ecosystem statistics (Ledger design)"></div>
+          <div class="preview" data-scope="repos/bevry-creations" data-design="ledger" data-json="/v1/repos/bevry-creations.json" tabindex="-1"><img src="/v1/repos/bevry-creations.svg?design=ledger&theme=auto" width="1200" height="320" alt="Bevry creations GitHub ecosystem statistics (Ledger design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg?design=ledger&amp;theme=dark"&gt;
-  &lt;img alt="Bevry creations GitHub ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg?design=ledger&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/repos/bevry-creations.svg?design=ledger&amp;theme=dark"&gt;
+  &lt;img alt="Bevry creations GitHub ecosystem statistics" src="https://impact.bevry.me/v1/repos/bevry-creations.svg?design=ledger&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>balupton contributions · GitHub</h3><div class="banner-links"><a href="/v1/repos/balupton-contributions.svg?design=ledger" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/balupton-contributions.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="repos/balupton-contributions" data-design="ledger" src="/v1/repos/balupton-contributions.svg?design=ledger&theme=auto" width="1200" height="320" alt="balupton contributions GitHub statistics (Ledger design)"></div>
+          <div class="preview" data-scope="repos/balupton-contributions" data-design="ledger" data-json="/v1/repos/balupton-contributions.json" tabindex="-1"><img src="/v1/repos/balupton-contributions.svg?design=ledger&theme=auto" width="1200" height="320" alt="balupton contributions GitHub statistics (Ledger design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/repos/balupton-contributions.svg?design=ledger&amp;theme=dark"&gt;
-  &lt;img alt="balupton contributions GitHub statistics" src="https://ecosystems-banner.bevry.me/v1/repos/balupton-contributions.svg?design=ledger&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/repos/balupton-contributions.svg?design=ledger&amp;theme=dark"&gt;
+  &lt;img alt="balupton contributions GitHub statistics" src="https://impact.bevry.me/v1/repos/balupton-contributions.svg?design=ledger&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>GitHub Sponsors revenue</h3><div class="banner-links"><a href="/v1/sponsors.svg?design=ledger" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="sponsors" data-design="ledger" src="/v1/sponsors.svg?design=ledger&theme=auto" width="1200" height="320" alt="GitHub Sponsors revenue statistics (Ledger design)"></div>
+          <div class="preview" data-scope="sponsors" data-design="ledger" data-json="/v1/sponsors.json" tabindex="-1"><img src="/v1/sponsors.svg?design=ledger&theme=auto" width="1200" height="320" alt="GitHub Sponsors revenue statistics (Ledger design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/sponsors.svg?design=ledger&amp;theme=dark"&gt;
-  &lt;img alt="GitHub Sponsors revenue statistics" src="https://ecosystems-banner.bevry.me/v1/sponsors.svg?design=ledger&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/sponsors.svg?design=ledger&amp;theme=dark"&gt;
+  &lt;img alt="GitHub Sponsors revenue statistics" src="https://impact.bevry.me/v1/sponsors.svg?design=ledger&amp;theme=light"&gt;
+&lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
+        </article>
+        <article class="banner-card">
+          <div class="banner-meta"><h3>Open Collective revenue</h3><div class="banner-links"><a href="/v1/sponsors/opencollective.svg?design=ledger" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors/opencollective.json" target="_blank" rel="noreferrer">JSON</a></div></div>
+          <div class="preview" data-scope="sponsors/opencollective" data-design="ledger" data-json="/v1/sponsors/opencollective.json" tabindex="-1"><img src="/v1/sponsors/opencollective.svg?design=ledger&theme=auto" width="1200" height="320" alt="Open Collective revenue statistics (Ledger design)"></div>
+          <div class="snippet"><code>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/sponsors/opencollective.svg?design=ledger&amp;theme=dark"&gt;
+  &lt;img alt="Open Collective revenue statistics" src="https://impact.bevry.me/v1/sponsors/opencollective.svg?design=ledger&amp;theme=light"&gt;
+&lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
+        </article>
+        <article class="banner-card">
+          <div class="banner-meta"><h3>Discourse community</h3><div class="banner-links"><a href="/v1/discourse.svg?design=ledger" target="_blank" rel="noreferrer">SVG</a><a href="/v1/discourse.json" target="_blank" rel="noreferrer">JSON</a></div></div>
+          <div class="preview" data-scope="discourse" data-design="ledger" data-json="/v1/discourse.json" tabindex="-1"><img src="/v1/discourse.svg?design=ledger&theme=auto" width="1200" height="320" alt="Discourse community statistics (Ledger design)"></div>
+          <div class="snippet"><code>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/discourse.svg?design=ledger&amp;theme=dark"&gt;
+  &lt;img alt="Discourse community statistics" src="https://impact.bevry.me/v1/discourse.svg?design=ledger&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
       </div>
@@ -178,42 +222,58 @@
       <div class="banner-grid">
         <article class="banner-card">
           <div class="banner-meta"><h3>Bevry · npm</h3><div class="banner-links"><a href="/v1/npm/bevryme.svg?design=compact" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/bevryme.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="npm/bevryme" data-design="compact" src="/v1/npm/bevryme.svg?design=compact&theme=auto" width="1200" height="188" alt="Bevry npm ecosystem statistics (Compact design)"></div>
+          <div class="preview" data-scope="npm/bevryme" data-design="compact" data-json="/v1/npm/bevryme.json" tabindex="-1"><img src="/v1/npm/bevryme.svg?design=compact&theme=auto" width="1200" height="188" alt="Bevry npm ecosystem statistics (Compact design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=compact&amp;theme=dark"&gt;
-  &lt;img alt="Bevry npm ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=compact&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/npm/bevryme.svg?design=compact&amp;theme=dark"&gt;
+  &lt;img alt="Bevry npm ecosystem statistics" src="https://impact.bevry.me/v1/npm/bevryme.svg?design=compact&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>Benjamin Lupton · npm</h3><div class="banner-links"><a href="/v1/npm/balupton.svg?design=compact" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/balupton.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="npm/balupton" data-design="compact" src="/v1/npm/balupton.svg?design=compact&theme=auto" width="1200" height="188" alt="Benjamin Lupton npm ecosystem statistics (Compact design)"></div>
+          <div class="preview" data-scope="npm/balupton" data-design="compact" data-json="/v1/npm/balupton.json" tabindex="-1"><img src="/v1/npm/balupton.svg?design=compact&theme=auto" width="1200" height="188" alt="Benjamin Lupton npm ecosystem statistics (Compact design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/npm/balupton.svg?design=compact&amp;theme=dark"&gt;
-  &lt;img alt="Benjamin Lupton npm ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/npm/balupton.svg?design=compact&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/npm/balupton.svg?design=compact&amp;theme=dark"&gt;
+  &lt;img alt="Benjamin Lupton npm ecosystem statistics" src="https://impact.bevry.me/v1/npm/balupton.svg?design=compact&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>Bevry creations · GitHub</h3><div class="banner-links"><a href="/v1/repos/bevry-creations.svg?design=compact" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/bevry-creations.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="repos/bevry-creations" data-design="compact" src="/v1/repos/bevry-creations.svg?design=compact&theme=auto" width="1200" height="188" alt="Bevry creations GitHub ecosystem statistics (Compact design)"></div>
+          <div class="preview" data-scope="repos/bevry-creations" data-design="compact" data-json="/v1/repos/bevry-creations.json" tabindex="-1"><img src="/v1/repos/bevry-creations.svg?design=compact&theme=auto" width="1200" height="188" alt="Bevry creations GitHub ecosystem statistics (Compact design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg?design=compact&amp;theme=dark"&gt;
-  &lt;img alt="Bevry creations GitHub ecosystem statistics" src="https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg?design=compact&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/repos/bevry-creations.svg?design=compact&amp;theme=dark"&gt;
+  &lt;img alt="Bevry creations GitHub ecosystem statistics" src="https://impact.bevry.me/v1/repos/bevry-creations.svg?design=compact&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>balupton contributions · GitHub</h3><div class="banner-links"><a href="/v1/repos/balupton-contributions.svg?design=compact" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/balupton-contributions.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="repos/balupton-contributions" data-design="compact" src="/v1/repos/balupton-contributions.svg?design=compact&theme=auto" width="1200" height="188" alt="balupton contributions GitHub statistics (Compact design)"></div>
+          <div class="preview" data-scope="repos/balupton-contributions" data-design="compact" data-json="/v1/repos/balupton-contributions.json" tabindex="-1"><img src="/v1/repos/balupton-contributions.svg?design=compact&theme=auto" width="1200" height="188" alt="balupton contributions GitHub statistics (Compact design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/repos/balupton-contributions.svg?design=compact&amp;theme=dark"&gt;
-  &lt;img alt="balupton contributions GitHub statistics" src="https://ecosystems-banner.bevry.me/v1/repos/balupton-contributions.svg?design=compact&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/repos/balupton-contributions.svg?design=compact&amp;theme=dark"&gt;
+  &lt;img alt="balupton contributions GitHub statistics" src="https://impact.bevry.me/v1/repos/balupton-contributions.svg?design=compact&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
         <article class="banner-card">
           <div class="banner-meta"><h3>GitHub Sponsors revenue</h3><div class="banner-links"><a href="/v1/sponsors.svg?design=compact" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-          <div class="preview"><img data-scope="sponsors" data-design="compact" src="/v1/sponsors.svg?design=compact&theme=auto" width="1200" height="188" alt="GitHub Sponsors revenue statistics (Compact design)"></div>
+          <div class="preview" data-scope="sponsors" data-design="compact" data-json="/v1/sponsors.json" tabindex="-1"><img src="/v1/sponsors.svg?design=compact&theme=auto" width="1200" height="188" alt="GitHub Sponsors revenue statistics (Compact design)"></div>
           <div class="snippet"><code>&lt;picture&gt;
-  &lt;source media="(prefers-color-scheme: dark)" srcset="https://ecosystems-banner.bevry.me/v1/sponsors.svg?design=compact&amp;theme=dark"&gt;
-  &lt;img alt="GitHub Sponsors revenue statistics" src="https://ecosystems-banner.bevry.me/v1/sponsors.svg?design=compact&amp;theme=light"&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/sponsors.svg?design=compact&amp;theme=dark"&gt;
+  &lt;img alt="GitHub Sponsors revenue statistics" src="https://impact.bevry.me/v1/sponsors.svg?design=compact&amp;theme=light"&gt;
+&lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
+        </article>
+        <article class="banner-card">
+          <div class="banner-meta"><h3>Open Collective revenue</h3><div class="banner-links"><a href="/v1/sponsors/opencollective.svg?design=compact" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors/opencollective.json" target="_blank" rel="noreferrer">JSON</a></div></div>
+          <div class="preview" data-scope="sponsors/opencollective" data-design="compact" data-json="/v1/sponsors/opencollective.json" tabindex="-1"><img src="/v1/sponsors/opencollective.svg?design=compact&theme=auto" width="1200" height="188" alt="Open Collective revenue statistics (Compact design)"></div>
+          <div class="snippet"><code>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/sponsors/opencollective.svg?design=compact&amp;theme=dark"&gt;
+  &lt;img alt="Open Collective revenue statistics" src="https://impact.bevry.me/v1/sponsors/opencollective.svg?design=compact&amp;theme=light"&gt;
+&lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
+        </article>
+        <article class="banner-card">
+          <div class="banner-meta"><h3>Discourse community</h3><div class="banner-links"><a href="/v1/discourse.svg?design=compact" target="_blank" rel="noreferrer">SVG</a><a href="/v1/discourse.json" target="_blank" rel="noreferrer">JSON</a></div></div>
+          <div class="preview" data-scope="discourse" data-design="compact" data-json="/v1/discourse.json" tabindex="-1"><img src="/v1/discourse.svg?design=compact&theme=auto" width="1200" height="188" alt="Discourse community statistics (Compact design)"></div>
+          <div class="snippet"><code>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="https://impact.bevry.me/v1/discourse.svg?design=compact&amp;theme=dark"&gt;
+  &lt;img alt="Discourse community statistics" src="https://impact.bevry.me/v1/discourse.svg?design=compact&amp;theme=light"&gt;
 &lt;/picture&gt;</code><button type="button" class="copy-button" data-copy>Copy</button></div>
         </article>
       </div>
@@ -224,32 +284,38 @@
       <div class="docs-grid">
         <article>
           <h3>SVG banners</h3>
-          <p>Append <code>?design=aurora|ledger|compact</code> and <code>?theme=auto|light|dark</code>. The <code>auto</code> theme uses one SVG and responds to <code>prefers-color-scheme</code>. Use explicit <code>light</code> and <code>dark</code> URLs with <code>&lt;picture&gt;</code> on GitHub. Every chart always labels and emphasises its start and end year, marks each year with a tick, draws a guide every 5 and 10 years, and adds intermediate year labels only when spacing allows.</p>
+          <p>Append <code>?design=aurora|ledger|compact</code> and <code>?theme=auto|light|dark</code>. The static SVG keeps the same URL and JSON contract; gallery previews inject the same SVG inline for hover interaction only. Start and end years are centred under the graph edges and emphasised; the left legend marks 100% and 50%; intermediate 5 and 10 year labels show only when spacing allows.</p>
           <ul>
             <li><a href="/v1/npm/bevryme.svg">/v1/npm/bevryme.svg</a> — Bevry packages under <code>@bevryme</code></li>
             <li><a href="/v1/npm/balupton.svg">/v1/npm/balupton.svg</a> — packages associated with <code>@balupton</code></li>
             <li><a href="/v1/repos/bevry-creations.svg">/v1/repos/bevry-creations.svg</a> — repos across the Bevry GitHub organisations</li>
-            <li><a href="/v1/repos/balupton-contributions.svg">/v1/repos/balupton-contributions.svg</a> — repos with commits, commits, and issues by <code>@balupton</code></li>
-            <li><a href="/v1/sponsors.svg">/v1/sponsors.svg</a> — active sponsors, monthly sponsorship, and total sponsorship</li>
+            <li><a href="/v1/repos/balupton-contributions.svg">/v1/repos/balupton-contributions.svg</a> — repos, commits, and issues by <code>@balupton</code></li>
+            <li><a href="/v1/sponsors.svg">/v1/sponsors.svg</a> — GitHub Sponsors revenue</li>
+            <li><a href="/v1/sponsors/opencollective.svg">/v1/sponsors/opencollective.svg</a> — Open Collective revenue</li>
+            <li><a href="/v1/discourse.svg">/v1/discourse.svg</a> — Discourse community topics, posts, and views</li>
             <li><a href="/v1/repos.svg">/v1/repos.svg</a> — combined owned repositories (extra scope)</li>
           </ul>
         </article>
         <article>
           <h3>JSON data</h3>
-          <p>Every banner has a matching JSON endpoint with metrics, yearly series, and source details. <a href="/v1/snapshot.json">/v1/snapshot.json</a> returns the complete snapshot.</p>
+          <p>Every banner has a matching JSON endpoint with metrics, yearly series, and source details. Interactive totals read the same yearly series from these endpoints. <a href="/v1/snapshot.json">/v1/snapshot.json</a> returns the complete snapshot.</p>
           <ul>
-            <li><a href="/v1/npm/bevryme.json">/v1/npm/bevryme.json</a></li>
-            <li><a href="/v1/npm/balupton.json">/v1/npm/balupton.json</a></li>
-            <li><a href="/v1/repos/bevry-creations.json">/v1/repos/bevry-creations.json</a></li>
-            <li><a href="/v1/repos/balupton-contributions.json">/v1/repos/balupton-contributions.json</a></li>
-            <li><a href="/v1/sponsors.json">/v1/sponsors.json</a></li>
+            <li><a href="/v1/npm/bevryme.json">/v1/npm/bevryme.json</a> · <a href="/v1/npm/balupton.json">/v1/npm/balupton.json</a></li>
+            <li><a href="/v1/repos/bevry-creations.json">/v1/repos/bevry-creations.json</a> · <a href="/v1/repos/balupton-contributions.json">/v1/repos/balupton-contributions.json</a></li>
+            <li><a href="/v1/sponsors.json">/v1/sponsors.json</a> · <a href="/v1/sponsors/opencollective.json">/v1/sponsors/opencollective.json</a></li>
+            <li><a href="/v1/discourse.json">/v1/discourse.json</a></li>
             <li><a href="/v1/index.json">/v1/index.json</a></li>
           </ul>
         </article>
         <article>
-          <h3>Sources</h3>
-          <p>Package lists, last-month downloads, release dates, repositories, committers, and historical sponsorship records come from ecosyste.ms. Download history and all-time totals come from the official npm downloads API. GitHub API data fills ecosyste.ms gaps and supplies GitHub Sponsors activity, goals, and private sponsorship totals, with responses cached heavily.</p>
-          <p><strong>Bevry creations</strong> counts public source repositories in 13 Bevry GitHub organisations. <strong>balupton contributions</strong> counts repositories where <code>@balupton</code> has commits, the commits he authored, and issues he authored in those repositories. <strong>GitHub Sponsors</strong> reports active monthly sponsors, current monthly sponsorship, and calculated all-time sponsorship.</p>
+          <h3>Sponsor sources</h3>
+          <p>Default accounts come from the badge configuration in <code>@bevry/github-api</code>, which powers <code>github-backers</code>: GitHub Sponsors <code>balupton</code>, Open Collective <code>bevry</code>, ThanksDev <code>bevry</code>, plus Patreon and Liberapay <code>bevry</code>, Buy Me A Coffee and Flattr <code>balupton</code>, and crypto and PayPal links. The sync mirrors the sources <code>github-backers</code> fetches.</p>
+          <ul id="sponsor-sources-list">
+            <li>GitHub Sponsors — available, historical revenue</li>
+            <li>Open Collective — available, historical revenue</li>
+            <li>ThanksDev — unavailable from upstream API</li>
+            <li>Patreon, Liberapay, Buy Me A Coffee, Flattr, crypto, PayPal — no public revenue history source</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -257,8 +323,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p>Code licensed under RPL-1.5. Data from ecosyste.ms (CC-BY-SA-4.0), npm, and GitHub. Built by <a href="https://github.com/balupton">Benjamin Lupton</a>.</p>
-      <p><a href="https://github.com/bevry-vibes/ecosystems-banner">Source on GitHub</a></p>
+      <p>Code licensed under RPL-1.5. Data from ecosyste.ms (CC-BY-SA-4.0), npm, GitHub, Open Collective, and Discourse. Built by <a href="https://github.com/balupton">Benjamin Lupton</a>.</p>
+      <p><a href="https://github.com/bevry-vibes/impact">Source on GitHub</a></p>
     </div>
   </footer>
   <script src="/app.js"></script>

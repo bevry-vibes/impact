@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T14:12:50.492Z",
+  "generatedAt": "2026-12-15T16:26:49.330Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -42,6 +42,26 @@
       "id": "api.github.com",
       "url": "https://api.github.com",
       "note": "fallback for ecosyste.ms gaps (organisation repositories, repository metadata, contributors, commits authored per year, issues authored in contributed repositories) and GitHub Sponsors GraphQL data (sponsorships, activities, monthly income, goal)"
+    },
+    {
+      "id": "opencollective.com",
+      "url": "https://opencollective.com/bevry",
+      "note": "Open Collective public GraphQL orders, contributions, and member totals"
+    },
+    {
+      "id": "thanks.dev",
+      "url": "https://api.thanks.dev/v1/vip/dependee/github/bevry",
+      "note": "ThanksDev sponsor lookup using the default account from @bevry/github-api"
+    },
+    {
+      "id": "liberapay.com",
+      "url": "https://liberapay.com/bevry/public.json",
+      "note": "Liberapay public patron and receiving totals"
+    },
+    {
+      "id": "discourse.bevry.me",
+      "url": "https://discourse.bevry.me",
+      "note": "Discourse public about, directory, user, and latest topic JSON endpoints"
     }
   ],
   "fallbacks": {
@@ -12337,7 +12357,7 @@
     "github": {
       "label": "GitHub Sponsors revenue",
       "title": "GitHub Sponsors revenue",
-      "generatedAt": "2026-12-15T14:12:50.492Z",
+      "generatedAt": "2026-12-15T16:26:49.330Z",
       "metrics": {
         "activeSponsors": 3,
         "monthlySponsorshipCents": 900,
@@ -12703,6 +12723,573 @@
           "startedAt": "2023-09-15",
           "endedAt": "2023-09-15",
           "privacy": "PUBLIC"
+        }
+      ]
+    },
+    "opencollective": {
+      "label": "Open Collective",
+      "title": "Open Collective",
+      "generatedAt": "2026-12-15T16:26:49.330Z",
+      "source": {
+        "platform": "opencollective",
+        "slug": "bevry",
+        "name": "Bevry",
+        "url": "https://opencollective.com/bevry",
+        "currency": "USD"
+      },
+      "metrics": {
+        "activeSponsors": 0,
+        "monthlySponsorshipCents": 0,
+        "totalSponsorshipCents": 16000,
+        "oneTimeSponsorshipCents": 5000,
+        "monthlyRecurringSponsorshipCents": 11000,
+        "monthlyEstimatedSponsorsIncomeCents": 0,
+        "estimatedNextSponsorsPayoutCents": 0,
+        "totalSponsors": 3,
+        "publicSponsors": 3,
+        "privateSponsorsCount": 0,
+        "unknownPrivacySponsorsCount": 0,
+        "currency": "USD",
+        "goal": null
+      },
+      "series": {
+        "activeSponsors": [
+          {
+            "year": "2016",
+            "count": 1
+          },
+          {
+            "year": "2017",
+            "count": 1
+          },
+          {
+            "year": "2018",
+            "count": 0
+          },
+          {
+            "year": "2019",
+            "count": 0
+          },
+          {
+            "year": "2020",
+            "count": 0
+          },
+          {
+            "year": "2021",
+            "count": 0
+          },
+          {
+            "year": "2022",
+            "count": 0
+          },
+          {
+            "year": "2023",
+            "count": 0
+          },
+          {
+            "year": "2024",
+            "count": 0
+          },
+          {
+            "year": "2025",
+            "count": 0
+          },
+          {
+            "year": "2026",
+            "count": 0
+          }
+        ],
+        "monthlySponsorship": [
+          {
+            "year": "2016",
+            "cents": 500
+          },
+          {
+            "year": "2017",
+            "cents": 500
+          },
+          {
+            "year": "2018",
+            "cents": 0
+          },
+          {
+            "year": "2019",
+            "cents": 0
+          },
+          {
+            "year": "2020",
+            "cents": 0
+          },
+          {
+            "year": "2021",
+            "cents": 0
+          },
+          {
+            "year": "2022",
+            "cents": 0
+          },
+          {
+            "year": "2023",
+            "cents": 0
+          },
+          {
+            "year": "2024",
+            "cents": 0
+          },
+          {
+            "year": "2025",
+            "cents": 0
+          },
+          {
+            "year": "2026",
+            "cents": 0
+          }
+        ],
+        "totalSponsorship": [
+          {
+            "year": "2016",
+            "cents": 1000
+          },
+          {
+            "year": "2017",
+            "cents": 7000
+          },
+          {
+            "year": "2018",
+            "cents": 11000
+          },
+          {
+            "year": "2019",
+            "cents": 11000
+          },
+          {
+            "year": "2020",
+            "cents": 11000
+          },
+          {
+            "year": "2021",
+            "cents": 11000
+          },
+          {
+            "year": "2022",
+            "cents": 11000
+          },
+          {
+            "year": "2023",
+            "cents": 16000
+          },
+          {
+            "year": "2024",
+            "cents": 16000
+          },
+          {
+            "year": "2025",
+            "cents": 16000
+          },
+          {
+            "year": "2026",
+            "cents": 16000
+          }
+        ]
+      },
+      "sponsors": [
+        {
+          "login": "jlgeering",
+          "name": "Jean-Luc Geering",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 7500,
+          "startedAt": "2016-11-12",
+          "endedAt": "2018-02-16",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "chad8",
+          "name": "Chad",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 5000,
+          "totalCents": 5000,
+          "startedAt": "2023-11-06",
+          "endedAt": "2023-11-06",
+          "privacy": "PUBLIC"
+        },
+        {
+          "login": "mikeumus",
+          "name": "mikeumus",
+          "active": false,
+          "monthlyCents": 0,
+          "oneTimeCents": 0,
+          "totalCents": 3500,
+          "startedAt": "2018-05-10",
+          "endedAt": "2018-12-06",
+          "privacy": "PUBLIC"
+        }
+      ]
+    }
+  },
+  "sponsorSources": {
+    "github": {
+      "label": "GitHub Sponsors",
+      "account": "balupton",
+      "url": "https://github.com/sponsors/balupton",
+      "defaultKey": "badges.config.githubSponsorsUsername",
+      "status": "available",
+      "history": true,
+      "note": "GitHub Sponsors GraphQL sponsorships and activities."
+    },
+    "opencollective": {
+      "label": "Open Collective",
+      "account": "bevry",
+      "url": "https://opencollective.com/bevry",
+      "defaultKey": "badges.config.opencollectiveUsername",
+      "status": "available",
+      "history": true,
+      "note": "Open Collective public GraphQL orders and contributions for the bevry collective."
+    },
+    "thanksdev": {
+      "label": "ThanksDev",
+      "account": "bevry",
+      "url": "https://thanks.dev/u/gh/bevry",
+      "defaultKey": "badges.config.thanksdevGithubUsername",
+      "status": "unavailable",
+      "history": false,
+      "error": "HTTP 500 for https://api.thanks.dev/v1/vip/dependee/github/bevry?age=30: {\"code\":\"UNKNOWN\",\"description\":\"failed to find github/bevry\",\"error\":true}\n",
+      "note": "ThanksDev API rejected the lookup for github/bevry."
+    },
+    "liberapay": {
+      "label": "Liberapay",
+      "account": "bevry",
+      "url": "https://liberapay.com/bevry",
+      "defaultKey": "badges.config.liberapayUsername",
+      "status": "available",
+      "history": false,
+      "patrons": 0,
+      "receiving": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "note": "Liberapay public.json reports patron count and current receiving total only; no historical ledger."
+    },
+    "patreon": {
+      "label": "Patreon",
+      "account": "bevry",
+      "url": "https://www.patreon.com/bevry",
+      "defaultKey": "badges.config.patreonUsername",
+      "status": "not-supported",
+      "history": false,
+      "note": "@bevry/github-api has a Patreon fetcher TODO and Patreon exposes no public revenue ledger."
+    },
+    "buymeacoffee": {
+      "label": "Buy Me A Coffee",
+      "account": "balupton",
+      "url": "https://buymeacoffee.com/balupton",
+      "defaultKey": "badges.config.buymeacoffeeUsername",
+      "status": "not-supported",
+      "history": false,
+      "note": "Configured badge username only; github-backers has no Buy Me A Coffee fetcher and no public revenue history API."
+    },
+    "flattr": {
+      "label": "Flattr",
+      "account": "balupton",
+      "url": "https://flattr.com/@balupton",
+      "defaultKey": "badges.config.flattrUsername",
+      "status": "not-supported",
+      "history": false,
+      "note": "Configured badge username only; github-backers has no Flattr fetcher."
+    },
+    "crypto": {
+      "label": "Cryptocurrency",
+      "account": null,
+      "url": "https://bevry.me/crypto",
+      "defaultKey": "badges.config.cryptoURL",
+      "status": "not-supported",
+      "history": false,
+      "note": "Static donation URL; no public ledger API."
+    },
+    "paypal": {
+      "label": "PayPal",
+      "account": null,
+      "url": "https://bevry.me/paypal",
+      "defaultKey": "badges.config.paypalURL",
+      "status": "not-supported",
+      "history": false,
+      "note": "Static donation URL; no public ledger API."
+    }
+  },
+  "discourse": {
+    "label": "Discourse community",
+    "title": "Discourse community",
+    "generatedAt": "2026-12-15T16:26:49.330Z",
+    "source": {
+      "url": "https://discourse.bevry.me",
+      "title": "Bevry's Discourse",
+      "version": "2026.12.0-latest",
+      "siteCreatedAt": "2018-03-05T05:24:25.407Z"
+    },
+    "metrics": {
+      "topics": 648,
+      "posts": 1392,
+      "views": 1133159,
+      "likes": 262,
+      "users": 163,
+      "activeUsers30Days": 4,
+      "users30Days": 21,
+      "topics30Days": 5,
+      "posts30Days": 18,
+      "aboutUsersCount": 163,
+      "aboutTopicsCount": 674,
+      "aboutPostsCount": 2331,
+      "aboutLikesCount": 295
+    },
+    "series": {
+      "topics": [
+        {
+          "year": "2015",
+          "count": 32,
+          "added": 32
+        },
+        {
+          "year": "2016",
+          "count": 42,
+          "added": 10
+        },
+        {
+          "year": "2017",
+          "count": 94,
+          "added": 52
+        },
+        {
+          "year": "2018",
+          "count": 312,
+          "added": 218
+        },
+        {
+          "year": "2019",
+          "count": 541,
+          "added": 229
+        },
+        {
+          "year": "2020",
+          "count": 591,
+          "added": 50
+        },
+        {
+          "year": "2021",
+          "count": 600,
+          "added": 9
+        },
+        {
+          "year": "2022",
+          "count": 632,
+          "added": 32
+        },
+        {
+          "year": "2023",
+          "count": 633,
+          "added": 1
+        },
+        {
+          "year": "2024",
+          "count": 633,
+          "added": 0
+        },
+        {
+          "year": "2025",
+          "count": 633,
+          "added": 0
+        },
+        {
+          "year": "2026",
+          "count": 648,
+          "added": 15
+        }
+      ],
+      "posts": [
+        {
+          "year": "2015",
+          "count": 136,
+          "added": 136
+        },
+        {
+          "year": "2016",
+          "count": 157,
+          "added": 21
+        },
+        {
+          "year": "2017",
+          "count": 276,
+          "added": 119
+        },
+        {
+          "year": "2018",
+          "count": 891,
+          "added": 615
+        },
+        {
+          "year": "2019",
+          "count": 1254,
+          "added": 363
+        },
+        {
+          "year": "2020",
+          "count": 1320,
+          "added": 66
+        },
+        {
+          "year": "2021",
+          "count": 1329,
+          "added": 9
+        },
+        {
+          "year": "2022",
+          "count": 1364,
+          "added": 35
+        },
+        {
+          "year": "2023",
+          "count": 1365,
+          "added": 1
+        },
+        {
+          "year": "2024",
+          "count": 1365,
+          "added": 0
+        },
+        {
+          "year": "2025",
+          "count": 1365,
+          "added": 0
+        },
+        {
+          "year": "2026",
+          "count": 1392,
+          "added": 27
+        }
+      ],
+      "views": [
+        {
+          "year": "2015",
+          "count": 108586,
+          "added": 108586
+        },
+        {
+          "year": "2016",
+          "count": 133905,
+          "added": 25319
+        },
+        {
+          "year": "2017",
+          "count": 215389,
+          "added": 81484
+        },
+        {
+          "year": "2018",
+          "count": 659223,
+          "added": 443834
+        },
+        {
+          "year": "2019",
+          "count": 1065878,
+          "added": 406655
+        },
+        {
+          "year": "2020",
+          "count": 1106836,
+          "added": 40958
+        },
+        {
+          "year": "2021",
+          "count": 1113566,
+          "added": 6730
+        },
+        {
+          "year": "2022",
+          "count": 1132460,
+          "added": 18894
+        },
+        {
+          "year": "2023",
+          "count": 1132921,
+          "added": 461
+        },
+        {
+          "year": "2024",
+          "count": 1132921,
+          "added": 0
+        },
+        {
+          "year": "2025",
+          "count": 1132921,
+          "added": 0
+        },
+        {
+          "year": "2026",
+          "count": 1133159,
+          "added": 238
+        }
+      ],
+      "likes": [
+        {
+          "year": "2015",
+          "count": 0,
+          "added": 0
+        },
+        {
+          "year": "2016",
+          "count": 0,
+          "added": 0
+        },
+        {
+          "year": "2017",
+          "count": 0,
+          "added": 0
+        },
+        {
+          "year": "2018",
+          "count": 213,
+          "added": 213
+        },
+        {
+          "year": "2019",
+          "count": 258,
+          "added": 45
+        },
+        {
+          "year": "2020",
+          "count": 261,
+          "added": 3
+        },
+        {
+          "year": "2021",
+          "count": 262,
+          "added": 1
+        },
+        {
+          "year": "2022",
+          "count": 262,
+          "added": 0
+        },
+        {
+          "year": "2023",
+          "count": 262,
+          "added": 0
+        },
+        {
+          "year": "2024",
+          "count": 262,
+          "added": 0
+        },
+        {
+          "year": "2025",
+          "count": 262,
+          "added": 0
+        },
+        {
+          "year": "2026",
+          "count": 262,
+          "added": 0
         }
       ]
     }

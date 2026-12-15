@@ -1,7 +1,7 @@
 {
-  // ecosystems-banner — live SVG and JSON banners for npm and GitHub ecosystem statistics.
+  // impact — measurable impact banners for Bevry and Benjamin Lupton across npm, GitHub, sponsors, and community.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ecosystems-banner",
+  "name": "impact",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
@@ -11,11 +11,11 @@
   },
   "vars": {
     // The worker refreshes the snapshot from this URL every 10 minutes and falls back to the bundled copy.
-    "SNAPSHOT_URL": "https://raw.githubusercontent.com/bevry-vibes/ecosystems-banner/main/data/snapshot.json"
+    "SNAPSHOT_URL": "https://raw.githubusercontent.com/bevry-vibes/impact/main/data/snapshot.json"
   },
   "routes": [
-    { "pattern": "ecosystems-banner.bevry.me", "custom_domain": true },
-    { "pattern": "ecosystems-banner.bevry.me/*", "zone_name": "bevry.me" }
+    { "pattern": "impact.bevry.me", "custom_domain": true },
+    { "pattern": "impact.bevry.me/*", "zone_name": "bevry.me" }
   ],
   "workers_dev": true,
   "observability": {

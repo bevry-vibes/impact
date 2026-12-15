@@ -12,6 +12,8 @@ test("snapshot has the expected top-level shape", () => {
   assert.ok(snapshot.sources.some((source) => source.id === "repos.ecosyste.ms"));
   assert.ok(snapshot.sources.some((source) => source.id === "commits.ecosyste.ms"));
   assert.ok(snapshot.sources.some((source) => source.id === "npm"));
+  assert.ok(snapshot.sources.some((source) => source.id === "opencollective.com"));
+  assert.ok(snapshot.sources.some((source) => source.id === "discourse.bevry.me"));
   assert.equal(Object.keys(snapshot.npm).length, 2);
   assert.deepEqual(Object.keys(snapshot.npm).sort(), ["balupton", "bevryme"]);
 });
@@ -143,4 +145,56 @@ test("sponsor metrics and series agree", () => {
   const monthlyFromPublicActive = activePublic.reduce((sum, sponsor) => sum + sponsor.monthlyCents, 0);
   assert.ok(monthlyFromPublicActive <= metrics.monthlySponsorshipCents);
   assert.ok(metrics.privateSponsorsCount >= 0);
+});
+
+test("Open Collective sponsor metrics and series agree", () => {
+  const data = snapshot.sponsors.opencollective;
+  const metrics = data.metrics;
+  assert.equal(metrics.activeSponsors, 0);
+  assert.equal(metrics.monthlySponsorshipCents, 0);
+  assert.equal(metrics.totalSponsorshipCents, 16000);
+  assert.equal(metrics.monthlyRecurringSponsorshipCents + metrics.oneTimeSponsorshipCents, metrics.totalSponsorshipCents);
+  assert.equal(data.series.activeSponsors.at(-1).count, metrics.activeSponsors);
+  assert.equal(data.series.monthlySponsorship.at(-1).cents, metrics.monthlySponsorshipCents);
+  assert.equal(data.series.totalSponsorship.at(-1).cents, metrics.totalSponsorshipCents);
+  assert.equal(data.sponsors.reduce((sum, sponsor) => sum + sponsor.totalCents, 0), metrics.totalSponsorshipCents);
+  assert.equal(data.sponsors.length, metrics.publicSponsors);
+  assert.ok(data.sponsors.every((sponsor) => sponsor.privacy === "PUBLIC"));
+});
+
+test("sponsor source registry records defaults, availability, and caveats", () => {
+  const sources = snapshot.sponsorSources;
+  assert.equal(sources.github.status, "available");
+  assert.equal(sources.github.account, "balupton");
+  assert.equal(sources.opencollective.status, "available");
+  assert.equal(sources.opencollective.account, "bevry");
+  assert.equal(sources.thanksdev.status, "unavailable");
+  assert.equal(sources.liberapay.status, "available");
+  assert.equal(sources.liberapay.patrons, 0);
+  for (const id of ["patreon", "buymeacoffee", "flattr", "crypto", "paypal"]) {
+    assert.equal(sources[id].status, "not-supported", id);
+    assert.equal(sources[id].history, false, id);
+  }
+});
+
+test("Discourse public metrics and series agree", () => {
+  const data = snapshot.discourse;
+  assert.ok(data.metrics.topics > 0);
+  assert.ok(data.metrics.posts > 0);
+  assert.ok(data.metrics.views > 0);
+  assert.equal(data.metrics.users, data.metrics.aboutUsersCount);
+  assert.equal(data.metrics.topics, data.series.topics.at(-1).count);
+  assert.equal(data.metrics.posts, data.series.posts.at(-1).count);
+  assert.equal(data.metrics.views, data.series.views.at(-1).count);
+  for (const key of ["topics", "posts", "views"]) {
+    const series = data.series[key];
+    assert.ok(series.length > 1, key);
+    for (let index = 1; index < series.length; index += 1) {
+      assert.ok(series[index].count >= series[index - 1].count, key);
+      assert.equal(series[index].count, series[index - 1].count + series[index].added, key);
+    }
+  }
+  assert.equal(data.metrics.topics, 648);
+  assert.equal(data.metrics.posts, 1392);
+  assert.equal(data.metrics.views, 1133159);
 });

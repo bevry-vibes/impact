@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Data sync for ecosystems-banner.
+// Data sync for impact.
 // Sources: ecosyste.ms packages, repos, and commits APIs, plus the official npm downloads API.
 // Writes data/snapshot.json. No other API sources are used.
 
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SNAPSHOT_PATH = resolve(ROOT, "data/snapshot.json");
-const USER_AGENT = "ecosystems-banner/0.1 (+https://github.com/bevry-vibes/ecosystems-banner; b@lupton.cc)";
+const USER_AGENT = "impact/0.1 (+https://github.com/bevry-vibes/impact; b@lupton.cc)";
 const PACKAGES_API = "https://packages.ecosyste.ms/api/v1/registries/npmjs.org";
 const REPOS_API = "https://repos.ecosyste.ms/api/v1/hosts/GitHub";
 const COMMITS_API = "https://commits.ecosyste.ms/api/v1/hosts/GitHub";
@@ -20,6 +20,19 @@ const NPM_DOWNLOADS_API = "https://api.npmjs.org/downloads/point";
 const CACHE_DIR = resolve(ROOT, ".cache/sync");
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
+const OPENCOLLECTIVE_GRAPHQL = "https://api.opencollective.com/graphql/v2";
+const DISCOURSE_BASE = "https://discourse.bevry.me";
+const SPONSOR_SOURCE_DEFAULTS = {
+  github: { label: "GitHub Sponsors", account: "balupton", url: "https://github.com/sponsors/balupton", defaultKey: "badges.config.githubSponsorsUsername" },
+  opencollective: { label: "Open Collective", account: "bevry", url: "https://opencollective.com/bevry", defaultKey: "badges.config.opencollectiveUsername" },
+  thanksdev: { label: "ThanksDev", account: "bevry", url: "https://thanks.dev/u/gh/bevry", defaultKey: "badges.config.thanksdevGithubUsername" },
+  patreon: { label: "Patreon", account: "bevry", url: "https://www.patreon.com/bevry", defaultKey: "badges.config.patreonUsername" },
+  liberapay: { label: "Liberapay", account: "bevry", url: "https://liberapay.com/bevry", defaultKey: "badges.config.liberapayUsername" },
+  buymeacoffee: { label: "Buy Me A Coffee", account: "balupton", url: "https://buymeacoffee.com/balupton", defaultKey: "badges.config.buymeacoffeeUsername" },
+  flattr: { label: "Flattr", account: "balupton", url: "https://flattr.com/@balupton", defaultKey: "badges.config.flattrUsername" },
+  crypto: { label: "Cryptocurrency", account: null, url: "https://bevry.me/crypto", defaultKey: "badges.config.cryptoURL" },
+  paypal: { label: "PayPal", account: null, url: "https://bevry.me/paypal", defaultKey: "badges.config.paypalURL" },
+};
 const DOWNLOADS_START_YEAR = 2015;
 const DOWNLOADS_START_DATE = "2015-01-10";
 const NPM_BULK_LIMIT = 128;
@@ -1525,6 +1538,360 @@ export async function syncGithubSponsors(now = new Date(), previous = null) {
 
 const SPONSORS_LOGIN = "balupton";
 
+export async function openCollectiveGraphql(cacheKey, query, variables = {}, options = {}) {
+  const { cacheTtlMs = 6 * HOUR_MS } = options;
+  const { data } = await cachedFetch(OPENCOLLECTIVE_GRAPHQL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ query, variables }),
+    cacheTtlMs,
+    cacheKey: `opencollective:${cacheKey}`,
+    retries: 4,
+    timeoutMs: 60_000,
+  });
+  if (data?.errors?.length) {
+    throw new Error(`Open Collective GraphQL error: ${JSON.stringify(data.errors).slice(0, 300)}`);
+  }
+  return data?.data;
+}
+
+export function buildOpenCollectiveStats({ collective, now = new Date() }) {
+  const nowMs = now.getTime();
+  const orders = (collective.orders?.nodes || []).filter(Boolean);
+  const transactions = (collective.transactions?.nodes || [])
+    .filter((node) => node && node.kind === "CONTRIBUTION" && Number(node.amount?.value) > 0)
+    .map((node) => ({
+      key: node.oppositeAccount?.slug || "unknown",
+      name: node.oppositeAccount?.name || node.oppositeAccount?.slug || "unknown",
+      timestampMs: Date.parse(node.createdAt),
+      cents: Math.round(Number(node.amount?.value) * 100),
+      description: node.description || "",
+    }))
+    .sort((a, b) => a.timestampMs - b.timestampMs);
+  const memberNames = new Map();
+  for (const member of collective.members?.nodes || []) {
+    if (member?.account?.slug) memberNames.set(member.account.slug, member.account.name || member.account.slug);
+  }
+  for (const order of orders) {
+    const slug = order.fromAccount?.slug;
+    if (slug) memberNames.set(slug, order.fromAccount?.name || slug);
+  }
+  for (const contribution of transactions) {
+    if (!memberNames.has(contribution.key)) memberNames.set(contribution.key, contribution.name);
+  }
+  const orderStarts = new Map();
+  const rates = new Map();
+  const activeNowKeys = new Set();
+  for (const order of orders) {
+    const slug = order.fromAccount?.slug;
+    if (!slug || order.frequency !== "MONTHLY" || order.status === "ERROR") continue;
+    const createdMs = Date.parse(order.createdAt);
+    if (Number.isFinite(createdMs) && (!orderStarts.has(slug) || createdMs < orderStarts.get(slug))) orderStarts.set(slug, createdMs);
+    rates.set(slug, Math.round(Number(order.totalAmount?.value) * 100));
+    if (order.status === "ACTIVE") activeNowKeys.add(slug);
+  }
+  const contributionStats = new Map();
+  for (const contribution of transactions) {
+    const current = contributionStats.get(contribution.key) || { totalCents: 0, monthlyCents: 0, firstMs: Infinity, lastMs: 0, count: 0 };
+    current.totalCents += contribution.cents;
+    if (/monthly|recurring|subscription/i.test(contribution.description)) current.monthlyCents += contribution.cents;
+    current.firstMs = Math.min(current.firstMs, contribution.timestampMs);
+    current.lastMs = Math.max(current.lastMs, contribution.timestampMs);
+    current.count += 1;
+    contributionStats.set(contribution.key, current);
+  }
+  const monthlyAccounts = [];
+  for (const [slug, rateCents] of rates) {
+    const stats = contributionStats.get(slug);
+    const startMs = Math.min(orderStarts.get(slug) ?? Infinity, stats?.firstMs ?? Infinity);
+    if (!Number.isFinite(startMs)) continue;
+    const active = activeNowKeys.has(slug);
+    const endMs = active ? null : Math.min(nowMs, (stats?.lastMs || startMs) + 35 * DAY_MS);
+    monthlyAccounts.push({ slug, rateCents, startMs, endMs, active, lastMs: stats?.lastMs || startMs });
+  }
+  const totalSponsorshipCents = transactions.reduce((sum, contribution) => sum + contribution.cents, 0);
+  const monthlyRecurringSponsorshipCents = transactions
+    .filter((contribution) => /monthly|recurring|subscription/i.test(contribution.description))
+    .reduce((sum, contribution) => sum + contribution.cents, 0);
+  const oneTimeSponsorshipCents = totalSponsorshipCents - monthlyRecurringSponsorshipCents;
+  const stateAsOf = (limitMs) => {
+    const activeKeys = new Set();
+    let monthlyCents = 0;
+    for (const account of monthlyAccounts) {
+      if (account.startMs <= limitMs && (account.endMs == null || limitMs < account.endMs)) {
+        activeKeys.add(account.slug);
+        monthlyCents += account.rateCents;
+      }
+    }
+    return { activeSponsors: activeKeys.size, monthlyCents };
+  };
+  const totalsAsOf = (limitMs) => transactions.filter((contribution) => contribution.timestampMs <= limitMs).reduce((sum, contribution) => sum + contribution.cents, 0);
+  const firstMs = Math.min(
+    ...transactions.map((contribution) => contribution.timestampMs).filter(Number.isFinite),
+    ...monthlyAccounts.map((account) => account.startMs).filter(Number.isFinite),
+  );
+  const firstYear = Number.isFinite(firstMs) ? new Date(firstMs).getUTCFullYear() : now.getUTCFullYear();
+  const currentYear = now.getUTCFullYear();
+  const activeSponsorsSeries = [];
+  const monthlySponsorshipSeries = [];
+  const totalSponsorshipSeries = [];
+  for (let year = firstYear; year <= currentYear; year += 1) {
+    const limitMs = year === currentYear ? nowMs : Date.UTC(year, 11, 31, 23, 59, 59, 999);
+    const state = stateAsOf(limitMs);
+    activeSponsorsSeries.push({ year: String(year), count: state.activeSponsors });
+    monthlySponsorshipSeries.push({ year: String(year), cents: state.monthlyCents });
+    totalSponsorshipSeries.push({ year: String(year), cents: totalsAsOf(limitMs) });
+  }
+  const currentState = stateAsOf(nowMs);
+  const sponsors = [...contributionStats.entries()]
+    .map(([slug, stats]) => {
+      const monthlyAccount = monthlyAccounts.find((account) => account.slug === slug);
+      const active = Boolean(monthlyAccount && monthlyAccount.endMs == null);
+      const startedAtMs = Math.min(stats.firstMs, monthlyAccount?.startMs ?? Infinity);
+      return {
+        login: slug,
+        name: memberNames.get(slug) || slug,
+        active,
+        monthlyCents: active ? monthlyAccount.rateCents : 0,
+        oneTimeCents: stats.totalCents - stats.monthlyCents,
+        totalCents: stats.totalCents,
+        startedAt: isoDate(startedAtMs),
+        endedAt: active ? null : isoDate(monthlyAccount?.endMs ?? stats.lastMs),
+        privacy: "PUBLIC",
+      };
+    })
+    .sort((a, b) => Number(b.active) - Number(a.active) || b.totalCents - a.totalCents || a.login.localeCompare(b.login));
+  return {
+    label: "Open Collective",
+    title: "Open Collective",
+    generatedAt: now.toISOString(),
+    source: {
+      platform: "opencollective",
+      slug: collective.slug || "bevry",
+      name: collective.name || "Bevry",
+      url: "https://opencollective.com/bevry",
+      currency: collective.currency || "USD",
+    },
+    metrics: {
+      activeSponsors: currentState.activeSponsors,
+      monthlySponsorshipCents: currentState.monthlyCents,
+      totalSponsorshipCents,
+      oneTimeSponsorshipCents,
+      monthlyRecurringSponsorshipCents,
+      monthlyEstimatedSponsorsIncomeCents: currentState.monthlyCents,
+      estimatedNextSponsorsPayoutCents: 0,
+      totalSponsors: sponsors.length,
+      publicSponsors: sponsors.length,
+      privateSponsorsCount: 0,
+      unknownPrivacySponsorsCount: 0,
+      currency: collective.currency || "USD",
+      goal: null,
+    },
+    series: {
+      activeSponsors: activeSponsorsSeries,
+      monthlySponsorship: monthlySponsorshipSeries,
+      totalSponsorship: totalSponsorshipSeries,
+    },
+    sponsors,
+  };
+}
+
+export async function syncOpenCollectiveSponsors(now = new Date(), previous = null) {
+  try {
+    const query = `query {
+      collective(slug: "bevry") {
+        name slug currency
+        orders(limit: 100) { totalCount nodes { id createdAt status frequency totalAmount { value currency } fromAccount { name slug } } }
+        transactions(limit: 100, type: CREDIT) { totalCount nodes { createdAt kind description amount { value currency } oppositeAccount { name slug } } }
+        members(limit: 100) { totalCount nodes { role account { name slug } totalDonations { value currency } since } }
+      }
+    }`;
+    const data = await openCollectiveGraphql("collective:bevry", query, {}, { cacheTtlMs: 6 * HOUR_MS });
+    const collective = data?.collective;
+    if (!collective) throw new Error("Open Collective returned no collective");
+    const result = buildOpenCollectiveStats({ collective, now });
+    console.log(`  open collective: active=${result.metrics.activeSponsors} monthlyCents=${result.metrics.monthlySponsorshipCents} totalCents=${result.metrics.totalSponsorshipCents} sponsors=${result.sponsors.length}`);
+    return result;
+  } catch (error) {
+    console.warn(`  open collective sync failed: ${error?.message || error}`);
+    if (previous?.sponsors?.opencollective) return { ...previous.sponsors.opencollective, reusedPreviousSnapshot: true };
+    return null;
+  }
+}
+
+export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {}, previous = null) {
+  const sources = {};
+  sources.github = {
+    ...SPONSOR_SOURCE_DEFAULTS.github,
+    status: sponsors.github ? "available" : "unavailable",
+    history: true,
+    note: "GitHub Sponsors GraphQL sponsorships and activities.",
+  };
+  sources.opencollective = {
+    ...SPONSOR_SOURCE_DEFAULTS.opencollective,
+    status: sponsors.opencollective ? "available" : "unavailable",
+    history: true,
+    note: "Open Collective public GraphQL orders and contributions for the bevry collective.",
+  };
+  try {
+    const { data } = await fetchJson("https://api.thanks.dev/v1/vip/dependee/github/bevry?age=30", { timeoutMs: 15_000, retries: 1 });
+    const donors = Array.isArray(data?.donors) ? data.donors : [];
+    sources.thanksdev = {
+      ...SPONSOR_SOURCE_DEFAULTS.thanksdev,
+      status: "available",
+      history: false,
+      donors: donors.length,
+      note: "ThanksDev API responded with donor rows.",
+    };
+  } catch (error) {
+    sources.thanksdev = {
+      ...SPONSOR_SOURCE_DEFAULTS.thanksdev,
+      status: "unavailable",
+      history: false,
+      error: String(error?.message || error).replace(/\s+/g, " ").trim().slice(0, 180),
+      note: "ThanksDev API rejected the lookup for github/bevry.",
+    };
+  }
+  try {
+    const { data } = await cachedFetch("https://liberapay.com/bevry/public.json", {
+      cacheTtlMs: 12 * HOUR_MS,
+      cacheKey: "liberapay:bevry:public",
+      retries: 2,
+      timeoutMs: 20_000,
+    });
+    sources.liberapay = {
+      ...SPONSOR_SOURCE_DEFAULTS.liberapay,
+      status: "available",
+      history: false,
+      patrons: Number(data?.npatrons) || 0,
+      receiving: data?.receiving || null,
+      note: "Liberapay public.json reports patron count and current receiving total only; no historical ledger.",
+    };
+  } catch (error) {
+    sources.liberapay = { ...SPONSOR_SOURCE_DEFAULTS.liberapay, status: "unavailable", history: false, error: String(error?.message || error).slice(0, 180) };
+  }
+  sources.patreon = { ...SPONSOR_SOURCE_DEFAULTS.patreon, status: "not-supported", history: false, note: "@bevry/github-api has a Patreon fetcher TODO and Patreon exposes no public revenue ledger." };
+  sources.buymeacoffee = { ...SPONSOR_SOURCE_DEFAULTS.buymeacoffee, status: "not-supported", history: false, note: "Configured badge username only; github-backers has no Buy Me A Coffee fetcher and no public revenue history API." };
+  sources.flattr = { ...SPONSOR_SOURCE_DEFAULTS.flattr, status: "not-supported", history: false, note: "Configured badge username only; github-backers has no Flattr fetcher." };
+  sources.crypto = { ...SPONSOR_SOURCE_DEFAULTS.crypto, status: "not-supported", history: false, note: "Static donation URL; no public ledger API." };
+  sources.paypal = { ...SPONSOR_SOURCE_DEFAULTS.paypal, status: "not-supported", history: false, note: "Static donation URL; no public ledger API." };
+  void previous;
+  return sources;
+}
+
+export async function syncDiscourse(now = new Date(), previous = null) {
+  try {
+    const { data: aboutData } = await cachedFetch(`${DISCOURSE_BASE}/about.json`, {
+      cacheTtlMs: 6 * HOUR_MS,
+      cacheKey: "discourse:about",
+      timeoutMs: 30_000,
+    });
+    const about = aboutData?.about;
+    if (!about?.stats) throw new Error("Discourse about response has no stats");
+
+    const topics = new Map();
+    for (let page = 0; page < 80; page += 1) {
+      const { data } = await cachedFetch(`${DISCOURSE_BASE}/latest.json?page=${page}`, {
+        cacheTtlMs: 6 * HOUR_MS,
+        cacheKey: `discourse:latest:${page}`,
+        timeoutMs: 30_000,
+      });
+      const list = data?.topic_list?.topics || [];
+      if (list.length === 0) break;
+      let unseen = 0;
+      for (const topic of list) {
+        if (topics.has(topic.id)) continue;
+        unseen += 1;
+        topics.set(topic.id, {
+          id: topic.id,
+          createdYear: yearOf(String(topic.created_at || "")),
+          postsCount: Number(topic.posts_count) || 0,
+          viewsCount: Number(topic.views) || 0,
+          likesCount: Number(topic.like_count) || 0,
+        });
+      }
+      if (!data?.topic_list?.more_topics_url) break;
+      if (unseen === 0 && page > 0) break;
+    }
+
+    const topicYears = new Map();
+    const postYears = new Map();
+    const viewYears = new Map();
+    const likeYears = new Map();
+    for (const topic of topics.values()) {
+      if (!topic.createdYear) continue;
+      topicYears.set(topic.createdYear, (topicYears.get(topic.createdYear) || 0) + 1);
+      postYears.set(topic.createdYear, (postYears.get(topic.createdYear) || 0) + topic.postsCount);
+      viewYears.set(topic.createdYear, (viewYears.get(topic.createdYear) || 0) + topic.viewsCount);
+      likeYears.set(topic.createdYear, (likeYears.get(topic.createdYear) || 0) + topic.likesCount);
+    }
+    const firstTopicYear = [...topicYears.keys()].map(Number).filter(Number.isFinite);
+    const firstYear = firstTopicYear.length ? Math.min(...firstTopicYear) : Number(String(about.site_creation_date || "").slice(0, 4)) || now.getUTCFullYear();
+    const currentYear = now.getUTCFullYear();
+    const topicSeries = [];
+    const postSeries = [];
+    const viewSeries = [];
+    const likeSeries = [];
+    let topicCumulative = 0;
+    let postCumulative = 0;
+    let viewCumulative = 0;
+    let likeCumulative = 0;
+    for (let year = firstYear; year <= currentYear; year += 1) {
+      const key = String(year);
+      const topicAdded = topicYears.get(key) || 0;
+      const postAdded = postYears.get(key) || 0;
+      const viewAdded = viewYears.get(key) || 0;
+      const likeAdded = likeYears.get(key) || 0;
+      topicCumulative += topicAdded;
+      postCumulative += postAdded;
+      viewCumulative += viewAdded;
+      likeCumulative += likeAdded;
+      topicSeries.push({ year: key, count: topicCumulative, added: topicAdded });
+      postSeries.push({ year: key, count: postCumulative, added: postAdded });
+      viewSeries.push({ year: key, count: viewCumulative, added: viewAdded });
+      likeSeries.push({ year: key, count: likeCumulative, added: likeAdded });
+    }
+    const topicsList = [...topics.values()];
+    const result = {
+      label: "Discourse community",
+      title: "Discourse community",
+      generatedAt: now.toISOString(),
+      source: {
+        url: "https://discourse.bevry.me",
+        title: about.title || "Bevry's Discourse",
+        version: about.version || null,
+        siteCreatedAt: about.site_creation_date || null,
+      },
+      metrics: {
+        topics: topics.size,
+        posts: topicsList.reduce((sum, topic) => sum + topic.postsCount, 0),
+        views: topicsList.reduce((sum, topic) => sum + topic.viewsCount, 0),
+        likes: topicsList.reduce((sum, topic) => sum + topic.likesCount, 0),
+        users: Number(about.stats.users_count) || 0,
+        activeUsers30Days: Number(about.stats.active_users_30_days) || 0,
+        users30Days: Number(about.stats.users_30_days) || 0,
+        topics30Days: Number(about.stats.topics_30_days) || 0,
+        posts30Days: Number(about.stats.posts_30_days) || 0,
+        aboutUsersCount: Number(about.stats.users_count) || 0,
+        aboutTopicsCount: Number(about.stats.topics_count) || 0,
+        aboutPostsCount: Number(about.stats.posts_count) || 0,
+        aboutLikesCount: Number(about.stats.likes_count) || 0,
+      },
+      series: {
+        topics: topicSeries,
+        posts: postSeries,
+        views: viewSeries,
+        likes: likeSeries,
+      },
+    };
+    console.log(`  discourse: topics=${result.metrics.topics} (${about.stats.topics_count} about) posts=${result.metrics.posts} (${about.stats.posts_count} about) views=${result.metrics.views} users=${result.metrics.users}`);
+    return result;
+  } catch (error) {
+    console.warn(`  discourse sync failed: ${error?.message || error}`);
+    if (previous?.discourse) return { ...previous.discourse, reusedPreviousSnapshot: true };
+    return null;
+  }
+}
 export async function buildSnapshot(now = new Date(), options = {}) {
   const maintainerPackages = {};
   for (const maintainer of MAINTAINERS) {
@@ -1545,6 +1912,9 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   }
   const repos = await syncRepositories(now);
   const sponsors = { github: await syncGithubSponsors(now, options.previous) };
+  sponsors.opencollective = await syncOpenCollectiveSponsors(now, options.previous);
+  const sponsorSources = await syncSponsorSourceRegistry(now, sponsors, options.previous);
+  const discourse = await syncDiscourse(now, options.previous);
   const latestMonth = latestCompleteMonth(now);
   return {
     schemaVersion: 1,
@@ -1589,6 +1959,26 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         url: "https://api.github.com",
         note: "fallback for ecosyste.ms gaps (organisation repositories, repository metadata, contributors, commits authored per year, issues authored in contributed repositories) and GitHub Sponsors GraphQL data (sponsorships, activities, monthly income, goal)",
       },
+      {
+        id: "opencollective.com",
+        url: "https://opencollective.com/bevry",
+        note: "Open Collective public GraphQL orders, contributions, and member totals",
+      },
+      {
+        id: "thanks.dev",
+        url: "https://api.thanks.dev/v1/vip/dependee/github/bevry",
+        note: "ThanksDev sponsor lookup using the default account from @bevry/github-api",
+      },
+      {
+        id: "liberapay.com",
+        url: "https://liberapay.com/bevry/public.json",
+        note: "Liberapay public patron and receiving totals",
+      },
+      {
+        id: "discourse.bevry.me",
+        url: "https://discourse.bevry.me",
+        note: "Discourse public about, directory, user, and latest topic JSON endpoints",
+      },
     ],
     fallbacks: {
       github: {
@@ -1602,6 +1992,8 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     npm,
     repos,
     sponsors,
+    sponsorSources,
+    discourse,
   };
 }
 
@@ -1629,8 +2021,10 @@ async function main() {
       : "";
     console.log(`  repos/${id}: repositories=${repo.metrics.repositories} stars=${repo.metrics.stars} contributors=${repo.metrics.contributors} commits=${repo.metrics.commits} missingCommitData=${repo.repositoriesMissingCommitData.length} unavailableOwners=${repo.unavailableOwners.join(",")}${extra}`);
   }
-  const sponsors = snapshot.sponsors.github;
-  console.log(`  sponsors/github: active=${sponsors.metrics.activeSponsors} monthlyCents=${sponsors.metrics.monthlySponsorshipCents} totalCents=${sponsors.metrics.totalSponsorshipCents} publicSponsors=${sponsors.sponsors.length}`);
+  for (const [id, sponsors] of Object.entries(snapshot.sponsors)) {
+    console.log(`  sponsors/${id}: active=${sponsors.metrics.activeSponsors} monthlyCents=${sponsors.metrics.monthlySponsorshipCents} totalCents=${sponsors.metrics.totalSponsorshipCents} publicSponsors=${sponsors.sponsors.length}`);
+  }
+  console.log(`  discourse: users=${snapshot.discourse.metrics.users} topics=${snapshot.discourse.metrics.topics} posts=${snapshot.discourse.metrics.posts} views=${snapshot.discourse.metrics.views}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -14,6 +14,8 @@
   --accent-c: #7c3aed;
   --accent-d: #db2777;
   --accent-e: #ea580c;
+  --accent-f: #0d9488;
+  --accent-g: #4f46e5;
   --preview-bg: #e8f1ec;
   --radius: 18px;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
@@ -56,7 +58,7 @@ h1 { margin: 0 0 10px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; l
 .lede { margin: 0; max-width: 720px; font-size: 16.5px; color: var(--muted); }
 .header-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding-top: 22px; }
 .header-links a { display: inline-block; padding: 7px 12px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--surface); font-size: 13px; text-decoration: none; white-space: nowrap; }
-.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 28px; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 28px; }
 .summary-card { padding: 18px 20px; border: 1px solid var(--stroke); border-radius: var(--radius); background: var(--surface); position: relative; overflow: hidden; }
 .summary-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); }
 .summary-card.accent-a { --accent: var(--accent-a); }
@@ -64,6 +66,8 @@ h1 { margin: 0 0 10px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; l
 .summary-card.accent-c { --accent: var(--accent-c); }
 .summary-card.accent-d { --accent: var(--accent-d); }
 .summary-card.accent-e { --accent: var(--accent-e); }
+.summary-card.accent-f { --accent: var(--accent-f); }
+.summary-card.accent-g { --accent: var(--accent-g); }
 .summary-label { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .summary-value { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -0.02em; }
 .summary-caption { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
@@ -71,6 +75,8 @@ h1 { margin: 0 0 10px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; l
 .toolbar-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .toolbar-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .toolbar-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.toolbar-hint { font-size: 12px; color: var(--faint); }
+@media (max-width: 900px) { .toolbar-hint { display: none; } }
 .segmented { display: inline-flex; padding: 3px; border: 1px solid var(--stroke); border-radius: 10px; background: var(--surface-solid); gap: 2px; }
 .segmented button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 7px; cursor: pointer; }
 .segmented button.is-active { background: var(--accent-a); color: #ffffff; font-weight: 600; }
@@ -86,8 +92,12 @@ h1 { margin: 0 0 10px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; l
 .banner-meta h3 { margin: 0; font-size: 14px; letter-spacing: 0.01em; }
 .banner-links { display: flex; gap: 6px; }
 .banner-links a { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border: 1px solid var(--stroke); border-radius: 999px; text-decoration: none; background: var(--surface-solid); }
-.preview { border-radius: 13px; background: var(--preview-bg); padding: 10px; overflow: hidden; }
-.preview img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.preview { border-radius: 13px; background: var(--preview-bg); padding: 10px; overflow: hidden; user-select: none; }
+.preview img, .preview svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.preview svg .chart-hitbox { cursor: crosshair; outline: none; touch-action: pan-y; }
+.preview svg .chart-hitbox:focus { outline: none; }
+.preview svg .chart { cursor: default; }
+.preview:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-a) 45%, transparent); }
 .snippet { position: relative; margin-top: 12px; }
 .snippet code { display: block; white-space: pre-wrap; word-break: break-word; padding: 12px 68px 12px 14px; border-radius: 11px; background: var(--code-bg); color: var(--code-text); font-size: 11.5px; line-height: 1.45; }
 .copy-button { position: absolute; top: 8px; right: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08); color: #e6fff5; font: inherit; font-size: 11.5px; padding: 4px 9px; border-radius: 7px; cursor: pointer; }

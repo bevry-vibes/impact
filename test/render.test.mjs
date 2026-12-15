@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
+import { buildDiscoursePayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
 import { DESIGNS, THEMES } from "../src/config.js";
 import { formatCurrencyCents, formatNumber, fitFontSize, formatDate, escapeXml } from "../src/format.js";
-import { buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
+import { buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { PALETTES, themeCss } from "../src/palettes.js";
 import { buildTimelineMarkers, renderBanner } from "../src/render.js";
 import { chartGeometry, stackedBarGeometry } from "../src/series.js";
@@ -18,6 +18,8 @@ const models = {
   "repos/bevry-creations": buildReposModel(snapshot, "bevry-creations"),
   "repos/balupton-contributions": buildReposModel(snapshot, "balupton-contributions"),
   sponsors: buildSponsorsModel(snapshot),
+  "sponsors/opencollective": buildSponsorsModel(snapshot, "opencollective"),
+  discourse: buildDiscourseModel(snapshot),
 };
 
 test("format helpers produce stable output", () => {
@@ -112,7 +114,7 @@ test("timeline markers always emphasize start and end years", () => {
   assert.equal(markers.find((marker) => marker.year === "2025").kind, "five");
   assert.equal(markers.find((marker) => marker.year === "2025").labeled, false);
 
-  const narrow = buildTimelineMarkers([{ label: "2015" }, { label: "2026" }], { x: 0, width: 80 }, { tickSize: 10 });
+  const narrow = buildTimelineMarkers([{ label: "2015" }, { label: "2026" }], { x: 0, width: 60 }, { tickSize: 10 });
   assert.deepEqual(narrow.filter((marker) => marker.labeled).map((marker) => marker.year), ["2015", "2026"]);
 
   const repoMarkers = buildTimelineMarkers([{ label: "2009" }, { label: "2026" }], { x: 0, width: 333 }, { tickSize: 10 });
@@ -170,6 +172,49 @@ test("renderBanner rejects unknown designs and themes", () => {
   assert.equal(renderBanner(null, { design: "aurora" }), null);
 });
 
+test("every chart has a 100%/50% left legend and centred edge labels in all designs", () => {
+  for (const design of DESIGNS) {
+    for (const [scope, model] of Object.entries(models)) {
+      const svg = renderBanner(model, { design: design.id, theme: "light" });
+      assert.equal((svg.match(/<g class="chart" data-panel=/g) || []).length, model.panels.length, scope);
+      assert.equal((svg.match(/>100%<\/text>/g) || []).length, model.panels.length, `${design.id} ${scope} 100%`);
+      assert.equal((svg.match(/>50%<\/text>/g) || []).length, model.panels.length, `${design.id} ${scope} 50%`);
+      assert.equal((svg.match(/class="chart-hitbox"/g) || []).length, model.panels.length, scope);
+      const chartPattern = /<g class="chart" data-panel="([^"]+)" data-plot-x="([0-9.]+)" data-plot-y="([0-9.]+)" data-plot-width="([0-9.]+)" data-plot-height="([0-9.]+)">([\s\S]*?)<\/g>/g;
+      for (const match of svg.matchAll(chartPattern)) {
+        const [, panelId, plotX, , plotWidth, , content] = match;
+        const labels = [...content.matchAll(/<text x="([0-9.]+)"[^>]*class="[^"]*time-label[^"]*"[^>]*text-anchor="middle"[^>]*>([^<]+)<\/text>/g)];
+        assert.ok(labels.length >= 2, `${design.id} ${scope} ${panelId} labels`);
+        assert.ok(Math.abs(Number(labels[0][1]) - Number(plotX)) <= 0.06, `${design.id} ${scope} ${panelId} start`);
+        assert.ok(Math.abs(Number(labels.at(-1)[1]) - (Number(plotX) + Number(plotWidth))) <= 0.06, `${design.id} ${scope} ${panelId} end`);
+        assert.ok(labels.every((label) => label[2].length === 4), `${design.id} ${scope} ${panelId} years`);
+      }
+    }
+  }
+});
+
+test("Open Collective and Discourse models and payloads expose the expected scopes", () => {
+  const openCollective = models["sponsors/opencollective"];
+  assert.ok(openCollective);
+  assert.deepEqual(openCollective.panels.map((panel) => panel.label), ["ACTIVE SPONSORS", "MONTHLY SPONSORSHIP", "TOTAL SPONSORSHIP"]);
+  assert.equal(openCollective.panels[2].value, formatCurrencyCents(snapshot.sponsors.opencollective.metrics.totalSponsorshipCents));
+  const ocPayload = buildSponsorsPayload(snapshot, "opencollective");
+  assert.equal(ocPayload.id, "opencollective");
+  assert.equal(ocPayload.sponsors.length, snapshot.sponsors.opencollective.metrics.publicSponsors);
+  assert.ok(ocPayload.sponsors.every((sponsor) => sponsor.privacy === "PUBLIC"));
+
+  const discourse = models.discourse;
+  assert.ok(discourse);
+  assert.deepEqual(discourse.panels.map((panel) => panel.label), ["TOPICS", "POSTS", "VIEWS"]);
+  assert.equal(discourse.panels[0].value, formatNumber(snapshot.discourse.metrics.topics));
+  const discoursePayload = buildDiscoursePayload(snapshot);
+  assert.equal(discoursePayload.scope, "discourse");
+  assert.equal(discoursePayload.id, "community");
+  assert.equal(discoursePayload.metrics.views, snapshot.discourse.metrics.views);
+  assert.equal(buildDiscourseModel(null), null);
+  assert.equal(buildSponsorsModel(snapshot, "missing"), null);
+});
+
 test("themeCss exposes light, dark, and auto palettes", () => {
   const auto = themeCss("aurora", "auto");
   assert.ok(auto.includes("@media (prefers-color-scheme: dark)"));
@@ -224,6 +269,14 @@ test("JSON payload builders return documented fields", () => {
   assert.equal(index.endpoints.reposSvg, "/v1/repos.svg");
   assert.equal(index.endpoints.sponsorsSvg, "/v1/sponsors.svg");
   assert.equal(index.endpoints.sponsorsJson, "/v1/sponsors.json");
+  assert.equal(index.endpoints.sponsorsOpencollectiveSvg, "/v1/sponsors/opencollective.svg");
+  assert.equal(index.endpoints.sponsorsOpencollectiveJson, "/v1/sponsors/opencollective.json");
+  assert.equal(index.endpoints.discourseSvg, "/v1/discourse.svg");
+  assert.equal(index.endpoints.discourseJson, "/v1/discourse.json");
+  assert.ok(index.metrics.sponsorsBySource.opencollective);
+  assert.ok(index.metrics.discourse);
+  assert.ok(index.metrics.sponsorSources.github);
+  assert.ok(index.metrics.sponsorSources.opencollective);
   assert.ok(index.metrics.repos["bevry-creations"]);
   assert.ok(index.metrics.repos["balupton-contributions"]);
   assert.ok(index.metrics.repos["balupton-contributions"].commitsByBalupton > 0);

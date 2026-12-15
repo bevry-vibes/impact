@@ -1,10 +1,10 @@
-// Cloudflare Worker for ecosystems-banner.
+// Cloudflare Worker for impact.
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
-import { buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
-import { DEFAULT_DESIGN, DEFAULT_THEME, NPM_SCOPES, REPO_SCOPES, THEMES, findDesign } from "../src/config.js";
-import { buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
+import { buildDiscoursePayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
+import { DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
+import { buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
 
 const SNAPSHOT_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -20,7 +20,7 @@ async function loadSnapshot(env) {
   }
   try {
     const response = await fetch(url, {
-      headers: { "User-Agent": "ecosystems-banner-worker/0.1 (+https://github.com/bevry-vibes/ecosystems-banner)" },
+      headers: { "User-Agent": "impact-worker/0.1 (+https://github.com/bevry-vibes/impact)" },
       cf: { cacheTtl: 600, cacheEverything: true },
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -63,21 +63,17 @@ function errorResponse(status, message, extraHeaders = {}) {
 
 function parseScope(pathname) {
   let match = pathname.match(/^\/v1\/npm\/([a-z0-9-]+)\.(svg|json)$/);
-  if (match) {
-    return { type: "npm", id: match[1], format: match[2] };
-  }
+  if (match) return { type: "npm", id: match[1], format: match[2] };
   match = pathname.match(/^\/v1\/repos\/(owned|bevry-creations|balupton-contributions)\.(svg|json)$/);
-  if (match) {
-    return { type: "repos", id: match[1], format: match[2] };
-  }
+  if (match) return { type: "repos", id: match[1], format: match[2] };
   match = pathname.match(/^\/v1\/repos\.(svg|json)$/);
-  if (match) {
-    return { type: "repos", id: "owned", format: match[1] };
-  }
+  if (match) return { type: "repos", id: "owned", format: match[1] };
+  match = pathname.match(/^\/v1\/sponsors\/(github|opencollective)\.(svg|json)$/);
+  if (match) return { type: "sponsors", id: match[1], format: match[2] };
   match = pathname.match(/^\/v1\/sponsors\.(svg|json)$/);
-  if (match) {
-    return { type: "sponsors", id: "github", format: match[1] };
-  }
+  if (match) return { type: "sponsors", id: "github", format: match[1] };
+  match = pathname.match(/^\/v1\/discourse\.(svg|json)$/);
+  if (match) return { type: "discourse", id: "community", format: match[1] };
   return null;
 }
 
@@ -126,48 +122,37 @@ export async function handleRequest(request, env = {}) {
     const options = queryOptions(url);
     if (options.error) return finish(errorResponse(400, options.error));
     const snapshot = await loadSnapshot(env);
+
+    let payload = null;
+    let model = null;
+    let known = true;
     if (scope.type === "npm") {
-      if (!NPM_SCOPES.includes(scope.id)) return finish(errorResponse(404, `Unknown npm maintainer "${scope.id}"`));
-      if (scope.format === "json") {
-        const payload = buildNpmPayload(snapshot, scope.id);
-        if (!payload) return finish(errorResponse(404, "Snapshot has no data for this scope"));
-        return finish(jsonResponse(payload));
-      }
-      const model = buildNpmModel(snapshot, scope.id);
-      if (!model) return finish(errorResponse(404, "Snapshot has no data for this scope"));
-      const etag = `W/"${snapshot.generatedAt}-${scope.type}-${scope.id}-${options.design}-${options.theme}"`;
-      const headers = baseHeaders("image/svg+xml; charset=utf-8", { ETag: etag });
-      if (request.headers.get("if-none-match") === etag) {
-        return finish(new Response(null, { status: 304, headers }));
-      }
-      return finish(new Response(renderBanner(model, options), { status: 200, headers }));
+      known = NPM_SCOPES.includes(scope.id);
+      if (scope.format === "json") payload = known ? buildNpmPayload(snapshot, scope.id) : null;
+      else model = known ? buildNpmModel(snapshot, scope.id) : null;
+    } else if (scope.type === "repos") {
+      known = REPO_SCOPES.includes(scope.id);
+      if (scope.format === "json") payload = known ? buildReposPayload(snapshot, scope.id) : null;
+      else model = known ? buildReposModel(snapshot, scope.id) : null;
+    } else if (scope.type === "sponsors") {
+      known = SPONSOR_SCOPES.includes(scope.id);
+      if (scope.format === "json") payload = known ? buildSponsorsPayload(snapshot, scope.id) : null;
+      else model = known ? buildSponsorsModel(snapshot, scope.id) : null;
+    } else if (scope.type === "discourse") {
+      known = DISCOURSE_SCOPES.includes(scope.id);
+      if (scope.format === "json") payload = known ? buildDiscoursePayload(snapshot) : null;
+      else model = known ? buildDiscourseModel(snapshot) : null;
     }
-    if (scope.type === "sponsors") {
-      if (scope.format === "json") {
-        const payload = buildSponsorsPayload(snapshot);
-        if (!payload) return finish(errorResponse(404, "Snapshot has no data for this scope"));
-        return finish(jsonResponse(payload));
-      }
-      const model = buildSponsorsModel(snapshot);
-      if (!model) return finish(errorResponse(404, "Snapshot has no data for this scope"));
-      const etag = `W/"${snapshot.generatedAt}-${scope.type}-${scope.id}-${options.design}-${options.theme}"`;
-      const headers = baseHeaders("image/svg+xml; charset=utf-8", { ETag: etag });
-      if (request.headers.get("if-none-match") === etag) return finish(new Response(null, { status: 304, headers }));
-      return finish(new Response(renderBanner(model, options), { status: 200, headers }));
-    }
-    if (!REPO_SCOPES.includes(scope.id)) return finish(errorResponse(404, `Unknown repository scope "${scope.id}"`));
+
+    if (!known) return finish(errorResponse(404, `Unknown ${scope.type} scope "${scope.id}"`));
     if (scope.format === "json") {
-      const payload = buildReposPayload(snapshot, scope.id);
       if (!payload) return finish(errorResponse(404, "Snapshot has no data for this scope"));
       return finish(jsonResponse(payload));
     }
-    const model = buildReposModel(snapshot, scope.id);
     if (!model) return finish(errorResponse(404, "Snapshot has no data for this scope"));
     const etag = `W/"${snapshot.generatedAt}-${scope.type}-${scope.id}-${options.design}-${options.theme}"`;
     const headers = baseHeaders("image/svg+xml; charset=utf-8", { ETag: etag });
-    if (request.headers.get("if-none-match") === etag) {
-      return finish(new Response(null, { status: 304, headers }));
-    }
+    if (request.headers.get("if-none-match") === etag) return finish(new Response(null, { status: 304, headers }));
     return finish(new Response(renderBanner(model, options), { status: 200, headers }));
   }
 

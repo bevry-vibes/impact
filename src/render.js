@@ -1,4 +1,4 @@
-// SVG banner renderer for the npm and repository scopes across all designs and themes.
+// SVG banner renderer for all impact scopes, designs, and themes.
 
 import { BANNER_WIDTH, findDesign } from "./config.js";
 import { escapeXml, fitFontSize } from "./format.js";
@@ -9,7 +9,7 @@ const FONT_CSS = [
   ".sans{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif}",
   ".serif{font-family:Georgia,\"Times New Roman\",serif}",
   ".mono{font-family:ui-monospace,SFMono-Regular,\"SF Mono\",Menlo,Consolas,\"Liberation Mono\",monospace}",
-  "text{font-kerning:normal}",
+  "text{font-kerning:normal;pointer-events:none}",
 ].join("");
 
 function esc(value) {
@@ -25,9 +25,9 @@ function areaGradients(accents) {
     .join("");
 }
 
-// Timeline markers: a short tick for every year, a guide every 5 and 10 years,
-// and labels that always state the start and end year first. Intermediate years
-// only get a label when the chart width leaves enough room and spacing.
+// Timeline markers: start and end years are always centred on the graph edges and
+// carry the strongest emphasis. Intermediate 10-year and 5-year labels are added
+// only when their centred text box has enough room and spacing.
 function buildTimelineMarkers(points, box = { x: 0, width: 0 }, style = {}) {
   if (!points.length) return [];
   const first = Number(points[0].label);
@@ -60,8 +60,8 @@ function buildTimelineMarkers(points, box = { x: 0, width: 0 }, style = {}) {
   const gap = Math.max(8, fontSize * 0.8);
   const placed = [];
   if (width > 0) {
-    placed.push({ left: 0, right: labelWidth(startMarker) });
-    placed.push({ left: width - labelWidth(endMarker), right: width });
+    placed.push({ left: -labelWidth(startMarker) / 2, right: labelWidth(startMarker) / 2 });
+    placed.push({ left: width - labelWidth(endMarker) / 2, right: width + labelWidth(endMarker) / 2 });
   }
   const canPlace = (marker) => {
     if (width <= 0) return false;
@@ -69,7 +69,6 @@ function buildTimelineMarkers(points, box = { x: 0, width: 0 }, style = {}) {
     const widthOfLabel = labelWidth(marker);
     const left = center - widthOfLabel / 2;
     const right = center + widthOfLabel / 2;
-    if (left < 0 || right > width) return false;
     for (const rect of placed) {
       if (left < rect.right + gap && right + gap > rect.left) return false;
     }
@@ -86,6 +85,32 @@ function buildTimelineMarkers(points, box = { x: 0, width: 0 }, style = {}) {
     if (canPlace(marker)) marker.labeled = true;
   }
   return markers;
+}
+
+function renderLeftLegend(plot, style) {
+  const topY = plot.y;
+  const midY = plot.y + plot.height / 2;
+  const bottomY = plot.y + plot.height;
+  const offset = style.legendSize * 0.32;
+  const gridLines = [
+    `<line x1="${plot.x.toFixed(1)}" y1="${topY.toFixed(1)}" x2="${(plot.x + plot.width).toFixed(1)}" y2="${topY.toFixed(1)}" stroke="var(--grid)" stroke-width="1"/>`,
+    `<line x1="${plot.x.toFixed(1)}" y1="${midY.toFixed(1)}" x2="${(plot.x + plot.width).toFixed(1)}" y2="${midY.toFixed(1)}" stroke="var(--grid)" stroke-width="1"/>`,
+  ];
+  if (style.baselineGrid) {
+    gridLines.push(
+      `<line x1="${plot.x.toFixed(1)}" y1="${bottomY.toFixed(1)}" x2="${(plot.x + plot.width).toFixed(1)}" y2="${bottomY.toFixed(1)}" stroke="var(--rule)" stroke-width="1"/>`,
+    );
+  }
+  const labels = [
+    { y: topY + offset, text: "100%" },
+    { y: midY + offset, text: "50%" },
+  ]
+    .map(
+      (label) =>
+        `<text x="${(plot.x - 6).toFixed(1)}" y="${label.y.toFixed(1)}" class="${style.legendClass}" font-size="${style.legendSize}" fill="var(--faint)" text-anchor="end">${label.text}</text>`,
+    )
+    .join("");
+  return gridLines.join("") + labels;
 }
 
 function renderTimelineGuides(markers, box) {
@@ -118,11 +143,10 @@ function renderTimelineAxis(markers, box, { offset, size, className }) {
       const x = box.x + marker.fraction * box.width;
       const edge = marker.emphasis === "edge";
       const ten = marker.kind === "ten";
-      const anchor = marker.fraction <= 0.02 ? "start" : marker.fraction >= 0.98 ? "end" : "middle";
       const fontSize = edge ? size + 0.5 : ten ? Math.max(8.5, size - 0.5) : Math.max(8.5, size - 1);
       const fill = edge ? "var(--text)" : ten ? "var(--muted)" : "var(--faint)";
       const weight = edge ? ' font-weight="700"' : ten ? ' font-weight="600"' : "";
-      return `<text x="${x.toFixed(1)}" y="${(baseline + offset).toFixed(1)}" class="${className}" font-size="${fontSize}"${weight} fill="${fill}" text-anchor="${anchor}">${esc(marker.year)}</text>`;
+      return `<text x="${x.toFixed(1)}" y="${(baseline + offset).toFixed(1)}" class="${className} time-label" font-size="${fontSize}"${weight} fill="${fill}" text-anchor="middle">${esc(marker.year)}</text>`;
     })
     .join("");
   return ticks + labels;
@@ -131,12 +155,12 @@ function renderTimelineAxis(markers, box, { offset, size, className }) {
 function renderBars(points, box, accent) {
   const values = points.map((point) => point.value);
   if (!values.length) return "";
-  const max = Math.max(...values, 1) * 1.08;
+  const max = Math.max(...values, 1);
   const n = values.length;
   const slot = box.width / n;
   const barWidth = Math.max(2.5, Math.min(11, slot * 0.58));
   const baseline = box.y + box.height;
-  const rects = values
+  return values
     .map((value, index) => {
       if (value <= 0) return "";
       const height = Math.max(1.2, (value / max) * box.height);
@@ -147,11 +171,10 @@ function renderBars(points, box, accent) {
       return `<path d="M${x.toFixed(2)} ${baseline.toFixed(2)} L${x.toFixed(2)} ${(y + radius).toFixed(2)} Q${x.toFixed(2)} ${y.toFixed(2)} ${(x + radius).toFixed(2)} ${y.toFixed(2)} L${(x + barWidth - radius).toFixed(2)} ${y.toFixed(2)} Q${(x + barWidth).toFixed(2)} ${y.toFixed(2)} ${(x + barWidth).toFixed(2)} ${(y + radius).toFixed(2)} L${(x + barWidth).toFixed(2)} ${baseline.toFixed(2)} Z" fill="var(--accent-${accent})" fill-opacity="${opacity}"/>`;
     })
     .join("");
-  return rects;
 }
 
 function renderArea(points, box, accent, { lineWidth, dotRadius, dotFill, areaFill }) {
-  const geometry = chartGeometry(points.map((point) => point.value), box, { headroom: 0.12 });
+  const geometry = chartGeometry(points.map((point) => point.value), box, { headroom: 0 });
   if (!geometry) return "";
   const area = areaFill ? `fill="${areaFill}" fill-opacity="0.10"` : `fill="url(#area-${accent})"`;
   return `<path d="${geometry.area}" ${area}/><path d="${geometry.line}" fill="none" stroke="var(--accent-${accent})" stroke-width="${lineWidth}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${geometry.last[0].toFixed(2)}" cy="${geometry.last[1].toFixed(2)}" r="${dotRadius}" fill="${dotFill}" stroke="var(--accent-${accent})" stroke-width="${Math.max(2, lineWidth)}"/>`;
@@ -159,32 +182,26 @@ function renderArea(points, box, accent, { lineWidth, dotRadius, dotFill, areaFi
 
 function renderPanelChart(panel, box, style) {
   if (!panel.points.length) return "";
-  const markers = buildTimelineMarkers(panel.points, box, style);
+  const gutter = style.legendGutter ?? 32;
+  const plot = { x: box.x + gutter, y: box.y, width: box.width - gutter, height: box.height };
+  const markers = buildTimelineMarkers(panel.points, plot, style);
   const common = {
     lineWidth: style.lineWidth,
     dotRadius: style.dotRadius,
     dotFill: style.dotFill,
     areaFill: style.areaFill,
   };
-  let chart = "";
-  if (style.grid) {
-    const lines = [box.y, box.y + box.height / 2, box.y + box.height];
-    chart += lines
-      .map(
-        (y, index) =>
-          `<line x1="${box.x}" y1="${y.toFixed(1)}" x2="${(box.x + box.width).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${index === 2 ? "var(--rule)" : "var(--grid)"}" stroke-width="1"/>`,
-      )
-      .join("");
-  }
-  chart += renderTimelineGuides(markers, box);
-  if (panel.chart === "bars") chart += renderBars(panel.points, box, panel.accent);
-  else chart += renderArea(panel.points, box, panel.accent, common);
-  chart += renderTimelineAxis(markers, box, {
+  let chart = renderLeftLegend(plot, style);
+  chart += renderTimelineGuides(markers, plot);
+  if (panel.chart === "bars") chart += renderBars(panel.points, plot, panel.accent);
+  else chart += renderArea(panel.points, plot, panel.accent, common);
+  chart += renderTimelineAxis(markers, plot, {
     offset: style.tickOffset,
     size: style.tickSize,
     className: style.tickClass,
   });
-  return chart;
+  chart += `<rect class="chart-hitbox" x="${plot.x.toFixed(2)}" y="${plot.y.toFixed(2)}" width="${plot.width.toFixed(2)}" height="${plot.height.toFixed(2)}" fill="transparent" pointer-events="all"/>`;
+  return `<g class="chart" data-panel="${esc(panel.id)}" data-plot-x="${plot.x.toFixed(2)}" data-plot-y="${plot.y.toFixed(2)}" data-plot-width="${plot.width.toFixed(2)}" data-plot-height="${plot.height.toFixed(2)}">${chart}</g>`;
 }
 
 function avatarDefs(model, x, y, size, radius, clipId, options = {}) {
@@ -228,12 +245,15 @@ function renderAurora(model, height) {
         tickOffset: 17,
         tickSize: 11,
         tickClass: "sans",
+        legendGutter: 34,
+        legendSize: 9,
+        legendClass: "sans",
       });
       return `
         <rect x="${x.toFixed(2)}" y="${cardY}" width="${cardWidth.toFixed(2)}" height="${cardHeight}" rx="18" fill="var(--surface)" stroke="var(--surface-stroke)" stroke-width="1"/>
         <circle cx="${(x + 26).toFixed(2)}" cy="${cardY + 27}" r="4" fill="var(--accent-${panel.accent})"/>
         <text x="${(x + 36).toFixed(2)}" y="${cardY + 31}" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="var(--muted)">${esc(panel.label)}</text>
-        <text x="${(x + 20).toFixed(2)}" y="${cardY + 86}" class="sans" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
+        <text x="${(x + 20).toFixed(2)}" y="${cardY + 86}" class="sans metric-value" data-panel="${esc(panel.id)}" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
         <text x="${(x + 20).toFixed(2)}" y="${cardY + 112}" class="sans" font-size="13" fill="var(--muted)">${esc(panel.caption)}</text>
         ${chart}
       `;
@@ -288,17 +308,20 @@ function renderLedger(model, height) {
         dotRadius: 3.5,
         dotFill: "var(--bg)",
         areaFill: `var(--accent-${panel.accent})`,
-        grid: true,
+        baselineGrid: true,
         tickOffset: 20,
         tickSize: 10.5,
         tickClass: "mono",
+        legendGutter: 36,
+        legendSize: 8.5,
+        legendClass: "mono",
       });
       const divider = index > 0 ? `<line x1="${colX.toFixed(1)}" y1="28" x2="${colX.toFixed(1)}" y2="292" stroke="var(--rule)" stroke-width="1"/>` : "";
       return `
         ${divider}
         <text x="${contentX}" y="48" class="sans" font-size="11" font-weight="700" letter-spacing="1.7" fill="var(--muted)">${esc(panel.label)}</text>
         <text x="${(colX + colWidth - 22).toFixed(1)}" y="48" class="mono" font-size="10.5" fill="var(--faint)" text-anchor="end">0${index + 1}</text>
-        <text x="${contentX}" y="100" class="serif" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
+        <text x="${contentX}" y="100" class="serif metric-value" data-panel="${esc(panel.id)}" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
         <text x="${contentX}" y="124" class="sans" font-size="12" fill="var(--muted)">${esc(panel.caption)}</text>
         ${chart}
       `;
@@ -343,12 +366,15 @@ function renderCompact(model, height) {
         tickOffset: 21,
         tickSize: 10,
         tickClass: "mono",
+        legendGutter: 30,
+        legendSize: 8,
+        legendClass: "mono",
       });
       const divider = index > 0 ? `<line x1="${colX.toFixed(1)}" y1="26" x2="${colX.toFixed(1)}" y2="${height - 26}" stroke="var(--rule)" stroke-width="1"/>` : "";
       return `
         ${divider}
         <text x="${contentX}" y="42" class="mono" font-size="11" font-weight="600" letter-spacing="1.3" fill="var(--muted)">${esc(panel.label)}</text>
-        <text x="${contentX}" y="82" class="sans" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
+        <text x="${contentX}" y="82" class="sans metric-value" data-panel="${esc(panel.id)}" font-size="${valueSize}" font-weight="700" fill="var(--text)">${esc(panel.value)}</text>
         <text x="${contentX}" y="101" class="sans" font-size="12" fill="var(--muted)">${esc(panel.caption)}</text>
         ${chart}
       `;

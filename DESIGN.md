@@ -8,14 +8,17 @@ The [balupton profile README](https://github.com/balupton/balupton/blob/master/R
 
 Goals:
 
-- Generate SVG and JSON banners for the npm maintainers `bevryme` (own packages) and `balupton` (associated packages).
+- Generate SVG and JSON banners for the npm maintainers `bevryme` (own packages) and `balupton` (associated packages), spanning npm, GitHub repositories, sponsor revenue, and the Bevry Discourse community.
 - Generate GitHub banners: `bevry-creations` for the 13 Bevry GitHub organisations, `balupton-contributions` for repositories with balupton commits (repos, commits, issues), and `owned` as a combined extra scope.
-- Generate a GitHub Sponsors revenue banner with active sponsors, monthly sponsorship, and total sponsorship.
-- Add timeline markers to every chart. Always state and emphasise start and end years; show intermediate 5-year and 10-year labels only when spacing allows.
+- Generate sponsor revenue banners with active sponsors, monthly sponsorship, and total sponsorship for GitHub Sponsors and Open Collective, plus a registry for every `github-backers` source default.
+- Generate a Discourse community banner for public topics, posts in public topics, and topic views.
+- Add timeline markers to every chart. Always state and centre start and end years on the graph edges with the strongest emphasis; show intermediate 5-year and 10-year labels only when spacing allows.
+- Mark `100%` at the chart top and `50%` at mid-height in a left legend gutter on every chart across all designs; map the maximum value to 100% with no headroom.
+- Make gallery previews interactive by injecting the existing SVG inline and updating the metric total plus a single hovered-year legend on hover or keyboard focus, without changing static SVG or JSON endpoints.
 - Use ecosyste.ms services and direct npm queries as primary sources. Use the GitHub API as fallback when ecosyste.ms data is unavailable, and use GitHub Sponsors GraphQL for sponsor data. Cache API responses heavily.
 - Never estimate download totals. Every download value is a recorded number.
 - Adapt to light and dark mode with one automatic SVG URL and explicit `theme=light` / `theme=dark` URLs for GitHub `<picture>`.
-- Serve from `https://ecosystems-banner.bevry.me` on a Cloudflare Worker.
+- Serve from `https://impact.bevry.me` on a Cloudflare Worker renamed from `ecosystems-banner`.
 - Present three designs to the owner before changing the profile or sponsors content.
 
 Non-goals:
@@ -29,14 +32,14 @@ Non-goals:
 
 | component | role |
 | --- | --- |
-| `scripts/sync.mjs` | Collects ecosyste.ms, npm, and GitHub data. Writes `data/snapshot.json`. Caches GET responses under `.cache/sync`. |
+| `scripts/sync.mjs` | Collects ecosyste.ms, npm, GitHub, Open Collective, and Discourse data, plus the sponsor-source registry. Writes `data/snapshot.json`. Caches GET responses under `.cache/sync`. |
 | `data/snapshot.json` | Compact snapshot. The Worker bundles a fallback and refreshes from raw GitHub every 5 minutes, keeping the newer `generatedAt`. |
-| `src/model.js` | Builds banner models for npm, repository, and sponsor scopes. |
+| `src/model.js` | Builds banner models for npm, repository, sponsor, and Discourse scopes. |
 | `src/palettes.js` | Colour tokens per design and theme, emitted as SVG CSS custom properties. |
 | `src/render.js` | Renders SVG for three designs, themes, and scopes. Contains the timeline marker layout rules. |
 | `src/api.js` | Builds JSON payloads. |
 | `worker/index.js` | Routes `/v1/*`, validates parameters, sets cache and ETag headers, serves static assets. |
-| `public/` | Static landing page with live previews, theme switch, copyable embeds, and docs. |
+| `public/` | Static landing page with interactive inline SVG previews (hover/keyboard totals and year legend), theme switch, copyable embeds, and docs. |
 | `.github/workflows/sync.yml` | Daily sync with `actions/cache` for `.cache/sync`, tests, and snapshot commit. |
 
 ## protocol and data decisions
@@ -47,7 +50,9 @@ Non-goals:
 - `/v1/repos/bevry-creations.svg`, `/v1/repos/bevry-creations.json`
 - `/v1/repos/balupton-contributions.svg`, `/v1/repos/balupton-contributions.json` (REPOS, COMMITS, ISSUES)
 - `/v1/repos/owned.svg`, `/v1/repos/owned.json`, and aliases `/v1/repos.svg`, `/v1/repos.json`
-- `/v1/sponsors.svg`, `/v1/sponsors.json` (ACTIVE SPONSORS, MONTHLY SPONSORSHIP, TOTAL SPONSORSHIP)
+- `/v1/sponsors.svg`, `/v1/sponsors.json`, `/v1/sponsors/github.svg`, `/v1/sponsors/github.json` (GitHub Sponsors: ACTIVE SPONSORS, MONTHLY SPONSORSHIP, TOTAL SPONSORSHIP)
+- `/v1/sponsors/opencollective.svg`, `/v1/sponsors/opencollective.json` (Open Collective: ACTIVE SPONSORS, MONTHLY SPONSORSHIP, TOTAL SPONSORSHIP)
+- `/v1/discourse.svg`, `/v1/discourse.json` (TOPICS, POSTS, VIEWS)
 - `/v1/index.json`, `/v1/snapshot.json`, `/healthz`
 - Query parameters: `design=aurora|ledger|compact` (default `aurora`), `theme=auto|light|dark` (default `auto`).
 - GET and HEAD only. SVG and JSON carry `Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=86400`, CORS headers, and an `ETag` with 304 handling.
@@ -67,15 +72,18 @@ Non-goals:
 | sponsors: active sponsors | active monthly sponsorships from `sponsorshipsAsMaintainer(includePrivate: true, activeOnly: false)` | active monthly sponsors at each year end |
 | sponsors: monthly sponsorship | sum of active monthly tier amounts (GitHub reports 900 cents) | monthly recurring cents at each year end |
 | sponsors: total sponsorship | one-time amounts plus monthly tier amounts for elapsed billing months, replayed from GitHub `sponsorsActivities(period: ALL)` | cumulative calculated cents at each year end |
+| Open Collective sponsors | CREDIT CONTRIBUTION transactions from the `bevry` collective public GraphQL ledger | active monthly orders and cumulative contribution cents at each year end |
+| Discourse community | 648 public topics in the paginated `latest.json` stream, with 1,392 posts and 1,133,159 views attributed to topic creation year; `about.json` totals (674 topics, 2,331 posts) and 163 users stay in JSON | cumulative topics, posts, and views by topic year |
 
 ### timeline markers
 
-- The start year and end year are always labelled, with bold text, the largest font size in the axis, and the strongest tick. They never collide.
+- The start year and end year are always labelled, with bold text, the largest font size in the axis, the strongest tick, and each label centred on its graph edge (the edge passes between the first two and last two digits). They never collide.
 - Each calendar year gets a short tick.
 - Multiples of 5 get a dashed vertical guide; multiples of 10 get a solid vertical guide.
 - Intermediate labels (10-year first, then 5-year) are added only if their estimated text box plus gap fits between already placed labels.
 - At 1200 px, a typical 2009–2026 chart labels 2009, 2015, 2020, 2026. Narrow layouts drop intermediate labels.
-- The rule is applied in `buildTimelineMarkers` and shared by Aurora, Ledger, and Compact.
+- Each chart reserves a left gutter for `100%` at the top and `50%` at mid-height.
+- The rule is applied in `buildTimelineMarkers` and `renderLeftLegend`, and shared by Aurora, Ledger, and Compact.
 
 ### GitHub fallback and caching
 
@@ -88,6 +96,8 @@ Non-goals:
 ### sponsor revenue and privacy
 
 - GitHub GraphQL queries: `user(login: "balupton")` supplies `monthlyEstimatedSponsorsIncomeInCents`, `estimatedNextSponsorsPayoutInCents`, `sponsorsListing.activeGoal`, and `sponsorshipsAsMaintainer(first: 100, includePrivate: true, activeOnly: false)`; `viewer` supplies `sponsorsActivities(first: 100, includePrivate: true, includeAsSponsor: false, period: ALL)`. The viewer must be `balupton`.
+- Open Collective GraphQL queries `collective(slug: "bevry")` orders, CREDIT transactions, and members. Totals are recorded contributions ($160 from 3 public contributors, 2016–2023). All 5 historical orders are cancelled or errored, so active sponsors and monthly sponsorship are 0.
+- The sponsor source registry mirrors `github-backers` defaults from `@bevry/github-api`: GitHub Sponsors `balupton`, Open Collective/ThanksDev/Patreon/Liberapay `bevry`, Buy Me A Coffee/Flattr `balupton`, plus crypto and PayPal links. ThanksDev returns HTTP 500 `failed to find github/bevry`; Liberapay public JSON reports 0 patrons and 0.00 USD current receiving with no historical ledger; Patreon, Buy Me A Coffee, Flattr, PayPal, and crypto have no public historical revenue API. Sources without a ledger are marked unavailable or not-supported, never estimated.
 - ecosyste.ms sponsors API supplies fallback end dates for cancelled sponsorships through `accounts/balupton/sponsorships`.
 - `lifetimeReceivedSponsorshipValues` returned 27 null nodes through GraphQL in this environment, even with `read:user`. Total sponsorship is calculated instead by replaying events: `NEW_SPONSORSHIP`, `TIER_CHANGE`, `CANCELLED_SPONSORSHIP`. Monthly charges count billing anniversaries anchored on the sponsorship start day. One-time sponsorships add their amount once. Cancelled sponsorships missing from the activity log close at the ecosyste.ms `updated_at` fallback. This is a calculated gross value, not a net payout ledger.
 - Active sponsor counts and monthly sponsorship come from open segments and agree with GitHub's `monthlyEstimatedSponsorsIncomeInCents` (900 cents, $9/month).
@@ -104,6 +114,7 @@ Non-goals:
 - **GitHub Sponsors history.** `sponsorshipsAsMaintainer` returns current active records with tier amounts when `read:user` is present. Past sponsorship events come from `sponsorsActivities(period: ALL)`; 88 events and 27 sponsorship nodes drive the banner. `lifetimeReceivedSponsorshipValues` nodes were null, so total revenue is calculated from the activity replay and documented in JSON methodology.
 - **Public commit search qualifier.** GitHub commit search for balupton without \`is:public\` included private repositories visible to the maintainer token, and the count differed between local and CI tokens. Adding \`is:public\` keeps the series consistent across tokens and matches the public repository scope.\n- **Committer record pagination.** The commits.ecosyste.ms committer endpoint defaults to 100 rows; `per_page=500` plus pagination collects 970 records, collapsing duplicates and renamed aliases to 940 canonical repositories.
 - **Contributor series consistency.** Contributors are attributed to the earliest creation year of a repository they contributed to, so the cumulative final value equals the headline count and private/unknown sponsors stay out of public lists.
+- **2026-12-16: rename to impact and broaden scopes.** Renamed repo, folder, package, Worker, and custom domain to `impact` / `impact.bevry.me`. Added Open Collective sponsor revenue, the sponsor-source registry, and a Discourse community banner. Gallery previews became interactive on hover/keyboard while static SVG/JSON contracts stayed unchanged. Added left 100%/50% legends to every chart and centred start/end year labels on graph edges.
 - **Bevry avatar.** The GitHub avatar for `bevry` is a cropped "Be" wordmark, so Bevry banners use a monogram tile. Balupton banners embed a 96 px avatar data URI.
 - **Ledger and compact title fit.** Georgia bold uses a 0.66 width factor; compact reserves 296 px for the brand so `balupton contributions` fits.
 - **Worker snapshot freshness.** Raw GitHub served the prior snapshot for minutes after a commit, overriding a fresh deploy. The Worker now compares `generatedAt` and keeps the newer snapshot; memory TTL is 5 minutes.
@@ -122,6 +133,9 @@ Non-goals:
 | Public sponsors only in JSON; private in aggregates | Respects GitHub sponsorship privacy. | Owner requests otherwise. |
 | Calculated total sponsorship from activity replay | GraphQL lifetime values returned null; activity data is real event history. | GitHub fixes lifetime values or API access changes. |
 | Three designs deployed for review | Owner asked for options before content changes. | Owner selects final design. |
+| Interactive hover only in landing previews | Keeps embedded static SVG and JSON contracts unchanged while allowing year inspection. | Owner wants interactivity in an embeddable form. |
+| Public Discourse latest stream for banner series | About totals include non-public/deleted content; keep both and label methodology honestly. | Owner provides admin API access or wants about totals plotted. |
+| Sponsor sources without ledgers recorded as unavailable/not-supported | Avoids fabricating revenue history for Patreon/ThanksDev/others. | Credentials or exports provide real historical data. |
 
 ## open items
 
@@ -130,3 +144,4 @@ Non-goals:
 - Set `SPONSORS_GITHUB_TOKEN` in the repository secrets for daily CI sponsor refreshes with private data; without it the workflow reuses the previous sponsor snapshot.
 - CI deploy still runs locally with Wrangler OAuth; an automated deploy needs a Cloudflare API token secret.
 - Recheck `lifetimeReceivedSponsorshipValues` on GitHub GraphQL after any API fix to replace the calculated sponsor total with the official lifetime ledger.
+- Consider owner-supplied exports or credentials for ThanksDev, Patreon, Liberapay, Buy Me A Coffee, Flattr, PayPal, or crypto if historical sponsor graphs are wanted beyond GitHub Sponsors and Open Collective.

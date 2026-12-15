@@ -8,7 +8,7 @@ export function numericValues(series, key) {
 // Build the SVG geometry for an area chart within the given box.
 // The baseline sits at the bottom of the box and the maximum value gets headroom.
 export function chartGeometry(values, box, options = {}) {
-  const { headroom = 0.1, min = 0 } = options;
+  const { headroom = 0, min = 0 } = options;
   const { x, y, width, height } = box;
   if (!Array.isArray(values) || values.length === 0 || width <= 0 || height <= 0) return null;
   const rawMax = Math.max(...values);
@@ -16,9 +16,10 @@ export function chartGeometry(values, box, options = {}) {
   const top = Math.max(min, rawMin);
   const span = Math.max(rawMax - top, 1);
   const max = rawMax + span * headroom;
+  const range = Math.max(max - top, 1);
   const n = values.length;
   const xAt = (index) => x + (n === 1 ? width : (index / (n - 1)) * width);
-  const yAt = (value) => y + height - ((value - top) / (max - top)) * height;
+  const yAt = (value) => y + height - ((value - top) / range) * height;
   const points = values.map((value, index) => [xAt(index), yAt(value)]);
   const line = points
     .map(([px, py], index) => `${index === 0 ? "M" : "L"}${px.toFixed(2)} ${py.toFixed(2)}`)

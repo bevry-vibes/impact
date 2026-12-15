@@ -52,27 +52,57 @@ export function buildReposPayload(snapshot, scopeId = "owned") {
   };
 }
 
-export function buildSponsorsPayload(snapshot) {
-  const data = snapshot?.sponsors?.github;
+export function buildSponsorsPayload(snapshot, sourceId = "github") {
+  const data = snapshot?.sponsors?.[sourceId];
   if (!data) return null;
+  const isGithub = sourceId === "github";
   return {
     scope: "sponsors",
-    id: "github",
-    label: "GitHub Sponsors revenue",
-    title: data.title || "GitHub Sponsors revenue",
+    id: sourceId,
+    label: isGithub ? "GitHub Sponsors revenue" : "Open Collective revenue",
+    title: data.title || (isGithub ? "GitHub Sponsors revenue" : "Open Collective"),
     generatedAt: data.generatedAt || snapshot.generatedAt,
-    sourceUrls: {
-      sponsorsPage: "https://github.com/sponsors/balupton",
-      ecosystemsSponsors: "https://sponsors.ecosyste.ms/accounts/balupton",
-    },
+    sourceUrls: isGithub
+      ? {
+          sponsorsPage: "https://github.com/sponsors/balupton",
+          ecosystemsSponsors: "https://sponsors.ecosyste.ms/accounts/balupton",
+        }
+      : {
+          collective: "https://opencollective.com/bevry",
+        },
     metrics: data.metrics,
     series: data.series,
     sponsors: data.sponsors || [],
     methodology: {
-      totalSponsorship:
-        "Sum of one-time sponsorship amounts plus monthly tier amounts for each elapsed billing month in the GitHub Sponsors activity history.",
-      sponsorsList:
-        "The sponsors array includes PUBLIC sponsorship records only. Private sponsors count toward aggregate metrics without disclosure.",
+      totalSponsorship: isGithub
+        ? "Sum of one-time sponsorship amounts plus monthly tier amounts for each elapsed billing month in the GitHub Sponsors activity history."
+        : "Sum of Open Collective CREDIT CONTRIBUTION transactions in the public GraphQL ledger for the bevry collective.",
+      sponsorsList: isGithub
+        ? "The sponsors array includes PUBLIC sponsorship records only. Private sponsors count toward aggregate metrics without disclosure."
+        : "Open Collective contributions are public. Monthly active status counts open monthly orders; cancelled monthly orders stop at the month after their last contribution.",
+    },
+  };
+}
+
+export function buildDiscoursePayload(snapshot) {
+  const data = snapshot?.discourse;
+  if (!data) return null;
+  return {
+    scope: "discourse",
+    id: "community",
+    label: data.label,
+    title: data.title,
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    sourceUrl: data.source?.url || "https://discourse.bevry.me",
+    metrics: data.metrics,
+    series: data.series,
+    methodology: {
+      topics: "Count of public topics from the latest topic stream by creation year.",
+      posts: "Posts count of each public topic attributed to the topic creation year.",
+      views: "View count of each public topic attributed to the topic creation year.",
+      aboutCounts:
+        "Discourse about.json totals include private or deleted content, so banner values use the public topic stream. about.json totals, user counts, likes, and 30-day activity stay in metrics.",
     },
   };
 }
@@ -93,16 +123,30 @@ export function buildIndexPayload(snapshot) {
       },
     ]),
   );
-  const sponsorsMetrics = snapshot.sponsors?.github
+  const sponsorsBySource = Object.fromEntries(
+    Object.entries(snapshot.sponsors || {})
+      .filter(([, data]) => data && data.metrics)
+      .map(([id, data]) => [
+        id,
+        {
+          activeSponsors: data.metrics.activeSponsors,
+          monthlySponsorshipCents: data.metrics.monthlySponsorshipCents,
+          totalSponsorshipCents: data.metrics.totalSponsorshipCents,
+        },
+      ]),
+  );
+  const sponsorsMetrics = sponsorsBySource.github || null;
+  const discourseMetrics = snapshot.discourse
     ? {
-        activeSponsors: snapshot.sponsors.github.metrics.activeSponsors,
-        monthlySponsorshipCents: snapshot.sponsors.github.metrics.monthlySponsorshipCents,
-        totalSponsorshipCents: snapshot.sponsors.github.metrics.totalSponsorshipCents,
+        topics: snapshot.discourse.metrics.topics,
+        posts: snapshot.discourse.metrics.posts,
+        views: snapshot.discourse.metrics.views,
+        users: snapshot.discourse.metrics.users,
       }
     : null;
   return {
-    name: "ecosystems-banner",
-    description: "Live SVG and JSON banners for npm package and GitHub repository ecosystem statistics.",
+    name: "impact",
+    description: "Measurable impact of Bevry and Benjamin Lupton across npm, GitHub, sponsors, and community",
     site: SITE_URL,
     repository: REPOSITORY_URL,
     generatedAt: snapshot.generatedAt,
@@ -123,6 +167,12 @@ export function buildIndexPayload(snapshot) {
       reposJson: "/v1/repos.json",
       sponsorsSvg: "/v1/sponsors.svg",
       sponsorsJson: "/v1/sponsors.json",
+      sponsorsGithubSvg: "/v1/sponsors/github.svg",
+      sponsorsGithubJson: "/v1/sponsors/github.json",
+      sponsorsOpencollectiveSvg: "/v1/sponsors/opencollective.svg",
+      sponsorsOpencollectiveJson: "/v1/sponsors/opencollective.json",
+      discourseSvg: "/v1/discourse.svg",
+      discourseJson: "/v1/discourse.json",
       snapshotJson: "/v1/snapshot.json",
     },
     queryParameters: {
@@ -143,6 +193,9 @@ export function buildIndexPayload(snapshot) {
       ),
       repos: reposMetrics,
       sponsors: sponsorsMetrics,
+      sponsorsBySource,
+      sponsorSources: snapshot.sponsorSources || {},
+      discourse: discourseMetrics,
     },
   };
 }
