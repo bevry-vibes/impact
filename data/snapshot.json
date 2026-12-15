@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T13:48:52.801Z",
+  "generatedAt": "2026-12-15T14:06:05.012Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -5376,7 +5376,7 @@
         "owners": 570,
         "availableOwners": 570,
         "repositoriesWithContributorData": 940,
-        "commitsByBalupton": 44769,
+        "commitsByBalupton": 43903,
         "issuesByBalupton": 969,
         "committerRecordCommits": 28015,
         "contributedRepositories": 951,
@@ -12086,78 +12086,78 @@
           },
           {
             "year": "2012",
-            "added": 8184,
-            "count": 16768
+            "added": 8167,
+            "count": 16751
           },
           {
             "year": "2013",
-            "added": 5821,
-            "count": 22589
+            "added": 5817,
+            "count": 22568
           },
           {
             "year": "2014",
-            "added": 2675,
-            "count": 25264
+            "added": 2673,
+            "count": 25241
           },
           {
             "year": "2015",
             "added": 3023,
-            "count": 28287
+            "count": 28264
           },
           {
             "year": "2016",
-            "added": 1512,
-            "count": 29799
+            "added": 1496,
+            "count": 29760
           },
           {
             "year": "2017",
-            "added": 1868,
-            "count": 31667
+            "added": 1866,
+            "count": 31626
           },
           {
             "year": "2018",
-            "added": 1846,
-            "count": 33513
+            "added": 1843,
+            "count": 33469
           },
           {
             "year": "2019",
-            "added": 1351,
-            "count": 34864
+            "added": 1349,
+            "count": 34818
           },
           {
             "year": "2020",
-            "added": 2955,
-            "count": 37819
+            "added": 2930,
+            "count": 37748
           },
           {
             "year": "2021",
-            "added": 1018,
-            "count": 38837
+            "added": 1011,
+            "count": 38759
           },
           {
             "year": "2022",
-            "added": 792,
-            "count": 39629
+            "added": 785,
+            "count": 39544
           },
           {
             "year": "2023",
-            "added": 1886,
-            "count": 41515
+            "added": 1858,
+            "count": 41402
           },
           {
             "year": "2024",
-            "added": 289,
-            "count": 41804
+            "added": 278,
+            "count": 41680
           },
           {
             "year": "2025",
-            "added": 762,
-            "count": 42566
+            "added": 759,
+            "count": 42439
           },
           {
             "year": "2026",
-            "added": 2203,
-            "count": 44769
+            "added": 1464,
+            "count": 43903
           }
         ],
         "issuesByBalupton": [
@@ -12272,15 +12272,15 @@
         },
         {
           "year": "2012",
-          "commits": 8184
+          "commits": 8167
         },
         {
           "year": "2013",
-          "commits": 5821
+          "commits": 5817
         },
         {
           "year": "2014",
-          "commits": 2675
+          "commits": 2673
         },
         {
           "year": "2015",
@@ -12288,47 +12288,47 @@
         },
         {
           "year": "2016",
-          "commits": 1512
+          "commits": 1496
         },
         {
           "year": "2017",
-          "commits": 1868
+          "commits": 1866
         },
         {
           "year": "2018",
-          "commits": 1846
+          "commits": 1843
         },
         {
           "year": "2019",
-          "commits": 1351
+          "commits": 1349
         },
         {
           "year": "2020",
-          "commits": 2955
+          "commits": 2930
         },
         {
           "year": "2021",
-          "commits": 1018
+          "commits": 1011
         },
         {
           "year": "2022",
-          "commits": 792
+          "commits": 785
         },
         {
           "year": "2023",
-          "commits": 1886
+          "commits": 1858
         },
         {
           "year": "2024",
-          "commits": 289
+          "commits": 278
         },
         {
           "year": "2025",
-          "commits": 762
+          "commits": 759
         },
         {
           "year": "2026",
-          "commits": 2203
+          "commits": 1464
         }
       ]
     }
@@ -12704,7 +12704,8 @@
           "endedAt": "2023-09-15",
           "privacy": "PUBLIC"
         }
-      ]
+      ],
+      "reusedPreviousSnapshot": true
     }
   }
 }
