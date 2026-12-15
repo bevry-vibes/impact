@@ -7,14 +7,16 @@ import { DESIGNS, THEMES } from "../src/config.js";
 import { formatNumber, fitFontSize, formatDate, escapeXml } from "../src/format.js";
 import { buildNpmModel, buildReposModel } from "../src/model.js";
 import { PALETTES, themeCss } from "../src/palettes.js";
-import { renderBanner } from "../src/render.js";
-import { chartGeometry, yearTicks, stackedBarGeometry } from "../src/series.js";
+import { buildTimelineMarkers, renderBanner } from "../src/render.js";
+import { chartGeometry, stackedBarGeometry } from "../src/series.js";
 
 const snapshot = JSON.parse(readFileSync(new URL("../data/snapshot.json", import.meta.url), "utf8"));
 const models = {
   "npm/bevryme": buildNpmModel(snapshot, "bevryme"),
   "npm/balupton": buildNpmModel(snapshot, "balupton"),
-  repos: buildReposModel(snapshot),
+  "repos/owned": buildReposModel(snapshot, "owned"),
+  "repos/bevry-creations": buildReposModel(snapshot, "bevry-creations"),
+  "repos/balupton-contributions": buildReposModel(snapshot, "balupton-contributions"),
 };
 
 test("format helpers produce stable output", () => {
@@ -33,8 +35,6 @@ test("series helpers build valid geometry", () => {
   assert.equal(geometry.points.at(-1)[0], 110);
   assert.ok(geometry.area.endsWith("Z"));
   assert.equal(chartGeometry([], { x: 0, y: 0, width: 10, height: 10 }), null);
-  assert.deepEqual(yearTicks([{ month: "2011-01" }, { month: "2026-01" }], 2), ["2011", "2026"]);
-  assert.deepEqual(yearTicks([{ month: "2011-01" }, { month: "2013-01" }, { month: "2015-01" }], 3), ["2011", "2013", "2015"]);
   const segments = stackedBarGeometry([{ value: 1 }, { value: 3 }], { x: 0, y: 0, width: 102, height: 10 }, 2);
   assert.equal(segments.length, 2);
   assert.equal(segments[0].width, 25);
@@ -93,18 +93,48 @@ test("npm banner includes each metric label and graph in the model", () => {
   assert.ok(svg.includes(snapshot.npm.bevryme.packagesCount.toLocaleString("en-US")));
 });
 
-test("repository banner includes each metric label and graph in the model", () => {
-  const model = models.repos;
-  assert.deepEqual(model.panels.map((panel) => panel.label), ["REPOSITORIES", "STARS", "CONTRIBUTORS"]);
-  for (const panel of model.panels) {
-    assert.ok(panel.points.length > 1);
-    assert.equal(panel.points.at(-1).value, Number(panel.value.replaceAll(",", "")));
+test("timeline markers mark years, 5 years, and 10 years", () => {
+  const markers = buildTimelineMarkers([{ label: "2015" }, { label: "2026" }]);
+  assert.equal(markers.length, 12);
+  assert.equal(markers[0].kind, "five");
+  assert.equal(markers.find((marker) => marker.year === "2016").kind, "year");
+  assert.equal(markers.find((marker) => marker.year === "2020").kind, "ten");
+  assert.equal(markers.find((marker) => marker.year === "2020").labeled, true);
+  assert.equal(markers.find((marker) => marker.year === "2025").kind, "five");
+  assert.equal(markers.find((marker) => marker.year === "2025").labeled, false);
+  assert.equal(markers.find((marker) => marker.year === "2026").labeled, true);
+  const repoMarkers = buildTimelineMarkers([{ label: "2009" }, { label: "2026" }]);
+  assert.equal(repoMarkers.find((marker) => marker.year === "2010").kind, "ten");
+  assert.equal(repoMarkers.find((marker) => marker.year === "2010").labeled, true);
+  assert.equal(repoMarkers.find((marker) => marker.year === "2025").labeled, false);
+  const svg = renderBanner(models["npm/bevryme"], { design: "aurora", theme: "light" });
+  assert.ok(svg.includes('stroke-dasharray="2 3"'));
+  assert.ok(svg.includes(">2020</text>"));
+  assert.ok(svg.includes(">2026</text>"));
+});
+
+test("repository banners include each metric label and graph in the model", () => {
+  for (const scope of ["owned", "bevry-creations", "balupton-contributions"]) {
+    const model = models[`repos/${scope}`];
+    assert.ok(model, scope);
+    assert.equal(model.scope, scope);
+    assert.deepEqual(model.panels.map((panel) => panel.label), ["REPOSITORIES", "STARS", "CONTRIBUTORS"]);
+    for (const panel of model.panels) {
+      assert.ok(panel.points.length > 1, scope);
+      assert.equal(panel.points.at(-1).value, Number(panel.value.replaceAll(",", "")), scope);
+    }
   }
+  assert.equal(models["repos/bevry-creations"].name, "Bevry creations");
+  assert.equal(models["repos/bevry-creations"].monogram, "B");
+  assert.equal(models["repos/bevry-creations"].avatar, null);
+  assert.equal(models["repos/balupton-contributions"].name, "balupton contributions");
+  assert.ok(models["repos/balupton-contributions"].avatar.startsWith("data:image/jpeg;base64,"));
+  assert.equal(buildReposModel(snapshot, "missing"), null);
 });
 
 test("renderBanner rejects unknown designs and themes", () => {
-  assert.throws(() => renderBanner(models.repos, { design: "unknown" }), /Unknown design/);
-  assert.throws(() => renderBanner(models.repos, { design: "aurora", theme: "sepia" }), /Unknown theme/);
+  assert.throws(() => renderBanner(models["repos/owned"], { design: "unknown" }), /Unknown design/);
+  assert.throws(() => renderBanner(models["repos/owned"], { design: "aurora", theme: "sepia" }), /Unknown theme/);
   assert.equal(renderBanner(null, { design: "aurora" }), null);
 });
 
@@ -129,13 +159,29 @@ test("JSON payload builders return documented fields", () => {
 
   const reposPayload = buildReposPayload(snapshot);
   assert.equal(reposPayload.scope, "repos");
+  assert.equal(reposPayload.id, "owned");
   assert.equal(reposPayload.metrics.repositories, snapshot.repos.owned.metrics.repositories);
   assert.ok(Array.isArray(reposPayload.series.stars));
   assert.ok(reposPayload.topRepositories.length > 0);
+
+  const creationsPayload = buildReposPayload(snapshot, "bevry-creations");
+  assert.equal(creationsPayload.id, "bevry-creations");
+  assert.equal(creationsPayload.label, "Bevry creations");
+  assert.equal(creationsPayload.metrics.owners, 13);
+  const contributionsPayload = buildReposPayload(snapshot, "balupton-contributions");
+  assert.equal(contributionsPayload.id, "balupton-contributions");
+  assert.equal(contributionsPayload.label, "balupton contributions");
+  assert.ok(contributionsPayload.metrics.contributedRepositories >= contributionsPayload.metrics.repositories);
+  assert.ok(Array.isArray(contributionsPayload.unavailableRepositories));
+  assert.equal(buildReposPayload(snapshot, "missing"), null);
 
   const index = buildIndexPayload(snapshot);
   assert.equal(index.designs.length, 3);
   assert.equal(index.themes.length, 3);
   assert.equal(index.endpoints.npmBaluptonSvg, "/v1/npm/balupton.svg");
+  assert.equal(index.endpoints.reposBevryCreationsSvg, "/v1/repos/bevry-creations.svg");
+  assert.equal(index.endpoints.reposBaluptonContributionsSvg, "/v1/repos/balupton-contributions.svg");
   assert.equal(index.endpoints.reposSvg, "/v1/repos.svg");
+  assert.ok(index.metrics.repos["bevry-creations"]);
+  assert.ok(index.metrics.repos["balupton-contributions"]);
 });

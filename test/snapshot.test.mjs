@@ -58,30 +58,51 @@ for (const id of ["bevryme", "balupton"]) {
   });
 }
 
-test("repository metrics and series agree", () => {
-  const data = snapshot.repos.owned;
+test("repository scopes exist and agree with their series", () => {
+  assert.deepEqual(Object.keys(snapshot.repos).sort(), ["balupton-contributions", "bevry-creations", "owned"]);
   const generatedYear = snapshot.generatedAt.slice(0, 4);
-  assert.ok(data.metrics.repositories > 0);
-  assert.ok(data.metrics.stars > 0);
-  assert.ok(data.metrics.contributors > 0);
-  assert.equal(data.metrics.publicRepositories, data.metrics.repositories + data.metrics.forksExcluded);
-  assert.equal(data.owners.length, snapshot.owners.length);
-  assert.equal(data.series.repositories.at(-1).count, data.metrics.repositories);
-  assert.equal(data.series.repositories.at(-1).year, generatedYear);
-  assert.equal(data.series.stars.at(-1).stars, data.metrics.stars);
-  assert.equal(data.series.contributors.at(-1).contributors, data.metrics.contributors);
-  for (const key of ["repositories", "stars", "contributors"]) {
-    const series = data.series[key];
-    for (let index = 1; index < series.length; index += 1) {
-      const previous = series[index - 1];
-      const current = series[index];
-      const previousValue = previous.count ?? previous.stars ?? previous.contributors;
-      const currentValue = current.count ?? current.stars ?? current.contributors;
-      assert.ok(currentValue >= previousValue);
+  for (const [id, data] of Object.entries(snapshot.repos)) {
+    assert.ok(data.metrics.repositories > 0, id);
+    assert.ok(data.metrics.stars > 0, id);
+    assert.ok(data.metrics.contributors > 0, id);
+    assert.ok(data.metrics.commits > 0, id);
+    assert.equal(data.metrics.repositories, data.series.repositories.at(-1).count, id);
+    assert.equal(data.series.repositories.at(-1).year, generatedYear, id);
+    assert.equal(data.metrics.stars, data.series.stars.at(-1).stars, id);
+    assert.equal(data.metrics.contributors, data.series.contributors.at(-1).contributors, id);
+    assert.equal(data.metrics.owners, data.owners.length, id);
+    assert.equal(data.metrics.availableOwners, data.owners.filter((owner) => owner.available).length, id);
+    assert.equal(
+      data.owners.reduce((sum, owner) => sum + owner.repositories, 0),
+      data.metrics.repositories,
+      id,
+    );
+    assert.equal(
+      data.owners.reduce((sum, owner) => sum + owner.stars, 0),
+      data.metrics.stars,
+      id,
+    );
+    for (const key of ["repositories", "stars", "contributors"]) {
+      const series = data.series[key];
+      assert.ok(series.length > 1, id);
+      for (let index = 1; index < series.length; index += 1) {
+        const previous = series[index - 1];
+        const current = series[index];
+        const previousValue = previous.count ?? previous.stars ?? previous.contributors;
+        const currentValue = current.count ?? current.stars ?? current.contributors;
+        assert.ok(currentValue >= previousValue, `${id} ${key}`);
+      }
     }
   }
-  const sumRepositories = data.owners.reduce((sum, owner) => sum + owner.repositories, 0);
-  assert.equal(sumRepositories, data.metrics.repositories);
-  const sumStars = data.owners.reduce((sum, owner) => sum + owner.stars, 0);
-  assert.equal(sumStars, data.metrics.stars);
+  const owned = snapshot.repos.owned;
+  assert.equal(owned.metrics.publicRepositories, owned.metrics.repositories + owned.metrics.forksExcluded);
+  assert.equal(owned.metrics.owners, 14);
+  const creations = snapshot.repos["bevry-creations"];
+  assert.equal(creations.metrics.owners, 13);
+  assert.equal(creations.metrics.publicRepositories, creations.metrics.repositories + creations.metrics.forksExcluded);
+  assert.ok(creations.metrics.repositories < owned.metrics.repositories);
+  const contributions = snapshot.repos["balupton-contributions"];
+  assert.ok(contributions.metrics.contributedRepositories >= contributions.metrics.repositories);
+  assert.equal(contributions.metrics.unavailableRepositories, contributions.unavailableRepositories.length);
+  assert.ok(contributions.metrics.baluptonCommits > 0);
 });

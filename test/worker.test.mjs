@@ -74,6 +74,29 @@ test("serves JSON payloads and index metadata", async () => {
   assert.deepEqual(await health.json().then((json) => json.ok), true);
 });
 
+test("serves both new GitHub repository scopes", async () => {
+  for (const scope of ["bevry-creations", "balupton-contributions"]) {
+    const svg = await get(`/v1/repos/${scope}.svg?design=ledger&theme=light`);
+    assert.equal(svg.status, 200, scope);
+    assert.equal(svg.headers.get("content-type"), "image/svg+xml; charset=utf-8");
+    const body = await svg.text();
+    for (const label of ["REPOSITORIES", "STARS", "CONTRIBUTORS"]) assert.ok(body.includes(label), scope);
+    assert.ok(body.includes("<title id=\"banner-title\">"), scope);
+    const json = await get(`/v1/repos/${scope}.json`);
+    assert.equal(json.status, 200, scope);
+    const payload = await json.json();
+    assert.equal(payload.scope, "repos");
+    assert.equal(payload.id, scope);
+    assert.equal(payload.label, scope === "bevry-creations" ? "Bevry creations" : "balupton contributions");
+    assert.ok(payload.series.repositories.length > 1);
+  }
+  const index = await (await get("/v1/index.json")).json();
+  assert.equal(index.endpoints.reposBevryCreationsSvg, "/v1/repos/bevry-creations.svg");
+  assert.equal(index.endpoints.reposBaluptonContributionsSvg, "/v1/repos/balupton-contributions.svg");
+  assert.ok(index.metrics.repos["bevry-creations"].repositories > 0);
+  assert.ok(index.metrics.repos["balupton-contributions"].repositories > 0);
+});
+
 test("validates query parameters and paths", async () => {
   const badDesign = await get("/v1/repos.svg?design=nope");
   assert.equal(badDesign.status, 400);
