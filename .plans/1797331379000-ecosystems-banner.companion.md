@@ -66,3 +66,68 @@ Do not poll npm or npm stats or other such services. All of our data is viable v
 ```
 
 do not estimate all-time totals, if query npm directly - make ecosyste.ms (and its siblings) the only permitted non-npm api source
+
+---
+
+# response: Ecosyste.ms data for ecosystem banner
+
+``` json
+{ "agent": "opencode-opencodego-deepseekv41flash", "session": "ses_d86bf8479ffe5vuvbGSYc9F9Bj", "message": "msg_27980d97b001Bn4kYLtrDLZ1IE", "time": "2026-12-15T11:40:17.155Z" }
+```
+
+The repository, sync pipeline, Worker, and three designs are live. I did not change the profile README or the Sponsors page.
+
+- Repository: https://github.com/bevry-vibes/ecosystems-banner
+- Design gallery and embed snippets: https://ecosystems-banner.bevry.me/
+- Daily snapshot workflow: `.github/workflows/sync.yml` (tested, commits changes without a redeploy)
+- Tests: 44 passing. All 27 live SVG combinations (3 designs × 3 scopes × 3 themes) and JSON endpoints verified.
+
+## Designs for review
+
+| Design | Size | Direction | Preview |
+| --- | --- | --- | --- |
+| **Aurora** | 1200 × 320 | Gradient glass cards, one accent colour and area chart per metric | [npm · Bevry](https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=aurora&theme=auto) · [repos](https://ecosystems-banner.bevry.me/v1/repos.svg?design=aurora&theme=auto) |
+| **Ledger** | 1200 × 320 | Editorial annual-report layout with serif numbers and hairlines | [npm · Bevry](https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=ledger&theme=auto) · [repos](https://ecosystems-banner.bevry.me/v1/repos.svg?design=ledger&theme=auto) |
+| **Compact** | 1200 × 188 | Short three-metric strip for tighter embeds | [npm · Bevry](https://ecosystems-banner.bevry.me/v1/npm/bevryme.svg?design=compact&theme=auto) · [repos](https://ecosystems-banner.bevry.me/v1/repos.svg?design=compact&theme=auto) |
+
+Each design covers three banners: **Bevry npm**, **Benjamin Lupton npm**, and **owned repositories**. The gallery shows light and dark previews and copyable `<picture>` snippets.
+
+## Current data
+
+| Scope | Metric 1 | Metric 2 | Metric 3 |
+| --- | --- | --- | --- |
+| Bevry `@bevryme` | 258 packages | 176,514,789 last 30 days | 8,070,099,937 all-time |
+| Benjamin `@balupton` | 64 packages | 449,335,588 last 30 days | 33,269,088,530 all-time |
+| Owned repos | 393 source repos | 23,118 stars | 568 contributors |
+
+JSON mirrors every banner: `/v1/npm/bevryme.json`, `/v1/npm/balupton.json`, `/v1/repos.json`, and `/v1/snapshot.json`. Banners also accept `?design=aurora|ledger|compact` and `?theme=auto|light|dark`.
+
+## Data sources and limits
+
+- Only ecosyste.ms services and the official npm downloads API are used. All totals are recorded values, with no estimates.
+- ecosyste.ms has no download history or all-time total. All-time and yearly series come from the npm downloads API, starting 2015-01-10 (all-time is through 2026-11-30). Monthly downloads use ecosyste.ms last-month sums.
+- Repository, star, and contributor data come from repos.ecosyste.ms and commits.ecosyste.ms. Counts exclude 233 forks and include archived source repos.
+- ecosyste.ms coverage gaps are recorded in the snapshot: `bevry-actions` and `farenessdev` are unavailable on repos.ecosyste.ms, `bevry-vibes` shows 10 of its 20 repos, and 62 source repos lack commit data (contributors cover 331 repos). One ecosyste.ms package, `chainy-bundle-official`, is absent from npm and counts as zero.
+- Light/dark works two ways: one `?theme=auto` SVG responds to `prefers-color-scheme`, and explicit light/dark URLs work with `<picture>` on GitHub.
+
+Which design do you want for the profile README and Sponsors page? The Sponsors page has separate content from the profile README, so I will update both after you choose.
+
+---
+
+# prompt: GitHub organization and repository contributions
+
+``` json
+{ "harness": "opencode", "session": "ses_d86bf8479ffe5vuvbGSYc9F9Bj", "message": "msg_2799dd6fc001viYGC8Dotmh2ES", "time": "2026-12-15T12:11:57.086Z" }
+```
+
+generate two github banners, one for all the github orgs (call this bevry creations), and one for all repos that balupton has contributed to (call this balupton contributions)
+
+---
+
+# prompt: Adding year and 5 year markers
+
+``` json
+{ "harness": "opencode", "session": "ses_d86bf8479ffe5vuvbGSYc9F9Bj", "message": "msg_2799e9a48001VxSgjOK90E6uuZ", "time": "2026-12-15T12:13:46.238Z" }
+```
+
+add year and 5 year and ten year markers to the images
