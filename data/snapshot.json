@@ -1,0 +1,4824 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T11:27:20.929Z",
+  "downloadsRecordedSince": "2015-01-10",
+  "downloadsThrough": "2026-11-30",
+  "latestMonth": "2026-11",
+  "unavailableNpmPackages": [
+    "chainy-bundle-official"
+  ],
+  "sources": [
+    {
+      "id": "packages.ecosyste.ms",
+      "url": "https://packages.ecosyste.ms",
+      "note": "npm maintainer package lists, package metadata, release dates, and last-month downloads"
+    },
+    {
+      "id": "repos.ecosyste.ms",
+      "url": "https://repos.ecosyste.ms",
+      "note": "public repositories, creation dates, and stars for owned accounts"
+    },
+    {
+      "id": "commits.ecosyste.ms",
+      "url": "https://commits.ecosyste.ms",
+      "note": "commits and human committers per repository"
+    },
+    {
+      "id": "npm",
+      "url": "https://api.npmjs.org/downloads/point",
+      "note": "official npm download totals for every package and year from 2015-01-10 to the latest complete month"
+    }
+  ],
+  "owners": [
+    {
+      "login": "balupton",
+      "kind": "user"
+    },
+    {
+      "login": "bevry",
+      "kind": "org"
+    },
+    {
+      "login": "bevry-actions",
+      "kind": "org"
+    },
+    {
+      "login": "bevry-archive",
+      "kind": "org"
+    },
+    {
+      "login": "bevry-labs",
+      "kind": "org"
+    },
+    {
+      "login": "bevry-trading",
+      "kind": "org"
+    },
+    {
+      "login": "bevry-vibes",
+      "kind": "org"
+    },
+    {
+      "login": "browserstate",
+      "kind": "org"
+    },
+    {
+      "login": "chainyjs",
+      "kind": "org"
+    },
+    {
+      "login": "docpad-archive",
+      "kind": "org"
+    },
+    {
+      "login": "docpad",
+      "kind": "org"
+    },
+    {
+      "login": "elegant-talk",
+      "kind": "org"
+    },
+    {
+      "login": "farenessdev",
+      "kind": "org"
+    },
+    {
+      "login": "interconnectapp",
+      "kind": "org"
+    }
+  ],
+  "npm": {
+    "bevryme": {
+      "login": "bevryme",
+      "label": "Bevry",
+      "title": "Bevry npm ecosystem",
+      "npmUrl": "https://www.npmjs.com/~bevryme",
+      "sourceUrl": "https://packages.ecosyste.ms/registries/npmjs.org/maintainers/bevryme",
+      "packagesCount": 258,
+      "ecosystemsTotalDownloads": 176514789,
+      "ecosystemsLastMonthDownloads": 176514789,
+      "pages": 3,
+      "packages": [
+        {
+          "name": "domain-browser",
+          "downloads": 51301635,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-09-18",
+          "latestRelease": "2023-12-29",
+          "versions": 91,
+          "dependentRepos": 776804,
+          "dependentPackages": 687,
+          "repository": "https://github.com/bevry/domain-browser"
+        },
+        {
+          "name": "textextensions",
+          "downloads": 25029796,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-10",
+          "latestRelease": "2023-12-29",
+          "versions": 115,
+          "dependentRepos": 86112,
+          "dependentPackages": 73,
+          "repository": "https://github.com/bevry/textextensions"
+        },
+        {
+          "name": "binaryextensions",
+          "downloads": 24831632,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-10",
+          "latestRelease": "2023-12-29",
+          "versions": 119,
+          "dependentRepos": 85980,
+          "dependentPackages": 51,
+          "repository": "https://github.com/bevry/binaryextensions"
+        },
+        {
+          "name": "editions",
+          "downloads": 23529281,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-02-28",
+          "latestRelease": "2025-08-12",
+          "versions": 133,
+          "dependentRepos": 78929,
+          "dependentPackages": 188,
+          "repository": "https://github.com/bevry/editions"
+        },
+        {
+          "name": "istextorbinary",
+          "downloads": 22807367,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-10",
+          "latestRelease": "2023-12-29",
+          "versions": 106,
+          "dependentRepos": 82787,
+          "dependentPackages": 402,
+          "repository": "https://github.com/bevry/istextorbinary"
+        },
+        {
+          "name": "version-range",
+          "downloads": 17805208,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-10-27",
+          "latestRelease": "2025-08-08",
+          "versions": 53,
+          "dependentRepos": 1397,
+          "dependentPackages": 9,
+          "repository": "https://github.com/bevry/version-range"
+        },
+        {
+          "name": "errlop",
+          "downloads": 3612373,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-07-22",
+          "latestRelease": "2025-08-08",
+          "versions": 112,
+          "dependentRepos": 33668,
+          "dependentPackages": 54,
+          "repository": "https://github.com/bevry/errlop"
+        },
+        {
+          "name": "sortobject",
+          "downloads": 1182014,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-20",
+          "latestRelease": "2023-12-29",
+          "versions": 86,
+          "dependentRepos": 3773,
+          "dependentPackages": 27,
+          "repository": "https://github.com/bevry/sortobject"
+        },
+        {
+          "name": "typechecker",
+          "downloads": 936440,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-27",
+          "latestRelease": "2023-12-27",
+          "versions": 135,
+          "dependentRepos": 15842,
+          "dependentPackages": 57,
+          "repository": "https://github.com/bevry/typechecker"
+        },
+        {
+          "name": "envfile",
+          "downloads": 713696,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-08",
+          "latestRelease": "2023-12-29",
+          "versions": 103,
+          "dependentRepos": 2868,
+          "dependentPackages": 319,
+          "repository": "https://github.com/bevry/envfile"
+        },
+        {
+          "name": "eachr",
+          "downloads": 658650,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-28",
+          "latestRelease": "2023-12-28",
+          "versions": 50,
+          "dependentRepos": 14902,
+          "dependentPackages": 25,
+          "repository": "https://github.com/bevry/eachr"
+        },
+        {
+          "name": "safefs",
+          "downloads": 601836,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-29",
+          "latestRelease": "2024-01-02",
+          "versions": 112,
+          "dependentRepos": 13444,
+          "dependentPackages": 29,
+          "repository": "https://github.com/bevry/safefs"
+        },
+        {
+          "name": "extract-opts",
+          "downloads": 572786,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-06-23",
+          "latestRelease": "2024-01-02",
+          "versions": 45,
+          "dependentRepos": 13964,
+          "dependentPackages": 20,
+          "repository": "https://github.com/bevry/extract-opts"
+        },
+        {
+          "name": "cson",
+          "downloads": 454260,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-06-02",
+          "latestRelease": "2023-12-29",
+          "versions": 113,
+          "dependentRepos": 18502,
+          "dependentPackages": 298,
+          "repository": "https://github.com/bevry/cson"
+        },
+        {
+          "name": "requirefresh",
+          "downloads": 443550,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-08-30",
+          "latestRelease": "2023-12-29",
+          "versions": 86,
+          "dependentRepos": 7383,
+          "dependentPackages": 8,
+          "repository": "https://github.com/bevry/requirefresh"
+        },
+        {
+          "name": "ambi",
+          "downloads": 305365,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-27",
+          "latestRelease": "2023-12-28",
+          "versions": 150,
+          "dependentRepos": 7786,
+          "dependentPackages": 11,
+          "repository": "https://github.com/bevry/ambi"
+        },
+        {
+          "name": "taskgroup",
+          "downloads": 216243,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-27",
+          "latestRelease": "2024-01-02",
+          "versions": 135,
+          "dependentRepos": 6626,
+          "dependentPackages": 62,
+          "repository": "https://github.com/bevry/taskgroup"
+        },
+        {
+          "name": "extendr",
+          "downloads": 191186,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-28",
+          "latestRelease": "2024-01-02",
+          "versions": 109,
+          "dependentRepos": 6642,
+          "dependentPackages": 42,
+          "repository": "https://github.com/bevry/extendr"
+        },
+        {
+          "name": "getmac",
+          "downloads": 171826,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-02-12",
+          "latestRelease": "2023-12-29",
+          "versions": 120,
+          "dependentRepos": 828,
+          "dependentPackages": 237,
+          "repository": "https://github.com/bevry/getmac"
+        },
+        {
+          "name": "csextends",
+          "downloads": 129750,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-07-03",
+          "latestRelease": "2018-03-21",
+          "versions": 5,
+          "dependentRepos": 5718,
+          "dependentPackages": 10,
+          "repository": "https://github.com/bevry/csextends"
+        },
+        {
+          "name": "ignorepatterns",
+          "downloads": 122949,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-10",
+          "latestRelease": "2023-12-29",
+          "versions": 133,
+          "dependentRepos": 6034,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/ignorepatterns"
+        },
+        {
+          "name": "watchr",
+          "downloads": 122119,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-11-13",
+          "latestRelease": "2021-07-30",
+          "versions": 122,
+          "dependentRepos": 7715,
+          "dependentPackages": 218,
+          "repository": "https://github.com/bevry/watchr"
+        },
+        {
+          "name": "ignorefs",
+          "downloads": 108158,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-10",
+          "latestRelease": "2024-01-01",
+          "versions": 138,
+          "dependentRepos": 5905,
+          "dependentPackages": 10,
+          "repository": "https://github.com/bevry/ignorefs"
+        },
+        {
+          "name": "scandirectory",
+          "downloads": 107285,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-12-17",
+          "latestRelease": "2024-01-02",
+          "versions": 80,
+          "dependentRepos": 5857,
+          "dependentPackages": 11,
+          "repository": "https://github.com/bevry/scandirectory"
+        },
+        {
+          "name": "get-current-line",
+          "downloads": 99359,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-12-11",
+          "latestRelease": "2023-12-29",
+          "versions": 115,
+          "dependentRepos": 227,
+          "dependentPackages": 40,
+          "repository": "https://github.com/bevry/get-current-line"
+        },
+        {
+          "name": "safeps",
+          "downloads": 86385,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-06-24",
+          "latestRelease": "2023-12-29",
+          "versions": 114,
+          "dependentRepos": 1381,
+          "dependentPackages": 30,
+          "repository": "https://github.com/bevry/safeps"
+        },
+        {
+          "name": "unbounded",
+          "downloads": 58310,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-07-13",
+          "latestRelease": "2023-12-29",
+          "versions": 83,
+          "dependentRepos": 1604,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/unbounded"
+        },
+        {
+          "name": "lazy-require",
+          "downloads": 56369,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-06-24",
+          "latestRelease": "2020-06-20",
+          "versions": 38,
+          "dependentRepos": 240,
+          "dependentPackages": 11,
+          "repository": "https://github.com/bevry/lazy-require"
+        },
+        {
+          "name": "version-compare",
+          "downloads": 24293,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-09-20",
+          "latestRelease": "2025-08-08",
+          "versions": 42,
+          "dependentRepos": 1401,
+          "dependentPackages": 19,
+          "repository": "https://github.com/bevry/version-compare"
+        },
+        {
+          "name": "filedirname",
+          "downloads": 21918,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-08-17",
+          "latestRelease": "2023-12-29",
+          "versions": 79,
+          "dependentRepos": 75,
+          "dependentPackages": 64,
+          "repository": "https://github.com/bevry/filedirname"
+        },
+        {
+          "name": "caterpillar",
+          "downloads": 16364,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-09-06",
+          "latestRelease": "2023-12-29",
+          "versions": 150,
+          "dependentRepos": 494,
+          "dependentPackages": 22,
+          "repository": "https://github.com/bevry/caterpillar"
+        },
+        {
+          "name": "bal-util",
+          "downloads": 13452,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-05-18",
+          "latestRelease": "2018-06-25",
+          "versions": 118,
+          "dependentRepos": 881,
+          "dependentPackages": 39,
+          "repository": "https://github.com/balupton/bal-util"
+        },
+        {
+          "name": "getsetdeep",
+          "downloads": 11057,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-28",
+          "latestRelease": "2023-12-29",
+          "versions": 93,
+          "dependentRepos": 165,
+          "dependentPackages": 6,
+          "repository": "https://github.com/bevry/getsetdeep"
+        },
+        {
+          "name": "githubauthquerystring",
+          "downloads": 10907,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-11-15",
+          "latestRelease": "2020-03-26",
+          "versions": 29,
+          "dependentRepos": 37,
+          "dependentPackages": 10,
+          "repository": "https://github.com/bevry/githubauthquerystring"
+        },
+        {
+          "name": "safecallback",
+          "downloads": 10664,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-27",
+          "latestRelease": "2013-03-27",
+          "versions": 2,
+          "dependentRepos": 164,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/safecallback"
+        },
+        {
+          "name": "@bevry/file-url-to-path",
+          "downloads": 7647,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-24",
+          "latestRelease": "2023-12-29",
+          "versions": 10,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/file-url-to-path"
+        },
+        {
+          "name": "projectz",
+          "downloads": 7389,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-09-18",
+          "latestRelease": "2023-12-29",
+          "versions": 197,
+          "dependentRepos": 20869,
+          "dependentPackages": 386,
+          "repository": "https://github.com/bevry/projectz"
+        },
+        {
+          "name": "rfc-log-levels",
+          "downloads": 6897,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-07-22",
+          "latestRelease": "2023-12-29",
+          "versions": 89,
+          "dependentRepos": 238,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/rfc-log-levels"
+        },
+        {
+          "name": "readdir-cluster",
+          "downloads": 5535,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-11-30",
+          "latestRelease": "2023-12-30",
+          "versions": 81,
+          "dependentRepos": 386,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/readdir-cluster"
+        },
+        {
+          "name": "eslint-config-bevry",
+          "downloads": 5341,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-11-22",
+          "latestRelease": "2025-08-12",
+          "versions": 124,
+          "dependentRepos": 402,
+          "dependentPackages": 157,
+          "repository": "https://github.com/bevry/eslint-config-bevry"
+        },
+        {
+          "name": "badges",
+          "downloads": 5025,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-15",
+          "latestRelease": "2023-12-29",
+          "versions": 140,
+          "dependentRepos": 300,
+          "dependentPackages": 24,
+          "repository": "https://github.com/bevry/badges"
+        },
+        {
+          "name": "event-emitter-grouped",
+          "downloads": 4937,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-07-12",
+          "latestRelease": "2024-01-02",
+          "versions": 100,
+          "dependentRepos": 337,
+          "dependentPackages": 6,
+          "repository": "https://github.com/bevry/event-emitter-grouped"
+        },
+        {
+          "name": "kava",
+          "downloads": 4599,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-08-02",
+          "latestRelease": "2024-01-02",
+          "versions": 90,
+          "dependentRepos": 571,
+          "dependentPackages": 145,
+          "repository": "https://github.com/bevry/kava"
+        },
+        {
+          "name": "@bevry/fs-readable",
+          "downloads": 4596,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-16",
+          "latestRelease": "2023-12-29",
+          "versions": 15,
+          "dependentRepos": 2,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/fs-readable"
+        },
+        {
+          "name": "@bevry/ansi",
+          "downloads": 4540,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-07-21",
+          "latestRelease": "2025-08-07",
+          "versions": 88,
+          "dependentRepos": 163,
+          "dependentPackages": 8,
+          "repository": "https://github.com/bevry/ansi"
+        },
+        {
+          "name": "assert-helpers",
+          "downloads": 4068,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-03-16",
+          "latestRelease": "2025-08-08",
+          "versions": 163,
+          "dependentRepos": 19575,
+          "dependentPackages": 178,
+          "repository": "https://github.com/bevry/assert-helpers"
+        },
+        {
+          "name": "docpad",
+          "downloads": 4018,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-05-08",
+          "latestRelease": "2020-09-08",
+          "versions": 415,
+          "dependentRepos": 1793,
+          "dependentPackages": 151,
+          "repository": "https://github.com/docpad/docpad"
+        },
+        {
+          "name": "docpad-plugin-highlightjs",
+          "downloads": 4012,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-08-25",
+          "latestRelease": "2018-06-25",
+          "versions": 20,
+          "dependentRepos": 480,
+          "dependentPackages": 9,
+          "repository": "https://github.com/docpad/docpad-plugin-highlightjs"
+        },
+        {
+          "name": "buildr",
+          "downloads": 3347,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-03-23",
+          "latestRelease": "2013-03-25",
+          "versions": 40,
+          "dependentRepos": 284,
+          "dependentPackages": 5,
+          "repository": "https://github.com/balupton/buildr.npm"
+        },
+        {
+          "name": "valid-directory",
+          "downloads": 3303,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-09-03",
+          "latestRelease": "2023-12-29",
+          "versions": 101,
+          "dependentRepos": 625,
+          "dependentPackages": 183,
+          "repository": "https://github.com/bevry/valid-directory"
+        },
+        {
+          "name": "@bevry/fs-accessible",
+          "downloads": 3286,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-16",
+          "latestRelease": "2023-12-29",
+          "versions": 17,
+          "dependentRepos": 4,
+          "dependentPackages": 12,
+          "repository": "https://github.com/bevry/fs-accessible"
+        },
+        {
+          "name": "@bevry/fs-list",
+          "downloads": 3202,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-16",
+          "latestRelease": "2023-12-30",
+          "versions": 21,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/fs-list"
+        },
+        {
+          "name": "@bevry/fs-unlink",
+          "downloads": 3162,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-17",
+          "latestRelease": "2023-12-29",
+          "versions": 14,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/fs-unlink"
+        },
+        {
+          "name": "jquery-scrollto",
+          "downloads": 3000,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-09",
+          "latestRelease": "2016-10-08",
+          "versions": 7,
+          "dependentRepos": 13,
+          "dependentPackages": 4,
+          "repository": "https://github.com/balupton/jquery-scrollto"
+        },
+        {
+          "name": "fellow",
+          "downloads": 2849,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-11",
+          "latestRelease": "2024-01-07",
+          "versions": 118,
+          "dependentRepos": 236,
+          "dependentPackages": 10,
+          "repository": "https://github.com/bevry/fellow"
+        },
+        {
+          "name": "@bevry/argument",
+          "downloads": 2667,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-12-26",
+          "latestRelease": "2023-12-29",
+          "versions": 6,
+          "dependentRepos": 0,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/argument"
+        },
+        {
+          "name": "valid-module",
+          "downloads": 2380,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-12-17",
+          "latestRelease": "2023-11-24",
+          "versions": 81,
+          "dependentRepos": 135,
+          "dependentPackages": 76,
+          "repository": "https://github.com/bevry/valid-module"
+        },
+        {
+          "name": "progressbar",
+          "downloads": 2126,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-24",
+          "latestRelease": "2018-01-24",
+          "versions": 7,
+          "dependentRepos": 123,
+          "dependentPackages": 23,
+          "repository": "https://github.com/bevry/progressbar"
+        },
+        {
+          "name": "normalify",
+          "downloads": 1780,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-17",
+          "latestRelease": "2023-12-29",
+          "versions": 112,
+          "dependentRepos": 169,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/normalify"
+        },
+        {
+          "name": "native-promise-pool",
+          "downloads": 1760,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-11-13",
+          "latestRelease": "2023-12-29",
+          "versions": 96,
+          "dependentRepos": 172,
+          "dependentPackages": 14,
+          "repository": "https://github.com/bevry/native-promise-pool"
+        },
+        {
+          "name": "query-engine",
+          "downloads": 1727,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-07-06",
+          "latestRelease": "2013-12-21",
+          "versions": 45,
+          "dependentRepos": 226,
+          "dependentPackages": 8,
+          "repository": "https://github.com/bevry/query-engine"
+        },
+        {
+          "name": "get-cli-arg",
+          "downloads": 1596,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-11-10",
+          "latestRelease": "2023-12-29",
+          "versions": 163,
+          "dependentRepos": 168,
+          "dependentPackages": 6,
+          "repository": "https://github.com/bevry/get-cli-arg"
+        },
+        {
+          "name": "hostenv",
+          "downloads": 1401,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-08-12",
+          "latestRelease": "2023-12-29",
+          "versions": 93,
+          "dependentRepos": 87,
+          "dependentPackages": 10,
+          "repository": "https://github.com/bevry/hostenv"
+        },
+        {
+          "name": "make-deno-edition",
+          "downloads": 1319,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-06-10",
+          "latestRelease": "2023-12-29",
+          "versions": 125,
+          "dependentRepos": 104,
+          "dependentPackages": 108,
+          "repository": "https://github.com/bevry/make-deno-edition"
+        },
+        {
+          "name": "@bevry/fs-read",
+          "downloads": 1210,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-17",
+          "latestRelease": "2023-12-29",
+          "versions": 14,
+          "dependentRepos": 2,
+          "dependentPackages": 7,
+          "repository": "https://github.com/bevry/fs-read"
+        },
+        {
+          "name": "@bevry/fs-mkdirp",
+          "downloads": 1207,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-17",
+          "latestRelease": "2023-12-29",
+          "versions": 14,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/fs-mkdirp"
+        },
+        {
+          "name": "caterpillar-human",
+          "downloads": 1194,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-25",
+          "latestRelease": "2020-07-21",
+          "versions": 61,
+          "dependentRepos": 274,
+          "dependentPackages": 17,
+          "repository": "https://github.com/bevry/caterpillar-human"
+        },
+        {
+          "name": "feedr",
+          "downloads": 1189,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-10-21",
+          "latestRelease": "2019-12-09",
+          "versions": 57,
+          "dependentRepos": 52,
+          "dependentPackages": 14,
+          "repository": "https://github.com/bevry/feedr"
+        },
+        {
+          "name": "arrangekeys",
+          "downloads": 1116,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-07-27",
+          "latestRelease": "2023-12-29",
+          "versions": 114,
+          "dependentRepos": 7,
+          "dependentPackages": 6,
+          "repository": "https://github.com/bevry/arrangekeys"
+        },
+        {
+          "name": "@bevry/json",
+          "downloads": 1084,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-07-26",
+          "latestRelease": "2023-12-29",
+          "versions": 32,
+          "dependentRepos": 96,
+          "dependentPackages": 11,
+          "repository": "https://github.com/bevry/json"
+        },
+        {
+          "name": "trim-empty-keys",
+          "downloads": 1077,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-12-22",
+          "latestRelease": "2023-12-29",
+          "versions": 8,
+          "dependentRepos": 0,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/trim-empty-keys"
+        },
+        {
+          "name": "@bevry/render",
+          "downloads": 1027,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-12-26",
+          "latestRelease": "2023-12-29",
+          "versions": 6,
+          "dependentRepos": 0,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/render"
+        },
+        {
+          "name": "@bevry/github-api",
+          "downloads": 988,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-08-04",
+          "latestRelease": "2026-09-17",
+          "versions": 33,
+          "dependentRepos": 21,
+          "dependentPackages": 9,
+          "repository": "https://github.com/bevry/github-api"
+        },
+        {
+          "name": "nowpad",
+          "downloads": 964,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-04-29",
+          "latestRelease": "2011-07-28",
+          "versions": 25,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/balupton/nowpad"
+        },
+        {
+          "name": "version-clean",
+          "downloads": 894,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-19",
+          "latestRelease": "2025-08-08",
+          "versions": 22,
+          "dependentRepos": 1,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/version-clean"
+        },
+        {
+          "name": "@bevry/pluginloader",
+          "downloads": 892,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-09-04",
+          "latestRelease": "2023-12-29",
+          "versions": 62,
+          "dependentRepos": 70,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/pluginloader"
+        },
+        {
+          "name": "progress-title",
+          "downloads": 879,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-07-19",
+          "latestRelease": "2024-01-02",
+          "versions": 83,
+          "dependentRepos": 75,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/progress-title"
+        },
+        {
+          "name": "caterpillar-filter",
+          "downloads": 846,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-25",
+          "latestRelease": "2020-07-21",
+          "versions": 62,
+          "dependentRepos": 267,
+          "dependentPackages": 14,
+          "repository": "https://github.com/bevry/caterpillar-filter"
+        },
+        {
+          "name": "@bevry/list",
+          "downloads": 828,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-11-03",
+          "latestRelease": "2023-12-29",
+          "versions": 31,
+          "dependentRepos": 23,
+          "dependentPackages": 9,
+          "repository": "https://github.com/bevry/list"
+        },
+        {
+          "name": "docmatter",
+          "downloads": 813,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-10",
+          "latestRelease": "2023-12-29",
+          "versions": 86,
+          "dependentRepos": 76,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/docmatter"
+        },
+        {
+          "name": "@bevry/update-contributors",
+          "downloads": 758,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-03-30",
+          "latestRelease": "2023-11-02",
+          "versions": 89,
+          "dependentRepos": 400,
+          "dependentPackages": 174,
+          "repository": "https://github.com/bevry/update-contributors"
+        },
+        {
+          "name": "arrange-package-json",
+          "downloads": 756,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-11-03",
+          "latestRelease": "2023-12-29",
+          "versions": 44,
+          "dependentRepos": 1,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/arrange-package-json"
+        },
+        {
+          "name": "@bevry/fs-write",
+          "downloads": 732,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-17",
+          "latestRelease": "2024-01-03",
+          "versions": 16,
+          "dependentRepos": 3,
+          "dependentPackages": 12,
+          "repository": "https://github.com/bevry/fs-write"
+        },
+        {
+          "name": "caterpillar-browser",
+          "downloads": 729,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-06",
+          "latestRelease": "2020-07-21",
+          "versions": 58,
+          "dependentRepos": 24,
+          "dependentPackages": 6,
+          "repository": "https://github.com/bevry/caterpillar-browser"
+        },
+        {
+          "name": "@bevry/valid-filename",
+          "downloads": 720,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-10-30",
+          "latestRelease": "2023-12-29",
+          "versions": 20,
+          "dependentRepos": 16,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/valid-filename"
+        },
+        {
+          "name": "@bevry/wait",
+          "downloads": 676,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-08-04",
+          "latestRelease": "2023-12-29",
+          "versions": 19,
+          "dependentRepos": 21,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/wait"
+        },
+        {
+          "name": "duration-timestamp",
+          "downloads": 592,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-05-04",
+          "latestRelease": "2023-11-20",
+          "versions": 83,
+          "dependentRepos": 4,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/duration-timestamp"
+        },
+        {
+          "name": "joe",
+          "downloads": 571,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-06-04",
+          "latestRelease": "2016-11-04",
+          "versions": 29,
+          "dependentRepos": 20430,
+          "dependentPackages": 150,
+          "repository": "https://github.com/bevry/joe"
+        },
+        {
+          "name": "docpad-plugin-eco",
+          "downloads": 530,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 30,
+          "dependentRepos": 1612,
+          "dependentPackages": 19,
+          "repository": "https://github.com/docpad/docpad-plugin-eco"
+        },
+        {
+          "name": "githubauthreq",
+          "downloads": 514,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-03-27",
+          "latestRelease": "2021-08-04",
+          "versions": 70,
+          "dependentRepos": 157,
+          "dependentPackages": 9,
+          "repository": "https://github.com/bevry/githubauthreq"
+        },
+        {
+          "name": "docpad-plugin-partials",
+          "downloads": 512,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-08-13",
+          "versions": 29,
+          "dependentRepos": 689,
+          "dependentPackages": 11,
+          "repository": "https://github.com/docpad/docpad-plugin-partials"
+        },
+        {
+          "name": "docpad-plugin-marked",
+          "downloads": 472,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-08-31",
+          "latestRelease": "2020-10-29",
+          "versions": 28,
+          "dependentRepos": 1262,
+          "dependentPackages": 10,
+          "repository": "https://github.com/docpad/docpad-plugin-marked"
+        },
+        {
+          "name": "docpad-baseplugin",
+          "downloads": 469,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-08-20",
+          "latestRelease": "2020-08-04",
+          "versions": 27,
+          "dependentRepos": 74,
+          "dependentPackages": 42,
+          "repository": "https://github.com/docpad/docpad-baseplugin"
+        },
+        {
+          "name": "@bevry/ecmascript-versions",
+          "downloads": 452,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-07-26",
+          "latestRelease": "2023-12-29",
+          "versions": 37,
+          "dependentRepos": 2,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/ecmascript-versions"
+        },
+        {
+          "name": "@bevry/links",
+          "downloads": 449,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-12-15",
+          "latestRelease": "2020-10-29",
+          "versions": 139,
+          "dependentRepos": 2,
+          "dependentPackages": 6,
+          "repository": "https://github.com/bevry/links"
+        },
+        {
+          "name": "@bevry/fs-remove",
+          "downloads": 423,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-17",
+          "latestRelease": "2024-01-02",
+          "versions": 16,
+          "dependentRepos": 2,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/fs-remove"
+        },
+        {
+          "name": "@bevry/github-contributors",
+          "downloads": 423,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-08-05",
+          "latestRelease": "2023-11-20",
+          "versions": 9,
+          "dependentRepos": 18,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/github-contributors"
+        },
+        {
+          "name": "unicode-symbols",
+          "downloads": 413,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-20",
+          "latestRelease": "2023-12-29",
+          "versions": 17,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/unicode-symbols"
+        },
+        {
+          "name": "docpad-plugin-ghpages",
+          "downloads": 400,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-06",
+          "latestRelease": "2020-08-05",
+          "versions": 19,
+          "dependentRepos": 486,
+          "dependentPackages": 14,
+          "repository": "https://github.com/docpad/docpad-plugin-ghpages"
+        },
+        {
+          "name": "docpad-plugin-less",
+          "downloads": 386,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 40,
+          "dependentRepos": 351,
+          "dependentPackages": 5,
+          "repository": "https://github.com/docpad/docpad-plugin-less"
+        },
+        {
+          "name": "@bevry/github-repos",
+          "downloads": 377,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-08-04",
+          "latestRelease": "2023-11-01",
+          "versions": 6,
+          "dependentRepos": 19,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/github-repos"
+        },
+        {
+          "name": "@bevry/hooks",
+          "downloads": 367,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-03-13",
+          "latestRelease": "2023-12-29",
+          "versions": 135,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/hooks"
+        },
+        {
+          "name": "docpad-plugin-coffeescript",
+          "downloads": 362,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-07-18",
+          "latestRelease": "2020-10-29",
+          "versions": 25,
+          "dependentRepos": 428,
+          "dependentPackages": 7,
+          "repository": "https://github.com/docpad/docpad-plugin-coffeescript"
+        },
+        {
+          "name": "@bevry/memo",
+          "downloads": 361,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-03-12",
+          "latestRelease": "2023-12-29",
+          "versions": 129,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/memo"
+        },
+        {
+          "name": "detect-indentation",
+          "downloads": 350,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-10",
+          "latestRelease": "2023-12-29",
+          "versions": 103,
+          "dependentRepos": 2,
+          "dependentPackages": 7,
+          "repository": "https://github.com/bevry/detect-indentation"
+        },
+        {
+          "name": "simple-server",
+          "downloads": 341,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-06-03",
+          "latestRelease": "2018-01-30",
+          "versions": 16,
+          "dependentRepos": 40,
+          "dependentPackages": 16,
+          "repository": "https://github.com/balupton/simple-server"
+        },
+        {
+          "name": "boundation",
+          "downloads": 340,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-02-14",
+          "latestRelease": "2025-08-12",
+          "versions": 255,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/boundation"
+        },
+        {
+          "name": "staticsitegenerators",
+          "downloads": 336,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-10-05",
+          "latestRelease": "2026-09-17",
+          "versions": 32,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/staticsitegenerators"
+        },
+        {
+          "name": "@bevry/node-versions",
+          "downloads": 335,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-11-04",
+          "latestRelease": "2020-11-12",
+          "versions": 8,
+          "dependentRepos": 0,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/node-versions"
+        },
+        {
+          "name": "trim-indentation",
+          "downloads": 333,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-11",
+          "latestRelease": "2023-12-29",
+          "versions": 80,
+          "dependentRepos": 3,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/trim-indentation"
+        },
+        {
+          "name": "docpad-plugin-paged",
+          "downloads": 326,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-11-30",
+          "latestRelease": "2018-07-11",
+          "versions": 22,
+          "dependentRepos": 59,
+          "dependentPackages": 3,
+          "repository": "https://github.com/docpad/docpad-plugin-paged"
+        },
+        {
+          "name": "docpad-plugin-text",
+          "downloads": 308,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-05-05",
+          "latestRelease": "2020-10-29",
+          "versions": 38,
+          "dependentRepos": 294,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-text"
+        },
+        {
+          "name": "argsbytype",
+          "downloads": 297,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-07-03",
+          "latestRelease": "2020-10-28",
+          "versions": 75,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/argsbytype"
+        },
+        {
+          "name": "logger-clearable",
+          "downloads": 288,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-07-26",
+          "latestRelease": "2024-01-02",
+          "versions": 81,
+          "dependentRepos": 4,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/logger-clearable"
+        },
+        {
+          "name": "remove-indentation",
+          "downloads": 288,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-10",
+          "latestRelease": "2023-12-29",
+          "versions": 85,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/remove-indentation"
+        },
+        {
+          "name": "docpad-plugin-multiplelayouts",
+          "downloads": 264,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-07-29",
+          "latestRelease": "2020-10-29",
+          "versions": 19,
+          "dependentRepos": 6,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-multiplelayouts"
+        },
+        {
+          "name": "getcontributors",
+          "downloads": 264,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-14",
+          "latestRelease": "2020-10-29",
+          "versions": 95,
+          "dependentRepos": 159,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/getcontributors"
+        },
+        {
+          "name": "@bevry/jsonfile",
+          "downloads": 236,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-09-12",
+          "latestRelease": "2021-07-28",
+          "versions": 8,
+          "dependentRepos": 2,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/jsonfile"
+        },
+        {
+          "name": "@bevry/file",
+          "downloads": 233,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-07-29",
+          "latestRelease": "2023-11-18",
+          "versions": 21,
+          "dependentRepos": 93,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/file"
+        },
+        {
+          "name": "getrepos",
+          "downloads": 230,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-10-02",
+          "latestRelease": "2020-10-29",
+          "versions": 103,
+          "dependentRepos": 164,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/getrepos"
+        },
+        {
+          "name": "@bevry/nodejs-releases",
+          "downloads": 228,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-07-26",
+          "latestRelease": "2023-12-29",
+          "versions": 27,
+          "dependentRepos": 3,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/nodejs-releases"
+        },
+        {
+          "name": "docpad-plugin-haml",
+          "downloads": 228,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 18,
+          "dependentRepos": 19,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-haml"
+        },
+        {
+          "name": "docpad-plugin-livereload",
+          "downloads": 224,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-07-18",
+          "latestRelease": "2020-08-05",
+          "versions": 31,
+          "dependentRepos": 601,
+          "dependentPackages": 9,
+          "repository": "https://github.com/docpad/docpad-plugin-livereload"
+        },
+        {
+          "name": "cachely",
+          "downloads": 211,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-05",
+          "latestRelease": "2023-12-29",
+          "versions": 108,
+          "dependentRepos": 2,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/cachely"
+        },
+        {
+          "name": "oneday",
+          "downloads": 206,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-05",
+          "latestRelease": "2023-12-29",
+          "versions": 114,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/oneday"
+        },
+        {
+          "name": "@bevry/nodejs-versions",
+          "downloads": 197,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-07-26",
+          "latestRelease": "2023-12-29",
+          "versions": 21,
+          "dependentRepos": 1,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/nodejs-versions"
+        },
+        {
+          "name": "docpad-plugin-coffeekup",
+          "downloads": 197,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-07-18",
+          "latestRelease": "2020-10-29",
+          "versions": 24,
+          "dependentRepos": 72,
+          "dependentPackages": 4,
+          "repository": "https://github.com/docpad/docpad-plugin-coffeekup"
+        },
+        {
+          "name": "docpad-plugin-serve",
+          "downloads": 196,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-08-20",
+          "latestRelease": "2020-09-08",
+          "versions": 27,
+          "dependentRepos": 6,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-serve"
+        },
+        {
+          "name": "docpad-plugin-cleanurls",
+          "downloads": 194,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-08-13",
+          "versions": 32,
+          "dependentRepos": 320,
+          "dependentPackages": 8,
+          "repository": "https://github.com/docpad/docpad-plugin-cleanurls"
+        },
+        {
+          "name": "getmembers",
+          "downloads": 194,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-03",
+          "latestRelease": "2020-10-29",
+          "versions": 56,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/getmembers"
+        },
+        {
+          "name": "daet",
+          "downloads": 192,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-03-12",
+          "latestRelease": "2023-12-29",
+          "versions": 105,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/daet"
+        },
+        {
+          "name": "esnextguardian",
+          "downloads": 188,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-18",
+          "latestRelease": "2016-01-15",
+          "versions": 6,
+          "dependentRepos": 21,
+          "dependentPackages": 25,
+          "repository": "https://github.com/bevry/esnextguardian"
+        },
+        {
+          "name": "@bevry/nodejs-schedule",
+          "downloads": 187,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-07-26",
+          "latestRelease": "2023-12-29",
+          "versions": 30,
+          "dependentRepos": 2,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/nodejs-schedule"
+        },
+        {
+          "name": "joe-reporter-console",
+          "downloads": 176,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-04",
+          "latestRelease": "2018-07-22",
+          "versions": 5,
+          "dependentRepos": 20389,
+          "dependentPackages": 149,
+          "repository": "https://github.com/bevry/joe-reporter-console"
+        },
+        {
+          "name": "docpad-plugintester",
+          "downloads": 165,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-08-20",
+          "latestRelease": "2020-08-13",
+          "versions": 39,
+          "dependentRepos": 49,
+          "dependentPackages": 42,
+          "repository": "https://github.com/docpad/docpad-plugintester"
+        },
+        {
+          "name": "@bevry/nodejs-ecmascript-compatibility",
+          "downloads": 163,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-07-26",
+          "latestRelease": "2023-12-29",
+          "versions": 40,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/nodejs-ecmascript-compatibility"
+        },
+        {
+          "name": "promise-errback",
+          "downloads": 161,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-23",
+          "latestRelease": "2024-01-03",
+          "versions": 12,
+          "dependentRepos": 0,
+          "dependentPackages": 14,
+          "repository": "https://github.com/bevry/promise-errback"
+        },
+        {
+          "name": "dominject",
+          "downloads": 158,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-23",
+          "latestRelease": "2024-01-02",
+          "versions": 99,
+          "dependentRepos": 5,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/dominject"
+        },
+        {
+          "name": "spinner-title",
+          "downloads": 155,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-07-26",
+          "latestRelease": "2023-12-29",
+          "versions": 81,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/spinner-title"
+        },
+        {
+          "name": "docpad-plugin-markdown",
+          "downloads": 154,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2012-09-05",
+          "versions": 5,
+          "dependentRepos": 13,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "docpad-plugin-browserifydocs",
+          "downloads": 152,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-01-27",
+          "latestRelease": "2020-10-29",
+          "versions": 22,
+          "dependentRepos": 21,
+          "dependentPackages": 4,
+          "repository": "https://github.com/docpad/docpad-plugin-browserifydocs"
+        },
+        {
+          "name": "ropo",
+          "downloads": 151,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-11",
+          "latestRelease": "2023-11-02",
+          "versions": 72,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/ropo"
+        },
+        {
+          "name": "@bevry/fs-executable",
+          "downloads": 150,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-16",
+          "latestRelease": "2023-12-29",
+          "versions": 16,
+          "dependentRepos": 0,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/fs-executable"
+        },
+        {
+          "name": "docpad-plugin-repocloner",
+          "downloads": 150,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-17",
+          "latestRelease": "2020-10-29",
+          "versions": 20,
+          "dependentRepos": 10,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-repocloner"
+        },
+        {
+          "name": "@bevry/github-orgs",
+          "downloads": 148,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-11-03",
+          "latestRelease": "2023-12-29",
+          "versions": 40,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/github-orgs"
+        },
+        {
+          "name": "chainy-plugin-feed",
+          "downloads": 145,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-06-23",
+          "versions": 3,
+          "dependentRepos": 36,
+          "dependentPackages": 7,
+          "repository": "https://github.com/chainy-plugins/feed"
+        },
+        {
+          "name": "docpad-plugin-handlebars",
+          "downloads": 138,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-06-22",
+          "latestRelease": "2020-10-29",
+          "versions": 21,
+          "dependentRepos": 36,
+          "dependentPackages": 3,
+          "repository": "https://github.com/docpad/docpad-plugin-handlebars"
+        },
+        {
+          "name": "pluginclerk",
+          "downloads": 129,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-04",
+          "latestRelease": "2023-12-29",
+          "versions": 60,
+          "dependentRepos": 12,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/pluginclerk"
+        },
+        {
+          "name": "docpad-plugin-services",
+          "downloads": 128,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-12-29",
+          "latestRelease": "2020-10-29",
+          "versions": 33,
+          "dependentRepos": 53,
+          "dependentPackages": 4,
+          "repository": "https://github.com/docpad/docpad-plugin-services"
+        },
+        {
+          "name": "@bevry/testen",
+          "downloads": 125,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-07-22",
+          "latestRelease": "2023-12-29",
+          "versions": 28,
+          "dependentRepos": 1,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/testen"
+        },
+        {
+          "name": "docpad-plugin-consolidate",
+          "downloads": 124,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-23",
+          "latestRelease": "2020-10-29",
+          "versions": 29,
+          "dependentRepos": 3,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-consolidate"
+        },
+        {
+          "name": "docpad-plugin-pug",
+          "downloads": 119,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2017-02-27",
+          "latestRelease": "2020-10-29",
+          "versions": 15,
+          "dependentRepos": 3,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-pug"
+        },
+        {
+          "name": "non-unicode-symbols",
+          "downloads": 117,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-20",
+          "latestRelease": "2023-12-29",
+          "versions": 12,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/non-unicode-symbols"
+        },
+        {
+          "name": "tiered-map",
+          "downloads": 114,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-04-02",
+          "latestRelease": "2020-09-05",
+          "versions": 58,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/tiered-map"
+        },
+        {
+          "name": "start-of-week",
+          "downloads": 113,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-03-12",
+          "latestRelease": "2023-12-29",
+          "versions": 118,
+          "dependentRepos": 5,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/start-of-week"
+        },
+        {
+          "name": "discourser",
+          "downloads": 111,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-04-20",
+          "latestRelease": "2023-11-20",
+          "versions": 14,
+          "dependentRepos": 2,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/discourser"
+        },
+        {
+          "name": "docpad-plugin-associatedfiles",
+          "downloads": 109,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-07-18",
+          "latestRelease": "2020-10-29",
+          "versions": 32,
+          "dependentRepos": 14,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-associatedfiles"
+        },
+        {
+          "name": "docpad-plugin-cachr",
+          "downloads": 103,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 32,
+          "dependentRepos": 17,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-cachr"
+        },
+        {
+          "name": "@bevry/fs-writable",
+          "downloads": 101,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-16",
+          "latestRelease": "2023-12-29",
+          "versions": 15,
+          "dependentRepos": 0,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/fs-writable"
+        },
+        {
+          "name": "backbone-nesty",
+          "downloads": 93,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-08",
+          "latestRelease": "2018-01-26",
+          "versions": 10,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/backbone-nesty"
+        },
+        {
+          "name": "@bevry/mdx",
+          "downloads": 92,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-12-03",
+          "latestRelease": "2023-12-29",
+          "versions": 101,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/mdx"
+        },
+        {
+          "name": "docpad-plugin-sitemap",
+          "downloads": 91,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-12-06",
+          "latestRelease": "2020-09-08",
+          "versions": 16,
+          "dependentRepos": 70,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-sitemap"
+        },
+        {
+          "name": "filepad",
+          "downloads": 91,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-05-18",
+          "latestRelease": "2011-07-08",
+          "versions": 11,
+          "dependentRepos": 6,
+          "dependentPackages": 2,
+          "repository": "https://github.com/balupton/filepad"
+        },
+        {
+          "name": "docpad-plugin-move",
+          "downloads": 87,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 20,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-move"
+        },
+        {
+          "name": "chainy-core",
+          "downloads": 83,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2016-06-04",
+          "versions": 14,
+          "dependentRepos": 52,
+          "dependentPackages": 25,
+          "repository": "https://github.com/chainyjs/chainy-core"
+        },
+        {
+          "name": "docpad-plugin-yourpluginname",
+          "downloads": 82,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-16",
+          "latestRelease": "2020-10-29",
+          "versions": 15,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-yourpluginname"
+        },
+        {
+          "name": "docpad-plugin-babel",
+          "downloads": 81,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-09",
+          "latestRelease": "2020-10-29",
+          "versions": 19,
+          "dependentRepos": 12,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-babel"
+        },
+        {
+          "name": "@bevry/figures",
+          "downloads": 79,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-01",
+          "latestRelease": "2023-12-29",
+          "versions": 19,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/figures"
+        },
+        {
+          "name": "docpad-plugin-autoprefix",
+          "downloads": 78,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-01-25",
+          "latestRelease": "2020-10-29",
+          "versions": 23,
+          "dependentRepos": 13,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-autoprefix"
+        },
+        {
+          "name": "docpad-plugin-uglify",
+          "downloads": 72,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-10-18",
+          "latestRelease": "2018-07-11",
+          "versions": 8,
+          "dependentRepos": 51,
+          "dependentPackages": 4,
+          "repository": "https://github.com/docpad/docpad-plugin-uglify"
+        },
+        {
+          "name": "chainy-plugin-map",
+          "downloads": 70,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2016-06-13",
+          "versions": 5,
+          "dependentRepos": 36,
+          "dependentPackages": 7,
+          "repository": "https://github.com/chainyjs/map"
+        },
+        {
+          "name": "docpad-plugin-styl",
+          "downloads": 70,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-08-29",
+          "latestRelease": "2020-10-29",
+          "versions": 16,
+          "dependentRepos": 3,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-styl"
+        },
+        {
+          "name": "docpad-plugin-pygments",
+          "downloads": 67,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2014-01-10",
+          "versions": 13,
+          "dependentRepos": 5,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-pygments"
+        },
+        {
+          "name": "@bevry/fs-rmdir",
+          "downloads": 66,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-11-17",
+          "latestRelease": "2024-01-02",
+          "versions": 16,
+          "dependentRepos": 0,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/fs-rmdir"
+        },
+        {
+          "name": "docpad-plugin-dateurls",
+          "downloads": 64,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-21",
+          "latestRelease": "2014-06-23",
+          "versions": 8,
+          "dependentRepos": 15,
+          "dependentPackages": 2,
+          "repository": "https://github.com/mgroves84/docpad-plugin-dateurls"
+        },
+        {
+          "name": "docpad-plugin-gist",
+          "downloads": 63,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-10-18",
+          "latestRelease": "2020-10-29",
+          "versions": 18,
+          "dependentRepos": 11,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-gist"
+        },
+        {
+          "name": "chainy-plugin-set",
+          "downloads": 62,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-06-23",
+          "versions": 3,
+          "dependentRepos": 50,
+          "dependentPackages": 23,
+          "repository": "https://github.com/chainy-plugins/set"
+        },
+        {
+          "name": "docpad-plugin-sass",
+          "downloads": 55,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2018-07-11",
+          "versions": 27,
+          "dependentRepos": 71,
+          "dependentPackages": 3,
+          "repository": "https://github.com/docpad/docpad-plugin-sass"
+        },
+        {
+          "name": "joe-reporter-list",
+          "downloads": 53,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-04",
+          "latestRelease": "2016-11-04",
+          "versions": 4,
+          "dependentRepos": 2,
+          "dependentPackages": 7,
+          "repository": "https://github.com/bevry/joe-reporter-list"
+        },
+        {
+          "name": "cloudflare-stout",
+          "downloads": 50,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-03-08",
+          "latestRelease": "2018-04-09",
+          "versions": 9,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/balupton/cloudflare-stout-npm"
+        },
+        {
+          "name": "docpad-plugin-hogan",
+          "downloads": 50,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 18,
+          "dependentRepos": 6,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-hogan"
+        },
+        {
+          "name": "miniview",
+          "downloads": 49,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-04",
+          "latestRelease": "2013-12-20",
+          "versions": 7,
+          "dependentRepos": 8,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/miniview"
+        },
+        {
+          "name": "jquery-slidescrollpanel",
+          "downloads": 48,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-30",
+          "latestRelease": "2013-07-05",
+          "versions": 9,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/jquery-slidescrollpanel"
+        },
+        {
+          "name": "docpad-plugin-umd",
+          "downloads": 46,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-29",
+          "latestRelease": "2020-10-29",
+          "versions": 16,
+          "dependentRepos": 7,
+          "dependentPackages": 4,
+          "repository": "https://github.com/docpad/docpad-plugin-umd"
+        },
+        {
+          "name": "caterpillar-examples",
+          "downloads": 45,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-05-03",
+          "latestRelease": "2020-06-19",
+          "versions": 17,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/caterpillar-examples"
+        },
+        {
+          "name": "docpad-plugin-stylus",
+          "downloads": 44,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 34,
+          "dependentRepos": 339,
+          "dependentPackages": 3,
+          "repository": "https://github.com/docpad/docpad-plugin-stylus"
+        },
+        {
+          "name": "cartera",
+          "downloads": 43,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-06",
+          "latestRelease": "2018-06-20",
+          "versions": 4,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry-trading/cartera"
+        },
+        {
+          "name": "docpad-plugin-feedr",
+          "downloads": 43,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2018-06-25",
+          "versions": 20,
+          "dependentRepos": 27,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-feedr"
+        },
+        {
+          "name": "docpad-plugin-related",
+          "downloads": 42,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2020-10-29",
+          "versions": 24,
+          "dependentRepos": 176,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-related"
+        },
+        {
+          "name": "chainy-plugin-each",
+          "downloads": 41,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2016-06-07",
+          "versions": 2,
+          "dependentRepos": 37,
+          "dependentPackages": 8,
+          "repository": "https://github.com/chainyjs/each"
+        },
+        {
+          "name": "outpatient",
+          "downloads": 39,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2017-03-20",
+          "latestRelease": "2017-04-15",
+          "versions": 9,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/outpatient"
+        },
+        {
+          "name": "bevry-echo",
+          "downloads": 38,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-09-11",
+          "latestRelease": "2019-11-12",
+          "versions": 3,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/echo"
+        },
+        {
+          "name": "docpad-plugin-raw",
+          "downloads": 37,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-15",
+          "latestRelease": "2020-09-08",
+          "versions": 25,
+          "dependentRepos": 51,
+          "dependentPackages": 6,
+          "repository": "https://github.com/docpad/docpad-plugin-git"
+        },
+        {
+          "name": "docpad-plugin-inlinegui",
+          "downloads": 35,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-08-27",
+          "latestRelease": "2014-04-21",
+          "versions": 5,
+          "dependentRepos": 3,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-inlinegui"
+        },
+        {
+          "name": "chainy-plugin-exec",
+          "downloads": 33,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-06-23",
+          "versions": 4,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/chainy-plugins/exec"
+        },
+        {
+          "name": "pointers",
+          "downloads": 32,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-04",
+          "latestRelease": "2013-12-20",
+          "versions": 5,
+          "dependentRepos": 6,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/pointers"
+        },
+        {
+          "name": "bevry-base",
+          "downloads": 31,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2017-03-30",
+          "latestRelease": "2018-02-14",
+          "versions": 24,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/based"
+        },
+        {
+          "name": "docpad-plugin-jade",
+          "downloads": 31,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2015-09-22",
+          "versions": 20,
+          "dependentRepos": 190,
+          "dependentPackages": 3,
+          "repository": "https://github.com/docpad/docpad-plugin-jade"
+        },
+        {
+          "name": "docpad-plugin-tags",
+          "downloads": 31,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-07-23",
+          "latestRelease": "2020-10-29",
+          "versions": 22,
+          "dependentRepos": 32,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-tags"
+        },
+        {
+          "name": "docpad-plugin-cleancss",
+          "downloads": 29,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-01-28",
+          "latestRelease": "2015-03-05",
+          "versions": 5,
+          "dependentRepos": 16,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-cleancss"
+        },
+        {
+          "name": "docpad-plugin-robotskirt",
+          "downloads": 29,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-10-22",
+          "latestRelease": "2013-03-06",
+          "versions": 3,
+          "dependentRepos": 12,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-robotskirt"
+        },
+        {
+          "name": "docpad-plugin-html2jade",
+          "downloads": 28,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2013-03-06",
+          "versions": 5,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "extract-timestamp",
+          "downloads": 28,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-04-06",
+          "latestRelease": "2020-04-23",
+          "versions": 19,
+          "dependentRepos": 0,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/extract-timestamp"
+        },
+        {
+          "name": "power-translate",
+          "downloads": 28,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-06",
+          "latestRelease": "2018-06-06",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/balupton/power-translate"
+        },
+        {
+          "name": "docpad-plugin-thumbnails",
+          "downloads": 27,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-11",
+          "latestRelease": "2014-05-26",
+          "versions": 4,
+          "dependentRepos": 21,
+          "dependentPackages": 2,
+          "repository": "https://github.com/rantecki/docpad-plugin-thumbnails"
+        },
+        {
+          "name": "docpad-plugin-downloader",
+          "downloads": 26,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-04-22",
+          "latestRelease": "2020-08-05",
+          "versions": 10,
+          "dependentRepos": 77,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-downloader"
+        },
+        {
+          "name": "docpad-plugin-livescript",
+          "downloads": 25,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-08-29",
+          "latestRelease": "2020-10-29",
+          "versions": 15,
+          "dependentRepos": 4,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-livescript"
+        },
+        {
+          "name": "spine-route",
+          "downloads": 25,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-04",
+          "latestRelease": "2014-07-31",
+          "versions": 2,
+          "dependentRepos": 6,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/spine-route"
+        },
+        {
+          "name": "watchersto",
+          "downloads": 25,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-04-15",
+          "latestRelease": "2011-04-15",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 1,
+          "repository": "https://github.com/balupton/watchersto.npm"
+        },
+        {
+          "name": "docpad-plugin-php",
+          "downloads": 24,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2013-03-06",
+          "versions": 4,
+          "dependentRepos": 4,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "docpad-plugin-buildr",
+          "downloads": 23,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2012-06-11",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "joe-examples",
+          "downloads": 23,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-11-01",
+          "latestRelease": "2016-11-04",
+          "versions": 3,
+          "dependentRepos": 2,
+          "dependentPackages": 5,
+          "repository": "https://github.com/bevry/joe-examples"
+        },
+        {
+          "name": "@bevry/fs-tree",
+          "downloads": 21,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2024-01-03",
+          "latestRelease": "2024-01-03",
+          "versions": 4,
+          "dependentRepos": 0,
+          "dependentPackages": 0,
+          "repository": "https://github.com/bevry/fs-tree"
+        },
+        {
+          "name": "es-versions",
+          "downloads": 21,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-11-10",
+          "latestRelease": "2020-11-10",
+          "versions": 7,
+          "dependentRepos": 0,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/es-versions"
+        },
+        {
+          "name": "chainy-plugin-glob",
+          "downloads": 20,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-23",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/glob"
+        },
+        {
+          "name": "conditional-resolution-package",
+          "downloads": 20,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2023-02-27",
+          "latestRelease": "2023-02-27",
+          "versions": 2,
+          "dependentRepos": 0,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/daet"
+        },
+        {
+          "name": "crypto-ml-alerts",
+          "downloads": 20,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-06-14",
+          "latestRelease": "2018-06-14",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry-trading/crypto-ml-alerts"
+        },
+        {
+          "name": "docpad-plugin-nativecomments",
+          "downloads": 19,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-01-02",
+          "latestRelease": "2014-01-06",
+          "versions": 3,
+          "dependentRepos": 8,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-nativecomments"
+        },
+        {
+          "name": "html5edit",
+          "downloads": 18,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-06-12",
+          "latestRelease": "2011-06-12",
+          "versions": 5,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/balupton/html5edit"
+        },
+        {
+          "name": "@bevry/date",
+          "downloads": 17,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-08-10",
+          "latestRelease": "2023-12-29",
+          "versions": 22,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/date"
+        },
+        {
+          "name": "@bevry/github-commit",
+          "downloads": 17,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-11-03",
+          "latestRelease": "2021-08-04",
+          "versions": 5,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/github-commit"
+        },
+        {
+          "name": "async-errback",
+          "downloads": 17,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2024-01-02",
+          "latestRelease": "2024-01-02",
+          "versions": 2,
+          "dependentRepos": 0,
+          "dependentPackages": 0,
+          "repository": "https://github.com/bevry/async-errback"
+        },
+        {
+          "name": "chainy-bundle-common",
+          "downloads": 17,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-06-23",
+          "versions": 3,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/chainy-bundles/common"
+        },
+        {
+          "name": "chainy-plugin-pipe",
+          "downloads": 17,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-24",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/pipe"
+        },
+        {
+          "name": "docpad-plugin-browserifybundles",
+          "downloads": 17,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-01-17",
+          "latestRelease": "2014-01-17",
+          "versions": 1,
+          "dependentRepos": 12,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-browserifybundles"
+        },
+        {
+          "name": "@bevry/github-members",
+          "downloads": 16,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2021-08-04",
+          "latestRelease": "2023-11-01",
+          "versions": 8,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/github-members"
+        },
+        {
+          "name": "chainy-plugin-hasfield",
+          "downloads": 16,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-27",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/hasfield"
+        },
+        {
+          "name": "chainy-plugin-trickle",
+          "downloads": 16,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-08-03",
+          "versions": 2,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/trickle"
+        },
+        {
+          "name": "docpad-plugin-assets",
+          "downloads": 16,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-08-25",
+          "latestRelease": "2020-10-29",
+          "versions": 21,
+          "dependentRepos": 10,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-assets"
+        },
+        {
+          "name": "docpad-plugin-nodesass",
+          "downloads": 16,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-07-16",
+          "latestRelease": "2022-03-08",
+          "versions": 24,
+          "dependentRepos": 24,
+          "dependentPackages": 3,
+          "repository": "https://github.com/docpad/docpad-plugin-nodesass"
+        },
+        {
+          "name": "docpad-plugin-proxy",
+          "downloads": 15,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-07-19",
+          "latestRelease": "2013-10-02",
+          "versions": 4,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-proxy"
+        },
+        {
+          "name": "fareness-consumer",
+          "downloads": 14,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2022-11-12",
+          "latestRelease": "2022-11-12",
+          "versions": 1,
+          "dependentRepos": 0,
+          "dependentPackages": 2,
+          "repository": null
+        },
+        {
+          "name": "fareness",
+          "downloads": 13,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2022-11-12",
+          "latestRelease": "2022-11-12",
+          "versions": 56,
+          "dependentRepos": 0,
+          "dependentPackages": 3,
+          "repository": null
+        },
+        {
+          "name": "foreach-elegant",
+          "downloads": 13,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-09-15",
+          "latestRelease": "2016-09-15",
+          "versions": 4,
+          "dependentRepos": 1,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/foreach-elegant"
+        },
+        {
+          "name": "chainy",
+          "downloads": 12,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-07-10",
+          "versions": 3,
+          "dependentRepos": 2,
+          "dependentPackages": 4,
+          "repository": "https://github.com/chainyjs/chainy"
+        },
+        {
+          "name": "docpad-plugin-cson",
+          "downloads": 12,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-10-14",
+          "latestRelease": "2020-10-29",
+          "versions": 23,
+          "dependentRepos": 17,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-cson"
+        },
+        {
+          "name": "chainy-plugin-geocode",
+          "downloads": 9,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-25",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/geocode"
+        },
+        {
+          "name": "docpad-plugin-html2coffee",
+          "downloads": 8,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-07-18",
+          "latestRelease": "2013-03-06",
+          "versions": 4,
+          "dependentRepos": 11,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "docpad-plugin-restapi",
+          "downloads": 8,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-08-19",
+          "latestRelease": "2015-02-18",
+          "versions": 10,
+          "dependentRepos": 5,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-restapi"
+        },
+        {
+          "name": "docpad-plugin-sync",
+          "downloads": 8,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-02-26",
+          "latestRelease": "2015-02-26",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-sync"
+        },
+        {
+          "name": "chainy-plugin-autoinstall",
+          "downloads": 7,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-23",
+          "versions": 1,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/chainy-plugins/autoinstall"
+        },
+        {
+          "name": "chainy-plugin-flatten",
+          "downloads": 7,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-06-23",
+          "versions": 3,
+          "dependentRepos": 2,
+          "dependentPackages": 3,
+          "repository": "https://github.com/chainy-plugins/flatten"
+        },
+        {
+          "name": "discourse-bevry",
+          "downloads": 7,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-04-18",
+          "latestRelease": "2020-04-18",
+          "versions": 2,
+          "dependentRepos": 0,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bevry/discourse-bevry"
+        },
+        {
+          "name": "docpad-plugin-gitrestapi",
+          "downloads": 7,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-08-13",
+          "latestRelease": "2013-08-13",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-gitrestapi"
+        },
+        {
+          "name": "docpad-plugin-rest",
+          "downloads": 7,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2012-06-11",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "docpad-plugin-tumblr",
+          "downloads": 7,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-07-23",
+          "latestRelease": "2013-12-16",
+          "versions": 7,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/docpad/docpad-plugin-tumblr"
+        },
+        {
+          "name": "getpackages",
+          "downloads": 7,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-10-26",
+          "latestRelease": "2018-01-25",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/getpackages"
+        },
+        {
+          "name": "chainy-plugin-count",
+          "downloads": 6,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-25",
+          "versions": 2,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/count"
+        },
+        {
+          "name": "chainy-plugin-fs",
+          "downloads": 6,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-07-28",
+          "latestRelease": "2014-07-28",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/fs"
+        },
+        {
+          "name": "chainy-plugin-uniq",
+          "downloads": 6,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-23",
+          "versions": 1,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/uniq"
+        },
+        {
+          "name": "facebook-export-notes",
+          "downloads": 6,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-05-01",
+          "latestRelease": "2016-05-01",
+          "versions": 2,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/balupton/facebook-export-notes"
+        },
+        {
+          "name": "emailtowallet",
+          "downloads": 5,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-12-29",
+          "latestRelease": "2016-12-29",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/emailtowallet"
+        },
+        {
+          "name": "kitchensink.docpad",
+          "downloads": 4,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-12-15",
+          "latestRelease": "2011-12-15",
+          "versions": 1,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/balupton/kitchensink.docpad"
+        },
+        {
+          "name": "chainy-plugin-autoload",
+          "downloads": 3,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-07-10",
+          "versions": 2,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/chainy-plugins/autoload"
+        },
+        {
+          "name": "chainy-plugin-log",
+          "downloads": 3,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-23",
+          "latestRelease": "2014-06-23",
+          "versions": 3,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/log"
+        },
+        {
+          "name": "docpad-plugin-ruby",
+          "downloads": 3,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2013-03-06",
+          "versions": 4,
+          "dependentRepos": 3,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "chainy-cli",
+          "downloads": 2,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-07-10",
+          "versions": 6,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainyjs/chainy-cli"
+        },
+        {
+          "name": "chainy-plugin-progress",
+          "downloads": 2,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-06-25",
+          "versions": 2,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/chainy-plugins/progress"
+        }
+      ],
+      "monthlyDownloads": 176514789,
+      "monthlyDownloadsPeriod": "last-month",
+      "monthlyDownloadsSource": "ecosyste.ms packages API (sum of package downloads, downloads_period last-month)",
+      "downloadsSource": "npm downloads API (api.npmjs.org/downloads/point)",
+      "downloadsRecordedSince": "2015-01-10",
+      "downloadsThrough": "2026-11-30",
+      "latestMonth": "2026-11",
+      "allTimeDownloads": 8070099937,
+      "annualDownloads": [
+        {
+          "year": "2015",
+          "downloads": 24997877,
+          "months": 12,
+          "monthlyAverage": 2083156
+        },
+        {
+          "year": "2016",
+          "downloads": 89232432,
+          "months": 12,
+          "monthlyAverage": 7436036
+        },
+        {
+          "year": "2017",
+          "downloads": 178377294,
+          "months": 12,
+          "monthlyAverage": 14864775
+        },
+        {
+          "year": "2018",
+          "downloads": 372086335,
+          "months": 12,
+          "monthlyAverage": 31007195
+        },
+        {
+          "year": "2019",
+          "downloads": 571536523,
+          "months": 12,
+          "monthlyAverage": 47628044
+        },
+        {
+          "year": "2020",
+          "downloads": 776605453,
+          "months": 12,
+          "monthlyAverage": 64717121
+        },
+        {
+          "year": "2021",
+          "downloads": 1032594240,
+          "months": 12,
+          "monthlyAverage": 86049520
+        },
+        {
+          "year": "2022",
+          "downloads": 970592572,
+          "months": 12,
+          "monthlyAverage": 80882714
+        },
+        {
+          "year": "2023",
+          "downloads": 826013251,
+          "months": 12,
+          "monthlyAverage": 68834438
+        },
+        {
+          "year": "2024",
+          "downloads": 792683014,
+          "months": 12,
+          "monthlyAverage": 66056918
+        },
+        {
+          "year": "2025",
+          "downloads": 974817255,
+          "months": 12,
+          "monthlyAverage": 81234771
+        },
+        {
+          "year": "2026",
+          "downloads": 1460563691,
+          "months": 11,
+          "monthlyAverage": 132778517
+        }
+      ],
+      "series": {
+        "packages": [
+          {
+            "year": "2011",
+            "count": 14
+          },
+          {
+            "year": "2012",
+            "count": 54
+          },
+          {
+            "year": "2013",
+            "count": 114
+          },
+          {
+            "year": "2014",
+            "count": 145
+          },
+          {
+            "year": "2015",
+            "count": 157
+          },
+          {
+            "year": "2016",
+            "count": 164
+          },
+          {
+            "year": "2017",
+            "count": 167
+          },
+          {
+            "year": "2018",
+            "count": 192
+          },
+          {
+            "year": "2019",
+            "count": 202
+          },
+          {
+            "year": "2020",
+            "count": 219
+          },
+          {
+            "year": "2021",
+            "count": 232
+          },
+          {
+            "year": "2022",
+            "count": 234
+          },
+          {
+            "year": "2023",
+            "count": 256
+          },
+          {
+            "year": "2024",
+            "count": 258
+          },
+          {
+            "year": "2025",
+            "count": 258
+          },
+          {
+            "year": "2026",
+            "count": 258
+          }
+        ],
+        "monthlyDownloads": [
+          {
+            "year": "2015",
+            "downloads": 2083156
+          },
+          {
+            "year": "2016",
+            "downloads": 7436036
+          },
+          {
+            "year": "2017",
+            "downloads": 14864775
+          },
+          {
+            "year": "2018",
+            "downloads": 31007195
+          },
+          {
+            "year": "2019",
+            "downloads": 47628044
+          },
+          {
+            "year": "2020",
+            "downloads": 64717121
+          },
+          {
+            "year": "2021",
+            "downloads": 86049520
+          },
+          {
+            "year": "2022",
+            "downloads": 80882714
+          },
+          {
+            "year": "2023",
+            "downloads": 68834438
+          },
+          {
+            "year": "2024",
+            "downloads": 66056918
+          },
+          {
+            "year": "2025",
+            "downloads": 81234771
+          },
+          {
+            "year": "2026",
+            "downloads": 132778517
+          }
+        ],
+        "allTimeDownloads": [
+          {
+            "year": "2015",
+            "downloads": 24997877
+          },
+          {
+            "year": "2016",
+            "downloads": 114230309
+          },
+          {
+            "year": "2017",
+            "downloads": 292607603
+          },
+          {
+            "year": "2018",
+            "downloads": 664693938
+          },
+          {
+            "year": "2019",
+            "downloads": 1236230461
+          },
+          {
+            "year": "2020",
+            "downloads": 2012835914
+          },
+          {
+            "year": "2021",
+            "downloads": 3045430154
+          },
+          {
+            "year": "2022",
+            "downloads": 4016022726
+          },
+          {
+            "year": "2023",
+            "downloads": 4842035977
+          },
+          {
+            "year": "2024",
+            "downloads": 5634718991
+          },
+          {
+            "year": "2025",
+            "downloads": 6609536246
+          },
+          {
+            "year": "2026",
+            "downloads": 8070099937
+          }
+        ]
+      }
+    },
+    "balupton": {
+      "login": "balupton",
+      "label": "Benjamin Lupton",
+      "title": "Benjamin Lupton npm ecosystem",
+      "npmUrl": "https://www.npmjs.com/~balupton",
+      "sourceUrl": "https://packages.ecosyste.ms/registries/npmjs.org/maintainers/balupton",
+      "packagesCount": 64,
+      "ecosystemsTotalDownloads": 449335588,
+      "ecosystemsLastMonthDownloads": 449335588,
+      "pages": 1,
+      "packages": [
+        {
+          "name": "stream-browserify",
+          "downloads": 126828660,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-03",
+          "latestRelease": "2020-04-16",
+          "versions": 14,
+          "dependentRepos": 818738,
+          "dependentPackages": 5224,
+          "repository": "https://github.com/browserify/stream-browserify"
+        },
+        {
+          "name": "console-browserify",
+          "downloads": 52226122,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-01-27",
+          "latestRelease": "2019-10-28",
+          "versions": 12,
+          "dependentRepos": 454456,
+          "dependentPackages": 686,
+          "repository": "https://github.com/browserify/console-browserify"
+        },
+        {
+          "name": "tty-browserify",
+          "downloads": 51436323,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-03",
+          "latestRelease": "2018-01-27",
+          "versions": 2,
+          "dependentRepos": 634678,
+          "dependentPackages": 871,
+          "repository": "https://github.com/browserify/tty-browserify"
+        },
+        {
+          "name": "vm-browserify",
+          "downloads": 49522905,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-02-27",
+          "latestRelease": "2019-11-04",
+          "versions": 10,
+          "dependentRepos": 618735,
+          "dependentPackages": 1263,
+          "repository": "https://github.com/substack/vm-browserify"
+        },
+        {
+          "name": "timers-browserify",
+          "downloads": 40443486,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-05-30",
+          "latestRelease": "2020-10-27",
+          "versions": 24,
+          "dependentRepos": 636103,
+          "dependentPackages": 910,
+          "repository": "https://github.com/jryans/timers-browserify"
+        },
+        {
+          "name": "browser-resolve",
+          "downloads": 26985906,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-02-18",
+          "latestRelease": "2020-08-03",
+          "versions": 42,
+          "dependentRepos": 1249073,
+          "dependentPackages": 624,
+          "repository": "https://github.com/browserify/browser-resolve"
+        },
+        {
+          "name": "static-eval",
+          "downloads": 24188467,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-07-21",
+          "latestRelease": "2024-01-01",
+          "versions": 19,
+          "dependentRepos": 132071,
+          "dependentPackages": 302,
+          "repository": "https://github.com/browserify/static-eval"
+        },
+        {
+          "name": "acorn-node",
+          "downloads": 13093573,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-01-20",
+          "latestRelease": "2020-05-30",
+          "versions": 17,
+          "dependentRepos": 1106363,
+          "dependentPackages": 103,
+          "repository": "https://github.com/browserify/acorn-node"
+        },
+        {
+          "name": "detective",
+          "downloads": 12317527,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-06-18",
+          "latestRelease": "2022-05-27",
+          "versions": 41,
+          "dependentRepos": 1147731,
+          "dependentPackages": 389,
+          "repository": "https://github.com/browserify/detective"
+        },
+        {
+          "name": "browserify",
+          "downloads": 6784234,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-02-03",
+          "latestRelease": "2024-10-03",
+          "versions": 485,
+          "dependentRepos": 365847,
+          "dependentPackages": 33640,
+          "repository": "https://github.com/browserify/browserify"
+        },
+        {
+          "name": "syntax-error",
+          "downloads": 5814991,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-08-02",
+          "latestRelease": "2018-02-09",
+          "versions": 14,
+          "dependentRepos": 140008,
+          "dependentPackages": 269,
+          "repository": "https://github.com/substack/node-syntax-error"
+        },
+        {
+          "name": "deps-sort",
+          "downloads": 5204526,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-07-09",
+          "latestRelease": "2019-10-29",
+          "versions": 19,
+          "dependentRepos": 130483,
+          "dependentPackages": 75,
+          "repository": "https://github.com/substack/deps-sort"
+        },
+        {
+          "name": "browser-pack",
+          "downloads": 5195073,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-02-11",
+          "latestRelease": "2018-03-30",
+          "versions": 45,
+          "dependentRepos": 131015,
+          "dependentPackages": 167,
+          "repository": "https://github.com/browserify/browser-pack"
+        },
+        {
+          "name": "insert-module-globals",
+          "downloads": 5015597,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-02-21",
+          "latestRelease": "2020-10-09",
+          "versions": 64,
+          "dependentRepos": 131568,
+          "dependentPackages": 110,
+          "repository": "https://github.com/browserify/insert-module-globals"
+        },
+        {
+          "name": "module-deps",
+          "downloads": 4994392,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-02-11",
+          "latestRelease": "2020-08-03",
+          "versions": 139,
+          "dependentRepos": 133303,
+          "dependentPackages": 182,
+          "repository": "https://github.com/browserify/module-deps"
+        },
+        {
+          "name": "stream-splicer",
+          "downloads": 4856431,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-09",
+          "latestRelease": "2019-05-24",
+          "versions": 12,
+          "dependentRepos": 129458,
+          "dependentPackages": 43,
+          "repository": "https://github.com/browserify/stream-splicer"
+        },
+        {
+          "name": "labeled-stream-splicer",
+          "downloads": 4822262,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-06-11",
+          "latestRelease": "2019-05-24",
+          "versions": 6,
+          "dependentRepos": 128659,
+          "dependentPackages": 75,
+          "repository": "https://github.com/browserify/labeled-stream-splicer"
+        },
+        {
+          "name": "static-module",
+          "downloads": 3346147,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-04-20",
+          "latestRelease": "2020-04-26",
+          "versions": 35,
+          "dependentRepos": 116210,
+          "dependentPackages": 85,
+          "repository": "https://github.com/substack/static-module"
+        },
+        {
+          "name": "brfs",
+          "downloads": 2821964,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-02-28",
+          "latestRelease": "2019-02-19",
+          "versions": 33,
+          "dependentRepos": 181750,
+          "dependentPackages": 3058,
+          "repository": "https://github.com/substack/brfs"
+        },
+        {
+          "name": "watchify",
+          "downloads": 2075145,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-30",
+          "latestRelease": "2021-01-28",
+          "versions": 70,
+          "dependentRepos": 121793,
+          "dependentPackages": 7433,
+          "repository": "https://github.com/browserify/watchify"
+        },
+        {
+          "name": "http-browserify",
+          "downloads": 607605,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-08-20",
+          "latestRelease": "2014-09-24",
+          "versions": 35,
+          "dependentRepos": 32370,
+          "dependentPackages": 229,
+          "repository": "https://github.com/substack/http-browserify"
+        },
+        {
+          "name": "browser-unpack",
+          "downloads": 204758,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-24",
+          "latestRelease": "2024-08-02",
+          "versions": 18,
+          "dependentRepos": 6147,
+          "dependentPackages": 68,
+          "repository": "https://github.com/browserify/browser-unpack"
+        },
+        {
+          "name": "bundle-collapser",
+          "downloads": 165164,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-07-25",
+          "latestRelease": "2020-03-09",
+          "versions": 10,
+          "dependentRepos": 29192,
+          "dependentPackages": 627,
+          "repository": "https://github.com/browserify/bundle-collapser"
+        },
+        {
+          "name": "common-shakeify",
+          "downloads": 112803,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2017-08-12",
+          "latestRelease": "2022-10-16",
+          "versions": 25,
+          "dependentRepos": 709,
+          "dependentPackages": 113,
+          "repository": "https://github.com/browserify/common-shakeify"
+        },
+        {
+          "name": "tinyify",
+          "downloads": 68925,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2017-10-10",
+          "latestRelease": "2022-10-16",
+          "versions": 17,
+          "dependentRepos": 11729,
+          "dependentPackages": 726,
+          "repository": "https://github.com/browserify/tinyify"
+        },
+        {
+          "name": "@browserify/uglifyify",
+          "downloads": 67411,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2022-10-16",
+          "latestRelease": "2022-10-16",
+          "versions": 1,
+          "dependentRepos": 6,
+          "dependentPackages": 23,
+          "repository": "https://github.com/browserify/uglifyify"
+        },
+        {
+          "name": "@browserify/envify",
+          "downloads": 37717,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2022-10-16",
+          "latestRelease": "2022-10-16",
+          "versions": 1,
+          "dependentRepos": 9,
+          "dependentPackages": 15,
+          "repository": "https://github.com/browserify/envify"
+        },
+        {
+          "name": "ify-loader",
+          "downloads": 34512,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-01-02",
+          "latestRelease": "2017-09-18",
+          "versions": 6,
+          "dependentRepos": 510,
+          "dependentPackages": 105,
+          "repository": "https://github.com/hughsk/ify-loader"
+        },
+        {
+          "name": "factor-bundle",
+          "downloads": 20644,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-01-25",
+          "latestRelease": "2015-07-30",
+          "versions": 28,
+          "dependentRepos": 227,
+          "dependentPackages": 68,
+          "repository": "https://github.com/substack/factor-bundle"
+        },
+        {
+          "name": "js2coffee",
+          "downloads": 16032,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-06-03",
+          "latestRelease": "2016-04-02",
+          "versions": 30,
+          "dependentRepos": 281,
+          "dependentPackages": 48,
+          "repository": "https://github.com/js2coffee/js2coffee"
+        },
+        {
+          "name": "githubauthquerystring",
+          "downloads": 10907,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-11-15",
+          "latestRelease": "2020-03-26",
+          "versions": 29,
+          "dependentRepos": 37,
+          "dependentPackages": 10,
+          "repository": "https://github.com/bevry/githubauthquerystring"
+        },
+        {
+          "name": "@browserify/acorn5-object-spread",
+          "downloads": 7880,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2018-01-06",
+          "latestRelease": "2018-01-06",
+          "versions": 1,
+          "dependentRepos": 1043,
+          "dependentPackages": 3,
+          "repository": "https://github.com/browserify/acorn5-object-spread"
+        },
+        {
+          "name": "queryfilter",
+          "downloads": 3097,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-19",
+          "latestRelease": "2014-05-27",
+          "versions": 4,
+          "dependentRepos": 374,
+          "dependentPackages": 58,
+          "repository": "https://github.com/keystonejs/queryfilter"
+        },
+        {
+          "name": "backbone-nested",
+          "downloads": 2020,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-01-31",
+          "latestRelease": "2015-07-27",
+          "versions": 6,
+          "dependentRepos": 13,
+          "dependentPackages": 6,
+          "repository": "https://github.com/afeld/backbone-nested"
+        },
+        {
+          "name": "joe",
+          "downloads": 571,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-06-04",
+          "latestRelease": "2016-11-04",
+          "versions": 29,
+          "dependentRepos": 20430,
+          "dependentPackages": 150,
+          "repository": "https://github.com/bevry/joe"
+        },
+        {
+          "name": "extendonclass",
+          "downloads": 339,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-12-20",
+          "latestRelease": "2014-05-07",
+          "versions": 2,
+          "dependentRepos": 68,
+          "dependentPackages": 8,
+          "repository": "https://github.com/bevry/extendonclass"
+        },
+        {
+          "name": "getcontributors",
+          "downloads": 264,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-03-14",
+          "latestRelease": "2020-10-29",
+          "versions": 95,
+          "dependentRepos": 159,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/getcontributors"
+        },
+        {
+          "name": "getrepos",
+          "downloads": 230,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-10-02",
+          "latestRelease": "2020-10-29",
+          "versions": 103,
+          "dependentRepos": 164,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/getrepos"
+        },
+        {
+          "name": "getmembers",
+          "downloads": 194,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-03",
+          "latestRelease": "2020-10-29",
+          "versions": 56,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/getmembers"
+        },
+        {
+          "name": "browserify-handbook",
+          "downloads": 100,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2017-12-08",
+          "versions": 12,
+          "dependentRepos": 5,
+          "dependentPackages": 3,
+          "repository": "https://github.com/substack/browserify-handbook"
+        },
+        {
+          "name": "backbone-ducktyped",
+          "downloads": 85,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-05-08",
+          "latestRelease": "2012-05-08",
+          "versions": 1,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": null
+        },
+        {
+          "name": "less-bal",
+          "downloads": 80,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-07-01",
+          "latestRelease": "2011-07-01",
+          "versions": 1,
+          "dependentRepos": 2,
+          "dependentPackages": 4,
+          "repository": null
+        },
+        {
+          "name": "coffee4clients",
+          "downloads": 60,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-05-18",
+          "latestRelease": "2011-06-28",
+          "versions": 7,
+          "dependentRepos": 3,
+          "dependentPackages": 4,
+          "repository": "https://github.com/balupton/coffee4clients.npm"
+        },
+        {
+          "name": "metabuild",
+          "downloads": 52,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-02-07",
+          "latestRelease": "2016-02-07",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/projectz"
+        },
+        {
+          "name": "adaskdlaskdlsakdalsdk",
+          "downloads": 40,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2019-11-05",
+          "latestRelease": "2019-11-05",
+          "versions": 3,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": null
+        },
+        {
+          "name": "pulverizr-bal",
+          "downloads": 40,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-04-02",
+          "latestRelease": "2011-09-27",
+          "versions": 5,
+          "dependentRepos": 2,
+          "dependentPackages": 3,
+          "repository": "https://github.com/bentruyman/pulverizr"
+        },
+        {
+          "name": "docpad-plugin-teacup",
+          "downloads": 39,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-05-04",
+          "latestRelease": "2013-05-27",
+          "versions": 4,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/hurrymaplelad/docpad-plugin-teacup"
+        },
+        {
+          "name": "templatebinding",
+          "downloads": 35,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-07-29",
+          "latestRelease": "2014-07-29",
+          "versions": 3,
+          "dependentRepos": 6,
+          "dependentPackages": 4,
+          "repository": "https://github.com/Polymer/TemplateBinding"
+        },
+        {
+          "name": "sponsored",
+          "downloads": 33,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2016-03-23",
+          "latestRelease": "2017-02-23",
+          "versions": 2,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": "https://github.com/bevry/sponsored"
+        },
+        {
+          "name": "rustify",
+          "downloads": 32,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2017-11-26",
+          "latestRelease": "2018-02-21",
+          "versions": 6,
+          "dependentRepos": 2,
+          "dependentPackages": 1,
+          "repository": "https://github.com/browserify/rustify"
+        },
+        {
+          "name": "bevry-base",
+          "downloads": 31,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2017-03-30",
+          "latestRelease": "2018-02-14",
+          "versions": 24,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/based"
+        },
+        {
+          "name": "docpad-plugin-coffee",
+          "downloads": 29,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2012-07-07",
+          "versions": 4,
+          "dependentRepos": 18,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "api-cache-proxy",
+          "downloads": 25,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-10-02",
+          "latestRelease": "2013-10-02",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/api-cache-proxy"
+        },
+        {
+          "name": "es-versions",
+          "downloads": 21,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2020-11-10",
+          "latestRelease": "2020-11-10",
+          "versions": 7,
+          "dependentRepos": 0,
+          "dependentPackages": 4,
+          "repository": "https://github.com/bevry/es-versions"
+        },
+        {
+          "name": "chainy-bundle-official",
+          "downloads": 18,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-05-18",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": null
+        },
+        {
+          "name": "docpad-plugin-roy",
+          "downloads": 17,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-04-14",
+          "latestRelease": "2012-04-14",
+          "versions": 1,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "docpad-plugin-images",
+          "downloads": 15,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-06-11",
+          "latestRelease": "2012-06-11",
+          "versions": 1,
+          "dependentRepos": 2,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "less4clients",
+          "downloads": 8,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2011-07-05",
+          "latestRelease": "2011-07-05",
+          "versions": 2,
+          "dependentRepos": 3,
+          "dependentPackages": 3,
+          "repository": "https://github.com/balupton/less4clients.npm"
+        },
+        {
+          "name": "chainy-plugin-push",
+          "downloads": 5,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-05-18",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": null
+        },
+        {
+          "name": "rtc-videoproc-bal",
+          "downloads": 5,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-01-23",
+          "latestRelease": "2014-01-23",
+          "versions": 2,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": "https://github.com/rtc-io/rtc-videoproc"
+        },
+        {
+          "name": "docpad-plugin-js2coffee",
+          "downloads": 4,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2012-07-18",
+          "latestRelease": "2012-08-10",
+          "versions": 2,
+          "dependentRepos": 6,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-extras"
+        },
+        {
+          "name": "fairtrade",
+          "downloads": 4,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2015-09-19",
+          "latestRelease": "2016-02-07",
+          "versions": 2,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/joe"
+        },
+        {
+          "name": "docpad-helper",
+          "downloads": 3,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2013-09-01",
+          "latestRelease": "2013-09-01",
+          "versions": 1,
+          "dependentRepos": 1,
+          "dependentPackages": 2,
+          "repository": "https://github.com/bevry/docpad-helper"
+        },
+        {
+          "name": "test-empty-code",
+          "downloads": 3,
+          "downloadsPeriod": "last-month",
+          "firstRelease": "2014-05-18",
+          "latestRelease": "2014-05-18",
+          "versions": 2,
+          "dependentRepos": 1,
+          "dependentPackages": 1,
+          "repository": null
+        }
+      ],
+      "monthlyDownloads": 449335588,
+      "monthlyDownloadsPeriod": "last-month",
+      "monthlyDownloadsSource": "ecosyste.ms packages API (sum of package downloads, downloads_period last-month)",
+      "downloadsSource": "npm downloads API (api.npmjs.org/downloads/point)",
+      "downloadsRecordedSince": "2015-01-10",
+      "downloadsThrough": "2026-11-30",
+      "latestMonth": "2026-11",
+      "allTimeDownloads": 33269088530,
+      "annualDownloads": [
+        {
+          "year": "2015",
+          "downloads": 179907707,
+          "months": 12,
+          "monthlyAverage": 14992309
+        },
+        {
+          "year": "2016",
+          "downloads": 395532857,
+          "months": 12,
+          "monthlyAverage": 32961071
+        },
+        {
+          "year": "2017",
+          "downloads": 690853554,
+          "months": 12,
+          "monthlyAverage": 57571130
+        },
+        {
+          "year": "2018",
+          "downloads": 1261888984,
+          "months": 12,
+          "monthlyAverage": 105157415
+        },
+        {
+          "year": "2019",
+          "downloads": 2136146935,
+          "months": 12,
+          "monthlyAverage": 178012245
+        },
+        {
+          "year": "2020",
+          "downloads": 3363265152,
+          "months": 12,
+          "monthlyAverage": 280272096
+        },
+        {
+          "year": "2021",
+          "downloads": 4377250640,
+          "months": 12,
+          "monthlyAverage": 364770887
+        },
+        {
+          "year": "2022",
+          "downloads": 4795951330,
+          "months": 12,
+          "monthlyAverage": 399662611
+        },
+        {
+          "year": "2023",
+          "downloads": 4275956467,
+          "months": 12,
+          "monthlyAverage": 356329706
+        },
+        {
+          "year": "2024",
+          "downloads": 3520871487,
+          "months": 12,
+          "monthlyAverage": 293405957
+        },
+        {
+          "year": "2025",
+          "downloads": 3915204165,
+          "months": 12,
+          "monthlyAverage": 326267014
+        },
+        {
+          "year": "2026",
+          "downloads": 4356259252,
+          "months": 11,
+          "monthlyAverage": 396023568
+        }
+      ],
+      "series": {
+        "packages": [
+          {
+            "year": "2011",
+            "count": 8
+          },
+          {
+            "year": "2012",
+            "count": 17
+          },
+          {
+            "year": "2013",
+            "count": 36
+          },
+          {
+            "year": "2014",
+            "count": 49
+          },
+          {
+            "year": "2015",
+            "count": 50
+          },
+          {
+            "year": "2016",
+            "count": 53
+          },
+          {
+            "year": "2017",
+            "count": 57
+          },
+          {
+            "year": "2018",
+            "count": 60
+          },
+          {
+            "year": "2019",
+            "count": 61
+          },
+          {
+            "year": "2020",
+            "count": 62
+          },
+          {
+            "year": "2021",
+            "count": 62
+          },
+          {
+            "year": "2022",
+            "count": 64
+          },
+          {
+            "year": "2023",
+            "count": 64
+          },
+          {
+            "year": "2024",
+            "count": 64
+          },
+          {
+            "year": "2025",
+            "count": 64
+          },
+          {
+            "year": "2026",
+            "count": 64
+          }
+        ],
+        "monthlyDownloads": [
+          {
+            "year": "2015",
+            "downloads": 14992309
+          },
+          {
+            "year": "2016",
+            "downloads": 32961071
+          },
+          {
+            "year": "2017",
+            "downloads": 57571130
+          },
+          {
+            "year": "2018",
+            "downloads": 105157415
+          },
+          {
+            "year": "2019",
+            "downloads": 178012245
+          },
+          {
+            "year": "2020",
+            "downloads": 280272096
+          },
+          {
+            "year": "2021",
+            "downloads": 364770887
+          },
+          {
+            "year": "2022",
+            "downloads": 399662611
+          },
+          {
+            "year": "2023",
+            "downloads": 356329706
+          },
+          {
+            "year": "2024",
+            "downloads": 293405957
+          },
+          {
+            "year": "2025",
+            "downloads": 326267014
+          },
+          {
+            "year": "2026",
+            "downloads": 396023568
+          }
+        ],
+        "allTimeDownloads": [
+          {
+            "year": "2015",
+            "downloads": 179907707
+          },
+          {
+            "year": "2016",
+            "downloads": 575440564
+          },
+          {
+            "year": "2017",
+            "downloads": 1266294118
+          },
+          {
+            "year": "2018",
+            "downloads": 2528183102
+          },
+          {
+            "year": "2019",
+            "downloads": 4664330037
+          },
+          {
+            "year": "2020",
+            "downloads": 8027595189
+          },
+          {
+            "year": "2021",
+            "downloads": 12404845829
+          },
+          {
+            "year": "2022",
+            "downloads": 17200797159
+          },
+          {
+            "year": "2023",
+            "downloads": 21476753626
+          },
+          {
+            "year": "2024",
+            "downloads": 24997625113
+          },
+          {
+            "year": "2025",
+            "downloads": 28912829278
+          },
+          {
+            "year": "2026",
+            "downloads": 33269088530
+          }
+        ]
+      }
+    }
+  },
+  "repos": {
+    "owned": {
+      "label": "Owned repositories",
+      "title": "Owned GitHub ecosystem",
+      "metrics": {
+        "repositories": 393,
+        "stars": 23118,
+        "contributors": 568,
+        "commits": 24540,
+        "archived": 12,
+        "forksExcluded": 233,
+        "publicRepositories": 626,
+        "owners": 14,
+        "availableOwners": 12,
+        "repositoriesWithContributorData": 331
+      },
+      "unavailableOwners": [
+        "bevry-actions",
+        "farenessdev"
+      ],
+      "repositoriesMissingCommitData": [
+        "balupton/imdb-plex-sync",
+        "balupton/sublime-settings",
+        "balupton/atom-semicolons",
+        "bevry/dorothy-fixtures",
+        "bevry-archive/empty",
+        "bevry-archive/esnext-benchmarks",
+        "bevry-archive/startuphostel",
+        "bevry-archive/webwrite",
+        "bevry-archive/kagi-assistant-client",
+        "bevry-archive/jquery-syntaxhighlighter",
+        "bevry-archive/jquery-smarty",
+        "bevry-archive/documentation",
+        "bevry-archive/foundation-css-framework",
+        "bevry-archive/facebook-cleaner",
+        "bevry-archive/graveyard",
+        "bevry-archive/awesome-travis",
+        "bevry-archive/collabr",
+        "bevry-archive/balcms",
+        "bevry-labs/awesome-crypto",
+        "bevry-labs/kolibri-tutorial",
+        "bevry-labs/filters",
+        "bevry-labs/alfred-workflows",
+        "bevry-labs/tidelift-automations",
+        "bevry-trading/stepn-data-sync",
+        "bevry-trading/trading-data",
+        "bevry-trading/automated-trading",
+        "bevry-vibes/windows-battery-safety",
+        "bevry-vibes/macos-tcc",
+        "bevry-vibes/agent-detect",
+        "bevry-vibes/translation-comparison-en-id",
+        "bevry-vibes/skills",
+        "bevry-vibes/tts-comparison",
+        "bevry-vibes/windows-natural-scrolling",
+        "bevry-vibes/zig-sqlite-compare",
+        "chainyjs/website",
+        "chainyjs/talk",
+        "docpad-archive/website",
+        "docpad-archive/documentation",
+        "docpad-archive/docpad-skeleton-azure",
+        "docpad-archive/docpad-skeleton-nodechat",
+        "docpad-archive/docpad-plugin-ruby",
+        "docpad-archive/docpad-plugin-rest",
+        "docpad-archive/docpad-plugin-html2coffee",
+        "docpad-archive/docpad-plugin-heroku",
+        "docpad-archive/docpad-plugin-markdown",
+        "docpad-archive/docpad-plugin-authenticate",
+        "docpad-archive/docpad-plugin-html2jade",
+        "docpad-archive/docpad-admin-interface",
+        "docpad-archive/docpad-skeleton-zurb",
+        "docpad/docpad-skeleton-benchmark",
+        "docpad/docpad-plugin-raw",
+        "docpad/dockerfile",
+        "elegant-talk/elegant",
+        "elegant-talk/app-webpack",
+        "elegant-talk/app-rollup",
+        "elegant-talk/app-meteor",
+        "elegant-talk/app-browserify",
+        "interconnectapp/workshop",
+        "interconnectapp/app",
+        "interconnectapp/components",
+        "interconnectapp/website",
+        "interconnectapp/discuss"
+      ],
+      "owners": [
+        {
+          "login": "browserstate",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 3,
+          "repositories": 3,
+          "forks": 0,
+          "archived": 0,
+          "stars": 11253,
+          "contributors": 30,
+          "commits": 344
+        },
+        {
+          "login": "bevry",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 114,
+          "repositories": 112,
+          "forks": 2,
+          "archived": 0,
+          "stars": 5057,
+          "contributors": 375,
+          "commits": 13428
+        },
+        {
+          "login": "docpad",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 62,
+          "repositories": 60,
+          "forks": 2,
+          "archived": 0,
+          "stars": 3577,
+          "contributors": 135,
+          "commits": 3643
+        },
+        {
+          "login": "bevry-archive",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 98,
+          "repositories": 95,
+          "forks": 3,
+          "archived": 11,
+          "stars": 2221,
+          "contributors": 40,
+          "commits": 3377
+        },
+        {
+          "login": "bevry-trading",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 5,
+          "repositories": 5,
+          "forks": 0,
+          "archived": 0,
+          "stars": 380,
+          "contributors": 1,
+          "commits": 12
+        },
+        {
+          "login": "docpad-archive",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 32,
+          "repositories": 32,
+          "forks": 0,
+          "archived": 0,
+          "stars": 244,
+          "contributors": 22,
+          "commits": 517
+        },
+        {
+          "login": "balupton",
+          "kind": "user",
+          "available": true,
+          "publicRepositories": 259,
+          "repositories": 33,
+          "forks": 226,
+          "archived": 1,
+          "stars": 190,
+          "contributors": 7,
+          "commits": 2681
+        },
+        {
+          "login": "chainyjs",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 24,
+          "repositories": 24,
+          "forks": 0,
+          "archived": 0,
+          "stars": 92,
+          "contributors": 2,
+          "commits": 271
+        },
+        {
+          "login": "bevry-labs",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 8,
+          "repositories": 8,
+          "forks": 0,
+          "archived": 0,
+          "stars": 59,
+          "contributors": 2,
+          "commits": 187
+        },
+        {
+          "login": "interconnectapp",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 5,
+          "repositories": 5,
+          "forks": 0,
+          "archived": 0,
+          "stars": 35,
+          "contributors": 0,
+          "commits": 0
+        },
+        {
+          "login": "bevry-vibes",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 10,
+          "repositories": 10,
+          "forks": 0,
+          "archived": 0,
+          "stars": 7,
+          "contributors": 1,
+          "commits": 72
+        },
+        {
+          "login": "elegant-talk",
+          "kind": "org",
+          "available": true,
+          "publicRepositories": 6,
+          "repositories": 6,
+          "forks": 0,
+          "archived": 0,
+          "stars": 3,
+          "contributors": 1,
+          "commits": 8
+        },
+        {
+          "login": "bevry-actions",
+          "kind": "org",
+          "available": false,
+          "publicRepositories": 0,
+          "repositories": 0,
+          "forks": 0,
+          "archived": 0,
+          "stars": 0,
+          "contributors": 0,
+          "commits": 0
+        },
+        {
+          "login": "farenessdev",
+          "kind": "org",
+          "available": false,
+          "publicRepositories": 0,
+          "repositories": 0,
+          "forks": 0,
+          "archived": 0,
+          "stars": 0,
+          "contributors": 0,
+          "commits": 0
+        }
+      ],
+      "topRepositories": [
+        {
+          "fullName": "browserstate/history.js",
+          "owner": "browserstate",
+          "stars": 10635,
+          "forks": 1294,
+          "contributors": 26,
+          "commits": 257,
+          "createdAt": "2011-01-20",
+          "archived": false,
+          "language": "JavaScript"
+        },
+        {
+          "fullName": "docpad/docpad",
+          "owner": "docpad",
+          "stars": 3045,
+          "forks": 235,
+          "contributors": 48,
+          "commits": 1282,
+          "createdAt": "2011-03-17",
+          "archived": false,
+          "language": "CoffeeScript"
+        },
+        {
+          "fullName": "bevry/cson",
+          "owner": "bevry",
+          "stars": 1339,
+          "forks": 55,
+          "contributors": 13,
+          "commits": 154,
+          "createdAt": "2011-06-02",
+          "archived": false,
+          "language": "CoffeeScript"
+        },
+        {
+          "fullName": "browserstate/ajaxify",
+          "owner": "browserstate",
+          "stars": 596,
+          "forks": 90,
+          "contributors": 6,
+          "commits": 83,
+          "createdAt": "2013-03-07",
+          "archived": false,
+          "language": "JavaScript"
+        },
+        {
+          "fullName": "bevry/dorothy",
+          "owner": "bevry",
+          "stars": 585,
+          "forks": 37,
+          "contributors": 12,
+          "commits": 3951,
+          "createdAt": "2013-03-28",
+          "archived": false,
+          "language": "Shell"
+        },
+        {
+          "fullName": "bevry/watchr",
+          "owner": "bevry",
+          "stars": 529,
+          "forks": 42,
+          "contributors": 11,
+          "commits": 166,
+          "createdAt": "2011-11-13",
+          "archived": false,
+          "language": "JavaScript"
+        },
+        {
+          "fullName": "bevry/caterpillar",
+          "owner": "bevry",
+          "stars": 401,
+          "forks": 13,
+          "contributors": 2,
+          "commits": 122,
+          "createdAt": "2011-09-06",
+          "archived": false,
+          "language": "TypeScript"
+        },
+        {
+          "fullName": "bevry-trading/automated-trading",
+          "owner": "bevry-trading",
+          "stars": 369,
+          "forks": 98,
+          "contributors": 0,
+          "commits": 0,
+          "createdAt": "2017-10-04",
+          "archived": false,
+          "language": "JavaScript"
+        },
+        {
+          "fullName": "bevry-archive/staticsitegenerators-website",
+          "owner": "bevry-archive",
+          "stars": 361,
+          "forks": 29,
+          "contributors": 8,
+          "commits": 135,
+          "createdAt": "2013-09-30",
+          "archived": true,
+          "language": "TypeScript"
+        },
+        {
+          "fullName": "bevry/getmac",
+          "owner": "bevry",
+          "stars": 360,
+          "forks": 52,
+          "contributors": 8,
+          "commits": 91,
+          "createdAt": "2013-02-12",
+          "archived": false,
+          "language": "TypeScript"
+        }
+      ],
+      "series": {
+        "repositories": [
+          {
+            "year": "2009",
+            "count": 2,
+            "added": 2
+          },
+          {
+            "year": "2010",
+            "count": 18,
+            "added": 16
+          },
+          {
+            "year": "2011",
+            "count": 41,
+            "added": 23
+          },
+          {
+            "year": "2012",
+            "count": 94,
+            "added": 53
+          },
+          {
+            "year": "2013",
+            "count": 187,
+            "added": 93
+          },
+          {
+            "year": "2014",
+            "count": 234,
+            "added": 47
+          },
+          {
+            "year": "2015",
+            "count": 250,
+            "added": 16
+          },
+          {
+            "year": "2016",
+            "count": 267,
+            "added": 17
+          },
+          {
+            "year": "2017",
+            "count": 273,
+            "added": 6
+          },
+          {
+            "year": "2018",
+            "count": 304,
+            "added": 31
+          },
+          {
+            "year": "2019",
+            "count": 317,
+            "added": 13
+          },
+          {
+            "year": "2020",
+            "count": 339,
+            "added": 22
+          },
+          {
+            "year": "2021",
+            "count": 349,
+            "added": 10
+          },
+          {
+            "year": "2022",
+            "count": 352,
+            "added": 3
+          },
+          {
+            "year": "2023",
+            "count": 376,
+            "added": 24
+          },
+          {
+            "year": "2024",
+            "count": 379,
+            "added": 3
+          },
+          {
+            "year": "2025",
+            "count": 382,
+            "added": 3
+          },
+          {
+            "year": "2026",
+            "count": 393,
+            "added": 11
+          }
+        ],
+        "stars": [
+          {
+            "year": "2009",
+            "stars": 106,
+            "added": 106,
+            "repositories": 2
+          },
+          {
+            "year": "2010",
+            "stars": 993,
+            "added": 887,
+            "repositories": 16
+          },
+          {
+            "year": "2011",
+            "stars": 17809,
+            "added": 16816,
+            "repositories": 23
+          },
+          {
+            "year": "2012",
+            "stars": 18382,
+            "added": 573,
+            "repositories": 53
+          },
+          {
+            "year": "2013",
+            "stars": 21787,
+            "added": 3405,
+            "repositories": 93
+          },
+          {
+            "year": "2014",
+            "stars": 22002,
+            "added": 215,
+            "repositories": 47
+          },
+          {
+            "year": "2015",
+            "stars": 22203,
+            "added": 201,
+            "repositories": 16
+          },
+          {
+            "year": "2016",
+            "stars": 22313,
+            "added": 110,
+            "repositories": 17
+          },
+          {
+            "year": "2017",
+            "stars": 22725,
+            "added": 412,
+            "repositories": 6
+          },
+          {
+            "year": "2018",
+            "stars": 22853,
+            "added": 128,
+            "repositories": 31
+          },
+          {
+            "year": "2019",
+            "stars": 22910,
+            "added": 57,
+            "repositories": 13
+          },
+          {
+            "year": "2020",
+            "stars": 23031,
+            "added": 121,
+            "repositories": 22
+          },
+          {
+            "year": "2021",
+            "stars": 23064,
+            "added": 33,
+            "repositories": 10
+          },
+          {
+            "year": "2022",
+            "stars": 23079,
+            "added": 15,
+            "repositories": 3
+          },
+          {
+            "year": "2023",
+            "stars": 23108,
+            "added": 29,
+            "repositories": 24
+          },
+          {
+            "year": "2024",
+            "stars": 23109,
+            "added": 1,
+            "repositories": 3
+          },
+          {
+            "year": "2025",
+            "stars": 23110,
+            "added": 1,
+            "repositories": 3
+          },
+          {
+            "year": "2026",
+            "stars": 23118,
+            "added": 8,
+            "repositories": 11
+          }
+        ],
+        "contributors": [
+          {
+            "year": "2009",
+            "contributors": 1,
+            "added": 1
+          },
+          {
+            "year": "2010",
+            "contributors": 7,
+            "added": 6
+          },
+          {
+            "year": "2011",
+            "contributors": 119,
+            "added": 112
+          },
+          {
+            "year": "2012",
+            "contributors": 174,
+            "added": 55
+          },
+          {
+            "year": "2013",
+            "contributors": 534,
+            "added": 360
+          },
+          {
+            "year": "2014",
+            "contributors": 538,
+            "added": 4
+          },
+          {
+            "year": "2015",
+            "contributors": 548,
+            "added": 10
+          },
+          {
+            "year": "2016",
+            "contributors": 548,
+            "added": 0
+          },
+          {
+            "year": "2017",
+            "contributors": 548,
+            "added": 0
+          },
+          {
+            "year": "2018",
+            "contributors": 552,
+            "added": 4
+          },
+          {
+            "year": "2019",
+            "contributors": 552,
+            "added": 0
+          },
+          {
+            "year": "2020",
+            "contributors": 555,
+            "added": 3
+          },
+          {
+            "year": "2021",
+            "contributors": 555,
+            "added": 0
+          },
+          {
+            "year": "2022",
+            "contributors": 556,
+            "added": 1
+          },
+          {
+            "year": "2023",
+            "contributors": 568,
+            "added": 12
+          },
+          {
+            "year": "2024",
+            "contributors": 568,
+            "added": 0
+          },
+          {
+            "year": "2025",
+            "contributors": 568,
+            "added": 0
+          },
+          {
+            "year": "2026",
+            "contributors": 568,
+            "added": 0
+          }
+        ]
+      }
+    }
+  }
+}
