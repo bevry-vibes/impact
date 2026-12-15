@@ -103,7 +103,7 @@ The sync uses ecosyste.ms services, the official npm downloads API, and the GitH
 | Bevry npm | 258 packages | 176,076,596 last 30 days | 8,070,099,937 all-time |
 | Benjamin Lupton npm | 64 packages | 449,360,165 last 30 days | 33,269,088,530 all-time |
 | Bevry creations | 364 repositories | 22,931 stars | 649 contributors |
-| balupton contributions | 940 repositories | 44,769 commits by balupton | 969 issues by balupton |
+| balupton contributions | 940 repositories | 43,903 commits by balupton | 969 issues by balupton |
 | GitHub Sponsors | 3 active sponsors | $9 per month | $12,114 total |
 
 Definitions:

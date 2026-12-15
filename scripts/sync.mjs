@@ -786,7 +786,7 @@ function aggregateRepoStats(stats, options) {
 }
 
 async function githubCommitCountForYear(year, now) {
-  const query = `author:balupton author-date:${year}-01-01..${year}-12-31`;
+  const query = `author:balupton author-date:${year}-01-01..${year}-12-31 is:public`;
   const path = `/search/commits?q=${encodeURIComponent(query)}&per_page=1`;
   const ttlMs = year === now.getUTCFullYear() ? 12 * HOUR_MS : 30 * DAY_MS;
   const { data, cached } = await githubFetch(path, { cacheTtlMs: ttlMs });

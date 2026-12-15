@@ -32,7 +32,7 @@ Goals delivered in this iteration:
 | npm bevryme | 258 packages · 176,076,596 last 30 days · 8,070,099,937 all-time |
 | npm balupton | 64 packages · 449,360,165 last 30 days · 33,269,088,530 all-time |
 | Bevry creations | 364 repos · 22,931 stars · 649 contributors |
-| balupton contributions | 940 repos · 44,769 commits · 969 issues (extras: 680,888 stars · 46,204 contributors) |
+| balupton contributions | 940 repos · 43,903 commits · 969 issues (extras: 680,888 stars · 46,204 contributors) |
 | GitHub Sponsors | 3 active · $9/month · $12,114 total (22 public sponsors) |
 
 ## implementation status
