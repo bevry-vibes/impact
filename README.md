@@ -169,7 +169,7 @@ npm run deploy
 - `npm run sync:full` refetches every download year.
 - `npm run deploy` deploys to `ecosystems-banner.bevry.me` with Wrangler OAuth. No API keys are needed.
 
-The Worker imports `data/snapshot.json` as a bundled fallback. At runtime it refreshes the snapshot from the raw GitHub URL in the `SNAPSHOT_URL` variable every 10 minutes.
+The Worker imports `data/snapshot.json` as a bundled fallback. At runtime it refreshes the snapshot from the raw GitHub URL in the `SNAPSHOT_URL` variable every 5 minutes.
 
 The scheduled workflow at `.github/workflows/sync.yml` runs the sync daily, runs the tests, and commits a changed snapshot. The live Worker picks up the committed snapshot without a new deploy.
 

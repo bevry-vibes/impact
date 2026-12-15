@@ -28,7 +28,7 @@ Non-goals:
 | component | role |
 | --- | --- |
 | `scripts/sync.mjs` | Collects ecosyste.ms packages, repositories, and commits data plus npm download totals. Writes `data/snapshot.json`. |
-| `data/snapshot.json` | Compact data snapshot. The Worker bundles a fallback copy and refreshes from raw GitHub every 10 minutes. |
+| `data/snapshot.json` | Compact data snapshot. The Worker bundles a fallback copy and refreshes from raw GitHub every 5 minutes. |
 | `src/model.js` | Turns snapshot values into banner view models with header, panels, captions, and accessible descriptions. |
 | `src/palettes.js` | Colour tokens per design and theme. Tokens become CSS custom properties in the SVG. |
 | `src/render.js` | Renders SVG for three designs, three scopes, and three themes. |

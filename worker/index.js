@@ -7,7 +7,7 @@ import { DEFAULT_DESIGN, DEFAULT_THEME, NPM_SCOPES, REPO_SCOPES, THEMES, findDes
 import { buildNpmModel, buildReposModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
 
-const SNAPSHOT_CACHE_TTL_MS = 10 * 60 * 1000;
+const SNAPSHOT_CACHE_TTL_MS = 5 * 60 * 1000;
 const CACHE_CONTROL = "public, max-age=300, s-maxage=300, stale-while-revalidate=86400";
 let snapshotMemory = null;
 
@@ -28,8 +28,10 @@ async function loadSnapshot(env) {
     if (!snapshot || snapshot.schemaVersion !== 1 || !snapshot.npm || !snapshot.repos) {
       throw new Error("invalid snapshot");
     }
-    snapshotMemory = { snapshot, fetchedAt: now, url };
-    return snapshot;
+    // Raw GitHub caches for a few minutes after a commit. Keep the newer snapshot so a fresh deploy never serves stale data.
+    const chosen = Date.parse(snapshot.generatedAt) >= Date.parse(bundledSnapshot.generatedAt) ? snapshot : bundledSnapshot;
+    snapshotMemory = { snapshot: chosen, fetchedAt: now, url };
+    return chosen;
   } catch (error) {
     console.warn(`snapshot refresh failed: ${error?.message || error}`);
     if (snapshotMemory?.snapshot) return snapshotMemory.snapshot;

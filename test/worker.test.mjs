@@ -97,6 +97,22 @@ test("serves both new GitHub repository scopes", async () => {
   assert.ok(index.metrics.repos["balupton-contributions"].repositories > 0);
 });
 
+test("ignores a remote snapshot older than the bundled snapshot", async () => {
+    const originalFetch = globalThis.fetch;
+    const stale = { schemaVersion: 1, generatedAt: "2020-01-01T00:00:00.000Z", npm: {}, repos: {} };
+    globalThis.fetch = async () => new Response(JSON.stringify(stale), { status: 200, headers: { "Content-Type": "application/json" } });
+    try {
+      const response = await handleRequest(
+        new Request("https://ecosystems-banner.bevry.me/v1/repos/bevry-creations.svg"),
+        { SNAPSHOT_URL: "https://example.test/stale-snapshot.json" },
+      );
+      assert.equal(response.status, 200);
+      assert.ok((await response.text()).includes("REPOSITORIES"));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("validates query parameters and paths", async () => {
   const badDesign = await get("/v1/repos.svg?design=nope");
   assert.equal(badDesign.status, 400);
