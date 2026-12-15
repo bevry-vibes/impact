@@ -6,7 +6,7 @@ When a referenced skill applies with this project's tweaks, the local `<name>.md
 this process is documented in the upstream repo's [local tweaks pattern](https://github.com/bevry-vibes/skills#local-tweaks-pattern).
 
 - https://github.com/bevry-vibes/skills/blob/main/policy.md — **applies.** Identify the agent with [agent-detect](https://github.com/bevry-vibes/agent-detect) and confirm reciprocity before working on this project.
-- https://github.com/bevry-vibes/skills/blob/main/secrets.md — **applies.** This project needs no API keys or tokens. The sync uses public ecosyste.ms and npm APIs, and deployment uses Wrangler OAuth.
+- https://github.com/bevry-vibes/skills/blob/main/secrets.md — **applies.** The sync reads `GITHUB_TOKEN` from the environment for GitHub API fallback calls and GitHub Sponsors data. Locally use `gh auth token` with the `read:user` scope. In CI, the optional repository secret `SPONSORS_GITHUB_TOKEN` supplies a `balupton` token with `read:user`; it falls back to the workflow `GITHUB_TOKEN`. Deployment uses Wrangler OAuth.
 - https://github.com/bevry-vibes/skills/blob/main/author.md — **applies.** Authorship, trailers, and signing.
 - https://github.com/bevry-vibes/skills/blob/main/commits.md — **applies.** Conventional Commits with generated trailers.
 - https://github.com/bevry-vibes/skills/blob/main/conventions.md — **applies.** The bevry/base config files stay verbatim above their CUSTOM segments.
