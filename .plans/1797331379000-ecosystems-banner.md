@@ -9,9 +9,10 @@ The [balupton profile README](https://github.com/balupton/balupton/blob/master/R
 
 Goals:
 
-- Generate SVG banners from live ecosystem data for the npm maintainers `bevryme` (own packages) and `balupton` (associated packages), and for owned GitHub repositories.
-- Show package count, monthly downloads, and all-time downloads, each with a graph over the years, on the npm banners.
-- Show repository count, stars, and contributors, each with a graph over the years, on the repository banner.
+- Generate SVG and JSON banners for the npm maintainers `bevryme` (own packages) and `balupton` (associated packages).
+- Generate two GitHub banners: `bevry-creations` for all Bevry GitHub organisations and `balupton-contributions` for all repositories where balupton has commits.
+- Show three metrics per banner with a graph over the years.
+- Add year, 5-year, and 10-year timeline markers to every chart.
 - Return JSON at matching URLs, and a complete snapshot at `/v1/snapshot.json`.
 - Adapt to light and dark mode with one automatic SVG URL, and with explicit `?theme=light` and `?theme=dark` variants for GitHub `<picture>` embeds.
 - Serve from `https://ecosystems-banner.bevry.me` on a Cloudflare Worker.
@@ -26,11 +27,12 @@ Non-goals:
 
 ## decisions
 
-- Owner requirement: use ecosyste.ms services as the only non-npm API source, and query npm directly for official download data. Do not use npm-stat.com or the GitHub REST API.
+- Owner requirement: use ecosyste.ms services as the only non-npm API source, and query npm directly for official download data.
 - Owner requirement: do not estimate all-time totals.
-- ecosyste.ms has no per-package download history or all-time download field. npm downloads API point queries return real totals for historical calendar years. The sync combines ecosyste.ms package metadata with npm yearly download totals.
-- ecosyste.ms repo and commit services supply repository, star, and contributor data. Coverage gaps stay recorded in the snapshot instead of filled from another API.
-- One Cloudflare Worker bundles the snapshot as a fallback and refreshes it from raw GitHub every 10 minutes. The landing page is static in `public/`.
+- Owner requirement: add year, 5-year, and 10-year markers to the images. Every chart now shows a yearly tick, a dashed 5-year guide with label, and a solid 10-year guide with a bold label.
+- Owner requirement: split the GitHub stories into `bevry-creations` (13 Bevry organisations) and `balupton-contributions` (repositories from the commits.ecosyste.ms committer record for balupton). Keep `owned` as an extra scope.
+- ecosyste.ms has no per-package download history or all-time download field. npm downloads API point queries return real totals for historical calendar years.
+- ecosyste.ms repo and commit services supply repositories, stars, and contributors. Coverage gaps stay recorded in the snapshot instead of filled from another API.
 
 ## data sources
 
@@ -38,16 +40,16 @@ Non-goals:
 | --- | --- | --- |
 | packages.ecosyste.ms | maintainer package lists, last-month `downloads`, first and latest release dates, versions, dependent counts | package metadata and the monthly downloads data point |
 | npm downloads API (`api.npmjs.org/downloads/point`) | per-package totals for calendar years from 2015-01-10 to the latest complete month | yearly series, all-time totals, yearly monthly averages |
-| repos.ecosyste.ms | repositories, creation dates, stars, fork flags for 14 owned accounts | repository count, stars, creation-year series |
-| commits.ecosyste.ms | total and bot commits, committer lists per repository | human commits, unique human contributors |
+| repos.ecosyste.ms | repositories, creation dates, stars, fork flags for owned accounts and contributed repositories | repository count, stars, creation-year series |
+| commits.ecosyste.ms | total and bot commits, committer lists per repository, and the balupton committer record with repository commit counts | human commits, unique human contributors, contributed repositories |
 
 Rules:
 
-- Owned accounts are `balupton` and the organisations listed in the [bevry .github profile README](https://github.com/bevry/.github/blob/main/profile/README.md): `bevry`, `bevry-actions`, `bevry-archive`, `bevry-labs`, `bevry-trading`, `bevry-vibes`, `browserstate`, `chainyjs`, `docpad-archive`, `docpad`, `elegant-talk`, `farenessdev`, and `interconnectapp`.
-- Repository statistics count public source repositories that are not forks.
-- Contributors are unique human GitHub accounts from commits.ecosyste.ms committer lists. Bots are excluded with the `[bot]` pattern.
-- All-time downloads cover 2015-01-10 through the latest complete month. npm records start on 2015-01-10.
-- Monthly downloads use the ecosyste.ms last-month sum for the value. The graph uses the yearly average monthly downloads from npm yearly totals.
+- `bevry-creations` covers the 13 Bevry organisations from the [bevry .github profile README](https://github.com/bevry/.github/blob/main/profile/README.md), excluding `balupton` personal repositories. Source repositories exclude forks.
+- `balupton-contributions` covers unique repositories from the commits.ecosyste.ms committer record for balupton. Duplicate rows collapse by `full_name` with the largest commit count. Metadata comes from repos.ecosyste.ms. Missing metadata entries are recorded in `unavailableRepositories`.
+- `owned` covers `balupton` plus the 13 organisations and remains available at `/v1/repos.svg` and `/v1/repos/owned.svg`.
+- Contributors are unique human committer accounts. Bots are excluded with the `[bot]` pattern. The series attributes each contributor to the earliest creation year of a repository they contributed to.
+- All-time downloads cover 2015-01-10 through the latest complete month. Monthly downloads use the ecosyste.ms last-month sum for the value and the npm yearly monthly average for the graph.
 
 ## implementation steps
 
@@ -56,12 +58,14 @@ Rules:
 3. Render all three designs and test SVG and JSON output. (done)
 4. Deploy the Worker to `ecosystems-banner.bevry.me`. (done)
 5. Verify live SVG and JSON URLs and screenshot each design in light and dark mode. (done)
-6. Add the data refresh workflow and documentation. (in progress)
-7. Present the designs to the owner and wait for approval before changing the profile or sponsors content. (pending)
+6. Add the data refresh workflow and documentation. (done)
+7. Add `bevry-creations` and `balupton-contributions` GitHub banners, JSON endpoints, landing previews, and tests. (done locally, deploy pending)
+8. Add year, 5-year, and 10-year timeline markers to every chart. (done locally, deploy pending)
+9. Present the designs to the owner and wait for approval before changing the profile or sponsors content. (pending)
 
 ## open items
 
 - Owner selects one design before the profile README and sponsors page change.
 - The sponsors page content is separate from the profile README and needs an edit path after approval.
 - A CI deploy step depends on a Cloudflare API token secret. The local deploy uses Wrangler OAuth.
-- ecosyste.ms has no data for `bevry-actions`, `farenessdev`, and 62 source repositories without commit data. `bevry-vibes` lists 10 repositories on ecosyste.ms.
+- ecosyste.ms coverage gaps: `bevry-actions` and `farenessdev` organisations, 10 `bevry-vibes` repositories, 59 Bevry creations repositories without commit data, 25 balupton-contribution repositories without metadata, and a committer record last updated 2026-08-05.
