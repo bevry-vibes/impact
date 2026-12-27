@@ -134,11 +134,15 @@ export function buildSocialPayload(snapshot) {
     youtube: data.youtube,
     twitch: data.twitch,
     medium: data.medium,
+    bluesky: data.bluesky || null,
+    inaturalist: data.inaturalist || null,
     profiles: data.profiles || [],
     methodology: {
       youtube: "Current subscribers, videos, total views, and join date from each public YouTube channel about page. No historical series is public on YouTube.",
       twitch: "Current follower total from Twitch's public channel response.",
       medium: "Medium's public RSS feed exposes the latest 10 stories and publish dates; total stories and followers require Medium API access and are not estimated.",
+      bluesky: "Current follower, following, post, and account creation data from the public AT Protocol profile API; no historical series is public.",
+      inaturalist: "Current observation, identification, species, and activity totals from the public iNaturalist users API; no historical series is public.",
     },
   };
 }
@@ -233,6 +237,8 @@ export function buildIndexPayload(snapshot) {
         youtube: snapshot.social.youtube,
         twitch: snapshot.social.twitch,
         medium: snapshot.social.medium,
+        bluesky: snapshot.social.bluesky || null,
+        inaturalist: snapshot.social.inaturalist || null,
         profiles: snapshot.social.profiles || [],
       }
     : null;

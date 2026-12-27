@@ -29,6 +29,10 @@ const CRATES_USER_ID = 437022;
 const CLOUDFLARE_API = "https://api.cloudflare.com/client/v4";
 const MEDIUM_PROFILE_URL = "https://medium.com/@balupton";
 const MEDIUM_FEED_URL = "https://medium.com/feed/@balupton";
+const BLUESKY_PROFILE_URL = "https://bsky.app/profile/balupton.bsky.social";
+const BLUESKY_PROFILE_API = "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=balupton.bsky.social";
+const INATURALIST_PROFILE_URL = "https://www.inaturalist.org/people/balupton";
+const INATURALIST_USER_API = "https://api.inaturalist.org/v1/users/balupton";
 const TIDELIFT_TASKS_URL = "https://tidelift.com/lifter/income";
 const TIDELIFT_RECEIPTS_URL = "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml";
 const YOUTUBE_CHANNELS = [
@@ -41,9 +45,11 @@ const SOCIAL_PROFILES = [
   { id: "github-balupton", platform: "GitHub", label: "Benjamin Lupton on GitHub", url: "https://github.com/balupton", metric: "commits" },
   { id: "github-bevry", platform: "GitHub", label: "Bevry on GitHub", url: "https://github.com/bevry", metric: "repositories" },
   { id: "x-balupton", platform: "X", label: "Benjamin Lupton on X", url: "https://x.com/balupton", metric: null },
-  { id: "x-bevry", platform: "X", label: "Bevry on X", url: "https://x.com/bevryme", metric: null },
+  { id: "x-bevry", platform: "X", label: "Bevry on X", url: "https://x.com/BevryMe", metric: null },
   { id: "twitch-balupton", platform: "Twitch", label: "balupton on Twitch", url: "https://www.twitch.tv/balupton", metric: "followers" },
   { id: "medium-balupton", platform: "Medium", label: "Benjamin Lupton on Medium", url: MEDIUM_PROFILE_URL, metric: null },
+  { id: "bluesky-balupton", platform: "Bluesky", label: "Benjamin Lupton on Bluesky", url: BLUESKY_PROFILE_URL, metric: "followers" },
+  { id: "inaturalist-balupton", platform: "iNaturalist", label: "Benjamin Lupton on iNaturalist", url: INATURALIST_PROFILE_URL, metric: "observations" },
   { id: "discourse-bevry", platform: "Discourse", label: "Bevry Discourse forum", url: "https://discourse.bevry.me", metric: "views" },
 ];
 export const SPONSOR_SOURCE_DEFAULTS = {
@@ -1942,6 +1948,62 @@ export async function syncSocial(now = new Date(), previous = null) {
       : { status: "unavailable", url: "https://www.twitch.tv/balupton", followers: null, error: String(error?.message || error).slice(0, 180) };
   }
 
+  let bluesky;
+  try {
+    const { data } = await cachedFetch(BLUESKY_PROFILE_API, {
+      cacheTtlMs: 12 * HOUR_MS,
+      cacheKey: "social:bluesky:balupton",
+      timeoutMs: 20_000,
+    });
+    if (!data?.did || data.error) throw new Error("Bluesky returned no profile for balupton.bsky.social");
+    bluesky = {
+      status: "available",
+      did: data.did,
+      handle: data.handle || "balupton.bsky.social",
+      name: data.displayName || "Benjamin Lupton",
+      description: data.description || "",
+      url: BLUESKY_PROFILE_URL,
+      followers: Math.max(0, Number(data.followersCount) || 0),
+      follows: Math.max(0, Number(data.followsCount) || 0),
+      posts: Math.max(0, Number(data.postsCount) || 0),
+      createdAt: data.createdAt || null,
+      note: "Current follower, following, and post counts from the public AT Protocol profile API. Bluesky exposes no public historical series.",
+    };
+  } catch (error) {
+    bluesky = previousSocial?.bluesky
+      ? { ...previousSocial.bluesky, reusedPreviousSnapshot: true }
+      : { status: "unavailable", url: BLUESKY_PROFILE_URL, followers: null, posts: null, error: String(error?.message || error).slice(0, 180) };
+  }
+
+  let inaturalist;
+  try {
+    const { data } = await cachedFetch(INATURALIST_USER_API, {
+      cacheTtlMs: 12 * HOUR_MS,
+      cacheKey: "social:inaturalist:balupton",
+      timeoutMs: 20_000,
+    });
+    const user = Array.isArray(data?.results) ? data.results[0] : null;
+    if (!user) throw new Error("iNaturalist returned no user for balupton");
+    inaturalist = {
+      status: "available",
+      id: user.id || null,
+      login: user.login || "balupton",
+      name: user.name || "Benjamin Lupton",
+      url: INATURALIST_PROFILE_URL,
+      observations: Math.max(0, Number(user.observations_count) || 0),
+      identifications: Math.max(0, Number(user.identifications_count) || 0),
+      species: Math.max(0, Number(user.species_count) || 0),
+      activity: Math.max(0, Number(user.activity_count) || 0),
+      journalPosts: Math.max(0, Number(user.journal_posts_count) || 0),
+      createdAt: user.created_at || null,
+      note: "Current observation, identification, species, and activity totals from the public iNaturalist users API. No historical series is exposed.",
+    };
+  } catch (error) {
+    inaturalist = previousSocial?.inaturalist
+      ? { ...previousSocial.inaturalist, reusedPreviousSnapshot: true }
+      : { status: "unavailable", url: INATURALIST_PROFILE_URL, observations: null, species: null, error: String(error?.message || error).slice(0, 180) };
+  }
+
   let medium;
   try {
     const { data: xml } = await cachedText(MEDIUM_FEED_URL, {
@@ -1997,6 +2059,8 @@ export async function syncSocial(now = new Date(), previous = null) {
     youtube,
     twitch,
     medium,
+    bluesky,
+    inaturalist,
     profiles,
   };
 }
@@ -2566,6 +2630,16 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         id: "medium.com",
         url: "https://medium.com/@balupton",
         note: "Medium public RSS feed exposing the latest 10 stories and publish dates",
+      },
+      {
+        id: "bsky.app",
+        url: BLUESKY_PROFILE_URL,
+        note: "Public AT Protocol profile API for balupton.bsky.social followers, follows, posts, and account creation date",
+      },
+      {
+        id: "inaturalist.org",
+        url: INATURALIST_PROFILE_URL,
+        note: "Public iNaturalist users API for balupton observations, identifications, species, and activity totals",
       },
       {
         id: "cloudflare.com",

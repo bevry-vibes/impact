@@ -484,6 +484,14 @@ async function loadSummary() {
         );
       }
     }
+    if (social?.bluesky) {
+      setText("bsky-followers", social.bluesky.followers != null ? formatNumber(social.bluesky.followers) : "—");
+      setText("bsky-posts", social.bluesky.posts != null ? formatNumber(social.bluesky.posts) : "—");
+    }
+    if (social?.inaturalist) {
+      setText("inat-observations", social.inaturalist.observations != null ? formatNumber(social.inaturalist.observations) : "—");
+      setText("inat-species", social.inaturalist.species != null ? formatNumber(social.inaturalist.species) : "—");
+    }
     if (cloudflare?.metrics) {
       setText("cf-requests", formatCompact(cloudflare.metrics.requests));
       setText("cf-pageviews", formatCompact(cloudflare.metrics.pageViews));

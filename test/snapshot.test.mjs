@@ -225,7 +225,19 @@ test("social data records YouTube, Twitch, Medium, and profiles without invented
   assert.equal(social.medium.followers, null);
   assert.ok(social.medium.note.includes("latest 10"));
   assert.ok(social.profiles.some((profile) => profile.url === "https://x.com/balupton"));
-  assert.ok(social.profiles.some((profile) => profile.url === "https://x.com/bevryme"));
+  assert.ok(social.profiles.some((profile) => profile.url === "https://x.com/BevryMe"));
+  assert.ok(social.profiles.some((profile) => profile.url === "https://bsky.app/profile/balupton.bsky.social"));
+  assert.ok(social.profiles.some((profile) => profile.url === "https://www.inaturalist.org/people/balupton"));
+  assert.equal(social.bluesky.status, "available");
+  assert.equal(social.bluesky.url, "https://bsky.app/profile/balupton.bsky.social");
+  assert.ok(social.bluesky.followers > 0);
+  assert.ok(social.bluesky.posts > 0);
+  assert.ok(social.bluesky.createdAt);
+  assert.equal(social.inaturalist.status, "available");
+  assert.equal(social.inaturalist.url, "https://www.inaturalist.org/people/balupton");
+  assert.ok(social.inaturalist.observations > 0);
+  assert.ok(social.inaturalist.species > 0);
+  assert.ok(social.inaturalist.createdAt);
 });
 
 test("Cloudflare analytics metrics and series agree", () => {
@@ -254,6 +266,8 @@ test("funding registry mirrors bevry.me/fund and records auth limits", () => {
   assert.ok(snapshot.sources.some((source) => source.id === "youtube.com"));
   assert.ok(snapshot.sources.some((source) => source.id === "cloudflare.com"));
   assert.ok(snapshot.sources.some((source) => source.id === "medium.com"));
+  assert.ok(snapshot.sources.some((source) => source.id === "bsky.app"));
+  assert.ok(snapshot.sources.some((source) => source.id === "inaturalist.org"));
   assert.ok(snapshot.sources.some((source) => source.id === "tidelift.com"));
 });
 

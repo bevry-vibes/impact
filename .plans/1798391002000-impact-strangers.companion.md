@@ -62,3 +62,21 @@ https://github.com/bevry/dorothy/insights
 https://github.com/bevry/dorothy/graphs/traffic
 
 however this data is probably better offered by ecosyste.ms
+
+---
+
+# prompt: Additional social profiles
+
+``` json
+{ "harness": "opencode", "session": "ses_d478fdaf5ffeSxx3azwjPy88pD", "time": "2026-12-28T00:20:00.000Z" }
+```
+
+bevry's twitter is:
+https://x.com/BevryMe
+
+balupton's twitter is
+https://x.com/balupton
+https://bsky.app/profile/balupton.bsky.social
+
+balupton's inaturalist is:
+https://www.inaturalist.org/people/balupton

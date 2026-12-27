@@ -55,7 +55,7 @@ Non-goals:
 - `/v1/sponsors/opencollective.svg`, `/v1/sponsors/opencollective.json` (Open Collective: ACTIVE SPONSORS, MONTHLY SPONSORSHIP, TOTAL SPONSORSHIP)
 - `/v1/discourse.svg`, `/v1/discourse.json` (TOPICS, POSTS, VIEWS)
 - `/v1/crates.json` (CRATES, ALL-TIME DOWNLOADS, RECENT 90-DAY DOWNLOADS, yearly series, crate list)
-- `/v1/social.json` (YouTube channels and totals, Twitch, Medium recent articles, social profiles)
+- `/v1/social.json` (YouTube channels and totals, Twitch, Medium recent articles, Bluesky, iNaturalist, social profiles)
 - `/v1/cloudflare.json` (28-day requests, page views, daily unique visitor average, zone summaries, impact Worker totals)
 - `/v1/funding.json` (all bevry.me/fund sources with statuses, sponsor metrics, public sponsors)
 - `/v1/index.json`, `/v1/snapshot.json`, `/healthz`
@@ -85,6 +85,8 @@ Non-goals:
 | social: YouTube | public about pages for @balupton, Bevry Backstage, Bevry Study Group, and Bevry Readings: current subscribers, videos, total views, join dates; no public history | current figures and channel cards only |
 | social: Twitch | public channel response for balupton: current followers and account creation date; no public history | current figures only |
 | social: Medium | public RSS feed for @balupton exposes the latest 10 stories and publish dates; followers and total stories need Medium API access and stay null | recent article list and latest publication |
+| social: Bluesky | public AT Protocol profile API for `balupton.bsky.social`: current followers, follows, posts, creation date | current figures only; no historical series |
+| social: iNaturalist | public users API for `balupton`: current observations, identifications, species, activity, journal posts | current figures only; no historical series |
 | cloudflare analytics | 28-day `httpRequests1dGroups` across active zones in the Bevry account (7 domains) and `workersInvocationsAdaptive` for `impact`; daily zone uniques are summed as visitor-days and averaged daily | requests, page views, average daily unique visitors, zone list, Worker requests |
 | funding registry | mirrors every option on `bevry.me/fund` plus `github-backers` defaults, with status `available`, `requires-auth`, `unavailable`, or `not-supported`; Open Collective dashboard URL and Tidelift income/Hyperwallet receipt links recorded | funding list and sourcing honesty |
 
@@ -136,7 +138,7 @@ Non-goals:
 - **Ledger and compact title fit.** Georgia bold uses a 0.66 width factor; compact reserves 296 px for the brand so `balupton contributions` fits.
 - **Worker snapshot freshness.** Raw GitHub served the prior snapshot for minutes after a commit, overriding a fresh deploy. The Worker now compares `generatedAt` and keeps the newer snapshot; memory TTL is 5 minutes.
 - **2026-12-28: stranger-facing redesign and owner gate.** The public page became an impact hub for sponsors, grant reviewers, advertisers, and partners. The developer design gallery moved behind `/preview` with bevry-auth magic-link sessions; the public page renders Aurora. The profile README and sponsors page now use the new npm banners.
-- **2026-12-28: new sources and honesty limits.** Added crates.io, YouTube, Twitch, Medium RSS, Cloudflare analytics, Open Collective dashboard URL, the full bevry.me/fund registry, and Tidelift income/Hyperwallet receipt links. GitHub repository Insights/traffic was considered and declined because it requires push-authorized tokens and ecosyste.ms already supplies the public repository metrics. Cloudflare zones include all active Bevry domains and sum daily unique visitors as visitor-days. Tidelift requires authentication and is marked `requires-auth`.
+- **2026-12-28: new sources and honesty limits.** Added crates.io, YouTube, Twitch, Medium RSS, Bluesky, iNaturalist, Cloudflare analytics, Open Collective dashboard URL, the full bevry.me/fund registry, and Tidelift income/Hyperwallet receipt links. X profiles are `@balupton` and `@BevryMe`; X exposes no public metrics. GitHub repository Insights/traffic was considered and declined because it requires push-authorized tokens and ecosyste.ms already supplies the public repository metrics. Cloudflare zones include all active Bevry domains and sum daily unique visitors as visitor-days. Tidelift requires authentication and is marked `requires-auth`.
 
 ## decision register
 
