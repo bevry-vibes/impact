@@ -2,7 +2,7 @@
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
-import { buildBillingPayload, buildBillingProviderPayload, buildCareerPayload, buildCodaPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildEducationPayload, buildEmployeeIncomePayload, buildFundingPayload, buildGistsPayload, buildGitlabPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildResearchGatePayload, buildSocialPayload, buildSponsorsPayload, buildStackExchangePayload, buildTideliftPayload, buildWebsitePayload } from "../src/api.js";
+import { buildBillingPayload, buildBillingProviderPayload, buildCareerPayload, buildCodaPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildEducationPayload, buildEmployeeIncomePayload, buildFundingPayload, buildGistsPayload, buildGitlabPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildResearchGatePayload, buildSocialPayload, buildSponsorsPayload, buildStackExchangePayload, buildTideliftPayload } from "../src/api.js";
 import { BILLING_SCOPES, DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
 import { buildBillingModel, buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
@@ -236,12 +236,6 @@ export async function handleRequest(request, env = {}, ctx = {}) {
     const snapshot = await loadSnapshot(env);
     const payload = buildResearchGatePayload(snapshot);
     return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no ResearchGate data"));
-  }
-
-  if (pathname === "/v1/website.json") {
-    const snapshot = await loadSnapshot(env);
-    const payload = buildWebsitePayload(snapshot);
-    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no website metrics"));
   }
 
   if (pathname === "/v1/career.json") {

@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228r";
+const ASSET_VERSION = "20261228s";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -789,14 +789,6 @@ async function loadSummary() {
       setText("rg-affiliations", formatNumber(researchgate.affiliations || 0));
       setText("rg-items", formatNumber(researchgate.researchItems || 0));
     }
-    const website = data.metrics.website;
-    if (website) {
-      setText("website-highlights", formatNumber(website.highlights || 0));
-      setText("website-comparisons", formatNumber(website.currentComparisons || 0));
-      setText("website-branches", formatNumber((website.branchesScanned || []).length || 9));
-      setText("website-gh-followers", formatNumber(website.githubFollowers || 0));
-      setText("website-so-rep", formatNumber(website.stackoverflowReputation || 0));
-    }
     const coda = data.metrics.coda;
     if (coda) {
       setText("coda-published", formatNumber(coda.publishedPacks || 0));
@@ -1444,8 +1436,8 @@ function buildDatasetDefs(site) {
         audience: `${formatNumber(edMetrics.delivered || 0)} delivered records · ${formatNumber(edMetrics.hosts || 0)} hosts`,
         content: `${formatNumber(edMetrics.talks || 0)} talks · ${formatNumber(edMetrics.workshops || 0)} workshops · ${formatNumber(edMetrics.trainings || 0)} trainings · ${formatNumber(edMetrics.proposals || 0)} proposals`,
         reach: `${edMetrics.activeYears || 0} active years (${edMetrics.firstYear || "—"}–${edMetrics.latestYear || "—"}) · ${formatNumber(edMetrics.campjsItems || 0)} CampJS · ${formatNumber(edMetrics.plugItems || 0)} PLUG`,
-        details: `Education billing: ${formatNumber(edActivity?.invoices || edMetrics.educationInvoices || 0)} invoice mentions${edActivity?.byCurrency?.AUD ? ` · ${formatCurrencyAmount(edActivity.byCurrency.AUD, "AUD")}` : ""}; website branches, gists, email archive, and videos`,
-        url: "https://github.com/balupton/website",
+        details: `Education billing: ${formatNumber(edActivity?.invoices || edMetrics.educationInvoices || 0)} invoice mentions${edActivity?.byCurrency?.AUD ? ` · ${formatCurrencyAmount(edActivity.byCurrency.AUD, "AUD")}` : ""}; public event/talk records, gists, email archive, and videos`,
+        url: "https://impact.balupton.com/v1/education.json",
       });
       if (!isBevry && gists) {
         const gm = gists.metrics || {};
@@ -1465,7 +1457,7 @@ function buildDatasetDefs(site) {
           audience: `${formatNumber(sm.accounts || 0)} network accounts · ${formatNumber(sm.activeAccounts || 0)} active`,
           content: `${formatNumber(sm.networkAnswers || 0)} answers · ${formatNumber(sm.networkQuestions || 0)} questions · ${formatNumber(sm.networkBadges || 0)} badges`,
           reach: `${formatNumber(sm.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(sm.stackoverflowReputation || 0)}`,
-          details: `Stack Overflow: ${formatNumber(sm.stackoverflowAnswers || 0)} answers, ${formatNumber(sm.stackoverflowBadges || 0)} badges (verified Stack Exchange API); archived 2012 website claim (unverified): ${sm.websiteClaim || "—"}`,
+          details: `Stack Overflow: ${formatNumber(sm.stackoverflowAnswers || 0)} answers, ${formatNumber(sm.stackoverflowBadges || 0)} badges (verified Stack Exchange API)`,
           url: "https://stackoverflow.com/users/130638/balupton",
         });
       }
@@ -1581,14 +1573,14 @@ function buildDatasetDefs(site) {
   defs.push({
     id: "education",
     label: "Talks, training & workshops",
-    description: "Recorded talks, workshops, trainings, proposals, and talk resources from balupton/website branches, gists, email archive, videos, and anonymised billing.",
+    description: "Recorded talks, workshops, trainings, proposals, and talk resources from public event/talk records, gists, email archive, videos, and anonymised billing.",
     load: async () => {
       const data = await loadJson("/v1/education.json");
       const rows = (data.items || []).filter((item) => !isBevry || item.bevryRelated !== false);
       const delivered = rows.filter((item) => item.status === "delivered");
       return {
         rows,
-        note: `${formatNumber(rows.length)} education records: ${formatNumber(delivered.length)} delivered (talks, workshops, trainings, mentoring), ${formatNumber(rows.filter((item) => item.kind === "proposal").length)} proposals, plus resources. Billing activity categories: ${(data.billingActivities?.categories || []).map((category) => `${category.label} ${formatNumber(category.invoices)} invoice mentions`).join("; ")}. Multi-service invoices can overlap categories. Owner-verified from website branches, gists, email archive, videos, and anonymised billing; no private email contents or client/project names are published.`,
+        note: `${formatNumber(rows.length)} education records: ${formatNumber(delivered.length)} delivered (talks, workshops, trainings, mentoring), ${formatNumber(rows.filter((item) => item.kind === "proposal").length)} proposals, plus resources. Billing activity categories: ${(data.billingActivities?.categories || []).map((category) => `${category.label} ${formatNumber(category.invoices)} invoice mentions`).join("; ")}. Multi-service invoices can overlap categories. Owner-verified from public event/talk records, gists, email archive, videos, and anonymised billing; no private email contents or client/project names are published.`,
       };
     },
     columns: [
@@ -1727,7 +1719,7 @@ function buildDatasetDefs(site) {
         }));
         return {
           rows,
-          note: `${formatNumber(data.metrics?.accounts || 0)} network accounts · ${formatNumber(data.metrics?.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(data.metrics?.stackoverflowReputation || 0)} reputation, ${formatNumber(data.metrics?.stackoverflowAnswers || 0)} answers, ${formatNumber(data.metrics?.stackoverflowBadges || 0)} badges (verified Stack Exchange API). Archived 2012 website claim (unverified, no retained ranking source): ${data.metrics?.websiteClaim || "—"}.`,
+          note: `${formatNumber(data.metrics?.accounts || 0)} network accounts · ${formatNumber(data.metrics?.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(data.metrics?.stackoverflowReputation || 0)} reputation, ${formatNumber(data.metrics?.stackoverflowAnswers || 0)} answers, ${formatNumber(data.metrics?.stackoverflowBadges || 0)} badges (verified Stack Exchange API).`,
         };
       },
       columns: [
@@ -1806,29 +1798,6 @@ function buildDatasetDefs(site) {
         { label: "Skills", accessor: (row) => row.skills, format: formatNumber },
         { label: "Research items", accessor: (row) => row.researchItems, format: formatNumber },
         { label: "Questions", accessor: (row) => row.questions, format: formatNumber },
-      ],
-    });
-
-    defs.push({
-      id: "website",
-      label: "balupton/website highlights",
-      description: "Metrics, rankings, and awards balupton/website considered important across all branches, compared with current platform values where available.",
-      load: async () => {
-        const data = await loadJson("/v1/website.json");
-        return {
-          rows: data.items || [],
-          note: `${formatNumber(data.metrics?.highlights || 0)} recorded highlights across ${formatNumber(data.metrics?.platforms || 0)} platforms from ${(data.source?.branchesScanned || []).length} scanned website branches; ${formatNumber(data.metrics?.currentComparisons || 0)} have current API comparisons. Historical values are preserved as recorded on the website.`,
-        };
-      },
-      columns: [
-        { label: "Platform", accessor: (row) => row.platform, format: (value) => String(value || "") },
-        { label: "Highlight", accessor: (row) => row.label, link: (row) => row.sourceUrl || null, wrap: true },
-        { label: "Recorded", accessor: (row) => row.recorded, wrap: true },
-        { label: "Recorded value", accessor: (row) => row.recordedValue, format: (value) => value == null ? "—" : formatNumber(value) },
-        { label: "Current", accessor: (row) => row.current, wrap: true },
-        { label: "Current value", accessor: (row) => row.currentValue, format: (value) => value == null ? "—" : formatNumber(value) },
-        { label: "Period", accessor: (row) => row.period, format: (value) => String(value || "") },
-        { label: "Note", accessor: (row) => row.note, wrap: true },
       ],
     });
 

@@ -202,7 +202,6 @@ test("serves new data source JSON endpoints and index metadata", async () => {
     ["/v1/stackexchange.json", "stackexchange"],
     ["/v1/gitlab.json", "gitlab"],
     ["/v1/researchgate.json", "researchgate"],
-    ["/v1/website.json", "website"],
     ["/v1/career.json", "career"],
     ["/v1/coda.json", "coda"],
     ["/v1/employee-income.json", "employee-income"],
@@ -228,7 +227,7 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.equal(index.endpoints.stackexchangeJson, "/v1/stackexchange.json");
   assert.equal(index.endpoints.gitlabJson, "/v1/gitlab.json");
   assert.equal(index.endpoints.researchgateJson, "/v1/researchgate.json");
-  assert.equal(index.endpoints.websiteJson, "/v1/website.json");
+  assert.equal(index.endpoints.websiteJson, undefined);
   assert.equal(index.endpoints.careerJson, "/v1/career.json");
   assert.equal(index.endpoints.codaJson, "/v1/coda.json");
   assert.equal(index.endpoints.employeeIncomeJson, "/v1/employee-income.json");

@@ -454,7 +454,7 @@ test("Discourse public metrics and series agree", () => {
   assert.ok(data.posts.every((post) => post.id && post.url && post.topicTitle));
 });
 
-test("gists, education, Stack Exchange, GitLab, ResearchGate, website, and YouTube Studio metrics are recorded", () => {
+test("gists, education, Stack Exchange, GitLab, ResearchGate, and YouTube Studio metrics are recorded", () => {
   const gists = snapshot.gists;
   assert.equal(gists.metrics.gists, 329);
   assert.equal(gists.metrics.files, 690);
@@ -500,23 +500,10 @@ test("gists, education, Stack Exchange, GitLab, ResearchGate, website, and YouTu
   assert.equal(rg.metrics.hIndex, 0);
   assert.equal(rg.metrics.disciplines, 3);
 
-  const website = snapshot.website;
-  assert.equal(website.items.length, 13);
-  assert.equal(website.source.branchesScanned.length, 9);
-  assert.ok(website.items.some((item) => /Top 10%/.test(item.recorded)));
-  assert.ok(website.items.some((item) => /most watched JavaScript/i.test(item.label)));
-  assert.equal(website.metrics.githubFollowers, 1385);
-  assert.equal(website.metrics.stackoverflowReputation, 49209);
-  assert.equal(website.metrics.unverifiedClaims, 6);
-  assert.equal(website.metrics.verifiedCurrentComparisons, 6);
-  assert.equal(website.evidencePolicy.length > 20, true);
-  const soClaim = website.items.find((item) => item.id === "website-stackoverflow-ranking");
-  assert.equal(soClaim.verification, "unverified-historical-claim");
-  assert.ok(soClaim.recorded.includes("unverified"));
-  assert.ok(soClaim.sourceUrl.includes("/blob/0980105c6aa552e026c1637fe220892d19136e7f/"));
-  const followersClaim = website.items.find((item) => item.id === "website-github-followers");
-  assert.equal(followersClaim.currentSource, "https://api.github.com/users/balupton");
-  assert.ok(followersClaim.verification.includes("current-api-verified"));
+  assert.equal(snapshot.website, undefined);
+  assert.equal(snapshot.stackexchange.metrics.websiteClaim, undefined);
+  assert.ok(!snapshot.education.sources.some((source) => source.id === "website"));
+  assert.ok(snapshot.education.items.every((item) => (item.sources || []).every((source) => !/website/i.test(source.label || ""))));
 
   const studios = snapshot.social.youtube.channels.filter((channel) => channel.studio);
   assert.equal(studios.length, 4);

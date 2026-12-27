@@ -198,7 +198,6 @@ export function buildStackExchangePayload(snapshot) {
     source: data.source,
     metrics: data.metrics,
     accounts: data.accounts || [],
-    note: data.metrics?.websiteClaim || null,
   };
 }
 
@@ -229,21 +228,6 @@ export function buildResearchGatePayload(snapshot) {
     source: data.source,
     metrics: data.metrics,
     profile: data.profile || null,
-    note: data.note || null,
-  };
-}
-
-export function buildWebsitePayload(snapshot) {
-  const data = snapshot?.website;
-  if (!data) return null;
-  return {
-    scope: "website",
-    label: "balupton/website highlights",
-    title: "balupton/website metrics and rankings",
-    generatedAt: data.generatedAt || snapshot.generatedAt,
-    source: data.source,
-    metrics: data.metrics,
-    items: data.items || [],
     note: data.note || null,
   };
 }
@@ -467,9 +451,6 @@ export function buildIndexPayload(snapshot) {
   const stackexchangeMetrics = snapshot.stackexchange ? { ...snapshot.stackexchange.metrics } : null;
   const gitlabMetrics = snapshot.gitlab ? { ...snapshot.gitlab.metrics } : null;
   const researchgateMetrics = snapshot.researchgate ? { ...snapshot.researchgate.metrics } : null;
-  const websiteMetrics = snapshot.website
-    ? { ...snapshot.website.metrics, branchesScanned: snapshot.website.source?.branchesScanned || [] }
-    : null;
   const careerMetrics = snapshot.career ? { ...snapshot.career.metrics } : null;
   const codaMetrics = snapshot.coda ? { ...snapshot.coda.metrics } : null;
   const employeeIncomeMetrics = snapshot.employeeIncome ? { ...snapshot.employeeIncome.metrics } : null;
@@ -540,7 +521,6 @@ export function buildIndexPayload(snapshot) {
       stackexchangeJson: "/v1/stackexchange.json",
       gitlabJson: "/v1/gitlab.json",
       researchgateJson: "/v1/researchgate.json",
-      websiteJson: "/v1/website.json",
       careerJson: "/v1/career.json",
       codaJson: "/v1/coda.json",
       employeeIncomeJson: "/v1/employee-income.json",
@@ -584,7 +564,6 @@ export function buildIndexPayload(snapshot) {
       stackexchange: stackexchangeMetrics,
       gitlab: gitlabMetrics,
       researchgate: researchgateMetrics,
-      website: websiteMetrics,
       career: careerMetrics,
       coda: codaMetrics,
       employeeIncome: employeeIncomeMetrics,

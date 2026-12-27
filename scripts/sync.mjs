@@ -3398,7 +3398,6 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   const stackexchange = options.previous?.stackexchange || null;
   const gitlab = options.previous?.gitlab || null;
   const researchgate = options.previous?.researchgate || null;
-  const website = options.previous?.website || null;
   const career = options.previous?.career || null;
   const coda = options.previous?.coda || null;
   const employeeIncome = options.previous?.employeeIncome || null;
@@ -3535,11 +3534,6 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         note: "public gists, files, comments, stars, forks, creation/update dates",
       },
       {
-        id: "github.com/balupton/website",
-        url: "https://github.com/balupton/website",
-        note: "all branches scanned for talks, training, talks links, and cached gist/talk resources",
-      },
-      {
         id: "tidelift.hyperwallet.com",
         url: "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
         note: "full historical TideLift payments and transfers (From set to 2022; 50 payments totalling $13,200 USD)",
@@ -3594,7 +3588,6 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     ...(stackexchange ? { stackexchange } : {}),
     ...(gitlab ? { gitlab } : {}),
     ...(researchgate ? { researchgate } : {}),
-    ...(website ? { website } : {}),
     ...(career ? { career } : {}),
     ...(coda ? { coda } : {}),
     ...(employeeIncome ? { employeeIncome } : {}),

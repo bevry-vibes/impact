@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T20:19:58.093Z",
+  "generatedAt": "2026-12-27T20:49:42.920Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -121,11 +121,6 @@
       "id": "gist.github.com",
       "url": "https://gist.github.com/balupton",
       "note": "public gists, files, comments, stars, forks, creation/update dates"
-    },
-    {
-      "id": "github.com/balupton/website",
-      "url": "https://github.com/balupton/website",
-      "note": "all branches scanned for talks, training, talks links, and cached gist/talk resources"
     },
     {
       "id": "tidelift.hyperwallet.com",
@@ -96144,13 +96139,8 @@
     "note": "All public gists for balupton. Star/fork totals are current public profile counts attributed to each gist's creation year, not historical snapshots. Some listed gists are talk/training notes and resources."
   },
   "education": {
-    "generatedAt": "2026-12-27T19:33:28.101Z",
+    "generatedAt": "2026-12-27T20:49:42.919Z",
     "sources": [
-      {
-        "id": "website",
-        "url": "https://github.com/balupton/website",
-        "note": "Scanned all branches (2010+, 2011+, 2012+, 2018+, 2019+, balcms, docpad-4.x, docpad-5.x, master) for talks, training, speaking, conference, meetup, workshop, and talk links/caches."
-      },
       {
         "id": "gists",
         "url": "https://gist.github.com/balupton",
@@ -96284,10 +96274,6 @@
         ],
         "links": [],
         "sources": [
-          {
-            "label": "Website 2011 recap (2012+ branch)",
-            "url": "https://github.com/balupton/website/blob/2012+/src/render/blog/2012-01-09-2011-in-recap.html.md"
-          },
           {
             "label": "Owner email archive (Thunderbird, mailbox.org; scanned read-only)"
           }
@@ -97067,10 +97053,6 @@
             "label": "YouTube"
           },
           {
-            "label": "Website talks links (2018+ branch)",
-            "url": "https://github.com/balupton/website/blob/2018+/source/data/links.js"
-          },
-          {
             "label": "Owner email archive (Thunderbird, mailbox.org; scanned read-only)"
           }
         ],
@@ -97184,10 +97166,6 @@
         "sources": [
           {
             "label": "Owner email archive (Thunderbird, mailbox.org; scanned read-only)"
-          },
-          {
-            "label": "Website talks links (2018+ branch)",
-            "url": "https://github.com/balupton/website/blob/2018+/source/data/links.js"
           }
         ],
         "bevryRelated": true
@@ -97421,7 +97399,7 @@
         }
       ]
     },
-    "methodology": "Curated from balupton/website branches, public gists, recorded videos, owner email archive, and anonymised Education billing aggregates. Delivered counts include confirmed talks, workshops, and training/mentoring residencies; proposals, submissions, offerings, and resources are listed separately. Dates use year/month when the exact day is not recorded. No email contents, addresses, client names, project names, or invoice IDs are published. External links are limited to owned/persistent sources (GitHub, Gists, YouTube, Medium, official project domains); unstable third-party event/company links are omitted and the archived website/gist/email evidence labels are retained instead."
+    "methodology": "Curated from public event/talk records, public gists, recorded videos, owner email archive, and anonymised Education billing aggregates. Delivered counts include confirmed talks, workshops, and training/mentoring residencies; proposals, submissions, offerings, and resources are listed separately. Dates use year/month when the exact day is not recorded. No email contents, addresses, client names, project names, or invoice IDs are published. External links are limited to owned/persistent sources (GitHub, Gists, YouTube, Medium, official project domains); unstable third-party event/company links are omitted and the archived website/gist/email evidence labels are retained instead."
   },
   "stackexchange": {
     "generatedAt": "2026-12-27T19:24:31.869Z",
@@ -97447,7 +97425,6 @@
       "topSite": "Stack Overflow",
       "stackoverflowUserId": 130638,
       "stackoverflowAccountId": 44492,
-      "websiteClaim": "Top 10% for JavaScript, Node.js, jQuery, HTML5 and Ajax (balupton/website 2012+ branch)",
       "stackoverflowCreatedAt": "2009-06-29T19:47:49.000Z",
       "lastAccessAt": "2026-09-01T16:38:48.000Z",
       "acceptRate": 93
@@ -98617,228 +98594,6 @@
       "hIndex": 0
     },
     "note": "ResearchGate profile shows 20 followers, 25 following, 0 citations, 0 h-index, 1 present affiliation (Bevry, Founder since July 2011), 3 disciplines, and no public research items or questions."
-  },
-  "website": {
-    "generatedAt": "2026-12-27T19:33:28.101Z",
-    "source": {
-      "repoUrl": "https://github.com/balupton/website",
-      "branchesScanned": [
-        "2010+",
-        "2011+",
-        "2012+",
-        "2018+",
-        "2019+",
-        "balcms",
-        "docpad-4.x",
-        "docpad-5.x",
-        "master"
-      ],
-      "note": "Historical metrics, rankings, awards, and talk links that balupton/website considered important, archived from pinned commits across all scanned branches and compared with current platform APIs where available. Archived website claims are explicitly marked unverified unless a current API supports the value; no defunct ranking source is relied on as current evidence.",
-      "branchCommits": {
-        "2012+": "0980105c6aa552e026c1637fe220892d19136e7f",
-        "docpad-4.x": "1ecc54c240686ad89057db18f3bd89839a7c2cdb",
-        "docpad-5.x": "5e74d63d2d1e9470709e800e72be243fb2dce907",
-        "2018+": "4324b6aa43d61ee4aade000d02a8dea382e62b3f",
-        "2019+": "2e9d2c131d4019126452b4314d926a0811c87aa9",
-        "2011+": "711660c222e87b4924074b00e7467d56a521f1ae"
-      }
-    },
-    "metrics": {
-      "highlights": 13,
-      "platforms": 3,
-      "recordedClaims": 13,
-      "currentComparisons": 6,
-      "githubFollowers": 1385,
-      "githubFollowing": 871,
-      "githubPublicRepos": 12,
-      "stackoverflowReputation": 49209,
-      "archivedRecords": 13,
-      "unverifiedClaims": 6,
-      "verifiedCurrentComparisons": 6
-    },
-    "items": [
-      {
-        "id": "website-stackoverflow-ranking",
-        "platform": "Stack Overflow",
-        "label": "Stack Overflow ranking claim",
-        "recorded": "Archived 2012 website claim (unverified): Top 10% for JavaScript, Node.js, jQuery, HTML5 and Ajax",
-        "period": "2012+ website",
-        "current": "Not verified: Stack Exchange API does not expose a percentile/ranking; current Stack Overflow reputation is 49,209 (326 answers, 355 badges)",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/src/render/index.html.eco#L165",
-        "note": "Historical ranking claim highlighted on the website awards section; Stack Exchange does not expose a public percentile/rank API, so the claim is retained as recorded and current reputation is shown from the API.",
-        "verification": "unverified-historical-claim",
-        "evidenceNote": "Only retained evidence is the archived website source (pinned commit). No underlying percentile/ranking dataset or current ranking source is available; treat this as a historical website claim, not a current verified fact."
-      },
-      {
-        "id": "website-stackoverflow-reputation",
-        "platform": "Stack Overflow",
-        "label": "Stack Overflow reputation",
-        "recorded": "Archived 2012 website fallback value (not independently verified): 20,321 reputation (5,000+ recorded on 2011/docpad branches)",
-        "recordedValue": 20321,
-        "currentValue": 49209,
-        "period": "2012+ website",
-        "current": "49,209 reputation (verified from Stack Exchange API, user 130638 on Stack Overflow)",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1436",
-        "note": "The website read reputation from the Stack Exchange API with a 20,321 fallback; the same user 130638 currently has 49,209 reputation.",
-        "currentSource": "https://api.stackexchange.com/2.3/users/130638?order=desc&sort=reputation&site=stackoverflow",
-        "verification": "archived-website-value + current-api-verified",
-        "evidenceNote": "The archived source read reputation from the Stack Exchange API with a 20,321 fallback. The current value is verified from the Stack Exchange API; the old runtime feed value was not retained."
-      },
-      {
-        "id": "website-github-followers",
-        "platform": "GitHub",
-        "label": "GitHub followers",
-        "recorded": "Archived 2012 website fallback value (not independently verified): 709 followers (145+ recorded on docpad-4.x/5.x branches)",
-        "recordedValue": 709,
-        "currentValue": 1385,
-        "period": "2012+ website",
-        "current": "1,385 followers (verified from GitHub users API for balupton)",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1433",
-        "note": "Current GitHub user API followers for balupton. Website 2011-era branches recorded 145+ followers.",
-        "currentSource": "https://api.github.com/users/balupton",
-        "verification": "archived-website-value + current-api-verified",
-        "evidenceNote": "The archived website used the GitHub API with fallback 709 and older branches recorded 145+; the current value is verified from the GitHub users API. Archived fallback values are not treated as verified historical facts."
-      },
-      {
-        "id": "website-github-rank-australia-js",
-        "platform": "GitHub",
-        "label": "Most watched JavaScript developer in Australia",
-        "recorded": "Archived 2012 website fallback value (unverified): #2 most watched JavaScript developer in Australia (old GitHub location:Australia language:JavaScript followers search)",
-        "recordedValue": 2,
-        "period": "2012+ website",
-        "current": "Not verified: GitHub legacy user search API used by the website is retired; no retained ranking dataset",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1427",
-        "note": "Historical website ranking computed from the old GitHub legacy user search cache.",
-        "verification": "unverified-historical-claim",
-        "evidenceNote": "The archived website computed or fell back to #2 from an old GitHub legacy search feed. That feed and ranking are not available to verify now; retain only as an archived website claim."
-      },
-      {
-        "id": "website-github-rank-australia",
-        "platform": "GitHub",
-        "label": "Most watched developer in Australia",
-        "recorded": "Archived 2012 website fallback value (unverified): #4 most watched developer in Australia (old GitHub location:Australia followers search)",
-        "recordedValue": 4,
-        "period": "2012+ website",
-        "current": "Not verified: GitHub legacy user search API used by the website is retired; no retained ranking dataset",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1430",
-        "note": "Historical website ranking computed from the old GitHub legacy user search cache.",
-        "verification": "unverified-historical-claim",
-        "evidenceNote": "Archived website computed or fell back to #4 from an old GitHub legacy search feed; not independently verifiable now."
-      },
-      {
-        "id": "website-github-most-active-world",
-        "platform": "GitHub",
-        "label": "Most active open-source developer in the world",
-        "recorded": "Archived 2012 website firehose value (unverified): #14 most active open-source developer in the world (paulmillr/github-users-stats gist at build time)",
-        "recordedValue": 14,
-        "period": "2012+ website",
-        "current": "Not verified: historical firehose/ranking feed retired; no retained ranking dataset",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1445",
-        "note": "Benchmark was calculated from the github-users-stats gist at build time; preserved as a historical website highlight.",
-        "verification": "unverified-historical-claim",
-        "evidenceNote": "Archived website computed #14 from the github-users-stats feed with fallback 14; the original ranking evidence is not retained and the feed is retired."
-      },
-      {
-        "id": "website-github-contributions",
-        "platform": "GitHub",
-        "label": "GitHub contributions in the past year",
-        "recorded": "Archived 2012 website firehose value (unverified): 4,554 contributions in the past year",
-        "recordedValue": 4554,
-        "period": "2012+ website",
-        "current": "Not verified: historical GitHub firehose metric retired; no retained source",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1445",
-        "note": "Recorded from the GitHub firehose top-users cache used by the website.",
-        "verification": "unverified-historical-claim",
-        "evidenceNote": "Archived website recorded 4,554 contributions from the GitHub firehose top-users cache with fallback 4,554; not verifiable from current APIs."
-      },
-      {
-        "id": "website-github-stars",
-        "platform": "GitHub",
-        "label": "Stars across website-listed projects",
-        "recorded": "Archived 2012 website project-list aggregate (unverified): 15,522 stars across 239 projects",
-        "recordedValue": 15522,
-        "currentValue": 23121,
-        "period": "2012+ website",
-        "current": "23,121 stars across 397 owned repositories (verified from the impact repository snapshot; broader scope)",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1445",
-        "note": "Recorded from the website project list; current value is all stars across the 397 owned repositories in the impact snapshot (broader scope).",
-        "verification": "archived-website-value + current-api-verified",
-        "evidenceNote": "Archived website summed stars for its 239-project list (fallback 15,522); current value is all stars across the 397 owned repositories in the impact snapshot (verified). The scopes differ.",
-        "currentSource": "Impact repository snapshot"
-      },
-      {
-        "id": "website-github-projects",
-        "platform": "GitHub",
-        "label": "Open-source projects created",
-        "recorded": "Archived 2012 website project list (unverified snapshot): 239 projects",
-        "recordedValue": 239,
-        "currentValue": 397,
-        "period": "2012+ website",
-        "current": "397 owned repositories (verified from the impact repository snapshot; broader org scope)",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1445",
-        "note": "2012 website counted 239 projects across a narrower owner list; current impact data covers all 397 owned repositories.",
-        "verification": "archived-website-value + current-api-verified",
-        "evidenceNote": "Archived website counted 239 projects across a narrower owner list (fallback 239); current impact data covers 397 owned repositories across balupton and the Bevry organisations.",
-        "currentSource": "Impact repository snapshot"
-      },
-      {
-        "id": "website-github-forks",
-        "platform": "GitHub",
-        "label": "Forks across website-listed projects",
-        "recorded": "Archived 2012 website project-list aggregate (unverified): 2,517 forks",
-        "recordedValue": 2517,
-        "period": "2012+ website",
-        "current": "Not verified as a historical aggregate; current per-repository fork counts are in the repository datasets",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/docpad.coffee#L1445",
-        "note": "Recorded from the website project list.",
-        "verification": "archived-website-value",
-        "evidenceNote": "Archived website summed forks for its project list with fallback 2,517; not independently verified as a historical aggregate."
-      },
-      {
-        "id": "website-docpad",
-        "platform": "GitHub",
-        "label": "DocPad",
-        "recorded": "Archived 2012 website claim (unverified): Created DocPad; over 2,000 stars, 200 plugins, 100 contributors",
-        "recordedValue": 2000,
-        "currentValue": 3045,
-        "period": "2012+ website",
-        "current": "3,045 stars · 48 contributors (verified from the impact repository snapshot)",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/src/render/index.html.eco#L224",
-        "note": "Website highlight; current stars/contributors from the impact repository snapshot.",
-        "verification": "archived-website-claim + current-api-verified",
-        "evidenceNote": "The archived website claimed 2,000+ stars, 200 plugins, and 100 contributors; current stars/contributors are verified from the repository snapshot. The historical plugin count is not verified.",
-        "currentSource": "Impact repository snapshot"
-      },
-      {
-        "id": "website-historyjs",
-        "platform": "GitHub",
-        "label": "History.js",
-        "recorded": "Archived 2012 website claim (unverified): Created History.js, one of the most popular JavaScript projects in the world",
-        "recordedValue": 10000,
-        "currentValue": 10635,
-        "period": "2012+ website",
-        "current": "10,635 stars · 1,294 forks (verified from the impact repository snapshot)",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/src/render/index.html.eco#L234",
-        "note": "Website highlight; current stars/forks from the impact repository snapshot.",
-        "verification": "archived-website-claim + current-api-verified",
-        "evidenceNote": "The 'most popular' wording is an archived website claim with no current ranking evidence; current stars/forks are verified from the repository snapshot.",
-        "currentSource": "Impact repository snapshot"
-      },
-      {
-        "id": "website-speakerrate",
-        "platform": "SpeakerRate",
-        "label": "Speaker & trainer profile",
-        "recorded": "Archived 2012 website claim (unverified): International speaker and trainer (SpeakerRate speaker 11963)",
-        "period": "2012+ website",
-        "current": "SpeakerRate site is defunct; verified talk history is in the Education dataset with per-event evidence",
-        "sourceUrl": "https://github.com/balupton/website/blob/0980105c6aa552e026c1637fe220892d19136e7f/src/render/index.html.eco#L204",
-        "note": "Historical website badge; current speaking and training history is in the Education ecosystem.",
-        "verification": "unverified-historical-claim",
-        "evidenceNote": "Archived website linked SpeakerRate speaker 11963 and claimed international speaker/trainer status; SpeakerRate is defunct and no ranking/review source is retained. Use the Education dataset for evidenced talks and workshops."
-      }
-    ],
-    "note": "Historical highlight values are preserved as recorded by the website branches; current values are refreshed from public APIs where the old ranking feeds no longer exist.",
-    "evidencePolicy": "Archived website values/claims are recorded only as historical website claims and are marked unverified unless they are compared with a current public API. Defunct or retired ranking sources are never presented as current evidence."
   },
   "career": {
     "generatedAt": "2026-12-27T20:09:58.783Z",

@@ -22,7 +22,7 @@
   const GRAPH_CATEGORIES = [
     { id: "all", label: "All", description: "Every ecosystem and platform behind the numbers." },
     { id: "software", label: "Software", description: "Package registries, repositories, crates, and code snippets — strictly separated from social/audience platforms." },
-    { id: "education", label: "Education", description: "Talks, workshops, trainings, mentoring, proposals, and speaking resources from the website branches, gists, email archive, billing, and videos." },
+    { id: "education", label: "Education", description: "Talks, workshops, trainings, mentoring, proposals, and speaking resources from public event/talk records, gists, email archive, billing, and videos." },
     { id: "community", label: "Community", description: "Audience, channels, writing, forum, conversation, and field-observation platforms." },
     { id: "consulting", label: "Consulting", description: "Anonymised consulting and project billing, including service-activity categories." },
     { id: "misc", label: "Misc", description: "Web analytics, funding platforms, the funding registry, and the historical TideLift snapshot." },
@@ -1614,7 +1614,7 @@
       category: "community",
       label: "Stack Exchange · Reputation & answers",
       kicker: "Developer Q&A network",
-      description: "Stack Overflow and 57 other Stack Exchange network accounts: reputation, answers, questions, badges, and activity from the Stack Exchange API. Also records the archived 2012 balupton/website Stack Overflow ranking claim as unverified (no ranking source retained).",
+      description: "Stack Overflow and 57 other Stack Exchange network accounts: reputation, answers, questions, badges, and activity from the Stack Exchange API.",
       sourceUrl: data.source?.profileUrl || "https://stackoverflow.com/users/130638/balupton",
       datasetId: "stackexchange",
       itemNoun: "site accounts",
@@ -1781,88 +1781,6 @@
     };
   }
 
-  function buildWebsiteEcosystem(snapshot) {
-    const data = snapshot.website;
-    if (!data) return null;
-    const items = (data.items || []).map((item) => {
-      const points = [];
-      if (item.recordedValue != null) points.push(point("Archived website value", item.recordedValue, { detail: `${item.recorded} — ${item.verification || "archived value"}` }));
-      if (item.currentValue != null) points.push(point("Current API value", item.currentValue, { detail: item.current || "Current API value" }));
-      return {
-        id: item.id,
-        label: `${item.platform} · ${item.label}`,
-        sublabel: `${item.verification || "archived-record"} · ${item.period || "Website"} · ${item.recorded}`,
-        kind: "Website highlight",
-        searchText: [item.platform, item.label, item.recorded, item.current, item.period, item.note, item.verification, item.evidenceNote].join(" "),
-        url: item.sourceUrl || data.source?.repoUrl || "https://github.com/balupton/website",
-        metrics: [
-          metric("Platform", item.platform),
-          metric("Verification", item.verification || "archived-website-record"),
-          metric("Recorded", item.recorded),
-          metric("Recorded value", item.recordedValue ?? "—"),
-          metric("Current", item.current || "—"),
-          metric("Current value", item.currentValue ?? "—"),
-        ],
-        charts: points.length ? [
-          seriesChart("website-record-vs-current", "Archived website value vs current API value", points, { layout: "h-bars", note: item.evidenceNote || item.note || "Archived website value compared with current API data where available. Archived claims are not treated as current verified facts." }),
-        ] : [],
-        details: [
-          { label: "Platform", value: item.platform },
-          { label: "Verification", value: item.verification || "archived-website-record" },
-          { label: "Recorded", value: item.recorded },
-          { label: "Period", value: item.period || "—" },
-          { label: "Current", value: item.current || "—" },
-          ...(item.currentSource ? [{ label: "Current source", value: item.currentSource }] : []),
-          { label: "Evidence note", value: item.evidenceNote || item.note || "—" },
-          { label: "Archived source", value: item.sourceUrl || "balupton/website" },
-        ],
-        datasetId: "website",
-      };
-    });
-    const platformGroups = new Map();
-    for (const item of items) {
-      const platform = item.metrics?.[0]?.value || "Other";
-      if (!platformGroups.has(platform)) platformGroups.set(platform, []);
-      platformGroups.get(platform).push(item.id);
-    }
-    const recordedItems = (data.items || []).filter((item) => item.recordedValue != null);
-    const charts = [
-      seriesChart("highlights-by-platform", "Website highlights by platform", [...platformGroups.entries()].map(([platform, ids]) => point(platform, ids.length, {
-        detail: `${ids.length} recorded website highlight${ids.length === 1 ? "" : "s"} for ${platform}`,
-        drill: { title: `${platform} website highlights`, itemIds: ids },
-      })), { layout: "h-bars" }),
-      seriesChart("recorded-metrics", "Archived website values (claims marked unverified)", recordedItems.map((item) => point(`${item.platform} · ${item.label}`, item.recordedValue, {
-        shortLabel: shortText(`${item.platform} · ${item.label}`, 36),
-        format: "compact",
-        itemId: item.id,
-        detail: `${item.recorded} — ${item.verification || "archived value"} — click for evidence and current comparison`,
-      })), { layout: "h-bars", format: "compact" }),
-    ];
-    const m = data.metrics || {};
-    return {
-      id: "website-highlights",
-      category: "misc",
-      label: "balupton/website · Archived highlights & claims",
-      kicker: "Website metrics (archived)",
-      description: "Archived metrics, rankings, awards, and claims recorded on balupton/website across all 9 branches (pinned commits). Claims are marked unverified unless a current API supports the value; defunct/retired ranking feeds (old GitHub legacy search, SpeakerRate, Stack Exchange ranking) are not treated as current evidence.",
-      sourceUrl: data.source?.repoUrl || "https://github.com/balupton/website",
-      datasetId: "website",
-      itemNoun: "website highlights",
-      metrics: [
-        metric("Archived records", m.archivedRecords ?? m.highlights),
-        metric("Unverified archived claims", m.unverifiedClaims ?? 0),
-        metric("Current API comparisons", m.verifiedCurrentComparisons ?? m.currentComparisons),
-        metric("GitHub followers", m.githubFollowers),
-        metric("GitHub following", m.githubFollowing),
-        metric("Public GitHub repos", m.githubPublicRepos),
-        metric("Stack Overflow reputation", m.stackoverflowReputation),
-        metric("Branches scanned", (data.source?.branchesScanned || []).length),
-      ],
-      charts,
-      items,
-    };
-  }
-
   function buildEducationEcosystem(snapshot, isBevry) {
     const data = snapshot.education;
     if (!data) return null;
@@ -1909,7 +1827,7 @@
             point("Delivered", item.status === "delivered" ? 1 : 0),
             point("Links", links.length),
             point("Topics", topics.length),
-          ], { layout: "h-bars", note: "Owner-verified education record from website branches, gists, email archive, videos, and anonymised billing aggregates." }),
+          ], { layout: "h-bars", note: "Owner-verified education record from public event/talk records, gists, email archive, videos, and anonymised billing aggregates." }),
         ],
         details,
         datasetId: "education",
@@ -1985,7 +1903,7 @@
       label: "Talks, training & workshops",
       kicker: "Education & speaking",
       description: "All recorded talks, workshops, trainings, mentoring residencies, proposals, and talk resources, with CampJS, PLUG, Meta Refresh, SydJS, General Assembly, Hacker Retreat, and conference history.",
-      sourceUrl: "https://github.com/balupton/website",
+      sourceUrl: "https://impact.balupton.com/v1/education.json",
       datasetId: "education",
       itemNoun: "education records",
       itemKinds,
@@ -2419,7 +2337,6 @@
     add(buildSponsorSourceEcosystem(snapshot, "opencollective", isBevry));
     add(buildFundingEcosystem(snapshot));
     add(buildTideliftEcosystem(snapshot));
-    if (!isBevry) add(buildWebsiteEcosystem(snapshot));
     return list.map((ecosystem) => ({ ...ecosystem, items: (ecosystem.items || []).map((item) => ({ ...item })) }));
   }
 

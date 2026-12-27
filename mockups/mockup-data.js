@@ -517,40 +517,173 @@ window.IMPACT_MOCKUP = {
       "url": "https://gitlab.com/balupton"
     },
     {
-      "id": "education",
-      "name": "Talks, training & workshops",
+      "id": "education-conferences",
+      "name": "Conferences",
       "category": "education",
       "sites": [
         "balupton",
         "bevry"
       ],
       "metric": "Delivered records",
-      "value": "26",
-      "sub": "28 hosts · 9 active years",
+      "value": "11",
+      "sub": "9 hosts · 8 talks · 3 workshops · 0 trainings",
       "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
         {
           "label": "2011",
           "value": 1
         },
         {
           "label": "2012",
-          "value": 1
+          "value": 0
         },
         {
           "label": "2013",
-          "value": 9
+          "value": 4
         },
         {
           "label": "2014",
-          "value": 7
+          "value": 2
         },
         {
           "label": "2015",
-          "value": 2
+          "value": 1
         },
         {
           "label": "2016",
+          "value": 1
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 0
+        },
+        {
+          "label": "2023",
           "value": 2
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 0
+        },
+        {
+          "label": "2026",
+          "value": 0
+        }
+      ],
+      "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
+      "detail": "Delivered talks and workshops at conferences and events. 11 delivered records across 9 hosts: Aloha Editor / IKS, CampJS Feb 2013, Gyaan Adda · National Institute of Design (NID) Bangalore, Meta Refresh 2013 · HasGeek, HasGeek · Meta Refresh 2013, CampJS III, JS Remote Conf, Node.js Interactive Europe 2016….",
+      "url": "/v1/education.json"
+    },
+    {
+      "id": "education-meetups",
+      "name": "Meetups",
+      "category": "education",
+      "sites": [
+        "balupton",
+        "bevry"
+      ],
+      "metric": "Delivered records",
+      "value": "8",
+      "sub": "6 hosts · 8 talks · 0 workshops · 0 trainings",
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 3
+        },
+        {
+          "label": "2014",
+          "value": 2
+        },
+        {
+          "label": "2015",
+          "value": 1
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
         },
         {
           "label": "2022",
@@ -558,15 +691,121 @@ window.IMPACT_MOCKUP = {
         },
         {
           "label": "2023",
-          "value": 2
+          "value": 0
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 0
         },
         {
           "label": "2026",
           "value": 1
         }
       ],
-      "detail": "Verified talks, workshops, trainings, proposals, and resources from website branches, gists, email archive, video, and billing.",
-      "url": "https://github.com/balupton/website"
+      "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
+      "detail": "Delivered talks at meetups and user groups. 8 delivered records across 6 hosts: Myplanet Digital · DocPad Toronto meetup, SydJS, Myplanet Digital, Node.js Meetup, BrisJS, Perth Linux Users Group (PLUG).",
+      "url": "/v1/education.json"
+    },
+    {
+      "id": "education-trainings",
+      "name": "Trainings",
+      "category": "education",
+      "sites": [
+        "balupton",
+        "bevry"
+      ],
+      "metric": "Delivered records",
+      "value": "7",
+      "sub": "5 hosts · 0 talks · 3 workshops · 4 trainings",
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 1
+        },
+        {
+          "label": "2013",
+          "value": 2
+        },
+        {
+          "label": "2014",
+          "value": 3
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 1
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 0
+        },
+        {
+          "label": "2023",
+          "value": 0
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 0
+        },
+        {
+          "label": "2026",
+          "value": 0
+        }
+      ],
+      "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
+      "detail": "Workshops, trainings, and mentoring residencies. 7 delivered records across 5 hosts: General Assembly Sydney, Hacker Retreat · Microsoft Ventures Berlin, NodeSchool Berlin · Hacker Retreat, Hacker Retreat Berlin, Codemaster Institute.",
+      "url": "/v1/education.json"
     },
     {
       "id": "discourse",
@@ -704,9 +943,24 @@ window.IMPACT_MOCKUP = {
       "url": "https://www.researchgate.net/profile/Benjamin-Lupton"
     },
     {
+      "id": "cloudflare",
+      "name": "Cloudflare web analytics",
+      "category": "community",
+      "sites": [
+        "balupton",
+        "bevry"
+      ],
+      "metric": "Requests · 28 days",
+      "value": "1.4M",
+      "sub": "168.8K page views · 5,208 avg daily uniques",
+      "series": [],
+      "detail": "28-day HTTP analytics across active Bevry domains and impact Worker invocations.",
+      "url": "https://www.cloudflare.com"
+    },
+    {
       "id": "billing-bevry",
       "name": "Bevry billing",
-      "category": "consulting",
+      "category": "income",
       "sites": [
         "balupton",
         "bevry"
@@ -797,12 +1051,13 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "detail": "Anonymised billing related to Bevry projects; averages divide by all 20 career years since 2007 including years with no invoice.",
-      "url": "/v1/billing.json"
+      "url": "/v1/billing.json",
+      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
     },
     {
       "id": "billing-consulting",
       "name": "Consulting billing",
-      "category": "consulting",
+      "category": "income",
       "sites": [
         "balupton"
       ],
@@ -892,12 +1147,13 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "detail": "Anonymised billing related to non-Bevry projects across 20 career years since 2007.",
-      "url": "/v1/billing.json"
+      "url": "/v1/billing.json",
+      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
     },
     {
       "id": "billing-balupton",
       "name": "All billing",
-      "category": "consulting",
+      "category": "income",
       "sites": [
         "balupton"
       ],
@@ -987,12 +1243,13 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "detail": "All anonymised billing across Bevry + non-Bevry projects; superset view.",
-      "url": "/v1/billing.json"
+      "url": "/v1/billing.json",
+      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
     },
     {
       "id": "employee-income",
       "name": "Employee income",
-      "category": "consulting",
+      "category": "income",
       "sites": [
         "balupton"
       ],
@@ -1001,93 +1258,475 @@ window.IMPACT_MOCKUP = {
       "sub": "2 employers · 7 records · Platform Interactive + News Corp/CXC",
       "series": [
         {
-          "label": "2008-11",
-          "value": 3500
+          "label": "2007",
+          "value": 0
         },
         {
-          "label": "2008-12",
-          "value": 3500
+          "label": "2008",
+          "value": 700002
         },
         {
-          "label": "2009-01",
-          "value": 3500
+          "label": "2009",
+          "value": 850771
         },
         {
-          "label": "2009-02",
-          "value": 2908
+          "label": "2010",
+          "value": 0
         },
         {
-          "label": "2009-03",
-          "value": 2100
+          "label": "2011",
+          "value": 0
         },
         {
-          "label": "FY2016-17",
-          "value": 28931
+          "label": "2012",
+          "value": 0
         },
         {
-          "label": "FY2017-18",
-          "value": 11178
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 4010900
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 0
+        },
+        {
+          "label": "2023",
+          "value": 0
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 0
+        },
+        {
+          "label": "2026",
+          "value": 0
         }
       ],
       "detail": "PAYG/employee income separate from billing invoices. Bevry Pty Ltd salary/drawings are billing artifacts, not counted here.",
-      "url": "/v1/employee-income.json"
+      "url": "/v1/employee-income.json",
+      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; Platform Interactive retained payslips Nov 2008–Mar 2009 and News Corp/CXC PAYG summaries May–Jul 2017."
     },
     {
-      "id": "cloudflare",
-      "name": "Cloudflare web analytics",
-      "category": "misc",
+      "id": "coda-packs-income",
+      "name": "Coda Packs",
+      "category": "income",
       "sites": [
         "balupton",
         "bevry"
       ],
-      "metric": "Requests · 28 days",
-      "value": "1.4M",
-      "sub": "168.8K page views · 5,208 avg daily uniques",
-      "series": [],
-      "detail": "28-day HTTP analytics across active Bevry domains and impact Worker invocations.",
-      "url": "https://www.cloudflare.com"
+      "metric": "Gross MRR observed",
+      "value": "$304",
+      "sub": "29 paid subscriptions observed · $212.80 net after Coda 30% fee",
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 0
+        },
+        {
+          "label": "2023",
+          "value": 0
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 30400
+        },
+        {
+          "label": "2026",
+          "value": 0
+        }
+      ],
+      "seriesNote": "Single owner-verified observation from 2025-04-23 sale notification emails; zero-filled 2007–2026. Not annual revenue or a payout ledger.",
+      "detail": "Observed paid Coda Pack subscriptions: CoinGecko 6/$168 MRR, Zapier Hooks 20/$116, Formatting 3/$20 (gross before Coda's 30% fee; customer/workspace names withheld). Coda payouts use Stripe Express via Coda; no local payout export available.",
+      "url": "https://coda.io/@balupton/packs"
     },
     {
       "id": "sponsors-github",
       "name": "GitHub Sponsors",
-      "category": "misc",
+      "category": "income",
       "sites": [
         "balupton"
       ],
       "metric": "Monthly sponsorship",
       "value": "$9",
       "sub": "3 active sponsors · $12,114 all-time",
-      "series": [],
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 600
+        },
+        {
+          "label": "2020",
+          "value": 2600
+        },
+        {
+          "label": "2021",
+          "value": 12100
+        },
+        {
+          "label": "2022",
+          "value": 13300
+        },
+        {
+          "label": "2023",
+          "value": 11800
+        },
+        {
+          "label": "2024",
+          "value": 1800
+        },
+        {
+          "label": "2025",
+          "value": 1700
+        },
+        {
+          "label": "2026",
+          "value": 900
+        }
+      ],
       "detail": "Public sponsorship records only; private sponsors count in totals without disclosure.",
-      "url": "https://github.com/sponsors/balupton"
+      "url": "https://github.com/sponsors/balupton",
+      "seriesNote": "Monthly recurring GitHub sponsorship at each year end (USD), zero-filled 2007–2026; no public series before 2019."
+    },
+    {
+      "id": "sponsors-opencollective",
+      "name": "Open Collective",
+      "category": "income",
+      "sites": [
+        "balupton",
+        "bevry"
+      ],
+      "metric": "Monthly sponsorship",
+      "value": "$0",
+      "sub": "0 active sponsors · $160 all-time across 3 public contributors",
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 500
+        },
+        {
+          "label": "2017",
+          "value": 500
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 0
+        },
+        {
+          "label": "2023",
+          "value": 0
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 0
+        },
+        {
+          "label": "2026",
+          "value": 0
+        }
+      ],
+      "seriesNote": "Monthly recurring Open Collective sponsorship at each year end (USD), zero-filled 2007–2026.",
+      "detail": "Public Open Collective ledgers for the bevry collective: $160 total from 3 public contributors (2016–2023); all historical orders are now cancelled or errored.",
+      "url": "https://opencollective.com/bevry"
     },
     {
       "id": "tidelift",
       "name": "TideLift (defunct)",
-      "category": "misc",
+      "category": "income",
       "sites": [
         "balupton"
       ],
       "metric": "Historical payments",
       "value": "$13,200",
       "sub": "50 payments Dec 2022–Dec 2026 · defunct Dec 2026",
-      "series": [],
-      "detail": "Owner-verified full Hyperwallet payment history retained as historical snapshot.",
-      "url": "https://tidelift.com/lifter/income"
-    },
-    {
-      "id": "website",
-      "name": "balupton/website archive",
-      "category": "misc",
-      "sites": [
-        "balupton"
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 15000
+        },
+        {
+          "label": "2023",
+          "value": 205000
+        },
+        {
+          "label": "2024",
+          "value": 335000
+        },
+        {
+          "label": "2025",
+          "value": 375000
+        },
+        {
+          "label": "2026",
+          "value": 390000
+        }
       ],
-      "metric": "Archived records",
-      "value": "13",
-      "sub": "6 unverified historical claims · 6 current API comparisons",
-      "series": [],
-      "detail": "Historical website claims pinned to GitHub commits; unverified claims clearly marked.",
-      "url": "https://github.com/balupton/website"
+      "detail": "Owner-verified full Hyperwallet payment history retained as historical snapshot.",
+      "url": "https://tidelift.com/lifter/income",
+      "seriesNote": "TideLift payments received per year (USD), 2007–2026 zero-filled; 50 payments Dec 2022–Dec 2026, program defunct Dec 2026."
     }
   ],
   "billing": [
@@ -2026,22 +2665,76 @@ window.IMPACT_MOCKUP = {
     {
       "id": "education",
       "label": "Education",
-      "blurb": "Talks, workshops, trainings, and resources."
+      "blurb": "Conferences, meetups, and trainings."
     },
     {
       "id": "community",
-      "label": "Community",
-      "blurb": "Audience, channels, writing, forum, and field observations."
+      "label": "Community & reach",
+      "blurb": "Audience, channels, writing, forum, field observations, and web reach."
     },
     {
-      "id": "consulting",
-      "label": "Consulting & income",
-      "blurb": "Anonymised billing, employee income, and pack sales."
-    },
-    {
-      "id": "misc",
-      "label": "Misc",
-      "blurb": "Web analytics, funding, and historical snapshots."
+      "id": "income",
+      "label": "Income",
+      "blurb": "Invoices, wages, sponsors, TideLift, and pack sales — never blended."
     }
+  ],
+  "educationGroups": {
+    "conferences": {
+      "count": 11,
+      "hosts": [
+        "Aloha Editor / IKS",
+        "CampJS Feb 2013",
+        "Gyaan Adda · National Institute of Design (NID) Bangalore",
+        "Meta Refresh 2013 · HasGeek",
+        "HasGeek · Meta Refresh 2013",
+        "CampJS III",
+        "JS Remote Conf",
+        "Node.js Interactive Europe 2016",
+        "CampJS XI"
+      ]
+    },
+    "meetups": {
+      "count": 8,
+      "hosts": [
+        "Myplanet Digital · DocPad Toronto meetup",
+        "SydJS",
+        "Myplanet Digital",
+        "Node.js Meetup",
+        "BrisJS",
+        "Perth Linux Users Group (PLUG)"
+      ]
+    },
+    "trainings": {
+      "count": 7,
+      "hosts": [
+        "General Assembly Sydney",
+        "Hacker Retreat · Microsoft Ventures Berlin",
+        "NodeSchool Berlin · Hacker Retreat",
+        "Hacker Retreat Berlin",
+        "Codemaster Institute"
+      ]
+    }
+  },
+  "incomeSeriesYears": [
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
   ]
 };

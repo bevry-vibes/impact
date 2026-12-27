@@ -230,7 +230,7 @@ export function authErrorPage(status, title, message, extraHeaders = {}) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} · impact</title>
-  <link rel="stylesheet" href="/styles.css?v=20261228r">
+  <link rel="stylesheet" href="/styles.css?v=20261228s">
 </head>
 <body class="auth-body">
   <main class="auth-card">
@@ -254,7 +254,7 @@ export function loginPage(env = {}) {
   <title>Owner sign in · impact</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=20261228r">
+  <link rel="stylesheet" href="/styles.css?v=20261228s">
 </head>
 <body class="auth-body">
   <main class="auth-card">
@@ -269,7 +269,7 @@ export function loginPage(env = {}) {
     <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
     <p class="small"><a href="/">Back to impact.bevry.me</a></p>
   </main>
-  <script src="/auth-page.js?v=20261228r" defer></script>
+  <script src="/auth-page.js?v=20261228s" defer></script>
 </body>
 </html>`;
   return new Response(html, { status: 200, headers: baseAuthHeaders("text/html; charset=utf-8") });
@@ -284,7 +284,7 @@ export function verifyPage(token) {
   <title>Confirm owner sign in · impact</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=20261228r">
+  <link rel="stylesheet" href="/styles.css?v=20261228s">
 </head>
 <body class="auth-body">
   <main class="auth-card">
