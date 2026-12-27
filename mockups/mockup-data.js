@@ -123,7 +123,7 @@ window.IMPACT_MOCKUP = {
           "value": 132778517
         }
       ],
-      "detail": "Own packages under the @bevryme moniker. Yearly series is average monthly downloads per year.",
+      "detail": "258 packages under @bevryme; 176.1M downloads in the last 30 days and 8.07B all-time. Top packages: domain-browser 51.3M, binaryextensions 24.8M, textextensions 24.6M, editions 23.5M, istextorbinary 22.8M.",
       "url": "https://www.npmjs.com/~bevryme"
     },
     {
@@ -186,7 +186,7 @@ window.IMPACT_MOCKUP = {
           "value": 396023568
         }
       ],
-      "detail": "Packages associated with @balupton: contributions, consulting, and legacy.",
+      "detail": "64 packages across browserify/ecosystem contributions and legacy projects; 449.4M downloads in the last 30 days and 33.27B all-time. Top packages: stream-browserify 126.8M, console-browserify 52.2M, tty-browserify 51.4M, vm-browserify 49.5M, timers-browserify 40.4M.",
       "url": "https://www.npmjs.com/~balupton"
     },
     {
@@ -273,7 +273,7 @@ window.IMPACT_MOCKUP = {
           "value": 23121
         }
       ],
-      "detail": "Public source repositories across balupton and 13 Bevry organisations.",
+      "detail": "397 owned repositories across balupton and 13 Bevry organisations; 23,121 stars and 655 contributors. Top repositories: browserstate/history.js 10,635★, docpad/docpad 3,045★, bevry/cson 1,339★, browserstate/ajaxify 596★, bevry/dorothy 585★.",
       "url": "https://github.com/balupton"
     },
     {
@@ -361,7 +361,7 @@ window.IMPACT_MOCKUP = {
           "value": 22931
         }
       ],
-      "detail": "Public non-fork repositories across the 13 Bevry GitHub organisations.",
+      "detail": "364 non-fork public repositories across 13 Bevry GitHub organisations; 22,931 stars and 649 contributors. Top repositories: browserstate/history.js 10,635★, docpad/docpad 3,045★, bevry/cson 1,339★, browserstate/ajaxify 596★, bevry/dorothy 585★.",
       "url": "https://github.com/bevry"
     },
     {
@@ -376,7 +376,7 @@ window.IMPACT_MOCKUP = {
       "value": "3",
       "sub": "168 all-time · 32 last 90d",
       "series": [],
-      "detail": "Crates owned by balupton on crates.io.",
+      "detail": "3 crates owned by balupton on crates.io (aural, macos-tcc, plex-media-location-rename); 168 all-time downloads and 32 in the last 90 days.",
       "url": "https://crates.io/users/balupton"
     },
     {
@@ -459,7 +459,7 @@ window.IMPACT_MOCKUP = {
           "value": 26
         }
       ],
-      "detail": "All public GitHub Gists for balupton, including talk/training notes.",
+      "detail": "329 public gists, 690 files, 1,052 stars, 219 forks, 367 comments across 25 languages; 17 talk/training gists. Star/fork counts are current counts, not historical snapshots.",
       "url": "https://gist.github.com/balupton"
     },
     {
@@ -499,7 +499,7 @@ window.IMPACT_MOCKUP = {
           "value": 5
         }
       ],
-      "detail": "Coda Packs by Benjamin Lupton / Bevry with public pack metadata and owner-verified aggregate sales (customer names withheld).",
+      "detail": "6 published packs (CoinGecko, Formatting, Middle, Twitch, Twitter, Zapier Hooks) plus 4 repository drafts; 75 releases, 5 public docs using packs, $2/month per Doc Maker except Middle free. Repo: 14 stars, 35 commits.",
       "url": "https://coda.io/@balupton/packs"
     },
     {
@@ -513,7 +513,7 @@ window.IMPACT_MOCKUP = {
       "value": "191",
       "sub": "3 projects · 0 followers",
       "series": [],
-      "detail": "Public GitLab projects and profile metrics for @balupton.",
+      "detail": "GitLab profile @balupton: 2 personal projects and 1 contributed project (CardBook); 191 stars, 89 forks, 0 followers, 1 following; member since 2013-12-12; 2 contributions in the last 12 months.",
       "url": "https://gitlab.com/balupton"
     },
     {
@@ -610,7 +610,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "Delivered talks and workshops at conferences and events. 11 delivered records across 9 hosts: Aloha Editor / IKS, CampJS Feb 2013, Gyaan Adda · National Institute of Design (NID) Bangalore, Meta Refresh 2013 · HasGeek, HasGeek · Meta Refresh 2013, CampJS III, JS Remote Conf, Node.js Interactive Europe 2016….",
+      "detail": "11 delivered conference talks/workshops across 8 hosts, including CampJS (5 records), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf, Node.js Interactive Europe.",
       "url": "/v1/education.json"
     },
     {
@@ -707,7 +707,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "Delivered talks at meetups and user groups. 8 delivered records across 6 hosts: Myplanet Digital · DocPad Toronto meetup, SydJS, Myplanet Digital, Node.js Meetup, BrisJS, Perth Linux Users Group (PLUG).",
+      "detail": "8 delivered meetup talks across 5 hosts: PLUG (2), SydJS (2), Myplanet Digital (2), Node.js Meetup (1), BrisJS (1).",
       "url": "/v1/education.json"
     },
     {
@@ -804,7 +804,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "Workshops, trainings, and mentoring residencies. 7 delivered records across 5 hosts: General Assembly Sydney, Hacker Retreat · Microsoft Ventures Berlin, NodeSchool Berlin · Hacker Retreat, Hacker Retreat Berlin, Codemaster Institute.",
+      "detail": "7 delivered trainings/workshops across 4 hosts: General Assembly Sydney (2), Hacker Retreat Berlin (3 incl. NodeSchools), NodeSchool Berlin, Codemaster Institute.",
       "url": "/v1/education.json"
     },
     {
@@ -868,7 +868,7 @@ window.IMPACT_MOCKUP = {
           "value": 649
         }
       ],
-      "detail": "Public topics, posts, and views from discourse.bevry.me.",
+      "detail": "discourse.bevry.me public forum: 649 topics, 1,393 posts, 1,133,992 topic views, 165 registered users; 6 active users and 12 posts in the last 30 days.",
       "url": "https://discourse.bevry.me"
     },
     {
@@ -883,7 +883,7 @@ window.IMPACT_MOCKUP = {
       "value": "848",
       "sub": "204 videos · 177,906 views",
       "series": [],
-      "detail": "Four public YouTube channels; includes owner-signed-in Studio 28-day analytics.",
+      "detail": "4 public channels: Benjamin Lupton (421 subscribers, 41 videos, 142,123 views), Bevry Study Group (398, 127, 34,720), Bevry Readings (24, 6, 800), Bevry Backstage (5, 30, 263). Owner-signed-in Studio 28-day analytics also recorded.",
       "url": "https://www.youtube.com/user/balupton"
     },
     {
@@ -897,7 +897,7 @@ window.IMPACT_MOCKUP = {
       "value": "1,193",
       "sub": "55,164 views · 51 stories",
       "series": [],
-      "detail": "Owner-verified Medium creator stats and public RSS feed.",
+      "detail": "Owner-verified Medium stats: 1,193 followers, 1 email subscriber, 51 stories with lifetime stats, 55,164 views, 19,850 reads; December 2026: 28 views, 6 reads, -1 followers; 96 published posts in the export.",
       "url": "https://medium.com/@balupton"
     },
     {
@@ -911,7 +911,7 @@ window.IMPACT_MOCKUP = {
       "value": "49,209",
       "sub": "326 answers · 355 badges · 58 accounts",
       "series": [],
-      "detail": "58 Stack Exchange network accounts verified via the public Stack Exchange API; archived website rankings marked unverified.",
+      "detail": "58 Stack Exchange network accounts; Stack Overflow: 49,209 reputation, 326 answers, 76 questions, 355 badges; network total 57,626 reputation and 606 badges.",
       "url": "https://stackoverflow.com/users/130638/balupton"
     },
     {
@@ -925,7 +925,7 @@ window.IMPACT_MOCKUP = {
       "value": "30 / 887",
       "sub": "19 posts · 517 species · 3,212 photos",
       "series": [],
-      "detail": "Current public Bluesky and iNaturalist profile metrics.",
+      "detail": "Bluesky @balupton.bsky.social: 30 followers, 19 posts, 14 engagements. iNaturalist: 887 observations, 517 species, 3,212 photos, 12 faves, 43 comments.",
       "url": "https://bsky.app/profile/balupton.bsky.social"
     },
     {
@@ -939,7 +939,7 @@ window.IMPACT_MOCKUP = {
       "value": "20",
       "sub": "0 citations · h-index 0 · Bevry affiliation",
       "series": [],
-      "detail": "Owner-signed-in ResearchGate profile metrics.",
+      "detail": "Owner-signed-in ResearchGate profile: 20 followers, 25 following, 0 citations, h-index 0, Bevry Founder affiliation since July 2011, 3 disciplines.",
       "url": "https://www.researchgate.net/profile/Benjamin-Lupton"
     },
     {
@@ -954,7 +954,7 @@ window.IMPACT_MOCKUP = {
       "value": "1.4M",
       "sub": "168.8K page views · 5,208 avg daily uniques",
       "series": [],
-      "detail": "28-day HTTP analytics across active Bevry domains and impact Worker invocations.",
+      "detail": "Cloudflare 28-day web analytics: 7 active domains, 1,367,947 requests, 168,812 page views, 5,208 average daily unique visitors; top zone bevry.me (924,386 requests).",
       "url": "https://www.cloudflare.com"
     },
     {
@@ -1050,9 +1050,11 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "detail": "Invoices related to Bevry projects (recorded Sponsorship invoices for DocPad and Bevry). Averages divide by all 20 career years since 2007, including years with no invoice.",
+      "detail": "Invoices related to Bevry projects (recorded Sponsorship invoices for DocPad and Bevry). 20 invoices across 4 anonymised clients; invoices in 2013–2014; averages divide by all 20 career years (2007–2026), including years with no invoice.",
       "url": "/v1/billing.json",
-      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
+      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
+      "status": "historical",
+      "statusLabel": "Historical · 2013–2014"
     },
     {
       "id": "billing-consulting",
@@ -1146,9 +1148,11 @@ window.IMPACT_MOCKUP = {
           "value": 1
         }
       ],
-      "detail": "Invoices for non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work. Averages divide by all 20 career years since 2007, including years with no invoice.",
+      "detail": "Invoices for non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work. 90 invoices across 26 anonymised clients; first invoice 2007, last 2026; invoices in 14 of 20 career years. Averages divide by all 20 career years (2007–2026), including years with no invoice.",
       "url": "/v1/billing.json",
-      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
+      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
+      "status": "active",
+      "statusLabel": "Active · invoices through 2026"
     },
     {
       "id": "billing-balupton",
@@ -1242,9 +1246,11 @@ window.IMPACT_MOCKUP = {
           "value": 1
         }
       ],
-      "detail": "All invoice records combined (Bevry projects + non-Bevry projects). Averages divide by all 20 career years since 2007, including years with no invoice.",
+      "detail": "All invoice records combined (Bevry projects + non-Bevry projects). 110 invoices across 29 anonymised clients; first invoice 2007, last 2026; invoices in 14 of 20 career years. Averages divide by all 20 career years (2007–2026), including years with no invoice.",
       "url": "/v1/billing.json",
-      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
+      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
+      "status": "active",
+      "statusLabel": "Active · invoices through 2026"
     },
     {
       "id": "employee-income",
@@ -1338,9 +1344,11 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "detail": "PAYG/employee income separate from billing invoices. Bevry Pty Ltd salary/drawings are billing artifacts, not counted here.",
+      "detail": "Owner-verified PAYG wages separate from invoices: Platform Interactive Nov 2008–Jul 2009 (5 retained payslips Nov 2008–Mar 2009 gross $15,507.73, tax $2,371, net $13,126.73, super $1,395.69; 8 bank wage credits $17,448.37; $40,000 offer + 9% super + $5,000 shares forfeited; reported $1,788 super deposit) and News Corp via CXC May–Jul 2017 (2 PAYG summaries gross $40,109, tax $14,336, net $25,773).",
       "url": "/v1/employee-income.json",
-      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; Platform Interactive retained payslips Nov 2008–Mar 2009 and News Corp/CXC PAYG summaries May–Jul 2017."
+      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; Platform Interactive retained payslips Nov 2008–Mar 2009 and News Corp/CXC PAYG summaries May–Jul 2017.",
+      "status": "historical",
+      "statusLabel": "Historical · 2008–2017"
     },
     {
       "id": "coda-packs-income",
@@ -1436,15 +1444,18 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Single owner-verified observation from 2025-04-23 sale notification emails; zero-filled 2007–2026. Not annual revenue or a payout ledger.",
-      "detail": "Observed paid Coda Pack subscriptions: CoinGecko 6/$168 MRR, Zapier Hooks 20/$116, Formatting 3/$20 (gross before Coda's 30% fee; customer/workspace names withheld). Coda payouts use Stripe Express via Coda; no local payout export available.",
-      "url": "https://coda.io/@balupton/packs"
+      "detail": "Observed paid Coda Pack subscriptions from owner-verified Coda sale notification emails (2025-04-23): CoinGecko 6 paid subs/$168 gross MRR, Zapier Hooks 20/$116, Formatting 3/$20; total 29 paid subscriptions/$304 gross MRR → $212.80 net after Coda's 30% fee. Customer/workspace names withheld; no Stripe Express payout export available.",
+      "url": "https://coda.io/@balupton/packs",
+      "status": "active",
+      "statusLabel": "Active · published packs"
     },
     {
       "id": "sponsors-github",
       "name": "GitHub Sponsors",
       "category": "income",
       "sites": [
-        "balupton"
+        "balupton",
+        "bevry"
       ],
       "metric": "Monthly sponsorship",
       "value": "$9",
@@ -1531,9 +1542,11 @@ window.IMPACT_MOCKUP = {
           "value": 900
         }
       ],
-      "detail": "Public sponsorship records only; private sponsors count in totals without disclosure.",
+      "detail": "GitHub Sponsors for @balupton: 3 active sponsors, $9/month recurring, $12,114 all-time gross sponsorship ($1,583 one-time + $10,531 monthly recurring); 30 sponsors with payments, 22 public, 5 private, 3 unknown privacy.",
       "url": "https://github.com/sponsors/balupton",
-      "seriesNote": "Monthly recurring GitHub sponsorship at each year end (USD), zero-filled 2007–2026; no public series before 2019."
+      "seriesNote": "Monthly recurring GitHub sponsorship at each year end (USD), zero-filled 2007–2026; no public series before 2019.",
+      "status": "active",
+      "statusLabel": "Active · current monthly"
     },
     {
       "id": "sponsors-opencollective",
@@ -1629,15 +1642,18 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Monthly recurring Open Collective sponsorship at each year end (USD), zero-filled 2007–2026.",
-      "detail": "Public Open Collective ledgers for the bevry collective: $160 total from 3 public contributors (2016–2023); all historical orders are now cancelled or errored.",
-      "url": "https://opencollective.com/bevry"
+      "detail": "Open Collective for the bevry collective: $160 all-time from 3 public contributors (2016–2023); all historical orders cancelled or errored, so 0 active sponsors and $0/month. Public sponsors only.",
+      "url": "https://opencollective.com/bevry",
+      "status": "inactive",
+      "statusLabel": "Inactive · $0 monthly"
     },
     {
       "id": "tidelift",
       "name": "TideLift (defunct)",
       "category": "income",
       "sites": [
-        "balupton"
+        "balupton",
+        "bevry"
       ],
       "metric": "Historical payments",
       "value": "$13,200",
@@ -1724,9 +1740,47 @@ window.IMPACT_MOCKUP = {
           "value": 390000
         }
       ],
-      "detail": "Owner-verified full Hyperwallet payment history retained as historical snapshot.",
+      "detail": "TideLift lifter program defunct Dec 2026. Owner-verified full Hyperwallet history: 50 TideLift payments totalling $13,200 USD Dec 2022–Dec 2026 plus 50 matching bank transfers; 6 funded packages; historical snapshot retained.",
       "url": "https://tidelift.com/lifter/income",
-      "seriesNote": "TideLift payments received per year (USD), 2007–2026 zero-filled; 50 payments Dec 2022–Dec 2026, program defunct Dec 2026."
+      "seriesNote": "TideLift payments received per year (USD), 2007–2026 zero-filled; 50 payments Dec 2022–Dec 2026, program defunct Dec 2026.",
+      "status": "defunct",
+      "statusLabel": "Defunct · Dec 2026"
+    },
+    {
+      "id": "sponsors-thanksdev",
+      "name": "ThanksDev",
+      "category": "income",
+      "sites": [
+        "balupton",
+        "bevry"
+      ],
+      "metric": "Donations · 30 / 365 days",
+      "value": "$10.07 / 30d",
+      "sub": "$219.74 last 365 days · 11 donors last year · rolling windows only",
+      "series": [],
+      "seriesNote": "No public yearly series; ThanksDev exposes rolling 30-day and 365-day windows only.",
+      "detail": "ThanksDev public dependee API for gh/bevry: $10.07 from 1 donor in the last 30 days; $219.74 from 11 donors in the last 365 days (4 qualifying at the 100-cent threshold). No per-year history.",
+      "url": "https://thanks.dev/d/gh/bevry",
+      "status": "active",
+      "statusLabel": "Active · rolling window"
+    },
+    {
+      "id": "sponsors-liberapay",
+      "name": "Liberapay",
+      "category": "income",
+      "sites": [
+        "balupton",
+        "bevry"
+      ],
+      "metric": "Weekly receiving",
+      "value": "$0 / week",
+      "sub": "0 patrons · no public historical series",
+      "series": [],
+      "seriesNote": "No public historical series; Liberapay public.json reports current patron count and receiving only.",
+      "detail": "Liberapay public.json for bevry reports 0 patrons and $0.00 current receiving; no historical ledger is available.",
+      "url": "https://liberapay.com/bevry",
+      "status": "inactive",
+      "statusLabel": "Inactive · $0 weekly"
     }
   ],
   "billing": [
@@ -2736,5 +2790,728 @@ window.IMPACT_MOCKUP = {
     "2024",
     "2025",
     "2026"
-  ]
+  ],
+  "siteDetails": {
+    "balupton": {
+      "topPackages": [
+        {
+          "name": "stream-browserify",
+          "downloads": 126828660,
+          "scope": "@balupton"
+        },
+        {
+          "name": "console-browserify",
+          "downloads": 52226122,
+          "scope": "@balupton"
+        },
+        {
+          "name": "tty-browserify",
+          "downloads": 51436323,
+          "scope": "@balupton"
+        },
+        {
+          "name": "domain-browser",
+          "downloads": 51301635,
+          "scope": "@bevryme"
+        },
+        {
+          "name": "vm-browserify",
+          "downloads": 49522905,
+          "scope": "@balupton"
+        }
+      ],
+      "npmTotals": {
+        "packages": 322,
+        "monthlyDownloads": 625436761,
+        "allTimeDownloads": 41339188467
+      },
+      "topRepositories": [
+        {
+          "name": "browserstate/history.js",
+          "stars": 10635,
+          "forks": 1294,
+          "contributors": 26
+        },
+        {
+          "name": "docpad/docpad",
+          "stars": 3045,
+          "forks": 235,
+          "contributors": 48
+        },
+        {
+          "name": "bevry/cson",
+          "stars": 1339,
+          "forks": 55,
+          "contributors": 13
+        },
+        {
+          "name": "browserstate/ajaxify",
+          "stars": 596,
+          "forks": 90,
+          "contributors": 6
+        },
+        {
+          "name": "bevry/dorothy",
+          "stars": 585,
+          "forks": 37,
+          "contributors": 12
+        }
+      ],
+      "reposTotals": {
+        "repositories": 397,
+        "stars": 23121,
+        "contributors": 655,
+        "commits": 29367,
+        "archived": 12,
+        "owners": 14,
+        "availableOwners": 14,
+        "repositoriesWithContributorData": 397,
+        "forksExcluded": 233,
+        "publicRepositories": 630
+      },
+      "youtubeChannels": [
+        {
+          "id": "balupton",
+          "channelId": "UCDh-MCltU7QCrFvXMt3p8jw",
+          "name": "Benjamin Lupton",
+          "handle": "@balupton",
+          "description": "Founder of Bevry",
+          "url": "https://www.youtube.com/user/balupton",
+          "canonicalUrl": "https://www.youtube.com/@balupton",
+          "subscribers": 421,
+          "videos": 41,
+          "views": 142123,
+          "joinedAt": "2006-04-16",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page",
+          "studio": {
+            "observedAt": "2026-12-27T19:24:31.869Z",
+            "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+            "period": "Last 28 days",
+            "periodFrom": "2026-11-29",
+            "periodTo": "2026-12-26",
+            "views": 53,
+            "watchTimeHours": 1,
+            "netSubscribers": -1,
+            "views48Hours": 7,
+            "totalSubscribers": 421,
+            "monthlyAudience": 38,
+            "topContent": [
+              {
+                "title": "Dorothy, a dotfile ecosystem [CampJS 2023]",
+                "views": 15
+              },
+              {
+                "title": "Travel: Bali Carrefour Shopping Centre Walkthrough",
+                "views": 8
+              },
+              {
+                "title": "Assembling Framework 13 AMD 7040 Laptop",
+                "views": 6
+              }
+            ],
+            "trafficSources": [
+              {
+                "source": "YouTube search",
+                "percent": 34
+              },
+              {
+                "source": "External",
+                "percent": 26
+              },
+              {
+                "source": "Direct or unknown",
+                "percent": 15
+              }
+            ],
+            "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          }
+        },
+        {
+          "id": "bevry-backstage",
+          "channelId": "UC0HLq-UQ49GA43aHbxJlXNg",
+          "name": "Bevry Backstage",
+          "handle": "@bevry-backstage",
+          "description": "Archived backstage channel of Bevry",
+          "url": "https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg",
+          "canonicalUrl": "https://www.youtube.com/@bevry-backstage",
+          "subscribers": 5,
+          "videos": 30,
+          "views": 263,
+          "joinedAt": "2014-05-05",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page",
+          "studio": {
+            "observedAt": "2026-12-27T19:24:31.869Z",
+            "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+            "period": "Last 28 days",
+            "periodFrom": "2026-11-29",
+            "periodTo": "2026-12-26",
+            "views": 2,
+            "watchTimeHours": 0,
+            "netSubscribers": 0,
+            "views48Hours": 0,
+            "totalSubscribers": 5,
+            "monthlyAudience": 1,
+            "topContent": [
+              {
+                "title": "Bevry Surge.sh Discussion",
+                "views": 2
+              }
+            ],
+            "trafficSources": [],
+            "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          }
+        },
+        {
+          "id": "bevry-study-group",
+          "channelId": "UCPkobzBsAIjpItonUT7AU9Q",
+          "name": "Bevry Study Group",
+          "handle": "@bevry-study-group",
+          "description": "Podcast channel of Bevry",
+          "url": "https://www.youtube.com/@bevry-study-group",
+          "canonicalUrl": "https://www.youtube.com/@bevry-study-group",
+          "subscribers": 398,
+          "videos": 127,
+          "views": 34720,
+          "joinedAt": "2017-11-25",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page",
+          "studio": {
+            "observedAt": "2026-12-27T19:24:31.869Z",
+            "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+            "period": "Last 28 days",
+            "periodFrom": "2026-11-29",
+            "periodTo": "2026-12-26",
+            "views": 180,
+            "watchTimeHours": 3.9,
+            "netSubscribers": -2,
+            "views48Hours": 17,
+            "totalSubscribers": 398,
+            "monthlyAudience": 77,
+            "topContent": [
+              {
+                "title": "A Natural History of Rape: Biological Bases of Sexual Coercion",
+                "views": 43
+              },
+              {
+                "title": "The Unabomber Manifesto: Industrial Society and Its Future",
+                "views": 27
+              },
+              {
+                "title": "The Christchurch Manifesto: The Great Replacement",
+                "views": 21
+              }
+            ],
+            "trafficSources": [
+              {
+                "source": "YouTube search",
+                "percent": 73
+              },
+              {
+                "source": "External",
+                "percent": 26
+              },
+              {
+                "source": "Direct or unknown",
+                "percent": 0
+              }
+            ],
+            "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          }
+        },
+        {
+          "id": "bevry-readings",
+          "channelId": "UChocfRaSZusT5B_n8NpbeqQ",
+          "name": "Bevry Readings",
+          "handle": "@bevry-readings",
+          "description": "Archived readings channel of Bevry",
+          "url": "https://www.youtube.com/@bevry-readings",
+          "canonicalUrl": "https://www.youtube.com/@bevry-readings",
+          "subscribers": 24,
+          "videos": 6,
+          "views": 800,
+          "joinedAt": "2020-07-08",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page",
+          "studio": {
+            "observedAt": "2026-12-27T19:24:31.869Z",
+            "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+            "period": "Last 28 days",
+            "periodFrom": "2026-11-29",
+            "periodTo": "2026-12-26",
+            "views": 8,
+            "watchTimeHours": 0.2,
+            "netSubscribers": 0,
+            "views48Hours": 0,
+            "totalSubscribers": 24,
+            "monthlyAudience": 2,
+            "topContent": [
+              {
+                "title": "'God, Obligation, and The Euthyphro Dilemma' By Ed Feser",
+                "views": 5
+              },
+              {
+                "title": "'Is Justified True Belief Knowledge?' By Edmund Gettier",
+                "views": 3
+              }
+            ],
+            "trafficSources": [
+              {
+                "source": "YouTube search",
+                "percent": 87
+              },
+              {
+                "source": "External",
+                "percent": 12
+              }
+            ],
+            "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          }
+        }
+      ],
+      "youtubeTotals": {
+        "channels": 4,
+        "subscribers": 848,
+        "videos": 204,
+        "views": 177906
+      },
+      "discourse": {
+        "topics": 649,
+        "posts": 1393,
+        "views": 1133992,
+        "likes": 262,
+        "users": 165,
+        "activeUsers30Days": 6,
+        "users30Days": 23,
+        "topics30Days": 3,
+        "posts30Days": 12,
+        "aboutUsersCount": 165,
+        "aboutTopicsCount": 675,
+        "aboutPostsCount": 2332,
+        "aboutLikesCount": 295
+      },
+      "cloudflare": {
+        "zones": 7,
+        "requests": 1367947,
+        "pageViews": 168812,
+        "uniqueVisitorDays": 145822,
+        "avgDailyUniques": 5208,
+        "zoneList": [
+          {
+            "name": "bevry.me",
+            "requests": 924386,
+            "pageViews": 141032,
+            "avgDailyUniques": 3484
+          },
+          {
+            "name": "peaceplacepati.org",
+            "requests": 255008,
+            "pageViews": 26182,
+            "avgDailyUniques": 952
+          },
+          {
+            "name": "balupton.com",
+            "requests": 105085,
+            "pageViews": 1353,
+            "avgDailyUniques": 574
+          },
+          {
+            "name": "bevry.stream",
+            "requests": 37364,
+            "pageViews": 28,
+            "avgDailyUniques": 65
+          },
+          {
+            "name": "lupton.cc",
+            "requests": 27719,
+            "pageViews": 0,
+            "avgDailyUniques": 87
+          },
+          {
+            "name": "bevry.dev",
+            "requests": 12557,
+            "pageViews": 0,
+            "avgDailyUniques": 38
+          },
+          {
+            "name": "peacerevolution.news",
+            "requests": 5828,
+            "pageViews": 217,
+            "avgDailyUniques": 8
+          }
+        ]
+      },
+      "jsonExamples": [
+        "/v1/index.json",
+        "/v1/snapshot.json",
+        "/v1/npm/bevryme.json",
+        "/v1/npm/balupton.json",
+        "/v1/repos/owned.json",
+        "/v1/gists.json",
+        "/v1/coda.json",
+        "/v1/education.json",
+        "/v1/billing.json",
+        "/v1/employee-income.json",
+        "/v1/tidelift.json"
+      ]
+    },
+    "bevry": {
+      "topPackages": [
+        {
+          "name": "domain-browser",
+          "downloads": 51301635,
+          "scope": "bevryme"
+        },
+        {
+          "name": "binaryextensions",
+          "downloads": 24831632,
+          "scope": "bevryme"
+        },
+        {
+          "name": "textextensions",
+          "downloads": 24591603,
+          "scope": "bevryme"
+        },
+        {
+          "name": "editions",
+          "downloads": 23529281,
+          "scope": "bevryme"
+        },
+        {
+          "name": "istextorbinary",
+          "downloads": 22807367,
+          "scope": "bevryme"
+        }
+      ],
+      "npmTotals": {
+        "packages": 258,
+        "monthlyDownloads": 176076596,
+        "allTimeDownloads": 8070099937
+      },
+      "topRepositories": [
+        {
+          "name": "browserstate/history.js",
+          "stars": 10635,
+          "forks": 1294,
+          "contributors": 26
+        },
+        {
+          "name": "docpad/docpad",
+          "stars": 3045,
+          "forks": 235,
+          "contributors": 48
+        },
+        {
+          "name": "bevry/cson",
+          "stars": 1339,
+          "forks": 55,
+          "contributors": 13
+        },
+        {
+          "name": "browserstate/ajaxify",
+          "stars": 596,
+          "forks": 90,
+          "contributors": 6
+        },
+        {
+          "name": "bevry/dorothy",
+          "stars": 585,
+          "forks": 37,
+          "contributors": 12
+        }
+      ],
+      "reposTotals": {
+        "repositories": 364,
+        "stars": 22931,
+        "contributors": 649,
+        "commits": 26535,
+        "archived": 11,
+        "owners": 13,
+        "availableOwners": 13,
+        "repositoriesWithContributorData": 364,
+        "forksExcluded": 7,
+        "publicRepositories": 371
+      },
+      "youtubeChannels": [
+        {
+          "id": "bevry-backstage",
+          "channelId": "UC0HLq-UQ49GA43aHbxJlXNg",
+          "name": "Bevry Backstage",
+          "handle": "@bevry-backstage",
+          "description": "Archived backstage channel of Bevry",
+          "url": "https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg",
+          "canonicalUrl": "https://www.youtube.com/@bevry-backstage",
+          "subscribers": 5,
+          "videos": 30,
+          "views": 263,
+          "joinedAt": "2014-05-05",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page",
+          "studio": {
+            "observedAt": "2026-12-27T19:24:31.869Z",
+            "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+            "period": "Last 28 days",
+            "periodFrom": "2026-11-29",
+            "periodTo": "2026-12-26",
+            "views": 2,
+            "watchTimeHours": 0,
+            "netSubscribers": 0,
+            "views48Hours": 0,
+            "totalSubscribers": 5,
+            "monthlyAudience": 1,
+            "topContent": [
+              {
+                "title": "Bevry Surge.sh Discussion",
+                "views": 2
+              }
+            ],
+            "trafficSources": [],
+            "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          }
+        },
+        {
+          "id": "bevry-study-group",
+          "channelId": "UCPkobzBsAIjpItonUT7AU9Q",
+          "name": "Bevry Study Group",
+          "handle": "@bevry-study-group",
+          "description": "Podcast channel of Bevry",
+          "url": "https://www.youtube.com/@bevry-study-group",
+          "canonicalUrl": "https://www.youtube.com/@bevry-study-group",
+          "subscribers": 398,
+          "videos": 127,
+          "views": 34720,
+          "joinedAt": "2017-11-25",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page",
+          "studio": {
+            "observedAt": "2026-12-27T19:24:31.869Z",
+            "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+            "period": "Last 28 days",
+            "periodFrom": "2026-11-29",
+            "periodTo": "2026-12-26",
+            "views": 180,
+            "watchTimeHours": 3.9,
+            "netSubscribers": -2,
+            "views48Hours": 17,
+            "totalSubscribers": 398,
+            "monthlyAudience": 77,
+            "topContent": [
+              {
+                "title": "A Natural History of Rape: Biological Bases of Sexual Coercion",
+                "views": 43
+              },
+              {
+                "title": "The Unabomber Manifesto: Industrial Society and Its Future",
+                "views": 27
+              },
+              {
+                "title": "The Christchurch Manifesto: The Great Replacement",
+                "views": 21
+              }
+            ],
+            "trafficSources": [
+              {
+                "source": "YouTube search",
+                "percent": 73
+              },
+              {
+                "source": "External",
+                "percent": 26
+              },
+              {
+                "source": "Direct or unknown",
+                "percent": 0
+              }
+            ],
+            "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          }
+        },
+        {
+          "id": "bevry-readings",
+          "channelId": "UChocfRaSZusT5B_n8NpbeqQ",
+          "name": "Bevry Readings",
+          "handle": "@bevry-readings",
+          "description": "Archived readings channel of Bevry",
+          "url": "https://www.youtube.com/@bevry-readings",
+          "canonicalUrl": "https://www.youtube.com/@bevry-readings",
+          "subscribers": 24,
+          "videos": 6,
+          "views": 800,
+          "joinedAt": "2020-07-08",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page",
+          "studio": {
+            "observedAt": "2026-12-27T19:24:31.869Z",
+            "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+            "period": "Last 28 days",
+            "periodFrom": "2026-11-29",
+            "periodTo": "2026-12-26",
+            "views": 8,
+            "watchTimeHours": 0.2,
+            "netSubscribers": 0,
+            "views48Hours": 0,
+            "totalSubscribers": 24,
+            "monthlyAudience": 2,
+            "topContent": [
+              {
+                "title": "'God, Obligation, and The Euthyphro Dilemma' By Ed Feser",
+                "views": 5
+              },
+              {
+                "title": "'Is Justified True Belief Knowledge?' By Edmund Gettier",
+                "views": 3
+              }
+            ],
+            "trafficSources": [
+              {
+                "source": "YouTube search",
+                "percent": 87
+              },
+              {
+                "source": "External",
+                "percent": 12
+              }
+            ],
+            "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          }
+        }
+      ],
+      "youtubeTotals": {
+        "channels": 3,
+        "subscribers": 427,
+        "videos": 163,
+        "views": 35783
+      },
+      "discourse": {
+        "topics": 649,
+        "posts": 1393,
+        "views": 1133992,
+        "likes": 262,
+        "users": 165,
+        "activeUsers30Days": 6,
+        "users30Days": 23,
+        "topics30Days": 3,
+        "posts30Days": 12,
+        "aboutUsersCount": 165,
+        "aboutTopicsCount": 675,
+        "aboutPostsCount": 2332,
+        "aboutLikesCount": 295
+      },
+      "cloudflare": {
+        "zones": 3,
+        "requests": 974307,
+        "pageViews": 141060,
+        "uniqueVisitorDays": 100417,
+        "avgDailyUniques": 3586,
+        "zoneList": [
+          {
+            "name": "bevry.me",
+            "requests": 924386,
+            "pageViews": 141032,
+            "avgDailyUniques": 3484
+          },
+          {
+            "name": "bevry.stream",
+            "requests": 37364,
+            "pageViews": 28,
+            "avgDailyUniques": 65
+          },
+          {
+            "name": "bevry.dev",
+            "requests": 12557,
+            "pageViews": 0,
+            "avgDailyUniques": 38
+          }
+        ]
+      },
+      "jsonExamples": [
+        "/v1/index.json",
+        "/v1/snapshot.json",
+        "/v1/npm/bevryme.json",
+        "/v1/repos/bevry-creations.json",
+        "/v1/discourse.json",
+        "/v1/coda.json",
+        "/v1/education.json",
+        "/v1/billing/bevry.json",
+        "/v1/social.json",
+        "/v1/cloudflare.json",
+        "/v1/funding.json"
+      ]
+    }
+  },
+  "siteRanking": {
+    "balupton": {
+      "software": [
+        "npm-balupton",
+        "npm-bevryme",
+        "repos-owned",
+        "repos-bevry",
+        "gists",
+        "coda-packs",
+        "gitlab",
+        "crates"
+      ],
+      "education": [
+        "education-conferences",
+        "education-meetups",
+        "education-trainings"
+      ],
+      "community": [
+        "cloudflare",
+        "discourse",
+        "stackexchange",
+        "youtube",
+        "medium",
+        "bluesky",
+        "researchgate"
+      ],
+      "income": [
+        "billing-consulting",
+        "billing-balupton",
+        "sponsors-github",
+        "coda-packs-income",
+        "sponsors-thanksdev",
+        "employee-income",
+        "billing-bevry",
+        "tidelift",
+        "sponsors-opencollective",
+        "sponsors-liberapay"
+      ]
+    },
+    "bevry": {
+      "software": [
+        "npm-bevryme",
+        "repos-bevry",
+        "coda-packs",
+        "crates"
+      ],
+      "education": [
+        "education-conferences",
+        "education-meetups",
+        "education-trainings"
+      ],
+      "community": [
+        "discourse",
+        "cloudflare",
+        "youtube"
+      ],
+      "income": [
+        "sponsors-github",
+        "coda-packs-income",
+        "sponsors-thanksdev",
+        "billing-bevry",
+        "tidelift",
+        "sponsors-opencollective",
+        "sponsors-liberapay"
+      ]
+    }
+  }
 };

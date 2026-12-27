@@ -49,6 +49,19 @@ h3 { font-size:22px; font-weight:600; }
 .insights { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:14px; }
 .insight { background:var(--green-soft); border:1px solid #c5dccf; border-radius:16px; padding:16px; font-size:13px; }
 .insight b { display:block; font-family:Georgia, serif; font-size:20px; font-weight:500; margin-bottom:4px; }
+.details-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+.detail-panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:17px; box-shadow:0 8px 24px rgba(50,42,24,.05); }
+.detail-panel h3 { font-size:21px; margin-bottom:3px; }
+.detail-sub { color:var(--muted); font-size:11.5px; margin:0 0 11px; }
+.detail-list { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.detail-list li { display:flex; justify-content:space-between; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding-top:7px; font-size:12px; }
+.detail-list li:first-child { border-top:0; padding-top:0; }
+.detail-list strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.detail-foot { margin-top:10px; color:var(--muted); font-size:11px; }
+.status-pill { display:inline-block; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.06em; padding:2px 6px; border-radius:999px; margin-top:6px; border:1px solid; }
+.status-pill.active { color:var(--green); background:var(--green-soft); border-color:#a8cdb8; }
+.status-pill.historical { color:var(--amber); background:var(--amber-soft); border-color:#e0c590; }
+.status-pill.inactive, .status-pill.defunct { color:var(--muted); background:#efe9dc; border-color:var(--line); }
 .timeline { display:grid; gap:0; border-left:2px solid var(--line); margin-left:8px; }
 .tl-item { display:grid; grid-template-columns:124px minmax(0,1fr); gap:18px; padding:14px 0 14px 18px; position:relative; }
 .tl-item::before { content:""; position:absolute; left:-6px; top:21px; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid var(--bg); }
@@ -112,14 +125,14 @@ body.drawer-open .drawer { transform:none; }
 .drawer p { color:var(--muted); font-size:13px; }
 .drawer .chart { margin:16px 0; color:var(--green); }
 .footer { padding:30px 0 52px; color:var(--muted); font-size:12px; }
-@media (max-width:900px) { .hero,.support-grid { grid-template-columns:1fr; } .stats,.insights { grid-template-columns:1fr 1fr; } .topnav { display:none; } }
+@media (max-width:900px) { .hero,.support-grid,.details-grid { grid-template-columns:1fr; } .stats,.insights { grid-template-columns:1fr 1fr; } .topnav { display:none; } }
 @media (max-width:600px) { .stats,.insights { grid-template-columns:1fr; } .tl-item { grid-template-columns:1fr; gap:4px; } }
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
   <div class="brand"><span class="brand-mark">i</span><span>impact</span></div>
-  <nav class="topnav"><a href="#glance">At a glance</a><a href="#journey">Journey</a><a href="#bodies">Bodies of work</a><a href="#income">Income</a><a href="#support">Support</a></nav>
+  <nav class="topnav"><a href="#glance">At a glance</a><a href="#details">Details</a><a href="#journey">Experience</a><a href="#bodies">Browse data</a><a href="#income">Income</a><a href="#support">Sponsor</a></nav>
   <div class="seg" role="group" aria-label="Site view">
     <button type="button" class="active" data-site="balupton">All impact</button>
     <button type="button" data-site="bevry">Bevry</button>
@@ -129,10 +142,10 @@ body.drawer-open .drawer { transform:none; }
   <div class="wrap">
     <section class="hero">
       <div>
-        <p class="eyebrow">Public analytics · updated 28 Dec 2026</p>
-        <h1>The public record of Benjamin Lupton's work.</h1>
-        <p class="lede">Packages, repositories, talks, community, reach, and income — gathered from public APIs and owner-verified records, grouped into plain-language bodies of work with every number traceable.</p>
-        <div class="hero-actions"><a class="btn primary" href="#bodies">Explore bodies of work ↓</a><a class="btn" href="#income">See income &amp; billing</a><span class="hero-note" id="site-caption">Showing all Benjamin Lupton impact</span></div>
+        <p class="eyebrow">Public impact record · snapshot 28 Dec 2026</p>
+        <h1 id="hero-title">The measurable impact of Benjamin Lupton.</h1>
+        <p class="lede" id="hero-lede">Verified public-API and owner records for packages, repositories, talks, community, reach, and income. Every number links to its source.</p>
+        <div class="hero-actions"><a class="btn primary" href="#details">See the current numbers ↓</a><a class="btn" href="#income">Income &amp; billing</a><span class="hero-note" id="site-caption"></span></div>
       </div>
       <aside class="hero-card" aria-label="Snapshot at a glance">
         <div class="label">Snapshot at a glance</div>
@@ -142,29 +155,34 @@ body.drawer-open .drawer { transform:none; }
     </section>
 
     <section class="section" id="glance">
-      <div class="section-head"><div><p class="eyebrow">01 · At a glance</p><h2>Four numbers that open the story.</h2></div><p>Start here, then follow any thread into its source data. Detail is one click away in the drawer.</p></div>
+      <div class="section-head"><div><p class="eyebrow">01 · Headline numbers</p><h2>What the record shows at a glance.</h2></div><p>Recorded totals for the selected view, updated 28 Dec 2026. Open any number for its series and source.</p></div>
       <div class="stats" id="hero-stats"></div>
       <div class="insights" id="insights"></div>
     </section>
 
+    <section class="section" id="details">
+      <div class="section-head"><div><p class="eyebrow">02 · Current snapshot details</p><h2>Top packages, repositories, channels, and web traffic.</h2></div><p>Live details for the selected view. Full lists, filters, and JSON downloads are available from every card and the API links below.</p></div>
+      <div class="details-grid" id="details-grid"></div>
+    </section>
+
     <section class="section" id="journey">
-      <div class="section-head"><div><p class="eyebrow">02 · Journey</p><h2>From early web work to an active dotfile ecosystem.</h2></div><p>Verified experience entries from the CV, with legacy or unverified claims kept out of the public story.</p></div>
+      <div class="section-head"><div><p class="eyebrow">03 · Experience</p><h2>Roles and projects, 2005–present.</h2></div><p>Verified entries from the CV. Unverified or legacy claims stay out of the public record.</p></div>
       <div class="timeline" id="timeline"></div>
     </section>
 
     <section class="section" id="bodies">
-      <div class="section-head"><div><p class="eyebrow">03 · Every body of work, in plain language</p><h2>Four territories: software, education, community &amp; reach, and income.</h2></div><p>Each card is one body of work. Open any card for recorded values, the time series, and the source. Income is the last column and every income source is shown from 2007 to present.</p></div>
+      <div class="section-head"><div><p class="eyebrow">04 · Browse the data</p><h2>Software, education, community &amp; reach, and income.</h2></div><p>Cards are ranked most impressive first within each area. Income is ordered active first, then historical or inactive, with 2007–present timelines where a series exists.</p></div>
       <div class="territories-wrap"><div class="territories" id="territories-grid"></div></div>
-      <p class="footer" style="padding-bottom:0">Income note: all income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
+      <p class="footer" style="padding-bottom:0">Income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
     </section>
   </div>
 
   <section class="support" id="support">
     <div class="wrap support-grid">
       <div>
-        <p class="eyebrow">05 · Support the work</p>
-        <h2>Sponsor open-source maintenance, research, and community.</h2>
-        <p>If this work is useful to you or your organisation, support it directly. Sponsorship is shown transparently as its own income line above, separate from consulting invoices and wages.</p>
+        <p class="eyebrow">05 · Sponsor</p>
+        <h2>Sponsor open-source maintenance.</h2>
+        <p>Direct sponsorship funds ongoing maintenance across packages, repositories, Dorothy, writing, and public community work. Public sponsors are listed; private sponsors count only in totals.</p>
         <div class="support-actions">
           <a class="btn primary" href="https://github.com/sponsors/balupton" target="_blank" rel="noreferrer">Sponsor on GitHub</a>
           <a class="btn" href="https://opencollective.com/bevry" target="_blank" rel="noreferrer">Open Collective</a>
@@ -209,40 +227,102 @@ body.drawer-open .drawer { transform:none; }
     }).join("");
     return `<div class="income-timeline" aria-label="${esc(label)} 2007 to 2026"> <svg viewBox="0 0 ${W} ${H}" width="100%" height="54" role="img">${bars}<text x="${left}" y="${H - 2}" font-size="9" fill="currentColor" fill-opacity=".65">2007</text><text x="${W - right}" y="${H - 2}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity=".65">2026</text></svg></div>`;
   }
-  function cardHtml(eco, options = {}) {
+  const compact = (value) => {
+    const v = Number(value) || 0;
+    if (Math.abs(v) >= 1e9) return (v / 1e9).toFixed(2).replace(/\.?0+$/, "") + "B";
+    if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    if (Math.abs(v) >= 1e3) return (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+    return String(Math.round(v));
+  };
+  function cardHtml(eco) {
     const isIncome = eco.category === "income";
     const isMoney = isIncome && !eco.id.startsWith("billing-");
+    const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
     const chartHtml = isIncome
-      ? incomeTimeline(eco.series, isMoney, eco.name)
+      ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : `<div class="timeline-note">No public yearly series</div>`
       : `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
+    const status = isIncome && eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
     return `<button type="button" class="node ${eco.category} ${isIncome ? "income-card" : ""}" data-eco="${esc(eco.id)}">
       <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
       <div class="n-value">${esc(eco.value)}</div>
       <div class="n-sub">${esc(eco.sub)}</div>
+      ${status}
       ${chartHtml}
-      ${isIncome ? `<div class="timeline-note">2007–present · zero-filled</div>` : ""}
+      ${isIncome && hasSeries ? `<div class="timeline-note">2007–present · zero-filled</div>` : ""}
       ${eco.seriesNote && !isIncome ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
+      ${isIncome && eco.seriesNote && !hasSeries ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
     </button>`;
+  }
+  function renderDetails(view) {
+    const d = view.all.siteDetails[state.site];
+    const list = (items) => items.map(([label, value]) => `<li><span>${esc(label)}</span><strong>${esc(value)}</strong></li>`).join("");
+    const pkgRows = d.topPackages.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads) + " / 30d"]);
+    const repoRows = d.topRepositories.map((repo) => [repo.name, `${num(repo.stars)}★ · ${num(repo.forks)} forks · ${num(repo.contributors)} contributors`]);
+    const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [`${channel.name}`, `${num(channel.subscribers)} subs · ${num(channel.videos)} videos · ${compact(channel.views)} views`]);
+    const zoneRows = d.cloudflare.zoneList.slice().sort((a, b) => (b.requests || 0) - (a.requests || 0)).slice(0, 4).map((zone) => [zone.name, `${num(zone.requests)} req · ${num(zone.avgDailyUniques)} daily uniques`]);
+    $("details-grid").innerHTML = `
+      <article class="detail-panel">
+        <h3>Top npm packages</h3>
+        <p class="detail-sub">Last 30 days, highest downloads first.</p>
+        <ul class="detail-list">${list(pkgRows)}</ul>
+        <p class="detail-foot">${num(d.npmTotals.packages)} packages · ${compact(d.npmTotals.monthlyDownloads)} last 30 days · ${compact(d.npmTotals.allTimeDownloads)} all-time</p>
+      </article>
+      <article class="detail-panel">
+        <h3>Top repositories</h3>
+        <p class="detail-sub">Public repositories, most starred first.</p>
+        <ul class="detail-list">${list(repoRows)}</ul>
+        <p class="detail-foot">${num(d.reposTotals.repositories)} repositories · ${num(d.reposTotals.stars)} stars · ${num(d.reposTotals.contributors)} contributors</p>
+      </article>
+      <article class="detail-panel">
+        <h3>YouTube &amp; forum</h3>
+        <p class="detail-sub">Public channels and discourse.bevry.me.</p>
+        <ul class="detail-list">${list(channelRows)}</ul>
+        <p class="detail-foot">${num(d.youtubeTotals.channels)} channels · ${num(d.youtubeTotals.subscribers)} subscribers · ${num(d.youtubeTotals.videos)} videos · ${compact(d.youtubeTotals.views)} views. Forum: ${num(d.discourse.topics)} topics · ${num(d.discourse.posts)} posts · ${compact(d.discourse.views)} views · ${num(d.discourse.users)} users.</p>
+      </article>
+      <article class="detail-panel">
+        <h3>Web reach &amp; open data</h3>
+        <p class="detail-sub">Cloudflare 28-day traffic and public JSON records.</p>
+        <ul class="detail-list">${list(zoneRows)}</ul>
+        <p class="detail-foot">${num(d.cloudflare.requests)} requests · ${num(d.cloudflare.pageViews)} page views · ${num(d.cloudflare.avgDailyUniques)} avg daily uniques across ${num(d.cloudflare.zones)} domains. JSON: ${d.jsonExamples.map((url) => `<a href="${esc(url)}">${esc(url.replace("/v1/", ""))}</a>`).join(" · ")}</p>
+      </article>
+    `;
   }
   function renderAll() {
     const view = siteData(state.site);
     const all = view.all;
+    if (state.site === "bevry") {
+      $("hero-title").textContent = "The measurable impact of Bevry.";
+      $("hero-lede").textContent = "Verified public-API and owner records for Bevry packages, repositories, Coda Packs, talks, community, web reach, and invoices. Every number links to its source.";
+      $("site-caption").textContent = "Bevry-only view";
+    } else {
+      $("hero-title").textContent = "The measurable impact of Benjamin Lupton.";
+      $("hero-lede").textContent = "Verified public-API and owner records for packages, repositories, talks, community, reach, and income. Every number links to its source.";
+      $("site-caption").textContent = "All Benjamin Lupton impact";
+    }
     $("hero-mini").innerHTML = view.hero.map((item) => `<div><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`).join("");
-    $("site-caption").textContent = state.site === "bevry" ? "Showing Bevry-only impact" : "Showing all Benjamin Lupton impact";
     $("hero-stats").innerHTML = view.hero.map((item) => `<article class="stat"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></article>`).join("");
     $("insights").innerHTML = state.site === "bevry"
-      ? `<div class="insight"><b>8.1B</b>npm downloads all-time across 258 Bevry packages, with 176.1M in the last 30 days.</div><div class="insight"><b>364 repos</b>Bevry creations across 13 organisations, with 22,931 stars and 649 contributors.</div><div class="insight"><b>29 paid subs</b>Observed Coda Pack subscriptions across Bevry packs: $304 gross MRR before Coda's 30% fee.</div>`
-      : `<div class="insight"><b>41.3B</b>npm downloads all-time across 322 packages, with 625.4M in the last 30 days.</div><div class="insight"><b>Two income streams</b>Invoiced consulting average AUD 11,079.50 per career year, plus separate PAYG employee records.</div><div class="insight"><b>26 delivered</b>Education records split into conferences, meetups, and trainings across 15 hosts and 9 active years.</div>`;
+      ? `<div class="insight"><b>8.07B npm downloads</b>All-time across 258 @bevryme packages, with 176.1M in the last 30 days.</div><div class="insight"><b>22,931 stars</b>364 public Bevry repositories and 649 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>6 Coda Packs published</b>75 releases; 29 paid subscriptions observed and $304 gross MRR before Coda's 30% fee.</div>`
+      : `<div class="insight"><b>41.3B npm downloads</b>All-time across 322 packages, with 625.4M in the last 30 days.</div><div class="insight"><b>23,121 stars</b>397 owned repositories, 655 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>26 delivered education records</b>11 conferences, 8 meetups, and 7 trainings across 9 active years.</div>`;
+    renderDetails(view);
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
     const cats = all.categories;
+    const ranking = all.siteRanking?.[state.site] || {};
     const territoryHtml = cats.map((cat) => {
       const items = view.ecosystems.filter((eco) => eco.category === cat.id);
+      const order = ranking[cat.id] || [];
+      items.sort((a, b) => {
+        const ai = order.indexOf(a.id), bi = order.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+      });
       if (!items.length) return "";
       const note = cat.id === "education"
-        ? "Education split into conferences, meetups, and trainings."
+        ? "11 conferences · 8 meetups · 7 trainings."
         : cat.id === "income"
-          ? "All income sources on 2007–present timelines, zero-filled and never blended."
-          : cat.blurb;
+          ? "Active first, then historical or inactive. Timelines 2007–2026 where a yearly series exists."
+          : cat.id === "software"
+            ? "Ranked by reach: npm downloads, stars, then gists, packs, and crates."
+            : "Ranked by reach: web traffic, forum, reputation, and audiences.";
       return `<section class="lane ${cat.id}" ${cat.id === "income" ? 'id="income"' : ""}>
         <div class="lane-title"><i></i><span>${esc(cat.label)}</span><small>${items.length} cards</small></div>
         <p class="lane-note">${esc(note)}</p>
@@ -257,10 +337,12 @@ body.drawer-open .drawer { transform:none; }
     if (!eco) return;
     const isIncome = eco.category === "income";
     const isMoney = isIncome && !eco.id.startsWith("billing-");
+    const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
     const chart = isIncome
-      ? incomeTimeline(eco.series, isMoney, eco.name)
-      : eco.series && eco.series.length ? (eco.id.startsWith("education") ? barChart(eco.series, { width: 400, height: 180, color: "#a65f08", label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" })) : "";
-    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(eco.value)}</div><p>${esc(eco.metric)} · ${esc(eco.sub)}</p><div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(eco.detail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+      ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : ""
+      : hasSeries ? (eco.id.startsWith("education") ? barChart(eco.series, { width: 400, height: 180, color: "#a65f08", label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" })) : "";
+    const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
+    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(eco.value)}</div><p>${esc(eco.metric)} · ${esc(eco.sub)}</p>${status}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(eco.detail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
   }
