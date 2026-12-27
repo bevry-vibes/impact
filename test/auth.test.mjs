@@ -256,6 +256,26 @@ test("missing email provider fails closed without leaking a magic link", async (
   assert.equal(response.headers.get("set-cookie"), null);
 });
 
+test("both owner emails are accepted identically by default", async () => {
+  const env = makeEnv({ OWNER_EMAILS: undefined });
+  for (const email of ["b@lupton.cc", "b@bevry.me"]) {
+    const response = await handleRequest(
+      new Request(`${ORIGIN}/api/auth/request`, {
+        method: "POST",
+        headers: sameOriginHeaders({ "Content-Type": "application/json", "cf-connecting-ip": `198.51.100.${email === "b@lupton.cc" ? 7 : 8}` }),
+        body: JSON.stringify({ email }),
+      }),
+      env,
+    );
+    assert.equal(response.status, 200, email);
+    const data = await response.json();
+    assert.equal(data.ok, true, email);
+    assert.ok(data.devLink.startsWith(`${ORIGIN}/api/auth/verify?token=`), email);
+    const pendingCookie = cookieFromResponse(response);
+    assert.ok(pendingCookie, email);
+  }
+});
+
 test("rate limiting returns 429 when the binding denies the request", async () => {
   const env = makeEnv({
     AUTH_RATE_LIMIT: {

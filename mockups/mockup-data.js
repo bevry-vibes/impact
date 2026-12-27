@@ -8554,5 +8554,738 @@ window.IMPACT_MOCKUP = {
         }
       ]
     }
+  },
+  "billingDetails": {
+    "source": {
+      "label": "bevry/billing",
+      "url": "https://github.com/bevry/billing",
+      "note": "Anonymised billing aggregates from the strongbox-decrypted local bevry/billing checkout. Client names, project names, contacts, and invoice IDs are not published; amounts stay in recorded currencies."
+    },
+    "cardMap": {
+      "billing-bevry": {
+        "provider": "bevry",
+        "service": "Sponsorship",
+        "serviceLabel": "Sponsorship"
+      },
+      "consulting-development": {
+        "provider": "consulting",
+        "service": "Development",
+        "serviceLabel": "Development (with multi-service labels consolidated)"
+      },
+      "consulting-education": {
+        "provider": "consulting",
+        "service": "Education",
+        "serviceLabel": "Education"
+      },
+      "consulting-coaching": {
+        "provider": "consulting",
+        "service": "Dialect Coach",
+        "serviceLabel": "Dialect Coach"
+      },
+      "consulting-reimbursement": {
+        "provider": "consulting",
+        "service": "Reimbursement",
+        "serviceLabel": "Reimbursement"
+      },
+      "consulting-affiliate": {
+        "provider": "consulting",
+        "service": "Affiliate",
+        "serviceLabel": "Affiliate"
+      }
+    },
+    "providers": {
+      "bevry": {
+        "label": "Bevry project invoices",
+        "projectScope": "bevry",
+        "metrics": {
+          "invoices": 20,
+          "clients": 4,
+          "firstYear": "2007",
+          "lastYear": "2026",
+          "firstInvoiceYear": "2013",
+          "lastInvoiceYear": "2014",
+          "activeYears": 20,
+          "careerYears": 20,
+          "yearsWithInvoices": 2,
+          "primaryCurrency": "USD"
+        },
+        "byCurrency": {
+          "AUD": {
+            "invoices": 4,
+            "total": 3900,
+            "paidTotal": 3900,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 195,
+            "averagePerSpanYear": 195,
+            "averagePerCareerYear": 195,
+            "averagePerInvoice": 975
+          },
+          "USD": {
+            "invoices": 15,
+            "total": 52000,
+            "paidTotal": 50000,
+            "unpaidTotal": 2000,
+            "unpaidInvoices": 1,
+            "averagePerActiveYear": 2600,
+            "averagePerSpanYear": 2600,
+            "averagePerCareerYear": 2600,
+            "averagePerInvoice": 3466.67
+          },
+          "CAD": {
+            "invoices": 1,
+            "total": 1065.93,
+            "paidTotal": 1065.93,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 53.3,
+            "averagePerSpanYear": 53.3,
+            "averagePerCareerYear": 53.3,
+            "averagePerInvoice": 1065.93
+          }
+        },
+        "services": {
+          "Sponsorship": {
+            "invoices": 20,
+            "byCurrency": {
+              "AUD": 3900,
+              "USD": 52000,
+              "CAD": 1065.93
+            }
+          }
+        },
+        "series": {
+          "invoicesByYear": [
+            {
+              "year": "2007",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2008",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2009",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2010",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2011",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2012",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2013",
+              "invoices": 15,
+              "byCurrency": {
+                "AUD": 3000,
+                "USD": 40000,
+                "CAD": 1065.93
+              }
+            },
+            {
+              "year": "2014",
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 12000,
+                "AUD": 900
+              }
+            },
+            {
+              "year": "2015",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2016",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2017",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2018",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2019",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2020",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2021",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2022",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2023",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2024",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2025",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2026",
+              "invoices": 0,
+              "byCurrency": {}
+            }
+          ]
+        }
+      },
+      "consulting": {
+        "label": "Non-Bevry project invoices",
+        "projectScope": "non-bevry",
+        "metrics": {
+          "invoices": 90,
+          "clients": 26,
+          "firstYear": "2007",
+          "lastYear": "2026",
+          "firstInvoiceYear": "2007",
+          "lastInvoiceYear": "2026",
+          "activeYears": 20,
+          "careerYears": 20,
+          "yearsWithInvoices": 14,
+          "primaryCurrency": "AUD"
+        },
+        "byCurrency": {
+          "AUD": {
+            "invoices": 75,
+            "total": 217690.03,
+            "paidTotal": 192757.23,
+            "unpaidTotal": 24932.8,
+            "unpaidInvoices": 10,
+            "averagePerActiveYear": 10884.5,
+            "averagePerSpanYear": 10884.5,
+            "averagePerCareerYear": 10884.5,
+            "averagePerInvoice": 2902.53
+          },
+          "EUR": {
+            "invoices": 9,
+            "total": 6050,
+            "paidTotal": 6050,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 302.5,
+            "averagePerSpanYear": 302.5,
+            "averagePerCareerYear": 302.5,
+            "averagePerInvoice": 672.22
+          },
+          "USD": {
+            "invoices": 5,
+            "total": 32259,
+            "paidTotal": 32259,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 1612.95,
+            "averagePerSpanYear": 1612.95,
+            "averagePerCareerYear": 1612.95,
+            "averagePerInvoice": 6451.8
+          },
+          "GBP": {
+            "invoices": 1,
+            "total": 180,
+            "paidTotal": 180,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 9,
+            "averagePerSpanYear": 9,
+            "averagePerCareerYear": 9,
+            "averagePerInvoice": 180
+          }
+        },
+        "services": {
+          "Development": {
+            "invoices": 82,
+            "byCurrency": {
+              "AUD": 215978,
+              "EUR": 4450,
+              "USD": 32259
+            }
+          },
+          "Consulting": {
+            "invoices": 5,
+            "byCurrency": {
+              "USD": 32259
+            }
+          },
+          "Advisory": {
+            "invoices": 5,
+            "byCurrency": {
+              "USD": 32259
+            }
+          },
+          "Education": {
+            "invoices": 3,
+            "byCurrency": {
+              "AUD": 832.8
+            }
+          },
+          "Dialect Coach": {
+            "invoices": 3,
+            "byCurrency": {
+              "EUR": 1600
+            }
+          },
+          "Security Analysis": {
+            "invoices": 1,
+            "byCurrency": {
+              "AUD": 1960
+            }
+          },
+          "Reimbursement": {
+            "invoices": 1,
+            "byCurrency": {
+              "AUD": 879.23
+            }
+          },
+          "Affiliate": {
+            "invoices": 1,
+            "byCurrency": {
+              "GBP": 180
+            }
+          }
+        },
+        "series": {
+          "invoicesByYear": [
+            {
+              "year": "2007",
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3160
+              }
+            },
+            {
+              "year": "2008",
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3150
+              }
+            },
+            {
+              "year": "2009",
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 8918
+              }
+            },
+            {
+              "year": "2010",
+              "invoices": 6,
+              "byCurrency": {
+                "AUD": 8825
+              }
+            },
+            {
+              "year": "2011",
+              "invoices": 18,
+              "byCurrency": {
+                "EUR": 3750,
+                "AUD": 47800
+              }
+            },
+            {
+              "year": "2012",
+              "invoices": 25,
+              "byCurrency": {
+                "AUD": 95065
+              }
+            },
+            {
+              "year": "2013",
+              "invoices": 11,
+              "byCurrency": {
+                "AUD": 30422.03
+              }
+            },
+            {
+              "year": "2014",
+              "invoices": 6,
+              "byCurrency": {
+                "AUD": 18800
+              }
+            },
+            {
+              "year": "2015",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2016",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2017",
+              "invoices": 2,
+              "byCurrency": {
+                "EUR": 700
+              }
+            },
+            {
+              "year": "2018",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2019",
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            },
+            {
+              "year": "2020",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2021",
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 550
+              }
+            },
+            {
+              "year": "2022",
+              "invoices": 1,
+              "byCurrency": {
+                "EUR": 300
+              }
+            },
+            {
+              "year": "2023",
+              "invoices": 3,
+              "byCurrency": {
+                "GBP": 180,
+                "AUD": 1000,
+                "EUR": 300
+              }
+            },
+            {
+              "year": "2024",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2025",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2026",
+              "invoices": 1,
+              "byCurrency": {
+                "EUR": 1000
+              }
+            }
+          ]
+        }
+      },
+      "balupton": {
+        "label": "All project invoices",
+        "projectScope": "all",
+        "metrics": {
+          "invoices": 110,
+          "clients": 29,
+          "firstYear": "2007",
+          "lastYear": "2026",
+          "firstInvoiceYear": "2007",
+          "lastInvoiceYear": "2026",
+          "activeYears": 20,
+          "careerYears": 20,
+          "yearsWithInvoices": 14,
+          "primaryCurrency": "AUD"
+        },
+        "byCurrency": {
+          "AUD": {
+            "invoices": 79,
+            "total": 221590.03,
+            "paidTotal": 196657.23,
+            "unpaidTotal": 24932.8,
+            "unpaidInvoices": 10,
+            "averagePerActiveYear": 11079.5,
+            "averagePerSpanYear": 11079.5,
+            "averagePerCareerYear": 11079.5,
+            "averagePerInvoice": 2804.94
+          },
+          "EUR": {
+            "invoices": 9,
+            "total": 6050,
+            "paidTotal": 6050,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 302.5,
+            "averagePerSpanYear": 302.5,
+            "averagePerCareerYear": 302.5,
+            "averagePerInvoice": 672.22
+          },
+          "USD": {
+            "invoices": 20,
+            "total": 84259,
+            "paidTotal": 82259,
+            "unpaidTotal": 2000,
+            "unpaidInvoices": 1,
+            "averagePerActiveYear": 4212.95,
+            "averagePerSpanYear": 4212.95,
+            "averagePerCareerYear": 4212.95,
+            "averagePerInvoice": 4212.95
+          },
+          "CAD": {
+            "invoices": 1,
+            "total": 1065.93,
+            "paidTotal": 1065.93,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 53.3,
+            "averagePerSpanYear": 53.3,
+            "averagePerCareerYear": 53.3,
+            "averagePerInvoice": 1065.93
+          },
+          "GBP": {
+            "invoices": 1,
+            "total": 180,
+            "paidTotal": 180,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0,
+            "averagePerActiveYear": 9,
+            "averagePerSpanYear": 9,
+            "averagePerCareerYear": 9,
+            "averagePerInvoice": 180
+          }
+        },
+        "services": {
+          "Development": {
+            "invoices": 82,
+            "byCurrency": {
+              "AUD": 215978,
+              "EUR": 4450,
+              "USD": 32259
+            }
+          },
+          "Sponsorship": {
+            "invoices": 20,
+            "byCurrency": {
+              "AUD": 3900,
+              "USD": 52000,
+              "CAD": 1065.93
+            }
+          },
+          "Consulting": {
+            "invoices": 5,
+            "byCurrency": {
+              "USD": 32259
+            }
+          },
+          "Advisory": {
+            "invoices": 5,
+            "byCurrency": {
+              "USD": 32259
+            }
+          },
+          "Education": {
+            "invoices": 3,
+            "byCurrency": {
+              "AUD": 832.8
+            }
+          },
+          "Dialect Coach": {
+            "invoices": 3,
+            "byCurrency": {
+              "EUR": 1600
+            }
+          },
+          "Security Analysis": {
+            "invoices": 1,
+            "byCurrency": {
+              "AUD": 1960
+            }
+          },
+          "Reimbursement": {
+            "invoices": 1,
+            "byCurrency": {
+              "AUD": 879.23
+            }
+          },
+          "Affiliate": {
+            "invoices": 1,
+            "byCurrency": {
+              "GBP": 180
+            }
+          }
+        },
+        "series": {
+          "invoicesByYear": [
+            {
+              "year": "2007",
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3160
+              }
+            },
+            {
+              "year": "2008",
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3150
+              }
+            },
+            {
+              "year": "2009",
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 8918
+              }
+            },
+            {
+              "year": "2010",
+              "invoices": 6,
+              "byCurrency": {
+                "AUD": 8825
+              }
+            },
+            {
+              "year": "2011",
+              "invoices": 18,
+              "byCurrency": {
+                "EUR": 3750,
+                "AUD": 47800
+              }
+            },
+            {
+              "year": "2012",
+              "invoices": 25,
+              "byCurrency": {
+                "AUD": 95065
+              }
+            },
+            {
+              "year": "2013",
+              "invoices": 26,
+              "byCurrency": {
+                "AUD": 33422.03,
+                "USD": 40000,
+                "CAD": 1065.93
+              }
+            },
+            {
+              "year": "2014",
+              "invoices": 11,
+              "byCurrency": {
+                "USD": 12000,
+                "AUD": 19700
+              }
+            },
+            {
+              "year": "2015",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2016",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2017",
+              "invoices": 2,
+              "byCurrency": {
+                "EUR": 700
+              }
+            },
+            {
+              "year": "2018",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2019",
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            },
+            {
+              "year": "2020",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2021",
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 550
+              }
+            },
+            {
+              "year": "2022",
+              "invoices": 1,
+              "byCurrency": {
+                "EUR": 300
+              }
+            },
+            {
+              "year": "2023",
+              "invoices": 3,
+              "byCurrency": {
+                "GBP": 180,
+                "AUD": 1000,
+                "EUR": 300
+              }
+            },
+            {
+              "year": "2024",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2025",
+              "invoices": 0,
+              "byCurrency": {}
+            },
+            {
+              "year": "2026",
+              "invoices": 1,
+              "byCurrency": {
+                "EUR": 1000
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 };

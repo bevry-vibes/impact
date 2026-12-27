@@ -23,6 +23,41 @@ button { font:inherit; }
 .currency-seg { opacity:.38; filter:saturate(.55); transition:opacity .4s ease, filter .4s ease, box-shadow .4s ease; }
 .currency-seg.is-visible { opacity:1; filter:none; box-shadow:0 0 0 2px rgba(31,107,79,.14); }
 .currency-seg button:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
+.owner-access { border:1px solid var(--line); background:var(--paper); color:var(--muted); border-radius:999px; padding:6px 11px; font-size:11px; font-weight:750; cursor:pointer; white-space:nowrap; }
+.owner-access:hover { border-color:var(--green); color:var(--ink); }
+.owner-access.is-owner { border-color:#a8cdb8; background:var(--green-soft); color:var(--green); }
+.owner-modal-back { position:fixed; inset:0; background:rgba(25,30,25,.38); z-index:50; display:none; }
+.owner-modal { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:min(440px,94vw); max-height:88vh; overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 24px 70px rgba(0,0,0,.18); padding:22px; z-index:51; display:none; }
+body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { display:block; }
+.owner-modal .om-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.owner-modal .om-close { border:1px solid var(--line); background:transparent; border-radius:50%; width:30px; height:30px; cursor:pointer; flex:0 0 30px; }
+.owner-modal .kicker { margin:0 0 5px; color:var(--green); font-size:10px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+.owner-modal h3 { margin:0; font:500 28px/1.08 Georgia, serif; letter-spacing:-.02em; }
+.owner-modal p { color:var(--muted); font-size:12px; }
+.owner-modal .om-form { display:grid; gap:9px; margin-top:14px; }
+.owner-modal label { font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+.owner-modal input { width:100%; border:1px solid var(--line); background:#fffdf8; border-radius:10px; padding:9px 10px; font:inherit; color:var(--ink); }
+.owner-modal .om-status { min-height:18px; font-size:11.5px; color:var(--muted); }
+.owner-modal .om-status.error { color:var(--rose); }
+.owner-modal .om-status.success { color:var(--green); }
+.owner-modal .om-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.owner-billing-detail, .owner-billing-locked { margin-top:16px; border-top:1px solid var(--line); padding-top:14px; }
+.owner-billing-locked { background:#f7f1e5; border:1px dashed #cfc4b1; border-radius:13px; padding:13px; }
+.owner-billing-locked .ob-title, .owner-billing-detail .ob-title { font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; color:var(--green); margin-bottom:5px; }
+.owner-billing-locked p { margin:0 0 9px; color:var(--muted); font-size:12px; }
+.owner-billing-detail .ob-section { margin-top:12px; }
+.owner-billing-detail .ob-section h4 { margin:0 0 6px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+.owner-billing-detail .ob-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.owner-billing-detail .ob-stat { border:1px solid var(--line); border-radius:9px; padding:7px 8px; background:#fffdf8; }
+.owner-billing-detail .ob-stat span { display:block; color:var(--muted); font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+.owner-billing-detail .ob-stat strong { display:block; font-size:12px; margin-top:2px; font-variant-numeric:tabular-nums; }
+.owner-billing-detail .ob-table-wrap { max-height:190px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+.owner-billing-detail table { width:100%; border-collapse:collapse; font-size:10.5px; }
+.owner-billing-detail th { position:sticky; top:0; background:#fffdf8; text-align:left; padding:6px 7px; color:var(--muted); font-size:8.5px; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--line); }
+.owner-billing-detail td { padding:5px 7px; border-bottom:1px solid #ece5d8; font-variant-numeric:tabular-nums; vertical-align:top; }
+.owner-billing-detail tr:last-child td { border-bottom:0; }
+.owner-billing-detail tr.is-selected td { background:var(--green-soft); font-weight:750; }
+.owner-billing-detail .ob-note { color:var(--muted); font-size:10.5px; line-height:1.45; margin:6px 0 0; }
 .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
 .hero { padding:52px 0 28px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:40px; align-items:end; }
 .eyebrow { margin:0 0 10px; color:var(--green); text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:800; }
@@ -225,6 +260,7 @@ body.drawer-open .drawer { transform:none; }
     <button type="button" class="active" data-site="balupton">All impact</button>
     <button type="button" data-site="bevry">Bevry</button>
   </div>
+  <button type="button" class="owner-access" id="owner-access-button" data-owner-open>Owner sign in</button>
 </div></header>
 <main>
   <div class="wrap">
@@ -298,6 +334,7 @@ body.drawer-open .drawer { transform:none; }
 
 </main>
 <div class="drawer-back" id="drawer-back"></div><aside class="drawer" id="drawer" aria-live="polite"></aside>
+<div class="owner-modal-back" id="owner-modal-back"></div><div class="owner-modal" id="owner-modal" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title"></div>
 <script src="mockup-data.js"></script><script src="mockup-common.js"></script>
 <script>
 (function () {
@@ -312,7 +349,8 @@ body.drawer-open .drawer { transform:none; }
     if (tz.startsWith("America/") || region === "US") return "USD";
     return "original";
   }
-  const state = { site: "balupton", activeEco: null, incomeTimeframe: "active", currency: detectDefaultCurrency() };
+  const OWNER_EMAILS = ["b@lupton.cc", "b@bevry.me"];
+  const state = { site: "balupton", activeEco: null, incomeTimeframe: "active", currency: detectDefaultCurrency(), owner: null };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -411,6 +449,180 @@ body.drawer-open .drawer { transform:none; }
   function convertCardText(text, eco, tfKey) {
     if (state.currency === "original") return text;
     return convertMoneyText(text, state.currency, rateRangeFor(eco, tfKey));
+  }
+  function renderOwnerButton() {
+    const button = $("owner-access-button");
+    if (!button) return;
+    button.textContent = state.owner ? `Owner · ${state.owner.email}` : "Owner sign in";
+    button.classList.toggle("is-owner", Boolean(state.owner));
+  }
+  function renderOwnerModal(statusMessage = "", statusClass = "") {
+    const modal = $("owner-modal");
+    if (!modal) return;
+    if (state.owner) {
+      modal.innerHTML = `
+        <div class="om-head"><div><div class="kicker">Owner access</div><h3 id="owner-modal-title">Signed in</h3></div><button type="button" class="om-close" id="owner-modal-close" aria-label="Close">×</button></div>
+        <p>Signed in as <strong>${esc(state.owner.email)}</strong>${state.owner.method === "local-preview" ? " · local mockup preview session" : " · bevry-auth magic-link session"}. Open any billing card to see the billing data that comprises it.</p>
+        <div class="om-actions"><button type="button" class="btn" data-owner-logout>Sign out</button></div>
+        <p class="note">b@lupton.cc and b@bevry.me behave the same.</p>`;
+      return;
+    }
+    modal.innerHTML = `
+      <div class="om-head"><div><div class="kicker">Owner access</div><h3 id="owner-modal-title">Owner sign in</h3></div><button type="button" class="om-close" id="owner-modal-close" aria-label="Close">×</button></div>
+      <p>Sign in with <strong>b@lupton.cc</strong> or <strong>b@bevry.me</strong> — both owner addresses behave the same. Magic-link auth follows <a href="https://github.com/bevry-vibes/bevry-auth" target="_blank" rel="noreferrer">bevry-auth</a>, then billing cards reveal the billing data that comprises them.</p>
+      <form class="om-form" id="owner-login-form">
+        <label for="owner-email-input">Owner email</label>
+        <input id="owner-email-input" name="email" type="email" required autocomplete="email" placeholder="b@lupton.cc or b@bevry.me">
+        <button type="submit" class="btn primary">Email me a sign-in link</button>
+      </form>
+      <p id="owner-login-status" class="om-status ${esc(statusClass)}" role="status" aria-live="polite">${statusMessage}</p>
+      <p class="note">On this static mockup preview, either owner address starts a local preview session. When served by the impact Worker, the bevry-auth magic-link endpoints (/api/auth/request, /api/auth/verify, /api/auth/session) handle sign-in.</p>`;
+  }
+  function openOwnerModal() {
+    renderOwnerModal();
+    document.body.classList.add("owner-modal-open");
+    $("owner-email-input")?.focus();
+  }
+  function closeOwnerModal() {
+    document.body.classList.remove("owner-modal-open");
+  }
+  async function submitOwnerLogin(event) {
+    event.preventDefault();
+    const input = $("owner-email-input");
+    const status = $("owner-login-status");
+    const email = String(input?.value || "").trim().toLowerCase();
+    if (status) { status.className = "om-status"; status.textContent = ""; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (status) { status.className = "om-status error"; status.textContent = "Enter a valid email address."; }
+      return;
+    }
+    if (status) status.textContent = "Requesting sign-in link…";
+    let endpointHandled = false;
+    if (/^https?:$/.test(location.protocol)) {
+      try {
+        const response = await fetch("/api/auth/request", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+          endpointHandled = true;
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            if (status) { status.className = "om-status error"; status.textContent = data.error || `Sign-in request failed (HTTP ${response.status}).`; }
+            return;
+          }
+          if (data.devLink) {
+            if (status) {
+              status.className = "om-status success";
+              status.innerHTML = `Local Worker sign-in link ready: <a href="${esc(data.devLink)}">Open sign-in link ↗</a>`;
+            }
+            return;
+          }
+          if (status) { status.className = "om-status success"; status.textContent = data.message || "If that address is the owner, a sign-in link has been sent."; }
+          return;
+        }
+      } catch {
+        // Static preview / no Worker origin: fall through to local mock session.
+      }
+    }
+    if (!endpointHandled) {
+      if (OWNER_EMAILS.includes(email)) {
+        const owner = { email, name: "Benjamin Lupton", method: "local-preview" };
+        state.owner = owner;
+        try { sessionStorage.setItem("impact_mockup_owner", JSON.stringify(owner)); } catch {}
+        renderOwnerButton();
+        renderOwnerModal("Signed in with a local mockup preview session.", "success");
+        renderAll();
+        if (state.activeEco) openEco(state.activeEco);
+      } else {
+        if (status) { status.className = "om-status success"; status.textContent = "If that address is the owner, a sign-in link has been sent."; }
+      }
+    }
+  }
+  async function signOutOwner() {
+    if (state.owner?.method === "bevry-auth" && state.owner.logoutFormToken && /^https?:$/.test(location.protocol)) {
+      try {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: state.owner.logoutFormToken }),
+        });
+      } catch {}
+    }
+    try { sessionStorage.removeItem("impact_mockup_owner"); } catch {}
+    state.owner = null;
+    renderOwnerButton();
+    renderOwnerModal("Signed out.", "success");
+    renderAll();
+    if (state.activeEco) openEco(state.activeEco);
+  }
+  async function loadOwnerSession() {
+    if (/^https?:$/.test(location.protocol)) {
+      try {
+        const response = await fetch("/api/auth/session", { credentials: "same-origin", headers: { Accept: "application/json" } });
+        const contentType = response.headers.get("content-type") || "";
+        if (response.ok && contentType.includes("application/json")) {
+          const data = await response.json().catch(() => ({}));
+          if (data.authenticated && data.account) {
+            state.owner = {
+              email: data.account.email,
+              name: data.account.name || "Benjamin Lupton",
+              method: "bevry-auth",
+              logoutFormToken: data.logoutFormToken,
+            };
+            renderOwnerButton();
+            return;
+          }
+        }
+      } catch {}
+    }
+    try {
+      const saved = sessionStorage.getItem("impact_mockup_owner");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && OWNER_EMAILS.includes(parsed.email)) {
+          state.owner = { email: parsed.email, name: parsed.name || "Benjamin Lupton", method: "local-preview" };
+        }
+      }
+    } catch {}
+    renderOwnerButton();
+  }
+  function billingDetailHtml(eco) {
+    const def = M.billingDetails;
+    const map = def?.cardMap?.[eco.id];
+    if (!map) return "";
+    if (!state.owner) {
+      return `<section class="owner-billing-locked"><div class="ob-title">Owner billing data · sign in</div><p>Sign in with b@lupton.cc or b@bevry.me to see the billing data that comprises this card.</p><button type="button" class="btn" data-owner-open>Owner sign in</button></section>`;
+    }
+    const provider = def.providers?.[map.provider];
+    if (!provider) return "";
+    const service = provider.services?.[map.service];
+    const currencyTotals = Object.entries(provider.byCurrency || {}).map(([code, row]) => `<div class="ob-stat"><span>${esc(code)} all-time</span><strong>${esc(code)} ${fmtAmount(row.total)}</strong><span>${num(row.invoices)} invoices</span></div>`).join("");
+    const serviceRows = Object.entries(provider.services || {}).map(([name, row]) => `<tr class="${name === map.service ? "is-selected" : ""}"><td>${esc(name)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
+    const yearRows = (provider.series?.invoicesByYear || []).filter((row) => row.invoices > 0 || Object.keys(row.byCurrency || {}).length).map((row) => `<tr><td>${esc(row.year)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
+    return `<section class="owner-billing-detail">
+      <div class="ob-title">Owner billing data · comprises this card</div>
+      <p class="ob-note">Source: <a href="${esc(def.source.url)}" target="_blank" rel="noreferrer">${esc(def.source.label)}</a> · signed in as ${esc(state.owner.email)}</p>
+      <div class="ob-section"><h4>Provider summary · ${esc(provider.label)}</h4><div class="ob-grid">
+        <div class="ob-stat"><span>Invoices</span><strong>${num(provider.metrics.invoices)}</strong></div>
+        <div class="ob-stat"><span>Anonymised clients</span><strong>${num(provider.metrics.clients)}</strong></div>
+        <div class="ob-stat"><span>Invoice years</span><strong>${esc(provider.metrics.firstInvoiceYear || "—")}–${esc(provider.metrics.lastInvoiceYear || "—")}</strong></div>
+        <div class="ob-stat"><span>Career span</span><strong>${esc(provider.metrics.firstYear || "—")}–${esc(provider.metrics.lastYear || "—")}</strong></div>
+        ${currencyTotals}
+      </div></div>
+      <div class="ob-section"><h4>Card component · ${esc(map.serviceLabel || map.service)}</h4><div class="ob-grid">
+        <div class="ob-stat"><span>Service row</span><strong>${esc(map.service)}</strong></div>
+        <div class="ob-stat"><span>Invoices</span><strong>${num(service?.invoices || 0)}</strong></div>
+        <div class="ob-stat" style="grid-column:1/-1"><span>Recorded currencies</span><strong>${esc(Object.entries(service?.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</strong></div>
+      </div></div>
+      <div class="ob-section"><h4>Provider service rows <small style="text-transform:none;letter-spacing:0;font-weight:600">(source labels; multi-service invoices can overlap)</small></h4><div class="ob-table-wrap"><table><thead><tr><th>Service</th><th>Invoices</th><th>Currencies</th></tr></thead><tbody>${serviceRows}</tbody></table></div></div>
+      <div class="ob-section"><h4>Yearly provider data (${esc(provider.metrics.firstYear)}–${esc(provider.metrics.lastYear)})</h4><div class="ob-table-wrap"><table><thead><tr><th>Year</th><th>Invoices</th><th>Amounts by currency</th></tr></thead><tbody>${yearRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div></div>
+      <p class="ob-note">${esc(def.source.note)} Currencies are shown in their recorded units and never converted or summed in this source view.</p>
+    </section>`;
   }
   function cardHtml(eco) {
     if (eco.category === "income") {
@@ -598,6 +810,7 @@ body.drawer-open .drawer { transform:none; }
     }).join("");
     auditIncomeTimeframes();
     document.querySelectorAll("[data-currency]").forEach((button) => button.classList.toggle("active", button.dataset.currency === state.currency));
+    renderOwnerButton();
     scheduleCurrencyEmphasis();
   }
   function openEco(id) {
@@ -628,7 +841,7 @@ body.drawer-open .drawer { transform:none; }
     }).join("")}</ul>` : "";
     const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
     const displayDetail = convertMoneyText(eco.detail, state.currency, detailRange);
-    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
     scheduleCurrencyEmphasis();
@@ -655,6 +868,9 @@ body.drawer-open .drawer { transform:none; }
   window.addEventListener("scroll", scheduleCurrencyEmphasis, { passive: true });
   window.addEventListener("resize", scheduleCurrencyEmphasis);
   document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-owner-open]")) { openOwnerModal(); return; }
+    if (event.target.closest("[data-owner-logout]")) { signOutOwner(); return; }
+    if (event.target.id === "owner-modal-close" || event.target.id === "owner-modal-back") { closeOwnerModal(); return; }
     const currencyBtn = event.target.closest("[data-currency]");
     if (currencyBtn) { state.currency = currencyBtn.dataset.currency; renderAll(); if (state.activeEco) openEco(state.activeEco); return; }
     const siteBtn = event.target.closest("[data-site]");
@@ -665,8 +881,17 @@ body.drawer-open .drawer { transform:none; }
     if (ecoBtn) { openEco(ecoBtn.dataset.eco); return; }
     if (event.target.id === "drawer-back") closeDrawer();
   });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDrawer(); });
+  document.addEventListener("submit", (event) => {
+    if (event.target.id === "owner-login-form") submitOwnerLogin(event);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (document.body.classList.contains("owner-modal-open")) closeOwnerModal();
+      else closeDrawer();
+    }
+  });
   renderAll();
+  loadOwnerSession();
 })();
 </script>
 </body>
