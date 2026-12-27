@@ -60,6 +60,20 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .tabs { display:flex; gap:5px; flex-wrap:wrap; }
 .tabs button { border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:5px 9px; font-size:11px; font-weight:700; cursor:pointer; }
 .tabs button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+.view-tabs { margin:0 0 16px; }
+.cards-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.timeframe-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--paper); margin:0 0 10px; }
+.timeframe-card { border:0; border-left:1px solid var(--line); background:transparent; text-align:left; padding:12px 13px; cursor:pointer; display:flex; flex-direction:column; gap:3px; }
+.timeframe-card:first-child { border-left:0; }
+.timeframe-card:hover { background:#faf5ea; }
+.timeframe-card.active { background:var(--violet-soft); box-shadow:inset 0 -3px 0 var(--violet); }
+.timeframe-card .tf-kicker { color:var(--violet); font-size:9px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.timeframe-card .tf-title { font:600 17px/1.1 Georgia, serif; letter-spacing:-.02em; }
+.timeframe-card .tf-scope { color:var(--muted); font-size:10px; font-weight:700; }
+.timeframe-card p { margin:3px 0 0; color:var(--muted); font-size:10.5px; line-height:1.35; }
+.timeframe-rule { margin:0 0 12px; font-size:11px; font-weight:700; }
+.timeframe-rule.ok { color:var(--green); }
+.timeframe-rule.violation { color:#ad2a5f; background:#fae3ed; border:1px solid #e6a9c2; border-radius:9px; padding:7px 9px; }
 .chart { color:var(--green); margin-top:8px; }
 .chart.violet { color:var(--violet); }
 .chart.amber { color:var(--amber); }
@@ -90,7 +104,8 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .related-card span { color:var(--muted); font-size:10.5px; }
 .footer { margin-top:20px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
 .note { color:var(--muted); font-size:11.5px; margin:8px 0 0; }
-@media (max-width:1050px) { .shell { grid-template-columns:230px minmax(0,1fr); } .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:1050px) { .shell { grid-template-columns:230px minmax(0,1fr); } .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(3,1fr); } .cards-grid { grid-template-columns:1fr; } }
+@media (max-width:700px) { .timeframe-switch { grid-template-columns:1fr; } .timeframe-card { border-left:0; border-top:1px solid var(--line); } .timeframe-card:first-child { border-top:0; } }
 @media (max-width:760px) { .shell { display:block; height:auto; overflow:visible; } .side { height:auto; max-height:300px; padding-bottom:12px; } .main { height:auto; overflow:visible; } .hero { flex-direction:column; } .hero-actions { justify-content:flex-start; } .kpis { grid-template-columns:repeat(2,1fr); } .related-grid { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -116,7 +131,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
   const D = M.detailData;
   const ecoIds = ["npm-bevryme", "repos-bevry", "discourse", "cloudflare", "youtube", "stackexchange"];
   const incomeIds = M.ecosystems.filter((e) => e.category === "income").map((e) => e.id);
-  const state = { kind: "package", id: "domain-browser", metric: "yearly", query: "" };
+  const state = { kind: "package", id: "domain-browser", metric: "yearly", query: "", allView: "by", incomeTimeframe: "yearly" };
   const $ = (id) => document.getElementById(id);
   const compact = (v) => { const n=Number(v)||0; if(Math.abs(n)>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,"")+"B"; if(Math.abs(n)>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if(Math.abs(n)>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K"; return String(Math.round(n)); };
   const fmtMoney = (cents) => "$" + ((Number(cents)||0)/100).toLocaleString("en-US", { minimumFractionDigits: (Number(cents)||0)%100===0?0:2, maximumFractionDigits:2 });
@@ -193,9 +208,9 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     if (!list.length) return "";
     return `<section class="related"><div class="panel"><div class="panel-head"><div><h2>Related records</h2><p class="sub">Other cards open in this same record view.</p></div></div><div class="related-grid">${list.map((r) => `<button class="related-card" type="button" data-kind="${esc(r.kind)}" data-id="${esc(r.id)}"><strong>${esc(r.name)}</strong><span>${esc(r.meta)}</span></button>`).join("")}</div></div></section>`;
   }
-  function seriesTable(series, moneyFlag) {
+  function seriesTable(series, moneyFlag, valueLabel = "Value") {
     if (!series || !series.length) return "";
-    return `<table class="data-table"><thead><tr><th>Year</th><th>Value</th></tr></thead><tbody>${series.slice().reverse().map((r) => `<tr><td>${esc(r.label)}</td><td>${moneyFlag ? fmtMoney(r.value) : num(r.value)}</td></tr>`).join("")}</tbody></table>`;
+    return `<table class="data-table"><thead><tr><th>Year</th><th>${esc(valueLabel)}</th></tr></thead><tbody>${series.slice().reverse().map((r) => `<tr><td>${esc(r.label)}</td><td>${moneyFlag ? fmtMoney(r.value) : num(r.value)}</td></tr>`).join("")}</tbody></table>`;
   }
   function renderPackage(pkg) {
     const maxYear = pkg.yearly[pkg.yearly.length - 1]?.value || 0;
@@ -297,55 +312,203 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
   function rowButton(kind, id, label) {
     return `<button type="button" class="link-btn" data-kind="${esc(kind)}" data-id="${esc(id)}" style="border:0;background:transparent;color:var(--green);font-weight:700;cursor:pointer;padding:0;text-align:left">${esc(label)}</button>`;
   }
+  const ALL_VIEWS = {
+    packages: [{ id: "by", label: "By package" }, { id: "time", label: "Over time" }],
+    repositories: [{ id: "by", label: "By repository" }, { id: "time", label: "Over time" }],
+    ecosystems: [{ id: "by", label: "By ecosystem" }, { id: "time", label: "Over time" }],
+    codaPacks: [{ id: "by", label: "By pack" }, { id: "time", label: "Releases over time" }],
+    education: [{ id: "by", label: "By group & event" }, { id: "time", label: "Over time" }, { id: "slides", label: "Slides.com decks" }],
+    channels: [{ id: "by", label: "By channel" }, { id: "snapshot", label: "Channel snapshot" }],
+    income: [{ id: "by", label: "By income record" }, { id: "timeframe", label: "Timeframe view" }, { id: "time", label: "Over time" }],
+  };
+  function activeAllView(group) {
+    const views = ALL_VIEWS[group] || [{ id: "by", label: "By record" }];
+    return views.some((view) => view.id === state.allView) ? state.allView : "by";
+  }
+  function allViewTabs(group) {
+    const views = ALL_VIEWS[group] || [{ id: "by", label: "By record" }];
+    const active = activeAllView(group);
+    const label = (groups.find((item) => item.allId === group)?.allLabel) || "All records";
+    return `<div class="tabs view-tabs" role="tablist" aria-label="${esc(label)} views">${views.map((view) => `<button type="button" data-all-view="${esc(view.id)}" class="${view.id === active ? "active" : ""}" aria-selected="${view.id === active}">${esc(view.label)}</button>`).join("")}</div>`;
+  }
+  function smallSeriesHtml(eco, color, moneyFlag) {
+    const series = eco.series || [];
+    if (!series.length) return `<p class="note">${esc(eco.seriesNote || "No public yearly series for this record.")}</p>`;
+    const maxPoint = series.slice().sort((a, b) => b.value - a.value)[0];
+    const lastPoint = series.at(-1);
+    const chart = series.length > 12
+      ? barChart(series, { width: 380, height: 160, color, money: moneyFlag, label: eco.name + " series" })
+      : lineChart(series, { width: 380, height: 160, color, label: eco.name + " series" });
+    return `<div class="chart">${chart}</div><div class="chart-foot"><span>Peak ${esc(maxPoint.label)} · ${moneyFlag ? fmtMoney(maxPoint.value) : num(maxPoint.value)}</span><span>Latest ${esc(lastPoint.label)} · ${moneyFlag ? fmtMoney(lastPoint.value) : num(lastPoint.value)}</span></div><p class="note">${esc(eco.seriesNote || "")}</p>`;
+  }
   function renderAllView(group) {
     const label = (groups.find((g) => g.allId === group)?.allLabel) || "All records";
+    const view = activeAllView(group);
+    const tabs = allViewTabs(group);
     $("crumbs").innerHTML = `<a href="concept-5-a-expanded.html">Overview</a><span>/</span><strong>${esc(label)}</strong>`;
+
     if (group === "packages") {
       const items = D.packages;
       const total30 = items.reduce((a, p) => a + p.downloads, 0);
       const totalAll = items.reduce((a, p) => a + p.allTimeDownloads, 0);
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All packages</p><h1>4 recorded npm packages</h1><p class="desc">Every package card opens its own yearly, cumulative, and monthly download history plus releases, dependents, and repository data.</p></div></div><div class="kpis"><div class="kpi"><span>Packages</span><strong>${items.length}</strong></div><div class="kpi"><span>30-day downloads</span><strong>${compact(total30)}</strong></div><div class="kpi"><span>2015–2026 downloads</span><strong>${compact(totalAll)}</strong></div><div class="kpi"><span>Total versions</span><strong>${num(items.reduce((a,p)=>a+p.versions,0))}</strong></div><div class="kpi"><span>Dependent repos</span><strong>${compact(items.reduce((a,p)=>a+p.dependentRepos,0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Packages by 30-day downloads</h2><p class="sub">Click a package name to open its record.</p></div></div><div class="chart">${barChart(items.map((p) => ({ label: p.name, value: p.downloads })), { width: 720, height: 220, color: "#1f6b4f", label: "Packages comparison" })}</div><table class="data-table"><thead><tr><th>Package</th><th>Scope</th><th>30-day downloads</th><th>2015–2026</th><th>Versions</th><th>Dependents</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("package", p.id, p.name)}</td><td>${esc(p.scope)}</td><td>${num(p.downloads)}</td><td>${compact(p.allTimeDownloads)}</td><td>${num(p.versions)}</td><td>${num(p.dependentRepos)}</td></tr>`).join("")}</tbody></table></div>`;
+      const hero = `<div class="hero"><div><p class="kicker">All packages</p><h1>${items.length} recorded npm packages</h1><p class="desc">By-package overview, or the same yearly, cumulative, and monthly over-time view as an individual package record.</p></div></div>`;
+      const kpis = `<div class="kpis"><div class="kpi"><span>Packages</span><strong>${items.length}</strong></div><div class="kpi"><span>30-day downloads</span><strong>${compact(total30)}</strong></div><div class="kpi"><span>2015–2026 downloads</span><strong>${compact(totalAll)}</strong></div><div class="kpi"><span>Total versions</span><strong>${num(items.reduce((a, p) => a + p.versions, 0))}</strong></div><div class="kpi"><span>Dependent repos</span><strong>${compact(items.reduce((a, p) => a + p.dependentRepos, 0))}</strong></div></div>`;
+      if (view === "time") {
+        const years = items[0]?.yearly.map((row) => row.label) || [];
+        const yearly = years.map((year) => ({ label: year, value: items.reduce((sum, p) => sum + (p.yearly.find((row) => row.label === year)?.value || 0), 0) }));
+        const metric = ["yearly", "cumulative", "monthly"].includes(state.metric) ? state.metric : "yearly";
+        let series = yearly;
+        if (metric === "cumulative") { let run = 0; series = yearly.map((row) => ({ label: row.label, value: (run += row.value) })); }
+        else if (metric === "monthly") series = yearly.map((row) => ({ label: row.label, value: row.value / 12 }));
+        const chart = metric === "yearly"
+          ? barChart(series, { width: 720, height: 230, color: "#1f6b4f", label: "All packages downloads" })
+          : lineChart(series, { width: 720, height: 230, color: "#1f6b4f", label: "All packages downloads" });
+        const firstRelease = items.map((p) => p.firstRelease).filter(Boolean).sort()[0];
+        const latestRelease = items.map((p) => p.latestRelease).filter(Boolean).sort().at(-1);
+        $("main").innerHTML = `${hero}${tabs}${kpis}<div class="grid"><div class="panel"><div class="panel-head"><div><h2>All packages downloads over time</h2><p class="sub">Same over-time view as a package record, aggregated across all ${items.length} packages.</p></div><div class="tabs"><button type="button" data-metric="yearly" class="${metric === "yearly" ? "active" : ""}">Yearly downloads</button><button type="button" data-metric="cumulative" class="${metric === "cumulative" ? "active" : ""}">Cumulative</button><button type="button" data-metric="monthly" class="${metric === "monthly" ? "active" : ""}">Monthly average</button></div></div><div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm recorded downloads</span><span>Source: npm downloads API</span></div>${seriesTable(series, false, metric === "monthly" ? "Average monthly downloads" : "Downloads")}</div><aside class="panel side-panel"><h3>Shared view data</h3><ul class="detail-list"><li><span>Packages</span><strong>${items.length}</strong></li><li><span>Scopes</span><strong>${esc([...new Set(items.map((p) => p.scope))].join(", "))}</strong></li><li><span>Total versions</span><strong>${num(items.reduce((a, p) => a + p.versions, 0))}</strong></li><li><span>Dependent repos</span><strong>${compact(items.reduce((a, p) => a + p.dependentRepos, 0))}</strong></li><li><span>First release</span><strong>${esc(firstRelease || "—")}</strong></li><li><span>Latest release</span><strong>${esc(latestRelease || "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(firstRelease || "—")}</span><span class="t-title">First recorded package release</span></li><li><span class="t-date">${esc(latestRelease || "—")}</span><span class="t-title">Latest recorded package release</span></li></ul></aside></div>`;
+        return;
+      }
+      $("main").innerHTML = `${hero}${tabs}${kpis}<div class="panel"><div class="panel-head"><div><h2>Packages by 30-day downloads</h2><p class="sub">Click a package name to open its record.</p></div></div><div class="chart">${barChart(items.map((p) => ({ label: p.name, value: p.downloads })), { width: 720, height: 220, color: "#1f6b4f", label: "Packages comparison" })}</div><table class="data-table"><thead><tr><th>Package</th><th>Scope</th><th>30-day downloads</th><th>2015–2026</th><th>Versions</th><th>Dependents</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("package", p.id, p.name)}</td><td>${esc(p.scope)}</td><td>${num(p.downloads)}</td><td>${compact(p.allTimeDownloads)}</td><td>${num(p.versions)}</td><td>${num(p.dependentRepos)}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
+
     if (group === "repositories") {
       const items = D.repositories;
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All repositories</p><h1>${items.length} recorded repositories</h1><p class="desc">Click any repository name for its record, data points, timeline, and related package series.</p></div></div><div class="kpis"><div class="kpi"><span>Repositories</span><strong>${items.length}</strong></div><div class="kpi"><span>Stars</span><strong>${num(items.reduce((a,r)=>a+r.stars,0))}</strong></div><div class="kpi"><span>Forks</span><strong>${num(items.reduce((a,r)=>a+r.forks,0))}</strong></div><div class="kpi"><span>Contributors</span><strong>${num(items.reduce((a,r)=>a+r.contributors,0))}</strong></div><div class="kpi"><span>Commits</span><strong>${compact(items.reduce((a,r)=>a+r.commits,0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Repositories by stars</h2><p class="sub">Current public GitHub counts.</p></div></div><div class="chart blue">${barChart(items.map((r) => ({ label: r.name.split("/")[1], value: r.stars })), { width: 720, height: 220, color: "#1d5fd0", label: "Repositories" })}</div><table class="data-table"><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Contributors</th><th>Commits</th><th>Created</th></tr></thead><tbody>${items.map((r) => `<tr><td>${rowButton("repository", r.id, r.name)}</td><td>${num(r.stars)}</td><td>${num(r.forks)}</td><td>${num(r.contributors)}</td><td>${num(r.commits)}</td><td>${esc(r.createdAt)}</td></tr>`).join("")}</tbody></table></div>`;
+      const hero = `<div class="hero"><div><p class="kicker">All repositories</p><h1>${items.length} recorded repositories</h1><p class="desc">By-repository record table, or the same over-time view as a repository record. GitHub exposes current counts only, so stars are attributed to each repository's creation year, not historical snapshots.</p></div></div>`;
+      const kpis = `<div class="kpis"><div class="kpi"><span>Repositories</span><strong>${items.length}</strong></div><div class="kpi"><span>Stars</span><strong>${num(items.reduce((a, r) => a + r.stars, 0))}</strong></div><div class="kpi"><span>Forks</span><strong>${num(items.reduce((a, r) => a + r.forks, 0))}</strong></div><div class="kpi"><span>Contributors</span><strong>${num(items.reduce((a, r) => a + r.contributors, 0))}</strong></div><div class="kpi"><span>Commits</span><strong>${compact(items.reduce((a, r) => a + r.commits, 0))}</strong></div></div>`;
+      if (view === "time") {
+        const years = Array.from({ length: 20 }, (_, i) => String(2007 + i));
+        const metric = ["yearly", "cumulative", "stars"].includes(state.metric) ? state.metric : "yearly";
+        const createdByYear = items.filter((r) => String(r.createdAt || "").slice(0, 4));
+        let series = years.map((year) => ({ label: year, value: createdByYear.filter((r) => String(r.createdAt || "").slice(0, 4) === year).length }));
+        let valueLabel = "Repositories created";
+        if (metric === "cumulative") { let run = 0; series = series.map((row) => ({ label: row.label, value: (run += row.value) })); valueLabel = "Cumulative repositories"; }
+        else if (metric === "stars") { series = years.map((year) => ({ label: year, value: items.filter((r) => String(r.createdAt || "").slice(0, 4) === year).reduce((a, r) => a + r.stars, 0) })); valueLabel = "Current stars"; }
+        const chart = metric === "cumulative"
+          ? lineChart(series, { width: 720, height: 230, color: "#1d5fd0", label: "Repositories over time" })
+          : barChart(series, { width: 720, height: 230, color: "#1d5fd0", label: "Repositories over time" });
+        const firstCreated = items.map((r) => r.createdAt).filter(Boolean).sort()[0];
+        const latestCreated = items.map((r) => r.createdAt).filter(Boolean).sort().at(-1);
+        const topRepo = items.slice().sort((a, b) => b.stars - a.stars)[0];
+        $("main").innerHTML = `${hero}${tabs}${kpis}<div class="grid"><div class="panel"><div class="panel-head"><div><h2>Repositories over time</h2><p class="sub">Same timeline view as a repository record, grouped by creation year; current counts are attributed to that year.</p></div><div class="tabs"><button type="button" data-metric="yearly" class="${metric === "yearly" ? "active" : ""}">Repos created</button><button type="button" data-metric="cumulative" class="${metric === "cumulative" ? "active" : ""}">Cumulative</button><button type="button" data-metric="stars" class="${metric === "stars" ? "active" : ""}">Current stars</button></div></div><div class="chart blue">${chart}</div><div class="chart-foot"><span>2007–2026 · creation years</span><span>Source: GitHub API</span></div>${seriesTable(series, false, valueLabel)}</div><aside class="panel side-panel"><h3>Shared view data</h3><ul class="detail-list"><li><span>Repositories</span><strong>${items.length}</strong></li><li><span>Owners</span><strong>${num(new Set(items.map((r) => r.owner)).size)}</strong></li><li><span>Languages</span><strong>${num(new Set(items.map((r) => r.language).filter(Boolean)).size)}</strong></li><li><span>Earliest created</span><strong>${esc(firstCreated || "—")}</strong></li><li><span>Latest created</span><strong>${esc(latestCreated || "—")}</strong></li><li><span>Most starred</span><strong>${esc(topRepo ? topRepo.name + " · " + num(topRepo.stars) + "★" : "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(firstCreated || "—")}</span><span class="t-title">Earliest repository created</span></li><li><span class="t-date">${esc(latestCreated || "—")}</span><span class="t-title">Latest repository created</span></li></ul></aside></div>`;
+        return;
+      }
+      $("main").innerHTML = `${hero}${tabs}${kpis}<div class="panel"><div class="panel-head"><div><h2>Repositories by stars</h2><p class="sub">Current public GitHub counts.</p></div></div><div class="chart blue">${barChart(items.map((r) => ({ label: r.name.split("/")[1], value: r.stars })), { width: 720, height: 220, color: "#1d5fd0", label: "Repositories" })}</div><table class="data-table"><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Contributors</th><th>Commits</th><th>Created</th></tr></thead><tbody>${items.map((r) => `<tr><td>${rowButton("repository", r.id, r.name)}</td><td>${num(r.stars)}</td><td>${num(r.forks)}</td><td>${num(r.contributors)}</td><td>${num(r.commits)}</td><td>${esc(r.createdAt)}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
+
     if (group === "ecosystems") {
       const items = ecoIds.map((id) => M.ecosystems.find((x) => x.id === id)).filter(Boolean);
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All ecosystems &amp; platforms</p><h1>${items.length} ecosystem and platform records</h1><p class="desc">Each opens its own time series, source details, and related records.</p></div></div><div class="panel"><table class="data-table"><thead><tr><th>Record</th><th>Category</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("ecosystem", e.id, e.name)}</td><td>${esc(e.category)}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>`;
+      const hero = `<div class="hero"><div><p class="kicker">All ecosystems &amp; platforms</p><h1>${items.length} ecosystem and platform records</h1><p class="desc">By-ecosystem summary table, or the same over-time chart view as an ecosystem record. Unlike units stay separate and are never summed.</p></div></div>`;
+      if (view === "time") {
+        const cards = items.map((eco) => {
+          const color = eco.category === "education" ? "#a65f08" : eco.category === "income" ? "#6741b5" : eco.category === "software" ? "#1d5fd0" : "#1f6b4f";
+          const isMoney = eco.category === "income" && !eco.id.startsWith("billing-");
+          return `<article class="panel"><div class="panel-head"><div><h3 style="margin:0;font:600 18px/1.15 Georgia,serif">${rowButton(eco.category === "income" ? "income" : "ecosystem", eco.id, eco.name)}</h3><p class="sub">${esc(eco.metric)} · ${esc(eco.value)}</p></div><span class="badge">${esc(eco.category)}</span></div>${smallSeriesHtml(eco, color, isMoney)}</article>`;
+        }).join("");
+        $("main").innerHTML = `${hero}${tabs}<div class="cards-grid">${cards}</div>`;
+        return;
+      }
+      $("main").innerHTML = `${hero}${tabs}<div class="panel"><table class="data-table"><thead><tr><th>Record</th><th>Category</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("ecosystem", e.id, e.name)}</td><td>${esc(e.category)}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
+
     if (group === "codaPacks") {
       const items = D.codaPacks;
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All Coda Packs</p><h1>${items.length} published Coda Packs</h1><p class="desc">Versions, release history, pricing, public docs, and observed sales per pack.</p></div></div><div class="kpis"><div class="kpi"><span>Published packs</span><strong>${items.length}</strong></div><div class="kpi"><span>Total releases</span><strong>${num(items.reduce((a,p)=>a+p.releasesCount,0))}</strong></div><div class="kpi"><span>Paid subs observed</span><strong>${num(items.reduce((a,p)=>a+(p.sales?.paidSubscriptions||0),0))}</strong></div><div class="kpi"><span>Gross MRR observed</span><strong>${fmtMoney(items.reduce((a,p)=>a+(p.sales?.grossMrrCents||0),0))}</strong></div><div class="kpi"><span>Public docs</span><strong>${num(items.reduce((a,p)=>a+p.publicDocs.length,0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Releases by pack</h2><p class="sub">Click a pack name for its release history and sales snapshot.</p></div></div><div class="chart amber">${barChart(items.map((p) => ({ label: p.name, value: p.releasesCount })), { width: 720, height: 220, color: "#a65f08", label: "Coda Packs releases" })}</div><table class="data-table"><thead><tr><th>Pack</th><th>Version</th><th>Releases</th><th>Pricing</th><th>Paid subs observed</th><th>Gross MRR</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("codaPack", p.id, p.name)}</td><td>v${esc(p.packVersion)}</td><td>${num(p.releasesCount)}</td><td>${esc(p.pricing)}</td><td>${p.sales ? num(p.sales.paidSubscriptions) : "—"}</td><td>${p.sales ? fmtMoney(p.sales.grossMrrCents) : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      const hero = `<div class="hero"><div><p class="kicker">All Coda Packs</p><h1>${items.length} published Coda Packs</h1><p class="desc">By-pack overview and the same releases-over-time view as a Coda Pack record: release history, pricing, public docs, and observed sales.</p></div></div>`;
+      const kpis = `<div class="kpis"><div class="kpi"><span>Published packs</span><strong>${items.length}</strong></div><div class="kpi"><span>Total releases</span><strong>${num(items.reduce((a, p) => a + p.releasesCount, 0))}</strong></div><div class="kpi"><span>Paid subs observed</span><strong>${num(items.reduce((a, p) => a + (p.sales?.paidSubscriptions || 0), 0))}</strong></div><div class="kpi"><span>Gross MRR observed</span><strong>${fmtMoney(items.reduce((a, p) => a + (p.sales?.grossMrrCents || 0), 0))}</strong></div><div class="kpi"><span>Public docs</span><strong>${num(items.reduce((a, p) => a + p.publicDocs.length, 0))}</strong></div></div>`;
+      if (view === "time") {
+        const releases = items.flatMap((p) => (p.releases || []).map((r) => ({ ...r, packId: p.id, packName: p.name }))).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+        const byYear = {};
+        for (const r of releases) { const year = String(r.createdAt || "").slice(0, 4); if (year) byYear[year] = (byYear[year] || 0) + 1; }
+        const series = Object.entries(byYear).sort(([a], [b]) => a.localeCompare(b)).map(([year, value]) => ({ label: year, value }));
+        const latestRelease = releases[0];
+        const latestByPack = items.map((p) => ({ pack: p, last: p.lastReleasedAt })).sort((a, b) => String(b.last).localeCompare(String(a.last))).slice(0, 5);
+        $("main").innerHTML = `${hero}${tabs}${kpis}<div class="grid"><div class="panel"><div class="panel-head"><div><h2>All Coda Packs releases over time</h2><p class="sub">Same releases-over-time view as a Coda Pack record, grouped by release year across every pack.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "Coda Packs releases over time" })}</div><div class="chart-foot"><span>Last released ${esc(latestRelease ? String(latestRelease.createdAt || "").slice(0, 10) : "—")}</span><span>${num(items.reduce((a, p) => a + p.releasesCount, 0))} total releases</span></div><table class="data-table"><thead><tr><th>Pack</th><th>Version</th><th>Release</th><th>Notes</th></tr></thead><tbody>${releases.slice(0, 12).map((r) => `<tr><td>${rowButton("codaPack", r.packId, r.packName)}</td><td>v${esc(r.version)}</td><td>${esc(String(r.createdAt || "").slice(0, 10))}</td><td>${esc(r.notes || "—")}</td></tr>`).join("")}</tbody></table></div><aside class="panel side-panel"><h3>Shared view data</h3><ul class="detail-list"><li><span>Published packs</span><strong>${items.length}</strong></li><li><span>Total releases</span><strong>${num(items.reduce((a, p) => a + p.releasesCount, 0))}</strong></li><li><span>Release rows returned</span><strong>${num(items.reduce((a, p) => a + p.releasesRecorded, 0))}</strong></li><li><span>Paid packs</span><strong>${num(items.filter((p) => p.pricing !== "Free").length)}</strong></li><li><span>Free packs</span><strong>${num(items.filter((p) => p.pricing === "Free").length)}</strong></li><li><span>Public docs</span><strong>${num(items.reduce((a, p) => a + p.publicDocs.length, 0))}</strong></li></ul><h3 style="margin-top:18px">Latest pack releases</h3><ul class="timeline">${latestByPack.map(({ pack, last }) => `<li><span class="t-date">${esc(String(last || "").slice(0, 10))}</span><span class="t-title">${esc(pack.name)}</span><span class="t-note">v${esc(pack.packVersion)} · ${num(pack.releasesCount)} releases</span></li>`).join("")}</ul></aside></div>`;
+        return;
+      }
+      $("main").innerHTML = `${hero}${tabs}${kpis}<div class="panel"><div class="panel-head"><div><h2>Releases by pack</h2><p class="sub">Click a pack name for its release history and sales snapshot.</p></div></div><div class="chart amber">${barChart(items.map((p) => ({ label: p.name, value: p.releasesCount })), { width: 720, height: 220, color: "#a65f08", label: "Coda Packs releases" })}</div><table class="data-table"><thead><tr><th>Pack</th><th>Version</th><th>Releases</th><th>Pricing</th><th>Paid subs observed</th><th>Gross MRR</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("codaPack", p.id, p.name)}</td><td>v${esc(p.packVersion)}</td><td>${num(p.releasesCount)}</td><td>${esc(p.pricing)}</td><td>${p.sales ? num(p.sales.paidSubscriptions) : "—"}</td><td>${p.sales ? fmtMoney(p.sales.grossMrrCents) : "—"}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
+
     if (group === "education") {
       const items = [...D.educationGroups, ...D.educationEvents];
       const decks = D.slidesDecks || [];
-      const totals = {}; for (const g of D.educationGroups) for (const y of g.yearly) totals[y.label] = (totals[y.label] || 0) + y.value;
-      const series = Object.entries(totals).map(([label, value]) => ({ label, value }));
       const totalDelivered = D.educationGroups.reduce((a, g) => a + g.count, 0);
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All education</p><h1>${items.length} education groups and events + Slides.com decks</h1><p class="desc">${num(totalDelivered)} delivered talks, workshops, and trainings across conferences, meetups, and training programs, plus ${num(decks.length)} Slides.com decks (5 delivered, 4 proposals not given, 1 demo/resource).</p></div></div><div class="panel"><div class="panel-head"><div><h2>Delivered records by year</h2><p class="sub">All education groups combined, 2007–2026.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "Education" })}</div><table class="data-table"><thead><tr><th>Name</th><th>Type</th><th>Delivered</th><th>Hosts</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("education", e.id, e.name)}</td><td>${esc(e.kindLabel)}</td><td>${num(e.count)}</td><td>${e.hosts.length}</td></tr>`).join("")}<tr><td>${rowButton("education", "slides", "Slides.com decks")}</td><td>Slide decks</td><td>${num(decks.filter((d) => d.status === "delivered" || d.status === "workshop").length)}</td><td>—</td></tr></tbody></table></div><div class="panel" style="margin-top:16px"><div class="panel-head"><div><h2>Slides.com decks</h2><p class="sub">Delivered talk slides are linked to education records; proposals never given are kept separate.</p></div></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Views</th></tr></thead><tbody>${decks.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((d) => `<tr><td>${esc(d.createdAt)}</td><td><a href="${esc(d.url)}" target="_blank" rel="noreferrer">${esc(d.title)}</a></td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${num(d.views)}</td></tr>`).join("")}</tbody></table></div>`;
+      const hero = `<div class="hero"><div><p class="kicker">All education</p><h1>${items.length} education groups and events + Slides.com decks</h1><p class="desc">${num(totalDelivered)} delivered talks, workshops, and trainings across conferences, meetups, and training programs, plus ${num(decks.length)} Slides.com decks (5 delivered, 4 proposals not given, 1 demo/resource).</p></div></div>`;
+      if (view === "slides") {
+        const delivered = decks.filter((d) => d.status === "delivered" || d.status === "workshop");
+        const proposals = decks.filter((d) => d.status === "proposal");
+        const resources = decks.filter((d) => d.status === "resource");
+        const totalViews = decks.reduce((a, d) => a + d.views, 0);
+        const viewsByYear = {};
+        for (const d of decks) { const year = String(d.createdAt || "").slice(0, 4); if (year) viewsByYear[year] = (viewsByYear[year] || 0) + d.views; }
+        const series = Object.entries(viewsByYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+        $("main").innerHTML = `${hero}${tabs}<div class="kpis"><div class="kpi"><span>Decks</span><strong>${num(decks.length)}</strong></div><div class="kpi"><span>Delivered</span><strong>${num(delivered.length)}</strong></div><div class="kpi"><span>Proposals not given</span><strong>${num(proposals.length)}</strong></div><div class="kpi"><span>Demo / resource</span><strong>${num(resources.length)}</strong></div><div class="kpi"><span>Current views</span><strong>${num(totalViews)}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Views by deck creation year</h2><p class="sub">Same Slides.com decks view as the deck record: current public views grouped by creation year, not historical view snapshots.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "Slides.com views by deck year" })}</div><div class="chart-foot"><span>2013–2022 deck creation</span><span>${num(totalViews)} current views · ${num(decks.reduce((a, d) => a + d.kudos, 0))} kudos</span></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Views</th></tr></thead><tbody>${decks.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((d) => `<tr><td>${esc(d.createdAt)}</td><td><a href="${esc(d.url)}" target="_blank" rel="noreferrer">${esc(d.title)}</a></td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${num(d.views)}</td></tr>`).join("")}</tbody></table></div>`;
+        return;
+      }
+      if (view === "time") {
+        const totals = {};
+        for (const g of D.educationGroups) for (const y of g.yearly) totals[y.label] = (totals[y.label] || 0) + y.value;
+        const series = Object.entries(totals).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+        const records = D.educationGroups.flatMap((g) => (g.records || []).map((r) => ({ ...r, group: g.name }))).sort((a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
+        const kinds = records.reduce((acc, r) => { acc[r.kind] = (acc[r.kind] || 0) + 1; return acc; }, {});
+        const activeYears = series.filter((row) => row.value > 0).length;
+        $("main").innerHTML = `${hero}${tabs}<div class="kpis"><div class="kpi"><span>Delivered records</span><strong>${num(totalDelivered)}</strong></div><div class="kpi"><span>Talks</span><strong>${num(kinds.talk || 0)}</strong></div><div class="kpi"><span>Workshops</span><strong>${num(kinds.workshop || 0)}</strong></div><div class="kpi"><span>Trainings</span><strong>${num(kinds.training || 0)}</strong></div><div class="kpi"><span>Active years</span><strong>${num(activeYears)}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>All education over time</h2><p class="sub">Same over-time view as an education group record: delivered records per year, zero-filled over 2007–2026, with every delivered record listed below.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "All education" })}</div><div class="chart-foot"><span>2007–2026</span><span>${num(activeYears)} active years · ${num(totalDelivered)} delivered</span></div><table class="data-table"><thead><tr><th>Date</th><th>Kind</th><th>Title</th><th>Host</th><th>Group</th></tr></thead><tbody>${records.map((r) => `<tr><td>${esc(String(r.date || r.year || ""))}</td><td>${esc(r.kind)}</td><td>${esc(r.title)}</td><td>${esc(r.host || "—")}</td><td>${esc(r.group)}</td></tr>`).join("")}</tbody></table></div>`;
+        return;
+      }
+      $("main").innerHTML = `${hero}${tabs}<div class="panel"><div class="panel-head"><div><h2>Education groups and events</h2><p class="sub">Click a group or event to open its record, or switch to Over time for the combined yearly view.</p></div></div><table class="data-table"><thead><tr><th>Name</th><th>Type</th><th>Delivered</th><th>Hosts</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("education", e.id, e.name)}</td><td>${esc(e.kindLabel)}</td><td>${num(e.count)}</td><td>${e.hosts.length}</td></tr>`).join("")}<tr><td>${rowButton("education", "slides", "Slides.com decks")}</td><td>Slide decks</td><td>${num(decks.filter((d) => d.status === "delivered" || d.status === "workshop").length)}</td><td>—</td></tr></tbody></table></div>`;
       return;
     }
+
     if (group === "channels") {
       const items = D.channels;
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All channels</p><h1>${items.length} YouTube channels</h1><p class="desc">Public channel totals plus owner-signed-in YouTube Studio 28-day insights.</p></div></div><div class="kpis"><div class="kpi"><span>Channels</span><strong>${items.length}</strong></div><div class="kpi"><span>Subscribers</span><strong>${num(items.reduce((a,c)=>a+c.subscribers,0))}</strong></div><div class="kpi"><span>Videos</span><strong>${num(items.reduce((a,c)=>a+c.videos,0))}</strong></div><div class="kpi"><span>Total views</span><strong>${compact(items.reduce((a,c)=>a+c.views,0))}</strong></div><div class="kpi"><span>28-day views</span><strong>${num(items.reduce((a,c)=>a+(c.studio?.views||0),0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Subscribers by channel</h2><p class="sub">Click a channel for Studio insights, top content, and traffic sources.</p></div></div><div class="chart blue">${barChart(items.map((c) => ({ label: c.name, value: c.subscribers })), { width: 720, height: 220, color: "#1d5fd0", label: "YouTube channels" })}</div><table class="data-table"><thead><tr><th>Channel</th><th>Subscribers</th><th>Videos</th><th>Total views</th><th>28-day views</th><th>Watch hours</th></tr></thead><tbody>${items.map((c) => `<tr><td>${rowButton("channel", c.id, c.name)}</td><td>${num(c.subscribers)}</td><td>${num(c.videos)}</td><td>${num(c.views)}</td><td>${c.studio ? num(c.studio.views) : "—"}</td><td>${c.studio ? c.studio.watchTimeHours : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      const hero = `<div class="hero"><div><p class="kicker">All channels</p><h1>${items.length} YouTube channels</h1><p class="desc">By-channel overview, or the same Studio snapshot view as a channel record: public channel totals plus owner-signed-in YouTube Studio 28-day insights.</p></div></div>`;
+      const kpis = `<div class="kpis"><div class="kpi"><span>Channels</span><strong>${items.length}</strong></div><div class="kpi"><span>Subscribers</span><strong>${num(items.reduce((a, c) => a + c.subscribers, 0))}</strong></div><div class="kpi"><span>Videos</span><strong>${num(items.reduce((a, c) => a + c.videos, 0))}</strong></div><div class="kpi"><span>Total views</span><strong>${compact(items.reduce((a, c) => a + c.views, 0))}</strong></div><div class="kpi"><span>28-day views</span><strong>${num(items.reduce((a, c) => a + (c.studio?.views || 0), 0))}</strong></div></div>`;
+      if (view === "snapshot") {
+        const period = items.find((c) => c.studio)?.studio;
+        const totalWatch = Math.round(items.reduce((a, c) => a + (c.studio?.watchTimeHours || 0), 0) * 10) / 10;
+        const netSubs = items.reduce((a, c) => a + (c.studio?.netSubscribers || 0), 0);
+        const audience = items.reduce((a, c) => a + (c.studio?.monthlyAudience || 0), 0);
+        const topContent = items.flatMap((c) => (c.studio?.topContent || []).map((t) => ({ ...t, channel: c.name }))).sort((a, b) => b.views - a.views);
+        $("main").innerHTML = `${hero}${tabs}${kpis}<div class="grid"><div class="panel"><div class="panel-head"><div><h2>Channel performance snapshot</h2><p class="sub">Same snapshot view as a channel record: owner-signed-in YouTube Studio 28-day data plus public channel totals; YouTube exposes no public subscriber/view history.</p></div></div><div class="chart blue">${barChart(items.map((c) => ({ label: c.name, value: c.studio?.views || 0 })), { width: 720, height: 220, color: "#1d5fd0", label: "28-day views by channel" })}</div><div class="chart-foot"><span>28-day Studio views by channel</span><span>${esc(period ? period.periodFrom + " – " + period.periodTo : "Snapshot")}</span></div><table class="data-table"><thead><tr><th>Channel</th><th>Subscribers</th><th>Videos</th><th>Total views</th><th>28-day views</th><th>Watch hours</th><th>Net subs</th><th>Monthly audience</th></tr></thead><tbody>${items.map((c) => `<tr><td>${rowButton("channel", c.id, c.name)}</td><td>${num(c.subscribers)}</td><td>${num(c.videos)}</td><td>${num(c.views)}</td><td>${c.studio ? num(c.studio.views) : "—"}</td><td>${c.studio ? c.studio.watchTimeHours : "—"}</td><td>${c.studio ? c.studio.netSubscribers : "—"}</td><td>${c.studio ? num(c.studio.monthlyAudience) : "—"}</td></tr>`).join("")}</tbody></table></div><aside class="panel side-panel"><h3>Shared view data</h3><ul class="detail-list"><li><span>Channels</span><strong>${items.length}</strong></li><li><span>Studio period</span><strong>${esc(period ? period.periodFrom + " – " + period.periodTo : "—")}</strong></li><li><span>Watch hours · 28d</span><strong>${totalWatch}</strong></li><li><span>Net subscribers · 28d</span><strong>${netSubs}</strong></li><li><span>Monthly audience</span><strong>${num(audience)}</strong></li></ul><h3 style="margin-top:18px">Top content · 28-day views</h3><ul class="timeline">${topContent.slice(0, 5).map((t) => `<li><span class="t-date">${num(t.views)} views</span><span class="t-title">${esc(t.title)}</span><span class="t-note">${esc(t.channel)}</span></li>`).join("") || "<li><span class=\"t-title\">—</span></li>"}</ul></aside></div>`;
+        return;
+      }
+      $("main").innerHTML = `${hero}${tabs}${kpis}<div class="panel"><div class="panel-head"><div><h2>Subscribers by channel</h2><p class="sub">Click a channel for Studio insights, top content, and traffic sources.</p></div></div><div class="chart blue">${barChart(items.map((c) => ({ label: c.name, value: c.subscribers })), { width: 720, height: 220, color: "#1d5fd0", label: "YouTube channels" })}</div><table class="data-table"><thead><tr><th>Channel</th><th>Subscribers</th><th>Videos</th><th>Total views</th><th>28-day views</th><th>Watch hours</th></tr></thead><tbody>${items.map((c) => `<tr><td>${rowButton("channel", c.id, c.name)}</td><td>${num(c.subscribers)}</td><td>${num(c.videos)}</td><td>${num(c.views)}</td><td>${c.studio ? num(c.studio.views) : "—"}</td><td>${c.studio ? c.studio.watchTimeHours : "—"}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
+
     if (group === "income") {
       const items = M.ecosystems.filter((e) => e.category === "income");
       const groupOrder = (M.incomeGroups || []).map((g) => g.id);
-      items.sort((a, b) => groupOrder.indexOf(a.incomeGroup) - groupOrder.indexOf(b.incomeGroup));
+      const statusOrder = { active: 0, inactive: 1, defunct: 2 };
+      items.sort((a, b) => groupOrder.indexOf(a.incomeGroup) - groupOrder.indexOf(b.incomeGroup) || statusOrder[a.status] - statusOrder[b.status]);
       const active = items.filter((e) => e.status === "active").length;
       const inactive = items.filter((e) => e.status === "inactive").length;
       const defunct = items.filter((e) => e.status === "defunct").length;
-      const statusOrder = { active: 0, inactive: 1, defunct: 2 };
-      items.sort((a, b) => groupOrder.indexOf(a.incomeGroup) - groupOrder.indexOf(b.incomeGroup) || statusOrder[a.status] - statusOrder[b.status]);
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All income</p><h1>${items.length} income cards</h1><p class="desc">Projects, consulting, employee, and sponsor income. Every row uses the same Yearly · average per career year timeframe (2007–2026, zero-filled); switch timeframes in the A+ pane.</p></div></div><div class="kpis"><div class="kpi"><span>Active</span><strong>${active}</strong></div><div class="kpi"><span>Inactive</span><strong>${inactive}</strong></div><div class="kpi"><span>Defunct</span><strong>${defunct}</strong></div><div class="kpi"><span>Columns</span><strong>4</strong><small>Projects · Consulting · Employee · Sponsor</small></div><div class="kpi"><span>Timeframe</span><strong>Yearly</strong><small>20-year career average · 2007–2026</small></div></div><div class="panel"><table class="data-table"><thead><tr><th>Group</th><th>Income record</th><th>Status</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${esc(M.incomeGroups.find((g) => g.id === e.incomeGroup)?.label || e.incomeGroup)}</td><td>${rowButton("income", e.id, e.name)}</td><td>${esc(e.statusLabel || "")}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>`;
+      const hero = `<div class="hero"><div><p class="kicker">All income</p><h1>${items.length} income cards</h1><p class="desc">Projects, consulting, employee, and sponsor income. Switch between the by-record table, the shared Active / Yearly / Lifespan timeframe view, and each record's full over-time series.</p></div></div>`;
+      if (view === "timeframe") {
+        const timeframe = (M.incomeTimeframes || []).find((item) => item.id === state.incomeTimeframe) || (M.incomeTimeframes || [])[1];
+        const switchHtml = `<div class="timeframe-switch" role="group" aria-label="Income timeframe">${(M.incomeTimeframes || []).map((item) => `<button type="button" class="timeframe-card ${item.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(item.id)}" aria-pressed="${item.id === state.incomeTimeframe}"><span class="tf-kicker">${esc(item.kicker)}</span><strong class="tf-title">${esc(item.title)}</strong><span class="tf-scope">${esc(item.scope)}</span><p>${esc(item.summary)}</p></button>`).join("")}</div>`;
+        const violations = items.filter((e) => !e.timeframes?.[state.incomeTimeframe]).length;
+        const rule = violations
+          ? `Timeframe rule violation: ${violations} of ${items.length} rows do not use "${timeframe.title}" (${timeframe.scope}).`
+          : `Timeframe rule satisfied: ${items.length}/${items.length} income rows use ${timeframe.kicker} — ${timeframe.scope}.`;
+        $("main").innerHTML = `${hero}${tabs}${switchHtml}<p class="timeframe-rule ${violations ? "violation" : "ok"}">${esc(rule)}</p><div class="panel"><table class="data-table"><thead><tr><th>Group</th><th>Income record</th><th>Status</th><th>${esc(timeframe.label)} value</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => {
+          const tf = e.timeframes?.[state.incomeTimeframe];
+          return `<tr><td>${esc(M.incomeGroups.find((g) => g.id === e.incomeGroup)?.label || e.incomeGroup)}</td><td>${rowButton("income", e.id, e.name)}</td><td>${esc(e.statusLabel || "")}</td><td><strong>${esc(tf?.value || "Missing")}</strong></td><td>${esc(tf?.metric || "—")}</td><td>${esc(tf?.sub || "Missing timeframe value")}</td></tr>`;
+        }).join("")}</tbody></table></div>`;
+        return;
+      }
+      if (view === "time") {
+        const cards = items.map((eco) => {
+          const isMoney = !eco.id.startsWith("billing-");
+          return `<article class="panel"><div class="panel-head"><div><h3 style="margin:0;font:600 18px/1.15 Georgia,serif">${rowButton("income", eco.id, eco.name)}</h3><p class="sub">${esc(eco.value)} · ${esc(eco.metric)}</p></div><span class="badge ${eco.status === "defunct" ? "defunct" : eco.status === "inactive" ? "inactive" : "green"}">${esc(eco.statusLabel || eco.status || "")}</span></div>${smallSeriesHtml(eco, "#6741b5", isMoney)}</article>`;
+        }).join("");
+        $("main").innerHTML = `${hero}${tabs}<div class="cards-grid">${cards}</div>`;
+        return;
+      }
+      $("main").innerHTML = `${hero}${tabs}<div class="kpis"><div class="kpi"><span>Active</span><strong>${active}</strong></div><div class="kpi"><span>Inactive</span><strong>${inactive}</strong></div><div class="kpi"><span>Defunct</span><strong>${defunct}</strong></div><div class="kpi"><span>Columns</span><strong>4</strong><small>Projects · Consulting · Employee · Sponsor</small></div><div class="kpi"><span>Timeframe</span><strong>Yearly</strong><small>20-year career average · 2007–2026</small></div></div><div class="panel"><div class="panel-head"><div><h2>Income by record</h2><p class="sub">Every row uses the same Yearly · average per career year timeframe (2007–2026, zero-filled); switch to Timeframe view for Active or Lifespan values.</p></div></div><table class="data-table"><thead><tr><th>Group</th><th>Income record</th><th>Status</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${esc(M.incomeGroups.find((g) => g.id === e.incomeGroup)?.label || e.incomeGroup)}</td><td>${rowButton("income", e.id, e.name)}</td><td>${esc(e.statusLabel || "")}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
   }
@@ -364,7 +527,19 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
   }
   document.addEventListener("click", (event) => {
     const record = event.target.closest("[data-kind][data-id]");
-    if (record) { state.kind = record.dataset.kind; state.id = record.dataset.id; state.metric = "yearly"; render(); $("main").scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (record) {
+      state.kind = record.dataset.kind;
+      state.id = record.dataset.id;
+      state.metric = "yearly";
+      if (state.kind === "all") { state.allView = "by"; }
+      render();
+      $("main").scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const allView = event.target.closest("[data-all-view]");
+    if (allView) { state.allView = allView.dataset.allView; render(); return; }
+    const incomeTimeframe = event.target.closest("[data-income-timeframe]");
+    if (incomeTimeframe) { state.incomeTimeframe = incomeTimeframe.dataset.incomeTimeframe; render(); return; }
     const metric = event.target.closest("[data-metric]");
     if (metric) { state.metric = metric.dataset.metric; render(); }
   });
