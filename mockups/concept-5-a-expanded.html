@@ -61,16 +61,28 @@ h3 { font-size:22px; font-weight:600; }
 .status-pill { display:inline-block; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.06em; padding:2px 6px; border-radius:999px; margin-top:6px; border:1px solid; }
 .status-pill.active { color:var(--green); background:var(--green-soft); border-color:#a8cdb8; }
 .status-pill.historical { color:var(--amber); background:var(--amber-soft); border-color:#e0c590; }
-.status-pill.inactive, .status-pill.defunct { color:var(--muted); background:#efe9dc; border-color:var(--line); }
-.node.is-defunct, .node.is-inactive { background:#ebe8df; border-color:#c9c2b4; color:#777970; box-shadow:none; }
-.node.is-defunct:hover, .node.is-inactive:hover { transform:none; box-shadow:none; border-color:#b9b19f; }
-.node.is-defunct .n-name, .node.is-inactive .n-name { text-decoration:line-through; text-decoration-thickness:1.5px; color:#696b63; }
-.node.is-defunct .n-value, .node.is-inactive .n-value, .node.is-defunct .n-sub, .node.is-inactive .n-sub { color:#777970; }
-.node.is-defunct .n-metric, .node.is-inactive .n-metric { color:#8a8b82; }
-.node.is-defunct .income-timeline, .node.is-inactive .income-timeline { color:#8d8a80; }
-.node.is-defunct .income-timeline .bar, .node.is-inactive .income-timeline .bar { fill:#99958a; }
-.node.is-defunct .income-timeline .zero, .node.is-inactive .income-timeline .zero { fill:#99958a; fill-opacity:.25; }
-.node.is-defunct .timeline-note, .node.is-inactive .timeline-note { color:#8a8b82; }
+.status-pill.inactive { color:#7b7d75; background:#f2eee5; border-color:#d6cfc0; }
+.status-pill.defunct { color:#5f615a; background:#e2dfd5; border:1px dashed #b8b1a2; }
+/* Defunct: clearly disabled — grey, muted, bespoke struck-through name */
+.node.is-defunct { background:#e5e2d9; border:1px dashed #b6afa0; color:#64665f; box-shadow:none; opacity:.76; }
+.node.is-defunct:hover { transform:none; box-shadow:none; border-color:#aba393; }
+.node.is-defunct .n-name { text-decoration:line-through; text-decoration-thickness:1.5px; color:#5d5f58; }
+.node.is-defunct .n-value, .node.is-defunct .n-sub { color:#696b63; }
+.node.is-defunct .n-metric { color:#7b7d75; }
+.node.is-defunct .income-timeline { color:#858177; }
+.node.is-defunct .income-timeline .bar { fill:#8f8b80; }
+.node.is-defunct .income-timeline .zero { fill:#8f8b80; fill-opacity:.25; }
+.node.is-defunct .timeline-note { color:#7b7d75; }
+/* Inactive: subtle desaturated look, no strikethrough */
+.node.is-inactive { background:#f8f4eb; border-color:#d7cfc0; color:#7a7c74; box-shadow:0 4px 12px rgba(50,42,24,.02); opacity:.88; }
+.node.is-inactive:hover { transform:none; box-shadow:0 6px 16px rgba(50,42,24,.04); border-color:#c8bfae; }
+.node.is-inactive .n-name { color:#6b6e66; }
+.node.is-inactive .n-value { color:#7d7f77; }
+.node.is-inactive .n-sub, .node.is-inactive .n-metric { color:#8a8c83; }
+.node.is-inactive .income-timeline { color:#9d998d; }
+.node.is-inactive .income-timeline .bar { fill:#aaa69a; }
+.node.is-inactive .income-timeline .zero { fill:#aaa69a; fill-opacity:.22; }
+.node.is-inactive .timeline-note { color:#8a8c83; }
 .timeline { display:grid; gap:0; border-left:2px solid var(--line); margin-left:8px; }
 .tl-item { display:grid; grid-template-columns:124px minmax(0,1fr); gap:18px; padding:14px 0 14px 18px; position:relative; }
 .tl-item::before { content:""; position:absolute; left:-6px; top:21px; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid var(--bg); }

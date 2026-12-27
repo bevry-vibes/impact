@@ -28,8 +28,10 @@ button,input { font:inherit; }
 .record-btn.active { border-color:var(--green); background:var(--green-soft); }
 .record-btn strong { font-size:12px; font-weight:750; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .record-btn span { color:var(--muted); font-size:10px; white-space:nowrap; }
-.record-btn.defunct { background:#ebe8df; border-color:#c9c2b4; }
-.record-btn.defunct strong { text-decoration:line-through; color:#777970; }
+.record-btn.defunct { background:#e5e2d9; border:1px dashed #b6afa0; }
+.record-btn.defunct strong { text-decoration:line-through; color:#64665f; }
+.record-btn.inactive { background:#f8f4eb; border-color:#d7cfc0; opacity:.88; }
+.record-btn.inactive strong, .record-btn.inactive span { color:#7b7d75; }
 .main { padding:24px 0 60px; min-width:0; }
 .hero { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:18px; }
 .kicker { margin:0 0 8px; font-size:10px; font-weight:850; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
@@ -39,7 +41,8 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
 .badge { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:4px 8px; font-size:10px; font-weight:750; color:var(--muted); }
 .badge.green { background:var(--green-soft); color:var(--green); border-color:#a8cdb8; }
-.badge.defunct { background:#e6e3da; color:#76786f; border-color:#c2bbac; text-decoration:line-through; }
+.badge.defunct { background:#e4e1d8; color:#63655e; border:1px dashed #b8b1a2; text-decoration:line-through; }
+.badge.inactive { background:#f5f1e8; color:#7a7c74; border-color:#d1c9ba; }
 .hero-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
 .btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:8px 12px; text-decoration:none; font-size:12px; font-weight:750; }
 .btn.primary { background:var(--green); color:#fff; border-color:var(--green); }
@@ -132,7 +135,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     $("record-groups").innerHTML = groups.map((group) => {
       const items = group.items.filter((item) => !q || (item.name + " " + item.meta).toLowerCase().includes(q));
       if (!items.length) return "";
-      return `<div class="side-section"><h3><span>${esc(group.label)}</span><span>${items.length}</span></h3>${items.map((item) => `<button type="button" class="record-btn ${state.kind === group.kind && state.id === item.id ? "active" : ""} ${item.status === "defunct" ? "defunct" : ""}" data-kind="${group.kind}" data-id="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(item.meta)}</span></button>`).join("")}</div>`;
+      return `<div class="side-section"><h3><span>${esc(group.label)}</span><span>${items.length}</span></h3>${items.map((item) => `<button type="button" class="record-btn ${state.kind === group.kind && state.id === item.id ? "active" : ""} ${item.status === "defunct" ? "defunct" : item.status === "inactive" ? "inactive" : ""}" data-kind="${group.kind}" data-id="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(item.meta)}</span></button>`).join("")}</div>`;
     }).join("");
   }
   function findRecord() {
@@ -220,7 +223,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     const chart = hasSeries ? (series.length > 12 ? barChart(series, { width: 720, height: 230, color: isIncome ? "#6741b5" : "#1f6b4f", label: eco.name }) : lineChart(series, { width: 720, height: 230, color: "#1f6b4f", label: eco.name })) : "";
     $("crumbs").innerHTML = `<a href="concept-5-a-expanded.html">Overview</a><span>/</span><span>${isIncome ? "Income" : "Ecosystem"}</span><span>/</span><strong>${esc(eco.name)}</strong>`;
     $("main").innerHTML = `
-      <div class="hero"><div><p class="kicker">${esc(eco.category)} · ${esc(eco.id)}</p><h1>${esc(eco.name)}</h1><p class="desc">${esc(eco.detail || eco.sub || "")}</p><div class="badges"><span class="badge ${isDefunct ? "defunct" : "green"}">${esc(isIncome ? (eco.statusLabel || "Income") : "Record")}</span><span class="badge">${esc(eco.metric)}</span>${eco.pricing ? `<span class="badge">${esc(eco.pricing)}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${/^https?:/.test(eco.url||"") ? esc(eco.url) : "https://impact.balupton.com" + esc(eco.url||"")}" target="_blank" rel="noreferrer">Open source ↗</a></div></div>
+      <div class="hero"><div><p class="kicker">${esc(eco.category)} · ${esc(eco.id)}</p><h1>${esc(eco.name)}</h1><p class="desc">${esc(eco.detail || eco.sub || "")}</p><div class="badges"><span class="badge ${isDefunct ? "defunct" : eco.status === "inactive" ? "inactive" : "green"}">${esc(isIncome ? (eco.statusLabel || "Income") : "Record")}</span><span class="badge">${esc(eco.metric)}</span>${eco.pricing ? `<span class="badge">${esc(eco.pricing)}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${/^https?:/.test(eco.url||"") ? esc(eco.url) : "https://impact.balupton.com" + esc(eco.url||"")}" target="_blank" rel="noreferrer">Open source ↗</a></div></div>
       <div class="kpis"><div class="kpi"><span>${esc(eco.metric)}</span><strong>${esc(eco.value)}</strong><small>${esc(eco.sub)}</small></div><div class="kpi"><span>Series points</span><strong>${num(series.length)}</strong><small>${hasSeries ? "years recorded" : "no public yearly series"}</small></div><div class="kpi"><span>Peak year</span><strong>${maxPoint ? esc(maxPoint.label) : "—"}</strong><small>${maxPoint ? (isMoneySeries ? fmtMoney(maxPoint.value) : num(maxPoint.value)) : "—"}</small></div><div class="kpi"><span>Latest point</span><strong>${lastPoint ? esc(lastPoint.label) : "—"}</strong><small>${lastPoint ? (isMoneySeries ? fmtMoney(lastPoint.value) : num(lastPoint.value)) : "—"}</small></div><div class="kpi"><span>Total records</span><strong>${num(series.length)}</strong><small>${isIncome ? "currency: " + (eco.id.startsWith("billing-") ? "invoices per year" : "recorded series") : "recorded points"}</small></div></div>
       <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${esc(eco.name)} over time</h2><p class="sub">${esc(eco.seriesNote || "Recorded public series.")}</p></div></div>${hasSeries ? `<div class="chart ${isIncome ? "violet" : ""}">${chart}</div><div class="chart-foot"><span>${series.length} data points</span><span>${esc(eco.seriesNote || "")}</span></div>${seriesTable(series, isMoneySeries)}` : `<p class="note">${esc(eco.seriesNote || "No public yearly series for this record.")}</p>`}</div>
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Category</span><strong>${esc(eco.category)}</strong></li><li><span>Headline</span><strong>${esc(eco.value)} · ${esc(eco.metric)}</strong></li><li><span>Detail</span><strong>${esc(eco.sub)}</strong></li>${eco.statusLabel ? `<li><span>Status</span><strong>${esc(eco.statusLabel)}</strong></li>` : ""}<li><span>Data source</span><strong>${esc(/^https?:/.test(eco.url||"") ? eco.url : "/v1/…")}</strong></li></ul><h3 style="margin-top:18px">Notes</h3><p class="note">${esc(eco.detail || "")}</p></aside></div>

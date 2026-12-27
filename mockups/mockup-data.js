@@ -1053,8 +1053,8 @@ window.IMPACT_MOCKUP = {
       "detail": "Invoices related to Bevry projects (recorded Sponsorship invoices for DocPad and Bevry). 20 invoices across 4 anonymised clients; invoices in 2013–2014; averages divide by all 20 career years (2007–2026), including years with no invoice.",
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
-      "status": "historical",
-      "statusLabel": "Historical · 2013–2014",
+      "status": "inactive",
+      "statusLabel": "Inactive · 2013–2014",
       "incomeGroup": "projects"
     },
     {
@@ -1152,9 +1152,9 @@ window.IMPACT_MOCKUP = {
       "detail": "Invoices for non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work. 90 invoices across 26 anonymised clients; first invoice 2007, last 2026; invoices in 14 of 20 career years. Averages divide by all 20 career years (2007–2026), including years with no invoice.",
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
-      "status": "active",
-      "statusLabel": "Active · invoices through 2026",
-      "incomeGroup": "consulting"
+      "status": "inactive",
+      "statusLabel": "Inactive · no active contracts",
+      "incomeGroup": "consulting-employee"
     },
     {
       "id": "billing-balupton",
@@ -1251,108 +1251,9 @@ window.IMPACT_MOCKUP = {
       "detail": "All invoice records combined (Bevry projects + non-Bevry projects). 110 invoices across 29 anonymised clients; first invoice 2007, last 2026; invoices in 14 of 20 career years. Averages divide by all 20 career years (2007–2026), including years with no invoice.",
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
-      "status": "active",
-      "statusLabel": "Active · invoices through 2026",
+      "status": "inactive",
+      "statusLabel": "Inactive · no active contracts",
       "incomeGroup": "projects"
-    },
-    {
-      "id": "employee-income",
-      "name": "Employee income",
-      "category": "income",
-      "sites": [
-        "balupton"
-      ],
-      "metric": "Recorded gross",
-      "value": "$55,616.73",
-      "sub": "2 employers · 7 records · Platform Interactive + News Corp/CXC",
-      "series": [
-        {
-          "label": "2007",
-          "value": 0
-        },
-        {
-          "label": "2008",
-          "value": 700002
-        },
-        {
-          "label": "2009",
-          "value": 850771
-        },
-        {
-          "label": "2010",
-          "value": 0
-        },
-        {
-          "label": "2011",
-          "value": 0
-        },
-        {
-          "label": "2012",
-          "value": 0
-        },
-        {
-          "label": "2013",
-          "value": 0
-        },
-        {
-          "label": "2014",
-          "value": 0
-        },
-        {
-          "label": "2015",
-          "value": 0
-        },
-        {
-          "label": "2016",
-          "value": 0
-        },
-        {
-          "label": "2017",
-          "value": 4010900
-        },
-        {
-          "label": "2018",
-          "value": 0
-        },
-        {
-          "label": "2019",
-          "value": 0
-        },
-        {
-          "label": "2020",
-          "value": 0
-        },
-        {
-          "label": "2021",
-          "value": 0
-        },
-        {
-          "label": "2022",
-          "value": 0
-        },
-        {
-          "label": "2023",
-          "value": 0
-        },
-        {
-          "label": "2024",
-          "value": 0
-        },
-        {
-          "label": "2025",
-          "value": 0
-        },
-        {
-          "label": "2026",
-          "value": 0
-        }
-      ],
-      "detail": "Owner-verified PAYG wages separate from invoices: Platform Interactive Nov 2008–Jul 2009 (5 retained payslips Nov 2008–Mar 2009 gross $15,507.73, tax $2,371, net $13,126.73, super $1,395.69; 8 bank wage credits $17,448.37; $40,000 offer + 9% super + $5,000 shares forfeited; reported $1,788 super deposit) and News Corp via CXC May–Jul 2017 (2 PAYG summaries gross $40,109, tax $14,336, net $25,773).",
-      "url": "/v1/employee-income.json",
-      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; Platform Interactive retained payslips Nov 2008–Mar 2009 and News Corp/CXC PAYG summaries May–Jul 2017.",
-      "status": "historical",
-      "statusLabel": "Historical · 2008–2017",
-      "incomeGroup": "employee"
     },
     {
       "id": "coda-packs-income",
@@ -1791,6 +1692,204 @@ window.IMPACT_MOCKUP = {
       "status": "active",
       "statusLabel": "Active · $0 weekly",
       "incomeGroup": "sponsor"
+    },
+    {
+      "id": "employee-platform-interactive",
+      "name": "Platform Interactive",
+      "category": "income",
+      "incomeGroup": "consulting-employee",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Recorded gross",
+      "value": "$15,507.73",
+      "sub": "5 retained payslips Nov 2008–Mar 2009 · 8 bank credits $17,448.37 · Nov 2008–Jul 2009",
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 700002
+        },
+        {
+          "label": "2009",
+          "value": 850771
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 0
+        },
+        {
+          "label": "2023",
+          "value": 0
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 0
+        },
+        {
+          "label": "2026",
+          "value": 0
+        }
+      ],
+      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; 2008–2009 retained Platform Interactive payslips only.",
+      "detail": "Full-time employee at Platform Interactive (Nov 2008–Jul 2009): 5 retained payslips Nov 2008–Mar 2009 gross $15,507.73, tax $2,371, net $13,126.73, employer super $1,395.69; 8 bank wage credits $17,448.37; offer $40,000 salary + 9% super + $5,000 shares forfeited; reported $1,788 super deposit. PAYG employee income, separate from invoices.",
+      "url": "/v1/employee-income.json",
+      "status": "inactive",
+      "statusLabel": "Inactive · 2008–2009"
+    },
+    {
+      "id": "employee-news-corp-cxc",
+      "name": "News Corp / CXC",
+      "category": "income",
+      "incomeGroup": "consulting-employee",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Recorded gross",
+      "value": "$40,109",
+      "sub": "2 PAYG payment summaries May–Jul 2017 · tax $14,336 · net $25,773",
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 4010900
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 0
+        },
+        {
+          "label": "2023",
+          "value": 0
+        },
+        {
+          "label": "2024",
+          "value": 0
+        },
+        {
+          "label": "2025",
+          "value": 0
+        },
+        {
+          "label": "2026",
+          "value": 0
+        }
+      ],
+      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; both PAYG payment summaries cover May–Jul 2017.",
+      "detail": "PAYG-employed via CXC Corporate Services for News Corp's TCOG Node.js template rendering service (May–Jul 2017): FY2016-17 gross $28,931 / tax $10,380; FY2017-18 gross $11,178 / tax $3,956; total gross $40,109, tax $14,336, net $25,773. PAYG employee income, separate from invoices.",
+      "url": "/v1/employee-income.json",
+      "status": "inactive",
+      "statusLabel": "Inactive · 2017"
     }
   ],
   "billing": [
@@ -3484,15 +3583,16 @@ window.IMPACT_MOCKUP = {
         "researchgate"
       ],
       "income": [
-        "billing-consulting",
-        "billing-balupton",
-        "sponsors-github",
         "coda-packs-income",
+        "sponsors-github",
         "sponsors-thanksdev",
         "sponsors-opencollective",
         "sponsors-liberapay",
-        "employee-income",
+        "billing-balupton",
         "billing-bevry",
+        "billing-consulting",
+        "employee-news-corp-cxc",
+        "employee-platform-interactive",
         "tidelift"
       ]
     },
@@ -3514,8 +3614,8 @@ window.IMPACT_MOCKUP = {
         "youtube"
       ],
       "income": [
-        "sponsors-github",
         "coda-packs-income",
+        "sponsors-github",
         "sponsors-thanksdev",
         "sponsors-opencollective",
         "sponsors-liberapay",
@@ -6222,22 +6322,17 @@ window.IMPACT_MOCKUP = {
     {
       "id": "projects",
       "label": "Projects",
-      "note": "Own-project invoices, Coda Packs, and TideLift historical."
+      "note": "Invoices for Bevry projects, Coda Packs sales, and TideLift historical."
     },
     {
-      "id": "consulting",
-      "label": "Consulting",
-      "note": "Non-Bevry client invoices."
-    },
-    {
-      "id": "employee",
-      "label": "Employee",
-      "note": "PAYG wages, separate from invoices."
+      "id": "consulting-employee",
+      "label": "Consulting & Employee",
+      "note": "Non-Bevry consulting invoices and PAYG employment — all inactive."
     },
     {
       "id": "sponsor",
       "label": "Sponsor",
-      "note": "Sponsorship, donations, and TideLift."
+      "note": "Active sponsorship and donation accounts."
     }
   ]
 };
