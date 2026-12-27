@@ -288,7 +288,7 @@ export function buildBillingProviderPayload(snapshot, providerId) {
     scope: "billing",
     id: providerId,
     label: provider.label,
-    title: `${provider.label} billing`,
+    title: provider.label,
     generatedAt: billing.generatedAt || snapshot.generatedAt,
     source: billing.source,
     anonymisation: billing.anonymisation,

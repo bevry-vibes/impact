@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228s";
+const ASSET_VERSION = "20261228t";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -431,7 +431,7 @@ function renderBillingProviders(providers, isBevry) {
         .join("");
       const services = Object.keys(provider.services || {});
       return `<article class="billing-card">
-        <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· ${escapeHtml(scope === "all" ? "all projects" : scope === "bevry" ? "Bevry projects" : "non-Bevry projects")}</span></h4>
+        <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· anonymised invoices</span></h4>
         <p class="muted small">${entityScope}</p>
         <div class="stat-row">
           <div><strong>${escapeHtml(avgCareer)}</strong><span>avg ${escapeHtml(currency)} / career year</span></div>

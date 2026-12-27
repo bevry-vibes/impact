@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T20:49:42.920Z",
+  "generatedAt": "2026-12-27T21:01:01.732Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -85992,7 +85992,7 @@
     "anonymisation": "Only aggregate counts and amounts by provider, currency, year, and service are published. Client names, contacts, project names, and invoice IDs are never exported.",
     "providers": {
       "bevry": {
-        "label": "Bevry",
+        "label": "Bevry project invoices",
         "projectScope": "bevry",
         "entityNames": [
           "Bevry Pty Ltd"
@@ -86404,7 +86404,7 @@
         }
       },
       "consulting": {
-        "label": "Consulting",
+        "label": "Non-Bevry project invoices",
         "projectScope": "non-bevry",
         "entityNames": [
           "Benjamin Lupton",
@@ -86902,7 +86902,7 @@
         }
       },
       "balupton": {
-        "label": "balupton",
+        "label": "All project invoices",
         "projectScope": "all",
         "entityNames": [
           "Benjamin Lupton",

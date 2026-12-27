@@ -318,9 +318,9 @@ test("billing impact is separated by project relation and anonymised", () => {
   assert.deepEqual(billing.providers.bevry.providerIds, ["bevry"]);
   assert.deepEqual(billing.providers.consulting.providerIds, ["balupton", "balupton-my", "bevry"]);
   assert.deepEqual(billing.providers.balupton.providerIds, ["balupton", "balupton-my", "bevry"]);
-  assert.equal(billing.providers.bevry.label, "Bevry");
-  assert.equal(billing.providers.consulting.label, "Consulting");
-  assert.equal(billing.providers.balupton.label, "balupton");
+  assert.equal(billing.providers.bevry.label, "Bevry project invoices");
+  assert.equal(billing.providers.consulting.label, "Non-Bevry project invoices");
+  assert.equal(billing.providers.balupton.label, "All project invoices");
   assert.equal(billing.providers.bevry.projectScope, "bevry");
   assert.equal(billing.providers.consulting.projectScope, "non-bevry");
   assert.equal(billing.providers.balupton.projectScope, "all");

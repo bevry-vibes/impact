@@ -959,15 +959,15 @@ window.IMPACT_MOCKUP = {
     },
     {
       "id": "billing-bevry",
-      "name": "Bevry billing",
+      "name": "Bevry project invoices",
       "category": "income",
       "sites": [
         "balupton",
         "bevry"
       ],
-      "metric": "Avg USD / career year",
-      "value": "$2,600",
-      "sub": "20 invoices · 4 clients · 2013–2014 · 20 career years",
+      "metric": "Avg per career year",
+      "value": "USD 2,600",
+      "sub": "20 invoices · 4 clients · invoices in 2013–2014 · 20 career years (2007–2026)",
       "series": [
         {
           "label": "2007",
@@ -1050,20 +1050,20 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "detail": "Anonymised billing related to Bevry projects; averages divide by all 20 career years since 2007 including years with no invoice.",
+      "detail": "Invoices related to Bevry projects (recorded Sponsorship invoices for DocPad and Bevry). Averages divide by all 20 career years since 2007, including years with no invoice.",
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
     },
     {
       "id": "billing-consulting",
-      "name": "Consulting billing",
+      "name": "Non-Bevry project invoices",
       "category": "income",
       "sites": [
         "balupton"
       ],
-      "metric": "Avg AUD / career year",
+      "metric": "Avg per career year",
       "value": "AUD 10,884.50",
-      "sub": "90 invoices · 26 clients · first invoice 2007",
+      "sub": "90 invoices · 26 clients · invoices in 14 of 20 career years (2007–2026)",
       "series": [
         {
           "label": "2007",
@@ -1146,20 +1146,20 @@ window.IMPACT_MOCKUP = {
           "value": 1
         }
       ],
-      "detail": "Anonymised billing related to non-Bevry projects across 20 career years since 2007.",
+      "detail": "Invoices for non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work. Averages divide by all 20 career years since 2007, including years with no invoice.",
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
     },
     {
       "id": "billing-balupton",
-      "name": "All billing",
+      "name": "All project invoices",
       "category": "income",
       "sites": [
         "balupton"
       ],
-      "metric": "Avg AUD / career year",
+      "metric": "Avg per career year",
       "value": "AUD 11,079.50",
-      "sub": "110 invoices · 29 clients · all projects",
+      "sub": "110 invoices · 29 clients · invoices in 14 of 20 career years (2007–2026)",
       "series": [
         {
           "label": "2007",
@@ -1242,7 +1242,7 @@ window.IMPACT_MOCKUP = {
           "value": 1
         }
       ],
-      "detail": "All anonymised billing across Bevry + non-Bevry projects; superset view.",
+      "detail": "All invoice records combined (Bevry projects + non-Bevry projects). Averages divide by all 20 career years since 2007, including years with no invoice.",
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span)."
     },
