@@ -37,12 +37,14 @@ Goals:
 4. Snapshot additive refresh for crates, social, Cloudflare, new funding entries, and sources. (done)
 5. README, DESIGN.md, plan/companion, workflow, and `.dev.vars.example` updates. (done)
 6. Local Worker verification of public page, login wall, magic-link flow, session, logout, and new JSON endpoints. (done)
-7. Deploy and update `balupton/balupton` README / Sponsors infographics. (pending owner verification and production email secrets)
+7. Deploy and update `balupton/balupton` README / Sponsors infographics. (done: deployed to both domains; README points to impact.balupton.com)
 8. Set production `SESSION_ENCRYPTION_KEY`, `RELOOP_API_KEY`, `EMAIL_FROM`, and CI `CLOUDFLARE_API_TOKEN` secret. (pending)
 
 ## open items
 
 - Production owner magic-link delivery needs `RELOOP_API_KEY` and `EMAIL_FROM` set through `wrangler secret put`; until then owner sign-in fails closed in production.
+- Billing sync uses `BILLING_REPO_PATH` to a strongbox-decrypted `bevry/billing` checkout; CI keeps the previous billing snapshot. Tidelift/Hyperwallet figures are owner-verified snapshots preserved across syncs.
+- OpenCode Browse sessions that worked: TideLift, Hyperwallet, Open Collective dashboard, Discourse. billing.bevry.me portal was not signed in; data was read from the strongbox checkout.
 - `CLOUDFLARE_API_TOKEN` repository secret needed for daily CI analytics; locally the sync can use the Wrangler OAuth token.
 - Tidelift lifter income and Hyperwallet receipts need owner-supplied credentials or exports to replace `requires-auth`.
 - Medium follower/total-story counts need a Medium API token.
