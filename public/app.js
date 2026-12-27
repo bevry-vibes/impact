@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228a";
+const ASSET_VERSION = "20261228d";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -100,18 +100,32 @@ const PANEL_SERIES = {
     posts: ["posts", "count", "number"],
     views: ["views", "count", "number"],
   },
+  billing: {
+    invoices: ["invoicesByYear", "invoices", "number"],
+    clients: ["clientsByYear", "count", "number"],
+    annualBilling: ["primaryCurrencyByYear", "amount", "number"],
+  },
 };
 
 function panelConfig(scope, panelId) {
-  const kind = scope.startsWith("npm/") ? "npm" : scope.startsWith("repos/") ? "repo" : scope.startsWith("sponsors") ? "sponsors" : "discourse";
+  const kind = scope.startsWith("npm/")
+    ? "npm"
+    : scope.startsWith("repos/")
+      ? "repo"
+      : scope.startsWith("sponsors")
+        ? "sponsors"
+        : scope.startsWith("billing")
+          ? "billing"
+          : "discourse";
   return PANEL_SERIES[kind]?.[panelId] || null;
 }
 
 async function loadJson(path) {
   if (!jsonCache.has(path)) {
+    const url = path.startsWith("/v1/") ? `${path}${path.includes("?") ? "&" : "?"}v=${ASSET_VERSION}` : path;
     jsonCache.set(
       path,
-      fetch(path).then((response) => {
+      fetch(url).then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status} for ${path}`);
         return response.json();
       }),
@@ -246,7 +260,7 @@ async function loadPreview(container) {
   const sequence = String(Number(container.dataset.sequence || 0) + 1);
   container.dataset.sequence = sequence;
   const theme = document.body.dataset.page === "preview" ? state.theme : "auto";
-  const parameters = new URLSearchParams({ design, theme });
+  const parameters = new URLSearchParams({ design, theme, v: ASSET_VERSION });
   const url = `/v1/${scope}.svg?${parameters.toString()}`;
   try {
     const [svgResponse, data] = await Promise.all([fetch(url), loadJson(json)]);
@@ -425,7 +439,7 @@ function renderRankList(id, items, valueKey, formatValue, suffix = "") {
 
 async function loadSummary() {
   try {
-    const data = await loadJson(`/v1/index.json?v=${ASSET_VERSION}`);
+    const data = await loadJson("/v1/index.json");
     const bevry = data.metrics.npm.bevryme;
     const balupton = data.metrics.npm.balupton;
     const creations = data.metrics.repos["bevry-creations"];
@@ -605,6 +619,8 @@ const PREVIEW_SCOPES = [
   { scope: "repos/owned", title: "Owned repositories · GitHub", alt: "Owned GitHub ecosystem statistics", json: "/v1/repos/owned.json" },
   { scope: "sponsors", title: "GitHub Sponsors revenue", alt: "GitHub Sponsors revenue statistics", json: "/v1/sponsors.json" },
   { scope: "sponsors/opencollective", title: "Open Collective revenue", alt: "Open Collective revenue statistics", json: "/v1/sponsors/opencollective.json" },
+  { scope: "billing/bevry", title: "Bevry consulting · billing", alt: "Bevry consulting and billing statistics", json: "/v1/billing/bevry.json" },
+  { scope: "billing/balupton", title: "Benjamin Lupton consulting · billing", alt: "Benjamin Lupton consulting and billing statistics", json: "/v1/billing/balupton.json" },
   { scope: "discourse", title: "Discourse community", alt: "Discourse community statistics", json: "/v1/discourse.json" },
 ];
 
@@ -671,6 +687,578 @@ async function initPreview() {
   }
 }
 
+
+function formatBytes(value) {
+  const bytes = Number(value) || 0;
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let size = bytes;
+  let unit = 0;
+  while (size >= 1024 && unit < units.length - 1) {
+    size /= 1024;
+    unit += 1;
+  }
+  return `${size.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`;
+}
+
+function formatListByCurrency(byCurrency) {
+  return Object.entries(byCurrency || {})
+    .map(([currency, amount]) => formatCurrencyAmount(amount, currency))
+    .join(" · ");
+}
+
+function repoColumns(includeBaluptonCommits = false) {
+  return [
+    { label: "Repository", accessor: (row) => row.fullName, link: (row) => row.url || `https://github.com/${row.fullName}`, wrap: false },
+    { label: "Owner", accessor: (row) => row.owner, format: (value) => String(value || "") },
+    { label: "Stars", accessor: (row) => row.stars, format: formatNumber },
+    { label: "Forks", accessor: (row) => row.forks, format: formatNumber },
+    { label: "Contributors", accessor: (row) => row.contributors, format: formatNumber },
+    { label: "Commits", accessor: (row) => row.commits, format: formatNumber },
+    ...(includeBaluptonCommits
+      ? [{ label: "balupton commits", accessor: (row) => row.baluptonRecordedCommits, format: formatNumber }]
+      : []),
+    { label: "Created", accessor: (row) => row.createdAt, format: (value) => String(value || "") },
+    { label: "Language", accessor: (row) => row.language, format: (value) => String(value || "") },
+    { label: "Archived", accessor: (row) => row.archived, format: (value) => (value ? "yes" : "no") },
+    { label: "Description", accessor: (row) => row.description, format: (value) => String(value || ""), wrap: true },
+  ];
+}
+
+function buildDatasetDefs(site) {
+  const isBevry = site === "bevry";
+  const defs = [];
+  const packageColumns = [
+    ...(isBevry ? [] : [{ label: "Scope", accessor: (row) => row.scope, format: (value) => String(value || "") }]),
+    { label: "Package", accessor: (row) => row.name, link: (row) => `https://www.npmjs.com/package/${row.name}` },
+    { label: "Last-month downloads", accessor: (row) => row.downloads, format: formatNumber },
+    { label: "First release", accessor: (row) => row.firstRelease, format: (value) => String(value || "") },
+    { label: "Latest release", accessor: (row) => row.latestRelease, format: (value) => String(value || "") },
+    { label: "Versions", accessor: (row) => row.versions, format: formatNumber },
+    { label: "Dependent repos", accessor: (row) => row.dependentRepos, format: formatNumber },
+    { label: "Dependent packages", accessor: (row) => row.dependentPackages, format: formatNumber },
+    { label: "Repository", accessor: (row) => row.repository, link: (row) => row.repository || null, format: (value) => String(value || "") },
+  ];
+  if (isBevry) {
+    defs.push({
+      id: "packages",
+      label: "npm packages",
+      description: "All packages under the @bevryme npm maintainer scope.",
+      load: async () => {
+        const data = await loadJson("/v1/npm/bevryme.json");
+        return {
+          rows: data.packages || [],
+          note: `${formatNumber((data.packages || []).length)} packages. Downloads are the last-month values recorded by ecosyste.ms; yearly series come from the npm downloads API. Public package metadata and links are verified on npm.`,
+        };
+      },
+      columns: packageColumns,
+    });
+  } else {
+    defs.push({
+      id: "packages",
+      label: "npm packages",
+      description: "All packages across the @bevryme and @balupton npm maintainer scopes.",
+      load: async () => {
+        const [bevry, balupton] = await Promise.all([loadJson("/v1/npm/bevryme.json"), loadJson("/v1/npm/balupton.json")]);
+        const rows = [
+          ...(bevry.packages || []).map((pkg) => ({ ...pkg, scope: "@bevryme" })),
+          ...(balupton.packages || []).map((pkg) => ({ ...pkg, scope: "@balupton" })),
+        ].sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0) || a.name.localeCompare(b.name));
+        return {
+          rows,
+          note: `${formatNumber((bevry.packages || []).length)} @bevryme packages and ${formatNumber((balupton.packages || []).length)} @balupton packages. Downloads are recorded last-month values; yearly series come from the npm downloads API.`,
+        };
+      },
+      columns: packageColumns,
+    });
+  }
+
+  if (isBevry) {
+    defs.push({
+      id: "repositories",
+      label: "Repositories",
+      description: "All Bevry source repositories across the bevry/.github organisations plus bevry-vibes.",
+      load: async () => {
+        const data = await loadJson("/v1/repos/bevry-creations.json");
+        return { rows: data.repositories || data.topRepositories || [], note: `${formatNumber((data.repositories || []).length)} public source repositories across ${formatNumber(data.metrics?.owners || 0)} Bevry GitHub organisations, including bevry-vibes. Forks are excluded from the metrics; stars, contributors, and commits are recorded from ecosyste.ms with GitHub fallback.` };
+      },
+      columns: repoColumns(),
+    });
+  } else {
+    defs.push({
+      id: "repositories-owned",
+      label: "Owned repositories",
+      description: "All source repositories across Benjamin Lupton's owned GitHub accounts and the Bevry organisations.",
+      load: async () => {
+        const data = await loadJson("/v1/repos/owned.json");
+        return { rows: data.repositories || data.topRepositories || [], note: `${formatNumber((data.repositories || []).length)} public source repositories owned by balupton and the Bevry organisations. Forks are excluded.` };
+      },
+      columns: repoColumns(),
+    });
+    defs.push({
+      id: "repositories-contributions",
+      label: "Contributed repositories",
+      description: "All repositories in the balupton committer record.",
+      load: async () => {
+        const data = await loadJson("/v1/repos/balupton-contributions.json");
+        return { rows: data.repositories || data.topRepositories || [], note: `${formatNumber((data.repositories || []).length)} unique canonical repositories with balupton commits; balupton commits column uses the committer-record count where available.` };
+      },
+      columns: repoColumns(true),
+    });
+    defs.push({
+      id: "repositories-bevry",
+      label: "Bevry creations",
+      description: "All Bevry source repositories across the bevry/.github organisations plus bevry-vibes.",
+      load: async () => {
+        const data = await loadJson("/v1/repos/bevry-creations.json");
+        return { rows: data.repositories || data.topRepositories || [], note: `${formatNumber((data.repositories || []).length)} public source repositories across ${formatNumber(data.metrics?.owners || 0)} Bevry GitHub organisations.` };
+      },
+      columns: repoColumns(),
+    });
+  }
+
+  defs.push({
+    id: "crates",
+    label: "Rust crates",
+    description: "All Rust crates maintained by balupton on crates.io.",
+    load: async () => {
+      const data = await loadJson("/v1/crates.json");
+      let rows = data.packages || [];
+      if (isBevry) rows = rows.filter((pkg) => /github\.com\/(bevry|bevry-vibes)\//i.test(pkg.repository || ""));
+      return {
+        rows,
+        note: `${formatNumber(rows.length)} crates; all-time downloads and last-90-day downloads come from crates.io. ${isBevry ? "Bevry site shows crates whose repositories belong to Bevry organisations." : ""}`,
+      };
+    },
+    columns: [
+      { label: "Crate", accessor: (row) => row.name, link: (row) => row.url },
+      { label: "Downloads", accessor: (row) => row.downloads, format: formatNumber },
+      { label: "Last 90 days", accessor: (row) => row.recentDownloads, format: formatNumber },
+      { label: "Versions", accessor: (row) => row.versions, format: formatNumber },
+      { label: "Created", accessor: (row) => row.createdAt ? String(row.createdAt).slice(0, 10) : "", format: (value) => value },
+      { label: "Repository", accessor: (row) => row.repository, link: (row) => row.repository || null, format: (value) => String(value || "") },
+      { label: "Description", accessor: (row) => row.description, format: (value) => String(value || ""), wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "discourse-topics",
+    label: "Discourse topics",
+    description: "All public topics on discourse.bevry.me.",
+    load: async () => {
+      const data = await loadJson("/v1/discourse.json");
+      return {
+        rows: data.topics || [],
+        note: `${formatNumber((data.topics || []).length)} public topics contributing to the Discourse community metrics. Each row links to the topic and its posts; the series uses these public topics attributed to creation year.`,
+      };
+    },
+    columns: [
+      { label: "Topic", accessor: (row) => row.title, link: (row) => row.url, wrap: true },
+      { label: "Created", accessor: (row) => row.createdAt ? String(row.createdAt).slice(0, 10) : "", format: (value) => value },
+      { label: "Posts", accessor: (row) => row.postsCount, format: formatNumber },
+      { label: "Views", accessor: (row) => row.viewsCount, format: formatNumber },
+      { label: "Likes", accessor: (row) => row.likesCount, format: formatNumber },
+      { label: "Tags", accessor: (row) => (row.tags || []).join(", "), format: (value) => value },
+    ],
+  });
+
+  defs.push({
+    id: "discourse-posts",
+    label: "Discourse posts",
+    description: "All public posts listed by discourse.bevry.me/posts.json.",
+    load: async () => {
+      const data = await loadJson("/v1/discourse.json");
+      return {
+        rows: data.posts || [],
+        note: `${formatNumber((data.posts || []).length)} public posts listed by posts.json; the banner counts ${formatNumber(data.metrics?.posts || 0)} posts in the ${formatNumber(data.metrics?.topics || 0)} public topics from latest.json. Each row links to the post in its topic; excerpt and metadata are public Discourse data.`,
+      };
+    },
+    columns: [
+      { label: "Created", accessor: (row) => row.createdAt ? String(row.createdAt).slice(0, 10) : "", format: (value) => value },
+      { label: "Post", accessor: (row) => row.topicTitle, link: (row) => row.url, wrap: true },
+      { label: "Author", accessor: (row) => row.username, format: (value) => String(value || "") },
+      { label: "Post #", accessor: (row) => row.postNumber, format: formatNumber },
+      { label: "Reads", accessor: (row) => row.reads, format: (value) => value == null ? "" : formatNumber(value) },
+      { label: "Excerpt", accessor: (row) => row.excerpt, format: (value) => String(value || ""), wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "youtube-videos",
+    label: "YouTube videos",
+    description: isBevry ? "All videos listed on Bevry's YouTube channels." : "All videos listed across Benjamin Lupton's and Bevry's YouTube channels.",
+    load: async () => {
+      const data = await loadJson("/v1/social.json");
+      const rows = (data.youtube?.videos || []).filter((video) => !isBevry || video.channelId !== "balupton");
+      return {
+        rows,
+        note: `${formatNumber(rows.length)} videos from the public Videos, Shorts, and Streams tabs. Views are the current counts shown by YouTube; publish ages are YouTube's relative labels because YouTube exposes no exact public upload date on these tabs.`,
+      };
+    },
+    columns: [
+      { label: "Video", accessor: (row) => row.title, link: (row) => row.url, wrap: true },
+      { label: "Channel", accessor: (row) => row.channelName, format: (value) => String(value || "") },
+      { label: "Views", accessor: (row) => row.views, format: (value) => value == null ? "" : formatNumber(value) },
+      { label: "Published", accessor: (row) => row.publishedText, format: (value) => String(value || "") },
+      { label: "Tab", accessor: (row) => row.tab, format: (value) => String(value || "") },
+    ],
+  });
+
+  defs.push({
+    id: "cloudflare-zones",
+    label: "Cloudflare zones",
+    description: isBevry ? "Cloudflare analytics for Bevry-branded domains." : "Cloudflare analytics for all active domains.",
+    load: async () => {
+      const data = await loadJson("/v1/cloudflare.json");
+      let rows = data.zones || [];
+      if (isBevry) rows = rows.filter((zone) => ["bevry.me", "bevry.dev", "bevry.stream"].includes(zone.name));
+      const days = Number(data.period?.days) || 28;
+      return {
+        rows,
+        note: `${days}-day window (${data.period?.from || ""} to ${data.period?.to || ""}). Unique visitors are daily zone uniques; visitor-days sum daily zone uniques and the headline average divides by ${days} days.`,
+      };
+    },
+    columns: [
+      { label: "Zone", accessor: (row) => row.name, format: (value) => String(value || "") },
+      { label: "Requests", accessor: (row) => row.requests, format: formatNumber },
+      { label: "Page views", accessor: (row) => row.pageViews, format: formatNumber },
+      { label: "Visitor-days", accessor: (row) => row.uniqueVisitorDays, format: formatNumber },
+      { label: "Bytes", accessor: (row) => row.bytes, format: formatBytes },
+    ],
+  });
+
+  if (!isBevry) {
+    defs.push({
+      id: "medium-articles",
+      label: "Medium articles",
+      description: "Medium articles visible in the public RSS feed for @balupton.",
+      load: async () => {
+        const data = await loadJson("/v1/social.json");
+        return {
+          rows: data.medium?.recentArticles || [],
+          note: "Medium's public RSS feed exposes the latest 10 stories. Follower and total-story counts need a Medium API token and are left null rather than estimated.",
+        };
+      },
+      columns: [
+        { label: "Article", accessor: (row) => row.title, link: (row) => row.url, wrap: true },
+        { label: "Published", accessor: (row) => row.publishedAt ? String(row.publishedAt).slice(0, 10) : "", format: (value) => value },
+      ],
+    });
+    defs.push({
+      id: "bluesky-posts",
+      label: "Bluesky posts",
+      description: "All public Bluesky posts for balupton.bsky.social.",
+      load: async () => {
+        const data = await loadJson("/v1/social.json");
+        return {
+          rows: data.bluesky?.postsList || [],
+          note: `${formatNumber((data.bluesky?.postsList || []).length)} public posts from the AT Protocol author feed; the profile count is ${formatNumber(data.bluesky?.posts || 0)}.`,
+        };
+      },
+      columns: [
+        { label: "Created", accessor: (row) => row.createdAt ? String(row.createdAt).slice(0, 10) : "", format: (value) => value },
+        { label: "Post", accessor: (row) => row.text, link: (row) => row.url, wrap: true },
+        { label: "Likes", accessor: (row) => row.likeCount, format: formatNumber },
+        { label: "Replies", accessor: (row) => row.replyCount, format: formatNumber },
+        { label: "Reposts", accessor: (row) => row.repostCount, format: formatNumber },
+      ],
+    });
+    defs.push({
+      id: "inaturalist-observations",
+      label: "iNaturalist observations",
+      description: "All public iNaturalist observations for balupton.",
+      load: async () => {
+        const data = await loadJson("/v1/social.json");
+        return {
+          rows: data.inaturalist?.observationsList || [],
+          note: `${formatNumber((data.inaturalist?.observationsList || []).length)} public observations from the iNaturalist API. ${formatNumber(data.inaturalist?.species || 0)} species are recorded.`,
+        };
+      },
+      columns: [
+        { label: "Observed", accessor: (row) => row.observedOn, format: (value) => String(value || "") },
+        { label: "Taxon", accessor: (row) => row.taxonName, link: (row) => row.url, format: (value) => String(value || "") },
+        { label: "Common name", accessor: (row) => row.commonName, format: (value) => String(value || "") },
+        { label: "Place", accessor: (row) => row.placeGuess, format: (value) => String(value || ""), wrap: true },
+        { label: "Quality", accessor: (row) => row.qualityGrade, format: (value) => String(value || "") },
+        { label: "Photos", accessor: (row) => row.photos, format: formatNumber },
+        { label: "Faves", accessor: (row) => row.faves, format: formatNumber },
+      ],
+    });
+  }
+
+  defs.push({
+    id: "sponsors-public",
+    label: "Public sponsors",
+    description: "Public sponsorship records only. Private sponsors count in totals without disclosure.",
+    load: async () => {
+      const [github, opencollective] = await Promise.all([loadJson("/v1/sponsors.json"), loadJson("/v1/sponsors/opencollective.json")]);
+      const rows = [
+        ...(github.sponsors || []).map((sponsor) => ({ ...sponsor, platform: "GitHub Sponsors", url: `https://github.com/${encodeURIComponent(sponsor.login || "")}` })),
+        ...(opencollective.sponsors || []).map((sponsor) => ({ ...sponsor, platform: "Open Collective", url: `https://opencollective.com/${encodeURIComponent(sponsor.login || "")}` })),
+      ].sort((a, b) => Number(Boolean(b.active)) - Number(Boolean(a.active)) || (Number(b.totalCents) || 0) - (Number(a.totalCents) || 0));
+      return {
+        rows,
+        note: "Only PUBLIC sponsorship records are listed. Private and unknown-privacy sponsors are included in aggregate totals without identities. Public records link to the sponsor's public profile.",
+      };
+    },
+    columns: [
+      { label: "Platform", accessor: (row) => row.platform, format: (value) => value },
+      { label: "Sponsor", accessor: (row) => row.name || row.login, link: (row) => row.url },
+      { label: "Active", accessor: (row) => row.active, format: (value) => value ? "yes" : "no" },
+      { label: "Monthly", accessor: (row) => row.monthlyCents, format: formatCurrencyCents },
+      { label: "Total", accessor: (row) => row.totalCents, format: formatCurrencyCents },
+      { label: "Started", accessor: (row) => row.startedAt, format: (value) => String(value || "") },
+      { label: "Ended", accessor: (row) => row.endedAt, format: (value) => String(value || "") },
+    ],
+  });
+
+  defs.push({
+    id: "funding-options",
+    label: "Funding options",
+    description: "Active funding methods from bevry.me/fund and github-backers defaults. Defunct services are recorded on Discourse.",
+    load: async () => {
+      const data = await loadJson("/v1/funding.json");
+      return { rows: data.sources || [], note: "Active funding options only. Defunct services, including TideLift, live in the Defunct Services section of the Bevry funding Discourse post." };
+    },
+    columns: [
+      { label: "Option", accessor: (row) => row.label, link: (row) => row.url, format: (value) => String(value || "") },
+      { label: "Category", accessor: (row) => row.category, format: (value) => String(value || "") },
+      { label: "Status", accessor: (row) => row.status, format: (value) => String(value || "") },
+      { label: "Account", accessor: (row) => row.account, format: (value) => String(value || "") },
+      { label: "Note", accessor: (row) => row.note, format: (value) => String(value || ""), wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "billing-years",
+    label: "Consulting by year (anonymised)",
+    description: "Yearly consulting invoice breakdowns and averages. Only billing/sponsorship details that are not marked public are withheld.",
+    load: async () => {
+      const data = await loadJson("/v1/billing.json");
+      const providers = data.providers || {};
+      const selected = isBevry ? [["bevry", providers.bevry]] : Object.entries(providers);
+      const rows = [];
+      for (const [id, provider] of selected) {
+        if (!provider) continue;
+        const clientsByYear = new Map((provider.series?.clientsByYear || []).map((row) => [row.year, row]));
+        for (const row of provider.series?.invoicesByYear || []) {
+          const clientRow = clientsByYear.get(row.year);
+          rows.push({
+            providerId: id,
+            provider: provider.label,
+            year: row.year,
+            invoices: row.invoices,
+            newClients: clientRow?.newClients ?? 0,
+            cumulativeClients: clientRow?.count ?? 0,
+            billedByCurrency: row.byCurrency,
+            active: row.invoices > 0,
+          });
+        }
+      }
+      return {
+        rows,
+        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Amounts stay in their recorded currencies. Average per active year: ${selected.map(([, provider]) => provider ? `${provider.label} ${provider.metrics.averageInvoicesPerActiveYear} invoices/year` : "").filter(Boolean).join("; ")}.`,
+      };
+    },
+    columns: [
+      { label: "Provider", accessor: (row) => row.provider, format: (value) => String(value || "") },
+      { label: "Year", accessor: (row) => row.year, format: (value) => String(value || "") },
+      { label: "Invoices", accessor: (row) => row.invoices, format: formatNumber },
+      { label: "New clients", accessor: (row) => row.newClients, format: formatNumber },
+      { label: "Cumulative clients", accessor: (row) => row.cumulativeClients, format: formatNumber },
+      { label: "Billed by currency", accessor: (row) => formatListByCurrency(row.billedByCurrency), wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "billing-providers",
+    label: "Consulting averages (anonymised)",
+    description: "Provider-level consulting totals, yearly averages, and currency breakdowns.",
+    load: async () => {
+      const data = await loadJson("/v1/billing.json");
+      const providers = data.providers || {};
+      const selected = isBevry ? ["bevry"] : Object.keys(providers);
+      const rows = selected.map((id) => {
+        const provider = providers[id];
+        const averages = provider?.annualAverages || {};
+        return {
+          providerId: id,
+          provider: provider.label,
+          providerIds: (provider.providerIds || []).join(", "),
+          invoices: provider.metrics.invoices,
+          clients: provider.metrics.clients,
+          activeYears: provider.metrics.activeYears,
+          spanYears: provider.metrics.spanYears,
+          invoicesPerActiveYear: averages.invoicesPerActiveYear,
+          invoicesPerSpanYear: averages.invoicesPerSpanYear,
+          newClientsPerActiveYear: averages.newClientsPerActiveYear,
+          primaryCurrency: averages.primaryCurrency,
+          primaryCurrencyPerActiveYear: averages.primaryCurrencyPerActiveYear,
+          byCurrency: provider.byCurrency,
+        };
+      });
+      return {
+        rows,
+        note: "Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
+      };
+    },
+    columns: [
+      { label: "Provider", accessor: (row) => row.provider, format: (value) => String(value || "") },
+      { label: "Provider IDs", accessor: (row) => row.providerIds, format: (value) => String(value || "") },
+      { label: "Invoices", accessor: (row) => row.invoices, format: formatNumber },
+      { label: "Clients (anonymised)", accessor: (row) => row.clients, format: formatNumber },
+      { label: "Active years", accessor: (row) => row.activeYears, format: formatNumber },
+      { label: "Span years", accessor: (row) => row.spanYears, format: formatNumber },
+      { label: "Avg invoices / active year", accessor: (row) => row.invoicesPerActiveYear, format: (value) => String(value ?? "") },
+      { label: "Avg invoices / span year", accessor: (row) => row.invoicesPerSpanYear, format: (value) => String(value ?? "") },
+      { label: "Avg new clients / active year", accessor: (row) => row.newClientsPerActiveYear, format: (value) => String(value ?? "") },
+      { label: "Primary currency", accessor: (row) => row.primaryCurrency, format: (value) => String(value || "") },
+      { label: "Avg primary currency / active year", accessor: (row) => row.primaryCurrencyPerActiveYear, format: (value, row) => formatCurrencyAmount(value, row.primaryCurrency) },
+      { label: "By currency", accessor: (row) => Object.entries(row.byCurrency || {}).map(([currency, data]) => `${currency}: ${formatCurrencyAmount(data.total, currency)} total / ${formatCurrencyAmount(data.averagePerActiveYear, currency)} avg per active year`).join(" · "), wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "tidelift-packages",
+    label: "TideLift packages (defunct)",
+    description: "Historical TideLift lifter packages and income. The TideLift lifter program is defunct as of December 2026.",
+    load: async () => {
+      const data = await loadJson("/v1/tidelift.json");
+      return {
+        rows: data.packages || [],
+        note: `Historical owner-verified snapshot: ${formatNumber(data.metrics?.fundedPackages || 0)} funded packages, ${formatNumber(data.metrics?.totalLiftings || 0)} total liftings, estimated monthly income ${formatCurrencyCents(data.metrics?.estimatedMonthlyIncomeCents || 0)}. TideLift's lifter program is defunct as of December 2026.`,
+      };
+    },
+    columns: [
+      { label: "Package", accessor: (row) => row.name, link: (row) => `https://www.npmjs.com/package/${row.name}`, format: (value) => String(value || "") },
+      { label: "Platform", accessor: (row) => row.platform, format: (value) => String(value || "") },
+      { label: "Estimated monthly income", accessor: (row) => row.estimatedMonthlyIncomeCents, format: formatCurrencyCents },
+    ],
+  });
+
+  return defs;
+}
+
+async function initDatasets() {
+  const root = document.getElementById("dataset-explorer");
+  if (!root) return;
+  const site = document.body.dataset.site === "balupton" ? "balupton" : "bevry";
+  const defs = buildDatasetDefs(site);
+  const tabsEl = document.getElementById("dataset-tabs");
+  const searchEl = document.getElementById("dataset-search");
+  const countEl = document.getElementById("dataset-count");
+  const noteEl = document.getElementById("dataset-note");
+  const tableEl = document.getElementById("dataset-table");
+  const theadEl = tableEl.querySelector("thead");
+  const tbodyEl = tableEl.querySelector("tbody");
+  const state = { activeId: defs[0]?.id || null, rows: [], loaded: new Map(), sortIndex: null, sortDirection: 1, filter: "" };
+  const loadedCounts = new Map();
+  function currentDef() {
+    return defs.find((def) => def.id === state.activeId);
+  }
+  function formatCell(column, row) {
+    const raw = column.accessor(row);
+    const text = column.format ? column.format(raw, row) : String(raw ?? "");
+    return { raw, text: String(text ?? "") };
+  }
+  function renderTabs() {
+    tabsEl.innerHTML = defs
+      .map((def) => {
+        const count = loadedCounts.has(def.id) ? ` <span>${formatNumber(loadedCounts.get(def.id))}</span>` : "";
+        return `<button type="button" role="tab" aria-selected="${def.id === state.activeId}" class="${def.id === state.activeId ? "is-active" : ""}" data-dataset-tab="${escapeHtml(def.id)}">${escapeHtml(def.label)}${count}</button>`;
+      })
+      .join("");
+  }
+  function renderTable() {
+    const def = currentDef();
+    if (!def) return;
+    const query = state.filter.trim().toLowerCase();
+    let rows = state.rows.filter((row) => {
+      if (!query) return true;
+      return def.columns.some((column) => {
+        const { raw, text } = formatCell(column, row);
+        return String(raw ?? "").toLowerCase().includes(query) || text.toLowerCase().includes(query);
+      });
+    });
+    if (state.sortIndex != null && def.columns[state.sortIndex]) {
+      const column = def.columns[state.sortIndex];
+      rows = [...rows].sort((a, b) => {
+        const left = column.accessor(a);
+        const right = column.accessor(b);
+        const leftNumber = Number(left);
+        const rightNumber = Number(right);
+        const comparison = Number.isFinite(leftNumber) && Number.isFinite(rightNumber)
+          ? leftNumber - rightNumber
+          : String(left ?? "").localeCompare(String(right ?? ""));
+        return comparison * state.sortDirection;
+      });
+    }
+    theadEl.innerHTML = `<tr>${def.columns.map((column, index) => `<th scope="col"><button type="button" data-dataset-sort="${index}">${escapeHtml(column.label)}${state.sortIndex === index ? (state.sortDirection > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr>`;
+    if (!rows.length) {
+      tbodyEl.innerHTML = `<tr><td colspan="${def.columns.length}" class="muted">No rows match this search.</td></tr>`;
+    } else {
+      tbodyEl.innerHTML = rows
+        .map((row) => `<tr>${def.columns.map((column) => {
+          const { text } = formatCell(column, row);
+          const href = column.link ? column.link(row) : null;
+          const content = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noreferrer">${escapeHtml(text)}</a>` : escapeHtml(text);
+          return `<td${column.wrap ? ' class="wrap"' : ""}>${content}</td>`;
+        }).join("")}</tr>`)
+        .join("");
+    }
+    countEl.textContent = query
+      ? `Showing ${formatNumber(rows.length)} of ${formatNumber(state.rows.length)} rows`
+      : `Showing all ${formatNumber(state.rows.length)} rows`;
+    noteEl.textContent = state.note || "";
+  }
+  async function selectDataset(id) {
+    state.activeId = id;
+    state.sortIndex = null;
+    state.sortDirection = 1;
+    renderTabs();
+    const def = currentDef();
+    if (!def) return;
+    tbodyEl.innerHTML = `<tr><td colspan="${def.columns.length}" class="muted">Loading dataset…</td></tr>`;
+    noteEl.textContent = def.description || "";
+    countEl.textContent = "Loading…";
+    try {
+      if (!state.loaded.has(id)) state.loaded.set(id, await def.load());
+      const result = state.loaded.get(id);
+      state.rows = result.rows || [];
+      state.note = result.note || def.description || "";
+      loadedCounts.set(id, state.rows.length);
+      renderTabs();
+      renderTable();
+    } catch (error) {
+      state.rows = [];
+      state.note = "";
+      theadEl.innerHTML = "";
+      tbodyEl.innerHTML = `<tr><td class="muted">Could not load this dataset: ${escapeHtml(error?.message || String(error))}</td></tr>`;
+      countEl.textContent = "Unavailable";
+      noteEl.textContent = "";
+    }
+  }
+  tabsEl.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-dataset-tab]");
+    if (button) selectDataset(button.dataset.datasetTab);
+  });
+  tableEl.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-dataset-sort]");
+    if (!button) return;
+    const index = Number(button.dataset.datasetSort);
+    if (state.sortIndex === index) state.sortDirection *= -1;
+    else {
+      state.sortIndex = index;
+      state.sortDirection = 1;
+    }
+    renderTable();
+  });
+  searchEl.addEventListener("input", () => {
+    state.filter = searchEl.value;
+    renderTable();
+  });
+  await selectDataset(state.activeId);
+}
+
 function initHome() {
   document.body.dataset.page = "home";
   state.theme = "auto";
@@ -678,6 +1266,7 @@ function initHome() {
   loadSponsors();
   loadCrates();
   updatePreviews();
+  initDatasets();
 }
 
 document.addEventListener("click", async (event) => {

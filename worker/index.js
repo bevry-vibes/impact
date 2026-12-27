@@ -2,9 +2,9 @@
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
-import { buildBillingPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildFundingPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSocialPayload, buildSponsorsPayload, buildTideliftPayload } from "../src/api.js";
-import { DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
-import { buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
+import { buildBillingPayload, buildBillingProviderPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildFundingPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSocialPayload, buildSponsorsPayload, buildTideliftPayload } from "../src/api.js";
+import { BILLING_SCOPES, DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
+import { buildBillingModel, buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
 import {
   authErrorPage,
@@ -69,7 +69,7 @@ function jsonResponse(data, status = 200, extraHeaders = {}) {
 }
 
 function errorResponse(status, message, extraHeaders = {}) {
-  return jsonResponse({ error: message, status }, status, extraHeaders);
+  return jsonResponse({ error: message, status }, status, { "Cache-Control": "no-store", ...extraHeaders });
 }
 
 function parseScope(pathname) {
@@ -83,6 +83,8 @@ function parseScope(pathname) {
   if (match) return { type: "sponsors", id: match[1], format: match[2] };
   match = pathname.match(/^\/v1\/sponsors\.(svg|json)$/);
   if (match) return { type: "sponsors", id: "github", format: match[1] };
+  match = pathname.match(/^\/v1\/billing\/([a-z0-9-]+)\.(svg|json)$/);
+  if (match) return { type: "billing", id: match[1], format: match[2] };
   match = pathname.match(/^\/v1\/discourse\.(svg|json)$/);
   if (match) return { type: "discourse", id: "community", format: match[1] };
   return null;
@@ -246,6 +248,10 @@ export async function handleRequest(request, env = {}, ctx = {}) {
       known = SPONSOR_SCOPES.includes(scope.id);
       if (scope.format === "json") payload = known ? buildSponsorsPayload(snapshot, scope.id) : null;
       else model = known ? buildSponsorsModel(snapshot, scope.id) : null;
+    } else if (scope.type === "billing") {
+      known = BILLING_SCOPES.includes(scope.id);
+      if (scope.format === "json") payload = known ? buildBillingProviderPayload(snapshot, scope.id) : null;
+      else model = known ? buildBillingModel(snapshot, scope.id) : null;
     } else if (scope.type === "discourse") {
       known = DISCOURSE_SCOPES.includes(scope.id);
       if (scope.format === "json") payload = known ? buildDiscoursePayload(snapshot) : null;
@@ -269,14 +275,23 @@ export async function handleRequest(request, env = {}, ctx = {}) {
   }
 
   if (env?.ASSETS?.fetch) {
+    let assetResponse;
     if (host === "impact.balupton.com" && (pathname === "/" || pathname === "/index.html")) {
       const assetRequest = new Request(new URL("/balupton.html", url).toString(), {
         method: request.method,
         headers: request.headers,
       });
-      return env.ASSETS.fetch(assetRequest);
+      assetResponse = await env.ASSETS.fetch(assetRequest);
+    } else {
+      assetResponse = await env.ASSETS.fetch(request);
     }
-    return env.ASSETS.fetch(request);
+    const contentType = assetResponse.headers.get("content-type") || "";
+    if (contentType.includes("text/html")) {
+      const headers = new Headers(assetResponse.headers);
+      headers.set("Cache-Control", "no-cache, no-store, must-revalidate");
+      return new Response(assetResponse.body, { status: assetResponse.status, headers });
+    }
+    return assetResponse;
   }
   return new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

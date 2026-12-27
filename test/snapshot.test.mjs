@@ -105,6 +105,12 @@ test("repository scopes exist and agree with their series", () => {
   assert.ok(creations.topRepositories.every((repo) => creations.owners.some((owner) => owner.login === repo.owner)));
   assert.equal(creations.metrics.publicRepositories, creations.metrics.repositories + creations.metrics.forksExcluded);
   assert.ok(creations.metrics.repositories < owned.metrics.repositories);
+  for (const [id, data] of Object.entries(snapshot.repos)) {
+    assert.equal(data.repositories.length, data.metrics.repositories, id);
+    assert.equal(data.topRepositories.length, Math.min(10, data.repositories.length), id);
+    assert.ok(data.repositories.every((repo) => repo.fullName && repo.url && repo.owner), id);
+    assert.equal(data.repositories.reduce((sum, repo) => sum + repo.stars, 0), data.metrics.stars, id);
+  }
   const contributions = snapshot.repos["balupton-contributions"];
   assert.ok(contributions.metrics.contributedRepositories >= contributions.metrics.repositories);
   assert.equal(contributions.metrics.unavailableRepositories, contributions.unavailableRepositories.length);
@@ -243,6 +249,14 @@ test("social data records YouTube, Twitch, Medium, and profiles without invented
   assert.ok(social.inaturalist.observations > 0);
   assert.ok(social.inaturalist.species > 0);
   assert.ok(social.inaturalist.createdAt);
+  assert.ok(social.youtube.videos.length > 0);
+  assert.equal(social.youtube.videosListed, social.youtube.videos.length);
+  assert.ok(social.youtube.videos.every((video) => video.id && video.title && video.url && video.channelId));
+  assert.ok(social.youtube.videos.every((video) => ["videos", "shorts", "streams"].includes(video.tab)));
+  assert.equal(social.bluesky.postsList.length, social.bluesky.posts);
+  assert.ok(social.bluesky.postsList.every((post) => post.uri && post.url && post.createdAt));
+  assert.equal(social.inaturalist.observationsList.length, social.inaturalist.observations);
+  assert.ok(social.inaturalist.observationsList.every((observation) => observation.id && observation.url));
 });
 
 test("Cloudflare analytics metrics and series agree", () => {
@@ -292,7 +306,19 @@ test("billing impact is separated by provider id and anonymised", () => {
   assert.equal(billing.providers.bevry.byCurrency.AUD.total, 192987.03);
   assert.equal(billing.providers.balupton.byCurrency.USD.total, 32259);
   assert.equal(billing.providers.bevry.series.invoicesByYear.length, 4);
-  assert.equal(billing.providers.balupton.series.invoicesByYear.length, 11);
+  assert.equal(billing.providers.balupton.series.invoicesByYear.length, 20);
+  assert.equal(billing.providers.bevry.series.clientsByYear.length, 4);
+  assert.equal(billing.providers.balupton.series.clientsByYear.length, 20);
+  assert.equal(billing.providers.bevry.series.primaryCurrencyByYear.length, 4);
+  assert.equal(billing.providers.balupton.series.primaryCurrencyByYear.length, 20);
+  assert.equal(billing.providers.bevry.metrics.activeYears, 4);
+  assert.equal(billing.providers.balupton.metrics.activeYears, 11);
+  assert.equal(billing.providers.bevry.metrics.averageInvoicesPerActiveYear, 18.5);
+  assert.equal(billing.providers.balupton.metrics.averageInvoicesPerActiveYear, 3.27);
+  assert.equal(billing.providers.bevry.series.invoicesByYear.at(-1).year, "2014");
+  assert.equal(billing.providers.balupton.series.invoicesByYear.at(-1).year, "2026");
+  assert.equal(billing.providers.bevry.annualAverages.primaryCurrency, "AUD");
+  assert.equal(billing.providers.balupton.annualAverages.primaryCurrency, "AUD");
   const forbidden = ["client", "clients", "project", "projects", "contact", "email", "invoiceId", "invoiceIds"];
   const walk = (value, path = "") => {
     if (!value || typeof value !== "object") return;
@@ -341,7 +367,11 @@ test("Discourse public metrics and series agree", () => {
       assert.equal(series[index].count, series[index - 1].count + series[index].added, key);
     }
   }
-  assert.equal(data.metrics.topics, 648);
-  assert.equal(data.metrics.posts, 1392);
-  assert.equal(data.metrics.views, 1133159);
+  assert.equal(data.metrics.topics, 649);
+  assert.equal(data.metrics.posts, 1393);
+  assert.equal(data.metrics.views, 1133992);
+  assert.equal(data.topics.length, data.metrics.topics);
+  assert.ok(data.posts.length >= data.metrics.posts);
+  assert.ok(data.topics.every((topic) => topic.title && topic.url && topic.createdAt));
+  assert.ok(data.posts.every((post) => post.id && post.url && post.topicTitle));
 });

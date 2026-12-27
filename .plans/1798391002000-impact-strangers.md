@@ -17,6 +17,7 @@ Goals:
 - Remove defunct funding services (Flattr, StackAid, RingerHQ, Bountysource, FundRequest, plus existing GitCash, Boost Lab, Give Thanks) from the public registry and move them to a Defunct Services section on the Bevry Discourse funding post.
 - Add anonymised consulting/billing aggregates from the strongbox-decrypted `bevry/billing` checkout, separated by provider id (`bevry` vs `balupton`/`balupton-my`), with no client/project/contact/invoice identifiers.
 - Pull owner-verified TideLift lifter income, Hyperwallet receipts, and maintainer impact from the signed-in pages via OpenCode Browse; later mark TideLift defunct (lifter program ended December 2026), remove from active funding, and move to Discourse Defunct Services while keeping historical snapshot.
+- Add complete public analytics datasets and explorer UI for all packages, repositories, posts, videos, crates, observations, zones, public sponsors, funding options, billing aggregates, and historical TideLift packages; add consulting billing graphs with yearly breakdowns and yearly averages; keep privacy only for non-public billing/sponsorship details. (done)
 - Update the balupton profile README and GitHub Sponsors infographics with the new Aurora npm banners.
 - Keep ecosyste.ms as the primary public repository source instead of scraping GitHub Insights/traffic, which requires push-authorized tokens.
 

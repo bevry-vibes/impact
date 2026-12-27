@@ -809,6 +809,156 @@ h4 {
   font-size: 0.75rem;
 }
 
+.dataset-explorer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.15rem;
+}
+
+.dataset-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.dataset-tabs button {
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  padding: 0.42rem 0.75rem;
+  cursor: pointer;
+}
+
+.dataset-tabs button span {
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.dataset-tabs button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.dataset-tabs button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.dataset-tabs button.is-active span {
+  color: color-mix(in srgb, var(--accent-contrast) 75%, transparent);
+}
+
+.dataset-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.dataset-toolbar label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.dataset-toolbar input {
+  min-width: min(320px, 70vw);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+}
+
+.dataset-count {
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.dataset-table-wrap {
+  max-height: 560px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.dataset-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+
+.dataset-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.dataset-table th button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dataset-table th button:hover {
+  color: var(--accent-strong);
+}
+
+.dataset-table td {
+  padding: 0.48rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.dataset-table td.wrap {
+  min-width: 280px;
+  max-width: 520px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dataset-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-alt) 45%, transparent);
+}
+
+.dataset-table tbody tr:hover {
+  background: var(--surface-alt);
+}
+
+.dataset-note {
+  margin: 0.75rem 0 0;
+  line-height: 1.5;
+}
+
 .docs-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { buildDiscoursePayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
+import { buildBillingPayload, buildBillingProviderPayload, buildDiscoursePayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
 import { DESIGNS, THEMES } from "../src/config.js";
 import { formatCurrencyCents, formatNumber, fitFontSize, formatDate, escapeXml } from "../src/format.js";
-import { buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
+import { buildBillingModel, buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { PALETTES, themeCss } from "../src/palettes.js";
 import { buildTimelineMarkers, renderBanner } from "../src/render.js";
 import { chartGeometry, stackedBarGeometry } from "../src/series.js";
@@ -19,6 +19,8 @@ const models = {
   "repos/balupton-contributions": buildReposModel(snapshot, "balupton-contributions"),
   sponsors: buildSponsorsModel(snapshot),
   "sponsors/opencollective": buildSponsorsModel(snapshot, "opencollective"),
+  "billing/bevry": buildBillingModel(snapshot, "bevry"),
+  "billing/balupton": buildBillingModel(snapshot, "balupton"),
   discourse: buildDiscourseModel(snapshot),
 };
 
@@ -211,8 +213,31 @@ test("Open Collective and Discourse models and payloads expose the expected scop
   assert.equal(discoursePayload.scope, "discourse");
   assert.equal(discoursePayload.id, "community");
   assert.equal(discoursePayload.metrics.views, snapshot.discourse.metrics.views);
+  assert.equal(discoursePayload.topics.length, snapshot.discourse.topics.length);
+  assert.equal(discoursePayload.posts.length, snapshot.discourse.posts.length);
   assert.equal(buildDiscourseModel(null), null);
   assert.equal(buildSponsorsModel(snapshot, "missing"), null);
+
+  for (const providerId of ["bevry", "balupton"]) {
+    const billing = models[`billing/${providerId}`];
+    assert.ok(billing, providerId);
+    assert.deepEqual(billing.panels.map((panel) => panel.id), ["invoices", "clients", "annualBilling"]);
+    const provider = snapshot.billing.providers[providerId];
+    assert.equal(billing.panels[0].value, formatNumber(provider.metrics.invoices));
+    assert.equal(billing.panels[1].value, formatNumber(provider.metrics.clients));
+    assert.ok(billing.panels[2].value.includes(provider.metrics.primaryCurrency));
+    const payload = buildBillingProviderPayload(snapshot, providerId);
+    assert.equal(payload.scope, "billing");
+    assert.equal(payload.id, providerId);
+    assert.equal(payload.series.invoicesByYear.length, provider.series.invoicesByYear.length);
+    assert.equal(payload.series.clientsByYear.length, provider.series.clientsByYear.length);
+    assert.equal(payload.annualAverages.activeYears, provider.metrics.activeYears);
+    assert.equal(buildBillingProviderPayload(snapshot, "missing"), null);
+    assert.equal(buildBillingModel(snapshot, "missing"), null);
+  }
+  const billingPayload = buildBillingPayload(snapshot);
+  assert.equal(billingPayload.scope, "billing");
+  assert.ok(billingPayload.providers.bevry.series.clientsByYear.length > 0);
 });
 
 test("themeCss exposes light, dark, and auto palettes", () => {

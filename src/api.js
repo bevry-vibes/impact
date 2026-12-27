@@ -43,6 +43,7 @@ export function buildReposPayload(snapshot, scopeId = "owned") {
     metrics: data.metrics,
     series: data.series,
     owners: data.owners,
+    repositories: data.repositories || [],
     topRepositories: data.topRepositories,
     unavailableOwners: data.unavailableOwners || [],
     unavailableRepositories: data.unavailableRepositories || [],
@@ -97,6 +98,8 @@ export function buildDiscoursePayload(snapshot) {
     sourceUrl: data.source?.url || "https://discourse.bevry.me",
     metrics: data.metrics,
     series: data.series,
+    topics: data.topics || [],
+    posts: data.posts || [],
     methodology: {
       topics: "Count of public topics from the latest topic stream by creation year.",
       posts: "Posts count of each public topic attributed to the topic creation year.",
@@ -144,6 +147,27 @@ export function buildSocialPayload(snapshot) {
       bluesky: "Current follower, following, post, and account creation data from the public AT Protocol profile API; no historical series is public.",
       inaturalist: "Current observation, identification, species, and activity totals from the public iNaturalist users API; no historical series is public.",
     },
+  };
+}
+
+export function buildBillingProviderPayload(snapshot, providerId) {
+  const billing = snapshot?.billing;
+  const provider = billing?.providers?.[providerId];
+  if (!provider) return null;
+  return {
+    scope: "billing",
+    id: providerId,
+    label: `${provider.label} consulting`,
+    title: `${provider.label} consulting and billing`,
+    generatedAt: billing.generatedAt || snapshot.generatedAt,
+    source: billing.source,
+    anonymisation: billing.anonymisation,
+    metrics: provider.metrics,
+    annualAverages: provider.annualAverages,
+    byCurrency: provider.byCurrency,
+    services: provider.services,
+    series: provider.series,
+    methodology: billing.methodology,
   };
 }
 
@@ -356,6 +380,10 @@ export function buildIndexPayload(snapshot) {
       cloudflareJson: "/v1/cloudflare.json",
       fundingJson: "/v1/funding.json",
       billingJson: "/v1/billing.json",
+      billingBevrySvg: "/v1/billing/bevry.svg",
+      billingBevryJson: "/v1/billing/bevry.json",
+      billingBaluptonSvg: "/v1/billing/balupton.svg",
+      billingBaluptonJson: "/v1/billing/balupton.json",
       tideliftJson: "/v1/tidelift.json",
       snapshotJson: "/v1/snapshot.json",
     },

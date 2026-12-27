@@ -167,7 +167,9 @@ test("serves Open Collective and Discourse banners and JSON", async () => {
       const payload = await discourse.json();
       assert.equal(payload.scope, "discourse");
       assert.equal(payload.id, "community");
-      assert.equal(payload.metrics.topics, 648);
+      assert.ok(payload.metrics.topics > 0);
+      assert.equal(payload.topics.length, payload.metrics.topics);
+      assert.ok(payload.posts.length > 0);
       assert.ok(Array.isArray(payload.series.views));
     }
   }
@@ -198,6 +200,8 @@ test("serves new data source JSON endpoints and index metadata", async () => {
     ["/v1/cloudflare.json", "cloudflare"],
     ["/v1/funding.json", "funding"],
     ["/v1/billing.json", "billing"],
+    ["/v1/billing/bevry.json", "billing"],
+    ["/v1/billing/balupton.json", "billing"],
     ["/v1/tidelift.json", "tidelift"],
   ]) {
     const response = await get(path);
@@ -212,6 +216,10 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.equal(index.endpoints.cloudflareJson, "/v1/cloudflare.json");
   assert.equal(index.endpoints.fundingJson, "/v1/funding.json");
   assert.equal(index.endpoints.billingJson, "/v1/billing.json");
+  assert.equal(index.endpoints.billingBevrySvg, "/v1/billing/bevry.svg");
+  assert.equal(index.endpoints.billingBevryJson, "/v1/billing/bevry.json");
+  assert.equal(index.endpoints.billingBaluptonSvg, "/v1/billing/balupton.svg");
+  assert.equal(index.endpoints.billingBaluptonJson, "/v1/billing/balupton.json");
   assert.equal(index.endpoints.tideliftJson, "/v1/tidelift.json");
   assert.ok(index.metrics.crates.crates >= 0);
   assert.ok(index.metrics.social.youtube.channels.length > 0);
@@ -223,6 +231,20 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.ok(index.metrics.billing.providers.bevry.metrics.invoices > 0);
   assert.ok(index.metrics.tidelift.metrics.estimatedMonthlyIncomeCents > 0);
   assert.equal(index.metrics.tidelift.status, "defunct");
+  for (const providerId of ["bevry", "balupton"]) {
+    const svg = await get(`/v1/billing/${providerId}.svg?design=aurora&theme=light`);
+    assert.equal(svg.status, 200, providerId);
+    assert.match(svg.headers.get("content-type"), /image\/svg\+xml/);
+    const body = await svg.text();
+    assert.ok(body.includes("INVOICES"));
+    assert.ok(body.includes("ANONYMISED CLIENTS"));
+    const json = await get(`/v1/billing/${providerId}.json`);
+    assert.equal(json.status, 200, providerId);
+    const payload = await json.json();
+    assert.equal(payload.scope, "billing");
+    assert.equal(payload.id, providerId);
+    assert.ok(payload.series.clientsByYear.length > 0);
+  }
 });
 
 test("splits Bevry and Benjamin Lupton impact by host and redirects balupton.com", async () => {

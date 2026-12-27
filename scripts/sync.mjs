@@ -191,13 +191,14 @@ function cacheFile(key) {
   return resolve(CACHE_DIR, `${hash}.json`);
 }
 
+const allowStaleCache = process.env.IMPACT_ALLOW_STALE_CACHE === "true";
 async function readCacheEntry(key, ttlMs) {
   if (cacheRefresh) return null;
   const memory = cacheMemory.get(key);
-  if (memory && Date.now() - memory.fetchedAt <= ttlMs) return memory;
+  if (memory && (allowStaleCache || Date.now() - memory.fetchedAt <= ttlMs)) return memory;
   try {
     const entry = JSON.parse(await readFile(cacheFile(key), "utf8"));
-    if (entry && typeof entry.fetchedAt === "number" && Date.now() - entry.fetchedAt <= ttlMs) {
+    if (entry && typeof entry.fetchedAt === "number" && (allowStaleCache || Date.now() - entry.fetchedAt <= ttlMs)) {
       cacheMemory.set(key, entry);
       return entry;
     }
@@ -709,9 +710,13 @@ function repoOwnerLogin(repo) {
 
 function toRepoStat(repo, details) {
   const createdAt = dateOnly(repo.created_at);
+  const fullName = repo.full_name;
   return {
-    fullName: repo.full_name,
+    fullName,
     owner: repoOwnerLogin(repo),
+    url: repo.html_url || `https://github.com/${fullName}`,
+    description: repo.description || "",
+    homepage: repo.homepage || null,
     createdAt,
     createdYear: yearOf(createdAt),
     archived: Boolean(repo.archived),
@@ -846,20 +851,26 @@ function aggregateRepoStats(stats, options) {
   }
 
   const totalContributors = globalContributors.size + fallbackContributors;
-  const topRepositories = [...stats]
-    .sort((a, b) => b.stars - a.stars || b.contributors - a.contributors || a.fullName.localeCompare(b.fullName))
-    .slice(0, 10)
-    .map((repo) => ({
-      fullName: repo.fullName,
-      owner: repo.owner,
-      stars: repo.stars,
-      forks: repo.forks,
-      contributors: repo.contributors,
-      commits: repo.commits,
-      createdAt: repo.createdAt,
-      archived: repo.archived,
-      language: repo.language,
-    }));
+  const sortedRepositories = [...stats].sort(
+    (a, b) => b.stars - a.stars || b.contributors - a.contributors || a.fullName.localeCompare(b.fullName),
+  );
+  const publicRepositoryRow = (repo) => ({
+    fullName: repo.fullName,
+    owner: repo.owner,
+    url: repo.url || `https://github.com/${repo.fullName}`,
+    description: repo.description || "",
+    homepage: repo.homepage || null,
+    stars: repo.stars,
+    forks: repo.forks,
+    contributors: repo.contributors,
+    commits: repo.commits,
+    createdAt: repo.createdAt,
+    archived: repo.archived,
+    language: repo.language,
+    ...(repo.baluptonRecordedCommits != null ? { baluptonRecordedCommits: repo.baluptonRecordedCommits } : {}),
+  });
+  const repositories = sortedRepositories.map(publicRepositoryRow);
+  const topRepositories = repositories.slice(0, 10);
 
   return {
     label,
@@ -878,6 +889,7 @@ function aggregateRepoStats(stats, options) {
     unavailableOwners,
     repositoriesMissingCommitData: missingContributorRepos,
     owners,
+    repositories,
     topRepositories,
     series: {
       repositories: repositorySeries,
@@ -1090,7 +1102,12 @@ export async function syncBaluptonContributions(now = new Date(), existingStatsB
     return null;
   });
   const stats = resolvedRepos
-    .map((repo) => existingStatsByRepo.get(repo.full_name) || fetchedStatsByRepo.get(repo.full_name))
+    .map((repo) => {
+      const stat = existingStatsByRepo.get(repo.full_name) || fetchedStatsByRepo.get(repo.full_name);
+      if (!stat) return null;
+      const info = resolved.get(repo.full_name);
+      return { ...stat, baluptonRecordedCommits: info?.commitCount ?? 0 };
+    })
     .filter(Boolean);
 
   const commitTimeline = await syncGithubCommitYears(now);
@@ -1888,6 +1905,218 @@ export function parseYouTubeAbout(html, channel) {
   };
 }
 
+
+function parseYouTubeNumber(value) {
+  const text = String(value ?? "").toLowerCase().replace(/,/g, "");
+  const match = text.match(/([0-9]+(?:\.[0-9]+)?)\s*(thousand|million|billion|k|m|b)?/);
+  if (!match) return null;
+  const base = Number(match[1]);
+  if (!Number.isFinite(base)) return null;
+  const multiplier = { k: 1_000, thousand: 1_000, m: 1_000_000, million: 1_000_000, b: 1_000_000_000, billion: 1_000_000_000 }[match[2] || ""] || 1;
+  return Math.round(base * multiplier);
+}
+
+function collectYouTubeLockups(node, output = []) {
+  if (!node || typeof node !== "object") return output;
+  if (Array.isArray(node)) {
+    for (const child of node) collectYouTubeLockups(child, output);
+    return output;
+  }
+  if (node.lockupViewModel) output.push(node.lockupViewModel);
+  for (const [key, value] of Object.entries(node)) {
+    if (key === "lockupViewModel") continue;
+    if (value && typeof value === "object") collectYouTubeLockups(value, output);
+  }
+  return output;
+}
+
+function findYouTubeContinuation(node) {
+  if (!node || typeof node !== "object") return null;
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const found = findYouTubeContinuation(child);
+      if (found) return found;
+    }
+    return null;
+  }
+  if (node.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token) {
+    return node.continuationItemRenderer.continuationEndpoint.continuationCommand.token;
+  }
+  for (const value of Object.values(node)) {
+    if (value && typeof value === "object") {
+      const found = findYouTubeContinuation(value);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+function parseYouTubeVideoItem(item, channel, tab) {
+  const id = item.contentId;
+  if (!id) return null;
+  if (item.contentType && item.contentType !== "LOCKUP_CONTENT_TYPE_VIDEO") return null;
+  const meta = item.metadata?.lockupMetadataViewModel;
+  const title = meta?.title?.content || "";
+  const rows = meta?.metadata?.contentMetadataViewModel?.metadataRows || [];
+  const parts = rows.flatMap((row) => row.metadataParts || []);
+  let views = null;
+  let publishedText = null;
+  for (const part of parts) {
+    const label = String(part.accessibilityLabel || "");
+    const text = String(part.text?.content || "");
+    if (/views?/i.test(label) || (part.leadingIcon?.name === "PLAY_ARROW_OUTLINED" && /^[0-9.,]+[kmb]?$/i.test(text))) {
+      const parsed = parseYouTubeNumber(label || text);
+      if (parsed != null) views = parsed;
+    } else if (/ago/i.test(label) || /ago/i.test(text)) {
+      publishedText = text || label;
+    }
+  }
+  return {
+    id,
+    channelId: channel.id,
+    channelName: channel.name,
+    title,
+    url: `https://www.youtube.com/watch?v=${id}`,
+    views,
+    publishedText,
+    tab,
+  };
+}
+
+async function fetchYouTubeTabVideos(channel, tab) {
+  const base = channel.fetchUrl.replace(/\/about$/, "");
+  const pageUrl = `${base}/${tab}`;
+  let html;
+  try {
+    const result = await cachedText(pageUrl, {
+      cacheTtlMs: 12 * HOUR_MS,
+      cacheKey: `youtube:videos:${channel.id}:${tab}`,
+      timeoutMs: 40_000,
+    });
+    html = result.data;
+  } catch {
+    return [];
+  }
+  const match = String(html || "").match(/var ytInitialData = (\{.*?\});<\/script>/s);
+  if (!match) return [];
+  const data = JSON.parse(match[1]);
+  const selectedTab = data.contents?.twoColumnBrowseResultsRenderer?.tabs?.find((entry) => entry.tabRenderer?.selected);
+  const expectedTitle = { videos: "Videos", shorts: "Shorts", streams: "Live" }[tab] || null;
+  if (expectedTitle && selectedTab?.tabRenderer?.title !== expectedTitle) return [];
+  const root = selectedTab?.tabRenderer?.content || data;
+  const apiKey = String(html).match(/"INNERTUBE_API_KEY":"([^"]+)"/)?.[1] || null;
+  const clientVersion = String(html).match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/)?.[1] || "2.20261222.00.00";
+  const found = new Map();
+  const collect = (source) => {
+    for (const item of collectYouTubeLockups(source)) {
+      const parsed = parseYouTubeVideoItem(item, channel, tab);
+      if (parsed && !found.has(parsed.id)) found.set(parsed.id, parsed);
+    }
+  };
+  collect(root);
+  let token = findYouTubeContinuation(root);
+  for (let page = 0; token && page < 30; page += 1) {
+    if (!apiKey) break;
+    const tokenHash = createHash("sha256").update(token).digest("hex").slice(0, 16);
+    let response;
+    try {
+      const result = await cachedFetch(`https://www.youtube.com/youtubei/v1/browse?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" },
+        body: JSON.stringify({
+          context: { client: { clientName: "WEB", clientVersion, hl: "en", gl: "US" } },
+          continuation: token,
+        }),
+        cacheTtlMs: 12 * HOUR_MS,
+        cacheKey: `youtube:videos-cont:${channel.id}:${tab}:${tokenHash}`,
+        timeoutMs: 30_000,
+      });
+      response = result.data;
+    } catch {
+      break;
+    }
+    collect(response);
+    const next = findYouTubeContinuation(response);
+    if (!next || next === token) break;
+    token = next;
+  }
+  return [...found.values()];
+}
+
+function parseYouTubeFeedPosts(handle, items) {
+  const posts = [];
+  for (const item of items || []) {
+    const post = item?.post;
+    if (!post?.uri) continue;
+    const rkey = String(post.uri).split("/").pop();
+    posts.push({
+      id: post.uri,
+      uri: post.uri,
+      url: `https://bsky.app/profile/${handle}/post/${rkey}`,
+      text: String(post.record?.text || "").trim(),
+      createdAt: post.record?.createdAt || null,
+      likeCount: Number(post.likeCount) || 0,
+      replyCount: Number(post.replyCount) || 0,
+      repostCount: Number(post.repostCount) || 0,
+      quoteCount: Number(post.quoteCount) || 0,
+    });
+  }
+  return posts;
+}
+
+async function fetchBlueskyPosts(handle) {
+  const posts = [];
+  let cursor = null;
+  for (let page = 0; page < 10; page += 1) {
+    const url = `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${encodeURIComponent(handle)}&limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`;
+    const { data } = await cachedFetch(url, {
+      cacheTtlMs: 12 * HOUR_MS,
+      cacheKey: `social:bluesky:feed:${handle}:${cursor ? createHash("sha256").update(cursor).digest("hex").slice(0, 16) : "first"}`,
+      timeoutMs: 25_000,
+    });
+    const feed = Array.isArray(data?.feed) ? data.feed : [];
+    posts.push(...parseYouTubeFeedPosts(handle, feed));
+    if (!data?.cursor || feed.length === 0) break;
+    cursor = data.cursor;
+  }
+  return posts;
+}
+
+async function fetchInaturalistObservations(login) {
+  const observations = [];
+  let totalResults = 0;
+  for (let page = 1; page <= 10; page += 1) {
+    const { data } = await cachedFetch(
+      `https://api.inaturalist.org/v1/observations?user_login=${encodeURIComponent(login)}&per_page=200&page=${page}`,
+      {
+        cacheTtlMs: 12 * HOUR_MS,
+        cacheKey: `social:inaturalist:observations:${login}:${page}`,
+        timeoutMs: 30_000,
+      },
+    );
+    totalResults = Number(data?.total_results) || totalResults;
+    const results = Array.isArray(data?.results) ? data.results : [];
+    for (const observation of results) {
+      observations.push({
+        id: observation.id,
+        observedOn: observation.observed_on || null,
+        speciesGuess: observation.species_guess || null,
+        taxonName: observation.taxon?.name || null,
+        commonName: observation.taxon?.preferred_common_name || null,
+        iconicTaxon: observation.taxon?.iconic_taxon_name || null,
+        placeGuess: observation.place_guess || null,
+        qualityGrade: observation.quality_grade || null,
+        photos: Array.isArray(observation.photos) ? observation.photos.length : 0,
+        faves: Number(observation.faves_count) || 0,
+        comments: Number(observation.comments_count) || 0,
+        url: observation.uri || `https://www.inaturalist.org/observations/${observation.id}`,
+      });
+    }
+    if (results.length < 200 || observations.length >= totalResults) break;
+  }
+  return { observations, totalResults };
+}
+
 export async function syncSocial(now = new Date(), previous = null) {
   const previousSocial = previous?.social || null;
   const youtubeChannels = [];
@@ -1906,6 +2135,27 @@ export async function syncSocial(now = new Date(), previous = null) {
     }
   }
   const availableYouTube = youtubeChannels.filter((channel) => channel.status === "available");
+  const youtubeVideos = [];
+  const seenYouTubeVideoIds = new Set();
+  for (const channel of youtubeChannels) {
+    if (channel.status !== "available") continue;
+    const config = YOUTUBE_CHANNELS.find((entry) => entry.id === channel.id);
+    if (!config) continue;
+    for (const tab of ["videos", "shorts", "streams"]) {
+      let tabVideos = [];
+      try {
+        tabVideos = await fetchYouTubeTabVideos({ ...config, ...channel }, tab);
+      } catch (error) {
+        console.warn(`  youtube ${tab} lookup failed for ${channel.id}: ${error?.message || error}`);
+      }
+      for (const video of tabVideos) {
+        if (seenYouTubeVideoIds.has(video.id)) continue;
+        seenYouTubeVideoIds.add(video.id);
+        youtubeVideos.push(video);
+      }
+    }
+  }
+  youtubeVideos.sort((a, b) => String(a.publishedText || "").localeCompare(String(b.publishedText || "")) || (b.views || 0) - (a.views || 0) || a.title.localeCompare(b.title));
   const youtube = {
     status: availableYouTube.length ? "available" : "unavailable",
     channels: youtubeChannels,
@@ -1915,7 +2165,9 @@ export async function syncSocial(now = new Date(), previous = null) {
       videos: availableYouTube.reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0),
       views: availableYouTube.reduce((sum, channel) => sum + (Number(channel.views) || 0), 0),
     },
-    note: "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. YouTube exposes current totals only; no historical series is public.",
+    videos: youtubeVideos,
+    videosListed: youtubeVideos.length,
+    note: "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. The videos list comes from the public Videos, Shorts, and Streams tabs; YouTube exposes current values only and relative publish ages, not a public historical series.",
   };
 
   let twitch;
@@ -1964,6 +2216,12 @@ export async function syncSocial(now = new Date(), previous = null) {
       timeoutMs: 20_000,
     });
     if (!data?.did || data.error) throw new Error("Bluesky returned no profile for balupton.bsky.social");
+    let postsList = previousSocial?.bluesky?.postsList || [];
+    try {
+      postsList = await fetchBlueskyPosts(data.handle || "balupton.bsky.social");
+    } catch (error) {
+      console.warn(`  bluesky posts lookup failed: ${error?.message || error}`);
+    }
     bluesky = {
       status: "available",
       did: data.did,
@@ -1974,8 +2232,9 @@ export async function syncSocial(now = new Date(), previous = null) {
       followers: Math.max(0, Number(data.followersCount) || 0),
       follows: Math.max(0, Number(data.followsCount) || 0),
       posts: Math.max(0, Number(data.postsCount) || 0),
+      postsList: postsList.slice(0, Math.max(postsList.length, Math.max(0, Number(data.postsCount) || 0))),
       createdAt: data.createdAt || null,
-      note: "Current follower, following, and post counts from the public AT Protocol profile API. Bluesky exposes no public historical series.",
+      note: "Current follower, following, and post counts from the public AT Protocol profile API, with all public posts from getAuthorFeed. Bluesky exposes no public historical series.",
     };
   } catch (error) {
     bluesky = previousSocial?.bluesky
@@ -1992,12 +2251,23 @@ export async function syncSocial(now = new Date(), previous = null) {
     });
     const user = Array.isArray(data?.results) ? data.results[0] : null;
     if (!user) throw new Error("iNaturalist returned no user for balupton");
+    let observationsList = previousSocial?.inaturalist?.observationsList || [];
+    let observationsTotal = Math.max(0, Number(user.observations_count) || 0);
+    try {
+      const fetched = await fetchInaturalistObservations(user.login || "balupton");
+      observationsList = fetched.observations;
+      observationsTotal = fetched.totalResults || observationsTotal;
+    } catch (error) {
+      console.warn(`  iNaturalist observations lookup failed: ${error?.message || error}`);
+    }
     inaturalist = {
       status: "available",
       id: user.id || null,
       login: user.login || "balupton",
       name: user.name || "Benjamin Lupton",
       url: INATURALIST_PROFILE_URL,
+      observationsList,
+      observationsTotal,
       observations: Math.max(0, Number(user.observations_count) || 0),
       identifications: Math.max(0, Number(user.identifications_count) || 0),
       species: Math.max(0, Number(user.species_count) || 0),
@@ -2356,6 +2626,7 @@ export function summarizeBillingData({ entities, invoices, services }) {
     const byYear = new Map();
     const byService = {};
     const clients = new Set();
+    const clientFirstYear = new Map();
     for (const invoice of list) {
       const currency = String(invoice.currency || "unknown");
       const amount = Number(invoice.amount) || 0;
@@ -2369,8 +2640,12 @@ export function summarizeBillingData({ entities, invoices, services }) {
         currencyRow.unpaidInvoices += 1;
       }
       byCurrency[currency] = currencyRow;
-      if (invoice.client) clients.add(invoice.client);
       const year = billingYear(invoice.issued);
+      if (invoice.client) {
+        clients.add(invoice.client);
+        const previousFirst = clientFirstYear.get(invoice.client);
+        if (!previousFirst || year < previousFirst) clientFirstYear.set(invoice.client, year);
+      }
       const yearRow = byYear.get(year) || { year, invoices: 0, byCurrency: {} };
       yearRow.invoices += 1;
       yearRow.byCurrency[currency] = (yearRow.byCurrency[currency] || 0) + amount;
@@ -2384,6 +2659,30 @@ export function summarizeBillingData({ entities, invoices, services }) {
       }
     }
     const years = [...byYear.values()].sort((a, b) => a.year.localeCompare(b.year));
+    const activeYears = years.length;
+    const firstYearNumber = years.length ? Number(years[0].year) : null;
+    const lastYearNumber = years.length ? Number(years[years.length - 1].year) : null;
+    const spanYears = firstYearNumber != null && lastYearNumber != null ? lastYearNumber - firstYearNumber + 1 : 0;
+    const yearRange = [];
+    if (firstYearNumber != null && lastYearNumber != null) {
+      for (let year = firstYearNumber; year <= lastYearNumber; year += 1) {
+        const key = String(year);
+        const row = byYear.get(key) || { year: key, invoices: 0, byCurrency: {} };
+        yearRange.push({
+          year: key,
+          invoices: row.invoices,
+          byCurrency: Object.fromEntries(Object.entries(row.byCurrency).map(([currency, amount]) => [currency, roundMoney(amount)])),
+        });
+      }
+    }
+    const newClientsByYear = new Map();
+    for (const year of clientFirstYear.values()) newClientsByYear.set(year, (newClientsByYear.get(year) || 0) + 1);
+    let clientCumulative = 0;
+    const clientsByYear = yearRange.map((row) => {
+      const newClients = newClientsByYear.get(row.year) || 0;
+      clientCumulative += newClients;
+      return { year: row.year, newClients, count: clientCumulative };
+    });
     const currencies = Object.fromEntries(
       Object.entries(byCurrency).map(([currency, row]) => [
         currency,
@@ -2393,9 +2692,13 @@ export function summarizeBillingData({ entities, invoices, services }) {
           paidTotal: roundMoney(row.paidTotal),
           unpaidTotal: roundMoney(row.unpaidTotal),
           unpaidInvoices: row.unpaidInvoices,
+          averagePerActiveYear: activeYears ? roundMoney(row.total / activeYears) : 0,
+          averagePerInvoice: row.invoices ? roundMoney(row.total / row.invoices) : 0,
         },
       ]),
     );
+    const primaryCurrency =
+      Object.entries(currencies).sort((a, b) => b[1].invoices - a[1].invoices || b[1].total - a[1].total)[0]?.[0] || null;
     const serviceSeries = Object.fromEntries(
       Object.entries(byService)
         .sort((a, b) => b[1].invoices - a[1].invoices)
@@ -2407,12 +2710,16 @@ export function summarizeBillingData({ entities, invoices, services }) {
           },
         ]),
     );
-    const yearSeries = years.map((row) => ({
+    const yearSeries = yearRange;
+    const primaryCurrencyByYear = yearSeries.map((row) => ({
       year: row.year,
-      invoices: row.invoices,
-      byCurrency: Object.fromEntries(Object.entries(row.byCurrency).map(([currency, amount]) => [currency, roundMoney(amount)])),
+      amount: primaryCurrency ? roundMoney(row.byCurrency[primaryCurrency] || 0) : 0,
     }));
     const unpaidInvoices = Object.values(byCurrency).reduce((sum, row) => sum + row.unpaidInvoices, 0);
+    const averageInvoicesPerActiveYear = activeYears ? Math.round((list.length / activeYears) * 100) / 100 : 0;
+    const averageInvoicesPerSpanYear = spanYears ? Math.round((list.length / spanYears) * 100) / 100 : 0;
+    const averageNewClientsPerActiveYear = activeYears ? Math.round((clients.size / activeYears) * 100) / 100 : 0;
+    const averagePrimaryCurrencyPerActiveYear = primaryCurrency && activeYears ? roundMoney(byCurrency[primaryCurrency].total / activeYears) : 0;
     providers[id] = {
       label: group.label,
       entityNames: [...new Set(group.providerIds.map((providerId) => entities?.[providerId]?.name).filter(Boolean))],
@@ -2426,10 +2733,36 @@ export function summarizeBillingData({ entities, invoices, services }) {
         services: Object.keys(serviceSeries).length,
         firstYear: yearSeries.length ? yearSeries[0].year : null,
         lastYear: yearSeries.length ? yearSeries[yearSeries.length - 1].year : null,
+        activeYears,
+        spanYears,
+        primaryCurrency,
+        averageInvoicesPerActiveYear,
+        averageInvoicesPerSpanYear,
+        averageNewClientsPerActiveYear,
+        averagePrimaryCurrencyPerActiveYear,
       },
       byCurrency: currencies,
       services: serviceSeries,
-      series: { invoicesByYear: yearSeries },
+      series: {
+        invoicesByYear: yearSeries,
+        clientsByYear,
+        primaryCurrencyByYear,
+      },
+      annualAverages: {
+        activeYears,
+        spanYears,
+        invoicesPerActiveYear: averageInvoicesPerActiveYear,
+        invoicesPerSpanYear: averageInvoicesPerSpanYear,
+        newClientsPerActiveYear: averageNewClientsPerActiveYear,
+        primaryCurrency,
+        primaryCurrencyPerActiveYear: averagePrimaryCurrencyPerActiveYear,
+        byCurrency: Object.fromEntries(
+          Object.entries(currencies).map(([currency, row]) => [
+            currency,
+            { perActiveYear: row.averagePerActiveYear, perInvoice: row.averagePerInvoice },
+          ]),
+        ),
+      },
     };
   }
   return providers;
@@ -2481,6 +2814,10 @@ export async function syncBilling(now = new Date(), previous = null) {
           clients: "Count of distinct client entity ids per provider; client identities are not published.",
           services: "An invoice can name more than one service, so service invoice counts may overlap.",
           unpaid: "Unpaid invoices are included in total invoice amounts and reported separately.",
+          averages:
+            "Active-year averages divide by the number of distinct years with invoices; span-year averages divide by inclusive first-to-last year span. Per-currency averages stay in their recorded currency.",
+          series:
+            "Year series include every year from the first to last invoice year, with zero-filled gaps for chart timelines. primaryCurrency is the currency with the most invoices (tie-break by total).",
         },
       };
       console.log(`  billing: providers=${Object.keys(providers).join(",")} invoices=${Object.values(providers).reduce((sum, provider) => sum + provider.metrics.invoices, 0)}`);
@@ -2601,10 +2938,22 @@ export async function syncDiscourse(now = new Date(), previous = null) {
         unseen += 1;
         topics.set(topic.id, {
           id: topic.id,
+          title: topic.title || topic.fancy_title || "",
+          slug: topic.slug || "",
+          url: `${DISCOURSE_BASE}/t/${topic.slug || "topic"}/${topic.id}`,
+          createdAt: topic.created_at || null,
+          lastPostedAt: topic.last_posted_at || null,
           createdYear: yearOf(String(topic.created_at || "")),
           postsCount: Number(topic.posts_count) || 0,
           viewsCount: Number(topic.views) || 0,
           likesCount: Number(topic.like_count) || 0,
+          categoryId: topic.category_id ?? null,
+          closed: Boolean(topic.closed),
+          archived: Boolean(topic.archived),
+          pinned: Boolean(topic.pinned),
+          tags: Array.isArray(topic.tags)
+            ? topic.tags.map((tag) => (typeof tag === "string" ? tag : tag?.name)).filter(Boolean)
+            : [],
         });
       }
       if (!data?.topic_list?.more_topics_url) break;
@@ -2648,6 +2997,42 @@ export async function syncDiscourse(now = new Date(), previous = null) {
       viewSeries.push({ year: key, count: viewCumulative, added: viewAdded });
       likeSeries.push({ year: key, count: likeCumulative, added: likeAdded });
     }
+    const posts = new Map();
+    let before = null;
+    for (let page = 0; page < 120; page += 1) {
+      const url = `${DISCOURSE_BASE}/posts.json${before ? `?before=${before}` : ""}`;
+      const { data } = await cachedFetch(url, {
+        cacheTtlMs: 6 * HOUR_MS,
+        cacheKey: `discourse:posts:${before || "latest"}`,
+        timeoutMs: 30_000,
+      });
+      const list = data?.latest_posts || [];
+      if (list.length === 0) break;
+      let oldest = null;
+      let unseen = 0;
+      for (const post of list) {
+        const id = Number(post.id);
+        if (!Number.isFinite(id)) continue;
+        if (oldest == null || id < oldest) oldest = id;
+        if (posts.has(id)) continue;
+        unseen += 1;
+        posts.set(id, {
+          id,
+          topicId: post.topic_id ?? null,
+          topicTitle: post.topic_title || post.topic_html_title || "",
+          topicSlug: post.topic_slug || "",
+          postNumber: post.post_number ?? null,
+          createdAt: post.created_at || null,
+          username: post.username || post.display_username || null,
+          excerpt: String(post.excerpt || "").replace(/\s+/g, " ").trim().slice(0, 240),
+          url: post.post_url ? `${DISCOURSE_BASE}${post.post_url}` : `${DISCOURSE_BASE}/t/${post.topic_slug || "topic"}/${post.topic_id}/${post.post_number}`,
+          reads: post.reads != null ? Number(post.reads) || 0 : null,
+          replyCount: Number(post.reply_count) || 0,
+        });
+      }
+      if (oldest == null || String(oldest) === String(before) || unseen === 0) break;
+      before = String(oldest);
+    }
     const topicsList = [...topics.values()];
     const result = {
       label: "Discourse community",
@@ -2680,8 +3065,10 @@ export async function syncDiscourse(now = new Date(), previous = null) {
         views: viewSeries,
         likes: likeSeries,
       },
+      topics: [...topics.values()].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))),
+      posts: [...posts.values()].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")) || b.id - a.id),
     };
-    console.log(`  discourse: topics=${result.metrics.topics} (${about.stats.topics_count} about) posts=${result.metrics.posts} (${about.stats.posts_count} about) views=${result.metrics.views} users=${result.metrics.users}`);
+    console.log(`  discourse: topics=${result.metrics.topics} (${about.stats.topics_count} about) posts=${result.metrics.posts} (${about.stats.posts_count} about) listedPosts=${result.posts.length} views=${result.metrics.views} users=${result.metrics.users}`);
     return result;
   } catch (error) {
     console.warn(`  discourse sync failed: ${error?.message || error}`);

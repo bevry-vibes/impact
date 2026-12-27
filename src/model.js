@@ -321,6 +321,88 @@ export function buildSponsorsModel(snapshot, sourceId = "github") {
   };
 }
 
+
+function formatBillingAmount(value, currency) {
+  const number = Math.round((Number(value) || 0) * 100) / 100;
+  const whole = Math.floor(Math.abs(number));
+  const fraction = Math.round((Math.abs(number) - whole) * 100);
+  const sign = number < 0 ? "-" : "";
+  const formatted = fraction ? `${formatNumber(whole)}.${String(fraction).padStart(2, "0")}` : formatNumber(whole);
+  return `${sign}${currency || ""} ${formatted}`.trim();
+}
+
+export function buildBillingModel(snapshot, providerId = "bevry") {
+  const provider = snapshot?.billing?.providers?.[providerId];
+  if (!provider) return null;
+  const metrics = provider.metrics || {};
+  const series = provider.series || {};
+  const updatedLabel = formatDate(snapshot.billing.generatedAt || snapshot.generatedAt);
+  const currency = metrics.primaryCurrency || "AUD";
+  const providerLabel = provider.label || providerId;
+  const invoicePoints = (series.invoicesByYear || []).map((row) => ({
+    label: String(row.year),
+    value: Math.max(0, Number(row.invoices) || 0),
+  }));
+  const clientPoints = (series.clientsByYear || []).map((row) => ({
+    label: String(row.year),
+    value: Math.max(0, Number(row.count) || 0),
+  }));
+  const billingPoints = (series.primaryCurrencyByYear || []).map((row) => ({
+    label: String(row.year),
+    value: Math.max(0, Number(row.amount) || 0),
+  }));
+  const panels = [
+    {
+      id: "invoices",
+      label: "INVOICES",
+      value: formatNumber(metrics.invoices),
+      caption: `per year · avg ${metrics.averageInvoicesPerActiveYear ?? 0} across ${metrics.activeYears ?? 0} active years`,
+      points: invoicePoints,
+      chart: "area",
+      accent: "a",
+      seriesLabel: "consulting invoices issued per year",
+    },
+    {
+      id: "clients",
+      label: "ANONYMISED CLIENTS",
+      value: formatNumber(metrics.clients),
+      caption: `cumulative · avg ${metrics.averageNewClientsPerActiveYear ?? 0} new per active year`,
+      points: clientPoints,
+      chart: "area",
+      accent: "b",
+      seriesLabel: "cumulative distinct anonymised clients by first invoice year",
+    },
+    {
+      id: "annualBilling",
+      label: `${currency} / YEAR`,
+      value: formatBillingAmount(metrics.averagePrimaryCurrencyPerActiveYear, currency),
+      caption: `${currency} · yearly average · ${metrics.activeYears ?? 0} active years`,
+      points: billingPoints,
+      chart: "area",
+      accent: "c",
+      seriesLabel: `${currency} billed per year`,
+    },
+  ];
+  const subtitle = `Anonymised consulting invoice aggregates for provider id${(provider.providerIds || []).length > 1 ? "s" : ""} ${(provider.providerIds || [providerId]).join(", ")}.`;
+  return {
+    kind: "billing",
+    scope: providerId,
+    name: `${providerLabel} consulting`,
+    kicker: "CONSULTING & BILLING",
+    subtitle,
+    descriptionLines: wrapWords(subtitle, 33),
+    avatar: providerId === "balupton" ? AVATARS.balupton : null,
+    monogram: providerId === "balupton" ? null : (providerLabel[0] || "B"),
+    updatedLabel,
+    compactSubtitle: `${providerLabel} · consulting`,
+    metaRight: [`Updated ${updatedLabel}`, "bevry/billing"],
+    panels,
+    ariaTitle: `${providerLabel} consulting and billing statistics`,
+    ariaDescription: `${formatNumber(metrics.invoices)} anonymised consulting invoices for ${providerLabel}, ${formatNumber(metrics.clients)} anonymised clients, and an average of ${formatBillingAmount(metrics.averagePrimaryCurrencyPerActiveYear, currency)} per active year in ${currency}.`,
+    ledgerMeta: [`Updated ${updatedLabel}`, "Source: bevry/billing (anonymised)"],
+  };
+}
+
 export function buildDiscourseModel(snapshot) {
   const data = snapshot?.discourse;
   if (!data) return null;
