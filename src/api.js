@@ -248,6 +248,21 @@ export function buildWebsitePayload(snapshot) {
   };
 }
 
+export function buildCodaPayload(snapshot) {
+  const data = snapshot?.coda;
+  if (!data) return null;
+  return {
+    scope: "coda",
+    label: data.label || "Coda Packs",
+    title: "Coda Packs and pack sales",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    repo: data.repo || null,
+    metrics: data.metrics,
+    packs: data.packs || [],
+  };
+}
+
 export function buildCareerPayload(snapshot) {
   const data = snapshot?.career;
   if (!data) return null;
@@ -441,6 +456,7 @@ export function buildIndexPayload(snapshot) {
     ? { ...snapshot.website.metrics, branchesScanned: snapshot.website.source?.branchesScanned || [] }
     : null;
   const careerMetrics = snapshot.career ? { ...snapshot.career.metrics } : null;
+  const codaMetrics = snapshot.coda ? { ...snapshot.coda.metrics } : null;
   const tideliftMetrics = snapshot.tidelift
     ? {
         status: snapshot.tidelift.status || "defunct",
@@ -510,6 +526,7 @@ export function buildIndexPayload(snapshot) {
       researchgateJson: "/v1/researchgate.json",
       websiteJson: "/v1/website.json",
       careerJson: "/v1/career.json",
+      codaJson: "/v1/coda.json",
       cloudflareJson: "/v1/cloudflare.json",
       fundingJson: "/v1/funding.json",
       billingJson: "/v1/billing.json",
@@ -552,6 +569,7 @@ export function buildIndexPayload(snapshot) {
       researchgate: researchgateMetrics,
       website: websiteMetrics,
       career: careerMetrics,
+      coda: codaMetrics,
       cloudflare: cloudflareMetrics,
       billing: billingMetrics,
       tidelift: tideliftMetrics,

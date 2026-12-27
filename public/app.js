@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228p";
+const ASSET_VERSION = "20261228q";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -797,6 +797,17 @@ async function loadSummary() {
       setText("website-gh-followers", formatNumber(website.githubFollowers || 0));
       setText("website-so-rep", formatNumber(website.stackoverflowReputation || 0));
     }
+    const coda = data.metrics.coda;
+    if (coda) {
+      setText("coda-published", formatNumber(coda.publishedPacks || 0));
+      setText("coda-releases", formatNumber(coda.totalReleases || 0));
+      setText("coda-paid-subs", formatNumber(coda.observedPaidSubscriptions || 0));
+      setText("coda-mrr", formatCurrencyCents(coda.observedGrossMrrCents || 0));
+      setText("coda-net-mrr", formatCurrencyCents(coda.observedNetMrrAfterCodaFeeCents || 0));
+      setText("coda-sale-notifications", formatNumber(coda.observedSaleNotifications || 0));
+      setText("coda-draft-packs", formatNumber(coda.draftPacks || 0));
+      setText("coda-repo-stars", formatNumber(coda.repoStars || 0));
+    }
     if (data.metrics.billing?.providers) {
       renderBillingProviders(data.metrics.billing.providers, isBevry);
     }
@@ -1385,7 +1396,7 @@ function buildDatasetDefs(site) {
     label: "Platform audience impact",
     description: isBevry ? "Audience impact and reach for Bevry's public platforms." : "Audience impact and reach for every public platform.",
     load: async () => {
-      const [social, discourse, cloudflare, gists, education, stackexchange, gitlab, researchgate] = await Promise.all([
+      const [social, discourse, cloudflare, gists, education, stackexchange, gitlab, researchgate, coda] = await Promise.all([
         loadJson("/v1/social.json"),
         loadJson("/v1/discourse.json"),
         loadJson("/v1/cloudflare.json"),
@@ -1394,6 +1405,7 @@ function buildDatasetDefs(site) {
         loadJson("/v1/stackexchange.json"),
         loadJson("/v1/gitlab.json"),
         loadJson("/v1/researchgate.json"),
+        loadJson("/v1/coda.json"),
       ]);
       const rows = [];
       const ytChannels = (social.youtube?.channels || []).filter((channel) => !isBevry || channel.id !== "balupton");
@@ -1444,6 +1456,17 @@ function buildDatasetDefs(site) {
           reach: `${formatNumber(sm.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(sm.stackoverflowReputation || 0)}`,
           details: `Stack Overflow: ${formatNumber(sm.stackoverflowAnswers || 0)} answers, ${formatNumber(sm.stackoverflowBadges || 0)} badges (verified Stack Exchange API); archived 2012 website claim (unverified): ${sm.websiteClaim || "—"}`,
           url: "https://stackoverflow.com/users/130638/balupton",
+        });
+      }
+      if (coda) {
+        const cm = coda.metrics || {};
+        rows.push({
+          platform: "Coda Packs",
+          audience: `${formatNumber(cm.publishedPacks || 0)} published packs · ${formatNumber(cm.paidPacks || 0)} paid · ${formatNumber(cm.freePacks || 0)} free`,
+          content: `${formatNumber(cm.totalReleases || 0)} releases · ${formatNumber(cm.repoStars || 0)} repo stars · ${formatNumber(cm.draftPacks || 0)} drafts`,
+          reach: `${formatNumber(cm.observedPaidSubscriptions || 0)} paid subscriptions observed · ${formatCurrencyCents(cm.observedGrossMrrCents || 0)} gross MRR · ${formatCurrencyCents(cm.observedNetMrrAfterCodaFeeCents || 0)} net after 30% fee`,
+          details: `Owner-verified Coda sale notifications as of ${String(cm.lastSaleNotificationAt || "").slice(0, 10) || "—"} (${formatNumber(cm.observedSaleNotifications || 0)} notifications; customer names withheld)`,
+          url: "https://coda.io/@balupton/packs",
         });
       }
       if (!isBevry && gitlab) {
@@ -1568,6 +1591,35 @@ function buildDatasetDefs(site) {
       { label: "Links", accessor: (row) => (row.links || []).map((link) => `${link.label}: ${link.url}`).join(" · "), wrap: true },
       { label: "Evidence", accessor: (row) => (row.sources || []).map((source) => source.label).join(" · "), wrap: true },
       { label: "Description", accessor: (row) => row.description, wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "coda",
+    label: "Coda Packs",
+    description: "Published Coda Packs, repository drafts, public pack metadata, releases, pricing, public docs, and owner-verified aggregate pack sales.",
+    load: async () => {
+      const data = await loadJson("/v1/coda.json");
+      return {
+        rows: data.packs || [],
+        note: `${formatNumber(data.metrics?.publishedPacks || 0)} published packs and ${formatNumber(data.metrics?.draftPacks || 0)} repository drafts across ${formatNumber(data.metrics?.repoPacks || 0)} repo pack directories; ${formatNumber(data.metrics?.totalReleases || 0)} public releases. Owner-verified Coda sale notifications (2025-04-23): ${formatNumber(data.metrics?.observedSaleNotifications || 0)} notifications, ${formatNumber(data.metrics?.observedPaidSubscriptions || 0)} paid subscriptions observed, ${formatCurrencyCents(data.metrics?.observedGrossMrrCents || 0)} gross MRR before Coda's 30% fee, ${formatCurrencyCents(data.metrics?.observedNetMrrAfterCodaFeeCents || 0)} net after fee. Customer/workspace names are withheld. Coda pack payouts run through Coda via Stripe Express; no local payout export was available.`,
+      };
+    },
+    columns: [
+      { label: "Pack", accessor: (row) => row.name, link: (row) => row.packUrl || null, wrap: true },
+      { label: "Status", accessor: (row) => (row.published ? "Published" : "Repository draft"), format: (value) => String(value || "") },
+      { label: "Pack ID", accessor: (row) => row.packId, format: (value) => value == null ? "—" : String(value) },
+      { label: "Version", accessor: (row) => row.packVersion, format: (value) => value || "—" },
+      { label: "Releases", accessor: (row) => row.releasesCount, format: (value) => value == null ? "—" : formatNumber(value) },
+      { label: "Pricing", accessor: (row) => row.pricing?.label, format: (value) => value || "—" },
+      { label: "Categories", accessor: (row) => (row.categories || []).join(", "), wrap: true },
+      { label: "Public docs", accessor: (row) => (row.publicDocs || []).map((doc) => doc.url || doc.title).join(" · "), wrap: true },
+      { label: "Paid subscriptions observed", accessor: (row) => row.sales?.paidSubscriptions, format: (value) => value == null ? "—" : formatNumber(value) },
+      { label: "Gross MRR observed", accessor: (row) => row.sales?.grossMrrCents, format: (value) => value == null ? "—" : formatCurrencyCents(value) },
+      { label: "Net MRR after 30% fee", accessor: (row) => row.sales?.netMrrAfterCodaFeeCents, format: (value) => value == null ? "—" : formatCurrencyCents(value) },
+      { label: "Last release", accessor: (row) => row.lastReleasedAt ? String(row.lastReleasedAt).slice(0, 10) : "", format: (value) => value || "—" },
+      { label: "Repo path", accessor: (row) => row.repoPath, link: (row) => row.packUrl ? null : `https://github.com/bevry/coda-packs/tree/main/${row.repoPath}`, format: (value) => String(value || "") },
+      { label: "Description", accessor: (row) => row.shortDescription, wrap: true },
     ],
   });
 

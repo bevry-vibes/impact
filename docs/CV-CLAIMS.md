@@ -15,7 +15,7 @@ The public snapshot `career` section and `/v1/career.json` contain only evidence
 
 | Period | Entry | Public evidence / metrics |
 | --- | --- | --- |
-| 2021–2023 | Created and led Dorothy, a dotfile ecosystem for developer operations | `bevry/dorothy` repository (585 stars, 37 forks, 12 contributors); https://dorothy.bevry.me |
+| 2021–present | Created and continues to lead Dorothy, a dotfile ecosystem for developer operations | `bevry/dorothy` repository (585 stars, 37 forks, 12 contributors); https://dorothy.bevry.me. Owner correction 2026-12-28: the older CV said 2021–2023, but Dorothy is still active. |
 | 2017–2021 | Created and led Bevry's philosophy cooperative (podcast, study/reading groups, forum, standups) | https://bevry.me/podcast; https://discourse.bevry.me; Bevry Study Group channel (127 videos) in the social snapshot |
 | 2017 | Worked on News Corp's Node.js template rendering service (TCOG), improving efficiency and reliability and encouraging serverless migration | Owner CV only; no retained public source (quantitative legacy claims kept out of the website) |
 | 2012 | Transformed BugHerd's backend MVP into a realtime single-page application and worked on cross-browser screenshot technology | https://bugherd.com/; SmartCompany article archived in the CV links (the funding-round claim is not republished) |

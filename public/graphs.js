@@ -2170,6 +2170,117 @@
     };
   }
 
+  function buildCodaPacksEcosystem(snapshot) {
+    const data = snapshot.coda;
+    if (!data) return null;
+    const packs = data.packs || [];
+    const items = packs.map((pack) => {
+      const releaseYears = new Map();
+      for (const release of pack.releases || []) {
+        const year = yearOf(release.createdAt);
+        if (!year) continue;
+        releaseYears.set(year, (releaseYears.get(year) || 0) + 1);
+      }
+      const metrics = [
+        metric("Status", pack.published ? "Published" : "Repository draft"),
+        metric("Pack ID", pack.packId ?? "—"),
+        metric("Version", pack.packVersion || "—"),
+        metric("Releases", pack.releasesCount ?? 0),
+        metric("Pricing", pack.pricing?.label || "—"),
+        metric("Categories", (pack.categories || []).join(", ") || "—"),
+        metric("Public docs using pack", (pack.publicDocs || []).length),
+      ];
+      if (pack.sales) {
+        metrics.push(
+          metric("Paid subscriptions (observed)", pack.sales.paidSubscriptions),
+          metric("Gross MRR (observed)", pack.sales.grossMrrCents, formatCurrencyCents),
+          metric("Net MRR after Coda 30% fee", pack.sales.netMrrAfterCodaFeeCents, formatCurrencyCents),
+        );
+      }
+      const charts = [];
+      if (releaseYears.size) {
+        charts.push(seriesChart("coda-releases-by-year", "Public releases recorded by year", [...releaseYears.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([year, count]) => point(year, count, {
+          detail: `${formatNumber(count)} release${count === 1 ? "" : "s"} recorded in ${year}${(pack.releasesCount || 0) > (pack.releasesRecorded || 0) ? ` (latest ${formatNumber(pack.releasesRecorded)} of ${formatNumber(pack.releasesCount)} releases returned by Coda)` : ""}`,
+        })), { note: "Release records returned on the public Coda pack page. CoinGecko returns the latest 30 of 53 releases." }));
+      }
+      if (pack.sales) {
+        charts.push(seriesChart("coda-pack-sales", "Observed pack sales and MRR", [
+          point("Paid subscriptions", pack.sales.paidSubscriptions),
+          point("Gross MRR", pack.sales.grossMrrCents, { format: formatCurrencyCents }),
+          point("Net MRR after Coda 30% fee", pack.sales.netMrrAfterCodaFeeCents, { format: formatCurrencyCents }),
+        ], { layout: "h-bars", note: pack.sales.note }));
+      }
+      return {
+        id: `coda-pack:${pack.id}`,
+        label: `${pack.name}${pack.published ? "" : " (draft)"}`,
+        sublabel: `${pack.published ? `Published · v${pack.packVersion || "—"} · ${formatNumber(pack.releasesCount || 0)} releases` : "Repository draft / not publicly listed"}${pack.pricing?.label ? ` · ${pack.pricing.label}` : ""}${pack.sales ? ` · ${formatNumber(pack.sales.paidSubscriptions)} paid subs · ${formatCurrencyCents(pack.sales.grossMrrCents)} gross MRR` : ""}`,
+        kind: "Coda Pack",
+        searchText: [pack.name, pack.packId, pack.shortDescription, pack.description, (pack.categories || []).join(" "), pack.pricing?.label, pack.packUrl, pack.repoPath].join(" "),
+        url: pack.packUrl || `${data.source?.repoUrl || "https://github.com/bevry/coda-packs"}/tree/main/${pack.repoPath || ""}`,
+        metrics,
+        charts,
+        details: [
+          { label: "Pack", value: pack.name },
+          { label: "Pack ID", value: pack.packId ?? "—" },
+          { label: "Status", value: pack.published ? "Published on Coda" : "Repository draft / not publicly listed" },
+          { label: "Version", value: pack.packVersion || "—" },
+          { label: "Releases", value: `${formatNumber(pack.releasesCount || 0)}${(pack.releasesCount || 0) > (pack.releasesRecorded || 0) ? ` (latest ${formatNumber(pack.releasesRecorded)} records shown)` : ""}` },
+          { label: "Last released", value: pack.lastReleasedAt ? String(pack.lastReleasedAt).slice(0, 10) : "—" },
+          { label: "Pricing", value: pack.pricing?.label || "—" },
+          { label: "Categories", value: (pack.categories || []).join(", ") || "—" },
+          { label: "Public docs using pack", value: (pack.publicDocs || []).map((doc) => `${doc.title || "Doc"}: ${doc.url}`).join(" · ") || "—" },
+          { label: "Repository path", value: pack.repoPath || "—" },
+          { label: "Description", value: pack.description || pack.shortDescription || "—" },
+          ...(pack.sales ? [
+            { label: "Observed sales", value: `${formatNumber(pack.sales.paidSubscriptions)} paid subscriptions · ${formatCurrencyCents(pack.sales.grossMrrCents)} gross MRR · ${formatCurrencyCents(pack.sales.netMrrAfterCodaFeeCents)} net after Coda 30% fee (${pack.sales.observedAt})` },
+            { label: "Sales note", value: pack.sales.note },
+          ] : []),
+        ],
+        datasetId: "coda",
+      };
+    });
+    const published = packs.filter((pack) => pack.published);
+    const salesPacks = packs.filter((pack) => pack.sales);
+    const charts = [
+      seriesChart("coda-releases-by-pack", "Public releases by pack", published.map((pack) => point(pack.name, pack.releasesCount, {
+        itemId: `coda-pack:${pack.id}`,
+        detail: `${formatNumber(pack.releasesCount)} releases · version ${pack.packVersion || "—"} · ${pack.pricing?.label || "—"} — click to open ${pack.name}`,
+      })), { layout: "h-bars", description: "Click a bar to open that Coda Pack." }),
+      seriesChart("coda-mrr-by-pack", "Observed gross MRR by pack (USD)", salesPacks.map((pack) => point(pack.name, pack.sales.grossMrrCents, {
+        itemId: `coda-pack:${pack.id}`,
+        format: formatCurrencyCents,
+        detail: `${formatCurrencyCents(pack.sales.grossMrrCents)} gross MRR · ${formatNumber(pack.sales.paidSubscriptions)} paid subscriptions (observed ${pack.sales.observedAt}) — click to open`,
+      })), { layout: "h-bars", format: formatCurrencyCents, description: "Owner-verified aggregate Coda sale notifications from 2025-04-23; before Coda's 30% fee; customer names withheld." }),
+      seriesChart("coda-docs-using-pack", "Public docs using each pack", published.map((pack) => point(pack.name, (pack.publicDocs || []).length, {
+        itemId: `coda-pack:${pack.id}`,
+        detail: `${formatNumber((pack.publicDocs || []).length)} public doc${(pack.publicDocs || []).length === 1 ? "" : "s"} using ${pack.name} — click to open`,
+      })), { layout: "h-bars", description: "Public docs returned on each Coda pack listing page." }),
+    ];
+    const m = data.metrics || {};
+    return {
+      id: "coda-packs",
+      category: "software",
+      label: "Coda Packs · Published packs & sales",
+      kicker: "Coda Packs",
+      description: "Published Coda Packs by Benjamin Lupton / Bevry, with public pack page metadata, release history, pricing, public docs using each pack, and owner-verified aggregate Coda sale notification MRR (customer names withheld).",
+      sourceUrl: data.source?.profileUrl || "https://coda.io/@balupton/packs",
+      datasetId: "coda",
+      itemNoun: "Coda Packs",
+      metrics: [
+        metric("Published packs", m.publishedPacks),
+        metric("Repository packs", m.repoPacks),
+        metric("Draft packs", m.draftPacks),
+        metric("Total releases", m.totalReleases),
+        metric("Paid subscriptions observed", m.observedPaidSubscriptions),
+        metric("Gross MRR observed", m.observedGrossMrrCents, formatCurrencyCents),
+        metric("Net MRR after 30% fee", m.observedNetMrrAfterCodaFeeCents, formatCurrencyCents),
+        metric("Repository stars", m.repoStars),
+      ],
+      charts,
+      items,
+    };
+  }
+
   function buildEcosystems(snapshot, site) {
     const isBevry = site === "bevry";
     const list = [];
@@ -2180,6 +2291,7 @@
     add(buildNpmEcosystems(snapshot, isBevry));
     add(buildRepoEcosystems(snapshot, isBevry));
     add(buildCratesEcosystem(snapshot, isBevry));
+    add(buildCodaPacksEcosystem(snapshot));
     if (!isBevry) {
       add(buildGistsEcosystem(snapshot, isBevry));
       add(buildGitlabEcosystem(snapshot));

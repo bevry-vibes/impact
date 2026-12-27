@@ -534,7 +534,12 @@ test("career experience is verified and excludes confidential references and leg
   assert.equal(career.metrics.publicEvidenceEntries, 8);
   assert.equal(career.metrics.ownerCvOnlyEntries, 3);
   assert.equal(career.metrics.focusAreas, career.focus.length);
-  assert.ok(career.experience.some((item) => item.id === "dorothy" && item.metrics.some((metric) => metric.label === "GitHub stars" && metric.value === 585)));
+  const dorothy = career.experience.find((item) => item.id === "dorothy");
+  assert.ok(dorothy);
+  assert.equal(dorothy.period, "2021–present");
+  assert.equal(dorothy.current, true);
+  assert.ok(dorothy.summary.includes("continues to lead"));
+  assert.ok(dorothy.metrics.some((metric) => metric.label === "GitHub stars" && metric.value === 585));
   assert.ok(career.experience.some((item) => item.id === "history-js" && item.metrics.some((metric) => metric.label === "GitHub stars" && metric.value === 10635)));
   assert.ok(career.experience.some((item) => item.id === "docpad" && item.evidence.some((link) => link.url === "https://github.com/docpad/docpad")));
   assert.ok(career.experience.every((item) => item.period && item.title && item.summary && item.verification));
@@ -555,5 +560,47 @@ test("career experience is verified and excludes confidential references and leg
     "first dynamic Static Site Generator",
   ]) {
     assert.ok(!careerJson.includes(forbidden), `career payload must not include ${forbidden}`);
+  }
+});
+
+test("Coda Packs metadata and owner-verified aggregate sales are recorded without customer names", () => {
+  const coda = snapshot.coda;
+  assert.ok(coda);
+  assert.equal(coda.metrics.repoPacks, 10);
+  assert.equal(coda.metrics.publishedPacks, 6);
+  assert.equal(coda.metrics.draftPacks, 4);
+  assert.equal(coda.metrics.paidPacks, 5);
+  assert.equal(coda.metrics.freePacks, 1);
+  assert.equal(coda.metrics.totalReleases, 75);
+  assert.equal(coda.metrics.publicDocsUsingPacks, 5);
+  assert.equal(coda.metrics.observedPaidSubscriptions, 29);
+  assert.equal(coda.metrics.observedGrossMrrCents, 30400);
+  assert.equal(coda.metrics.observedNetMrrAfterCodaFeeCents, 21280);
+  assert.equal(coda.metrics.observedSaleNotifications, 27);
+  assert.equal(coda.metrics.lastSaleNotificationAt.slice(0, 10), "2025-04-23");
+  assert.equal(coda.packs.length, 10);
+  const published = coda.packs.filter((pack) => pack.published);
+  assert.equal(published.length, 6);
+  const coin = published.find((pack) => pack.id === "coingecko");
+  assert.equal(coin.packId, 11734);
+  assert.equal(coin.packVersion, "71");
+  assert.equal(coin.releasesCount, 53);
+  assert.equal(coin.pricing.amount, 2);
+  assert.equal(coin.publicDocs[0].url, "https://coda.io/@balupton/coingecko");
+  assert.equal(coin.sales.paidSubscriptions, 6);
+  assert.equal(coin.sales.grossMrrCents, 16800);
+  const zapier = published.find((pack) => pack.id === "zapier");
+  assert.equal(zapier.name, "Zapier Hooks");
+  assert.equal(zapier.sales.paidSubscriptions, 20);
+  assert.equal(zapier.sales.grossMrrCents, 11600);
+  const formatting = published.find((pack) => pack.id === "formatting");
+  assert.equal(formatting.sales.paidSubscriptions, 3);
+  assert.equal(formatting.sales.grossMrrCents, 2000);
+  const middle = published.find((pack) => pack.id === "middle");
+  assert.equal(middle.pricing.type, "Free");
+  assert.equal(middle.sales, null);
+  const codaJson = JSON.stringify(coda);
+  for (const forbidden of ["solo.io", "ycombinator.com", "themany.com", "SafeStreets", "Hello Virtuoso"]) {
+    assert.ok(!codaJson.includes(forbidden), `Coda payload must not include customer name ${forbidden}`);
   }
 });

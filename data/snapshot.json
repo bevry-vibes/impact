@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T19:48:39.006Z",
+  "generatedAt": "2026-12-27T20:10:20.064Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -166,6 +166,11 @@
       "id": "docs/CV-CLAIMS.md",
       "url": "https://github.com/bevry-vibes/impact/blob/main/docs/CV-CLAIMS.md",
       "note": "CV experience evidence policy: verified entries published; unverified/legacy claims kept in repo docs; references/recommendations confidential and excluded"
+    },
+    {
+      "id": "coda.io/packs",
+      "url": "https://coda.io/@balupton/packs",
+      "note": "Coda Packs public listing pages (6 live pack pages) and owner-verified aggregate sale notification emails (29 paid subscriptions, $304 gross MRR before Coda's 30% fee as of 2025-04-23; customer names withheld)"
     }
   ],
   "fallbacks": {
@@ -98831,7 +98836,7 @@
     "evidencePolicy": "Archived website values/claims are recorded only as historical website claims and are marked unverified unless they are compared with a current public API. Defunct or retired ranking sources are never presented as current evidence."
   },
   "career": {
-    "generatedAt": "2026-12-27T19:48:39.006Z",
+    "generatedAt": "2026-12-27T20:09:58.783Z",
     "source": {
       "label": "Owner CV (verified entries)",
       "repoDoc": "https://github.com/bevry-vibes/impact/blob/main/docs/CV-CLAIMS.md",
@@ -98845,17 +98850,17 @@
       "educationEntries": 2,
       "focusAreas": 18,
       "firstYear": "2005",
-      "lastYear": "2023"
+      "lastYear": "present",
+      "currentEntries": 1
     },
     "experience": [
       {
         "id": "dorothy",
-        "period": "2021–2023",
+        "period": "2021–present",
         "startYear": 2021,
-        "endYear": 2023,
         "title": "Creator and lead · Dorothy",
         "organisation": "Bevry",
-        "summary": "Created and led Dorothy, a dotfile ecosystem providing developer operations to indie developers.",
+        "summary": "Created and continues to lead Dorothy, a dotfile ecosystem providing developer operations to indie developers.",
         "topics": [
           "dotfiles",
           "developer operations",
@@ -98885,7 +98890,8 @@
             "value": 12
           }
         ],
-        "verification": "owner-cv + public-repository"
+        "verification": "owner-cv + public-repository",
+        "current": true
       },
       {
         "id": "bevry-cooperative",
@@ -99203,5 +99209,819 @@
       "Ecommerce"
     ],
     "focusNote": "Owner-reported technical focus from CV."
+  },
+  "coda": {
+    "generatedAt": "2026-12-27T20:10:20.064Z",
+    "label": "Coda Packs",
+    "source": {
+      "repoUrl": "https://github.com/bevry/coda-packs",
+      "profileUrl": "https://coda.io/@balupton/packs",
+      "profileCanonicalUrl": "https://docs.superhuman.com/@balupton/packs",
+      "packPagePattern": "https://coda.io/packs/<slug>-<packId>",
+      "note": "Public Coda pack listing pages (pack metadata, versions, releases, categories, pricing, public docs using the pack) plus repository pack directories. Owner-verified Coda sale notification emails (2025-04-23) are aggregated per pack with customer/workspace names withheld. The Coda profile doc reports a Published Packs count of 5; 6 live public pack pages hosted by Coda were verified for maker Benjamin Lupton.",
+      "payoutNote": "Coda pack sales are paid out by Coda via Stripe (Stripe Express); no local Stripe Express payout export was found. Sale notification aggregate MRR is before Coda's 30% fee; net after fee is derived."
+    },
+    "repo": {
+      "fullName": "bevry/coda-packs",
+      "url": "https://github.com/bevry/coda-packs",
+      "stars": 14,
+      "forks": 1,
+      "contributors": 1,
+      "commits": 35,
+      "createdAt": "2022-08-01",
+      "language": "TypeScript"
+    },
+    "metrics": {
+      "repoPacks": 10,
+      "publishedPacks": 6,
+      "draftPacks": 4,
+      "paidPacks": 5,
+      "freePacks": 1,
+      "totalReleases": 75,
+      "publicDocsUsingPacks": 5,
+      "packsWithObservedSales": 3,
+      "observedPaidSubscriptions": 29,
+      "observedGrossMrrCents": 30400,
+      "observedNetMrrAfterCodaFeeCents": 21280,
+      "observedSaleNotifications": 27,
+      "lastSaleNotificationAt": "2025-04-23T18:22:23.000Z",
+      "repoStars": 14,
+      "repoForks": 1
+    },
+    "packs": [
+      {
+        "id": "coingecko",
+        "name": "CoinGecko",
+        "packId": 11734,
+        "published": true,
+        "packUrl": "https://coda.io/packs/coingecko-11734",
+        "repoPath": "packs/coingecko",
+        "shortDescription": "Over 13,000 coins and 61 currencies of prices and metadata for your formulas, table columns, and sync tables",
+        "description": "The featured doc includes abundant examples and a getting started guide.\n\nDemonstration and Getting Started Guide:\nhttps://coda.io/@balupton/coingecko\n\nThree Minute Introduction Video:\nhttps://youtu.be/XDOdaq01k6I\n\nOverview and Walkthrough Video:\nhttps://youtu.be/cWpoJiRBTS8\n\nOther Showcases:\nhttps://coda.io/@balupton/cryptocurrencies\nhttps://coda.io/@balupton/move2earn/price-charts-66",
+        "categories": [
+          "Finance"
+        ],
+        "pricing": {
+          "type": "MonthlyDocMaker",
+          "amount": 2,
+          "currency": "USD",
+          "label": "$2/month per Doc Maker"
+        },
+        "maker": {
+          "name": "Benjamin Lupton",
+          "employer": "Bevry",
+          "jobTitle": "Founder",
+          "slug": "balupton"
+        },
+        "packVersion": "71",
+        "releaseId": 53,
+        "releasesCount": 53,
+        "releasesRecorded": 30,
+        "lastReleasedAt": "2022-08-19T14:24:19.183Z",
+        "sdkVersion": "1.0.5",
+        "distributionMode": "installOnly",
+        "packCategoryType": "connector",
+        "sourceCodeVisibility": "private",
+        "termsUrl": "https://gist.github.com/balupton/61eab3a9724cce2da9ce6f9b9bb6a2cf",
+        "privacyUrl": "https://gist.github.com/balupton/61eab3a9724cce2da9ce6f9b9bb6a2cf",
+        "publicDocs": [
+          {
+            "title": "CoinGecko Pack",
+            "url": "https://coda.io/@balupton/coingecko",
+            "slug": "coingecko",
+            "creationTimestamp": 1653226163.325791,
+            "lastModifiedTimestamp": 1667769350.319
+          }
+        ],
+        "releases": [
+          {
+            "packVersion": "71",
+            "releaseId": 53,
+            "releaseNotes": "Descriptive rate limits errors.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T14:24:19.183Z"
+          },
+          {
+            "packVersion": "65",
+            "releaseId": 52,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T08:16:23.762Z"
+          },
+          {
+            "packVersion": "64",
+            "releaseId": 51,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T08:13:48.953Z"
+          },
+          {
+            "packVersion": "63",
+            "releaseId": 50,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T08:11:23.621Z"
+          },
+          {
+            "packVersion": "61",
+            "releaseId": 49,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T08:07:14.622Z"
+          },
+          {
+            "packVersion": "60",
+            "releaseId": 48,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T08:04:32.198Z"
+          },
+          {
+            "packVersion": "59",
+            "releaseId": 47,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T08:01:11.186Z"
+          },
+          {
+            "packVersion": "58",
+            "releaseId": 46,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T07:55:03.432Z"
+          },
+          {
+            "packVersion": "57",
+            "releaseId": 45,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T07:46:54.771Z"
+          },
+          {
+            "packVersion": "56",
+            "releaseId": 44,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T07:29:47.185Z"
+          },
+          {
+            "packVersion": "55",
+            "releaseId": 43,
+            "releaseNotes": "Workarounds for rate limiting.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-19T07:22:27.696Z"
+          },
+          {
+            "packVersion": "47",
+            "releaseId": 42,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-03T16:05:54.352Z"
+          },
+          {
+            "packVersion": "46",
+            "releaseId": 41,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-03T15:27:25.048Z"
+          },
+          {
+            "packVersion": "45",
+            "releaseId": 40,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-03T03:57:02.033Z"
+          },
+          {
+            "packVersion": "44",
+            "releaseId": 39,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-03T00:51:10.493Z"
+          },
+          {
+            "packVersion": "43",
+            "releaseId": 38,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-03T00:25:19.163Z"
+          },
+          {
+            "packVersion": "42",
+            "releaseId": 37,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-03T00:15:52.227Z"
+          },
+          {
+            "packVersion": "40",
+            "releaseId": 36,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-03T00:10:36.815Z"
+          },
+          {
+            "packVersion": "39",
+            "releaseId": 35,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T23:58:14.257Z"
+          },
+          {
+            "packVersion": "36",
+            "releaseId": 34,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T20:34:49.397Z"
+          },
+          {
+            "packVersion": "35",
+            "releaseId": 33,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T20:21:03.594Z"
+          },
+          {
+            "packVersion": "34",
+            "releaseId": 32,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T16:21:04.616Z"
+          },
+          {
+            "packVersion": "33",
+            "releaseId": 31,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T16:17:35.048Z"
+          },
+          {
+            "packVersion": "32",
+            "releaseId": 30,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T16:11:17.657Z"
+          },
+          {
+            "packVersion": "31",
+            "releaseId": 29,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T15:53:26.346Z"
+          },
+          {
+            "packVersion": "30",
+            "releaseId": 28,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T15:50:18.664Z"
+          },
+          {
+            "packVersion": "29",
+            "releaseId": 27,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T15:47:28.334Z"
+          },
+          {
+            "packVersion": "28",
+            "releaseId": 26,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T15:43:34.095Z"
+          },
+          {
+            "packVersion": "27",
+            "releaseId": 25,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T15:40:57.123Z"
+          },
+          {
+            "packVersion": "26",
+            "releaseId": 24,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.2",
+            "createdAt": "2022-08-02T15:38:04.714Z"
+          }
+        ],
+        "sales": {
+          "observedAt": "2025-04-23",
+          "paidSubscriptions": 6,
+          "grossMrrCents": 16800,
+          "netMrrAfterCodaFeeCents": 11760,
+          "saleNotifications": 5,
+          "note": "Owner-verified aggregate from Coda sale notification emails; customer/workspace names withheld."
+        }
+      },
+      {
+        "id": "formatting",
+        "name": "Formatting",
+        "packId": 14448,
+        "published": true,
+        "packUrl": "https://coda.io/packs/formatting-14448",
+        "repoPath": "packs/formatting",
+        "shortDescription": "Style your text the way you want!",
+        "description": "Apply h1, h2, h3 headings, bold, underline, italic, as well as anything markdown allows.",
+        "categories": [
+          "Learn Coda"
+        ],
+        "pricing": {
+          "type": "MonthlyDocMaker",
+          "amount": 2,
+          "currency": "USD",
+          "label": "$2/month per Doc Maker"
+        },
+        "maker": {
+          "name": "Benjamin Lupton",
+          "employer": "Bevry",
+          "jobTitle": "Founder",
+          "slug": "balupton"
+        },
+        "packVersion": "29",
+        "releaseId": 7,
+        "releasesCount": 7,
+        "releasesRecorded": 7,
+        "lastReleasedAt": "2023-03-23T01:03:26.090Z",
+        "sdkVersion": "1.3.0",
+        "distributionMode": "installOnly",
+        "packCategoryType": "connector",
+        "sourceCodeVisibility": "private",
+        "termsUrl": "https://github.com/bevry/coda-packs/blob/main/tos.md",
+        "privacyUrl": "https://github.com/bevry/coda-packs/blob/main/privacy.md",
+        "publicDocs": [
+          {
+            "title": "Formatting Pack",
+            "url": "https://coda.io/@balupton/formatting-pack",
+            "slug": "formatting-pack",
+            "creationTimestamp": 1663111301.114629,
+            "lastModifiedTimestamp": 1679533642.682
+          }
+        ],
+        "releases": [
+          {
+            "packVersion": "29",
+            "releaseId": 7,
+            "releaseNotes": "Add HtmlPreformatted",
+            "sdkVersion": "1.3.0",
+            "createdAt": "2023-03-23T01:03:26.090Z"
+          },
+          {
+            "packVersion": "28",
+            "releaseId": 6,
+            "releaseNotes": "Added h2-h6 elements to HtmlElements formula",
+            "sdkVersion": "1.3.0",
+            "createdAt": "2023-03-23T01:00:40.899Z"
+          },
+          {
+            "packVersion": "27",
+            "releaseId": 5,
+            "releaseNotes": "Add HtmlQuote",
+            "sdkVersion": "1.3.0",
+            "createdAt": "2023-03-23T00:54:41.790Z"
+          },
+          {
+            "packVersion": "25",
+            "releaseId": 4,
+            "releaseNotes": "Correct ordering of some formulas",
+            "sdkVersion": "1.3.0",
+            "createdAt": "2023-03-23T00:48:07.076Z"
+          },
+          {
+            "packVersion": "24",
+            "releaseId": 3,
+            "releaseNotes": "Add formulas for Headings 5 and 6, HTML Delete and Insert, and HTML Elements. Use `HtmlElements` to see all the HTML elements that Coda supports rendering. Replace unsupported `<sup>` and `<sub>` elements with `<em>` on all HTML methods.",
+            "sdkVersion": "1.3.0",
+            "createdAt": "2023-03-23T00:44:16.698Z"
+          },
+          {
+            "packVersion": "12",
+            "releaseId": 2,
+            "releaseNotes": "Add Newline()",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-17T12:46:57.843Z"
+          },
+          {
+            "packVersion": "11",
+            "releaseId": 1,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-17T12:31:39.206Z"
+          }
+        ],
+        "sales": {
+          "observedAt": "2025-04-23",
+          "paidSubscriptions": 3,
+          "grossMrrCents": 2000,
+          "netMrrAfterCodaFeeCents": 1400,
+          "saleNotifications": 4,
+          "note": "Owner-verified aggregate from Coda sale notification emails; customer/workspace names withheld."
+        }
+      },
+      {
+        "id": "middle",
+        "name": "Middle",
+        "packId": 11973,
+        "published": true,
+        "packUrl": "https://coda.io/packs/middle-11973",
+        "repoPath": "packs/middle",
+        "shortDescription": "Get the middle item in an array",
+        "description": "Get the middle item in an array",
+        "categories": [],
+        "pricing": {
+          "type": "Free",
+          "amount": 0,
+          "currency": null,
+          "label": "Free"
+        },
+        "maker": {
+          "name": "Benjamin Lupton",
+          "employer": "Bevry",
+          "jobTitle": "Founder",
+          "slug": "balupton"
+        },
+        "packVersion": "3",
+        "releaseId": 1,
+        "releasesCount": 1,
+        "releasesRecorded": 1,
+        "lastReleasedAt": "2022-06-19T17:05:51.757Z",
+        "sdkVersion": "1.0.0",
+        "distributionMode": "installOnly",
+        "packCategoryType": "connector",
+        "sourceCodeVisibility": "private",
+        "termsUrl": "https://gist.github.com/balupton/61eab3a9724cce2da9ce6f9b9bb6a2cf",
+        "privacyUrl": "https://gist.github.com/balupton/61eab3a9724cce2da9ce6f9b9bb6a2cf",
+        "publicDocs": [],
+        "releases": [
+          {
+            "packVersion": "3",
+            "releaseId": 1,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.0",
+            "createdAt": "2022-06-19T17:05:51.757Z"
+          }
+        ],
+        "sales": null
+      },
+      {
+        "id": "twitch",
+        "name": "Twitch",
+        "packId": 14122,
+        "published": true,
+        "packUrl": "https://coda.io/packs/twitch-14122",
+        "repoPath": "packs/twitch",
+        "shortDescription": "Update your stream information",
+        "description": "Quickly update your stream information from templates. Query channels, categories, and tags.",
+        "categories": [
+          "Marketing"
+        ],
+        "pricing": {
+          "type": "MonthlyDocMaker",
+          "amount": 2,
+          "currency": "USD",
+          "label": "$2/month per Doc Maker"
+        },
+        "maker": {
+          "name": "Benjamin Lupton",
+          "employer": "Bevry",
+          "jobTitle": "Founder",
+          "slug": "balupton"
+        },
+        "packVersion": "39",
+        "releaseId": 3,
+        "releasesCount": 3,
+        "releasesRecorded": 3,
+        "lastReleasedAt": "2022-08-09T03:02:30.641Z",
+        "sdkVersion": "1.0.5",
+        "distributionMode": "installOnly",
+        "packCategoryType": "connector",
+        "sourceCodeVisibility": "private",
+        "termsUrl": "https://github.com/bevry/coda-packs/blob/main/tos.md",
+        "privacyUrl": "https://github.com/bevry/coda-packs/blob/main/privacy.md",
+        "publicDocs": [
+          {
+            "title": "Twitch Pack",
+            "url": "https://coda.io/@balupton/twitch-pack",
+            "slug": "twitch-pack",
+            "creationTimestamp": 1659944160.871844,
+            "lastModifiedTimestamp": 1698383683.082
+          }
+        ],
+        "releases": [
+          {
+            "packVersion": "39",
+            "releaseId": 3,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-09T03:02:30.641Z"
+          },
+          {
+            "packVersion": "37",
+            "releaseId": 2,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.4",
+            "createdAt": "2022-08-08T07:31:36.697Z"
+          },
+          {
+            "packVersion": "18",
+            "releaseId": 1,
+            "releaseNotes": "",
+            "sdkVersion": "1.0.4",
+            "createdAt": "2022-08-08T07:31:28.696Z"
+          }
+        ],
+        "sales": null
+      },
+      {
+        "id": "twitter",
+        "name": "Twitter",
+        "packId": 11837,
+        "published": true,
+        "packUrl": "https://coda.io/packs/twitter-11837",
+        "repoPath": "packs/twitter",
+        "shortDescription": "Send Tweets, List Tweets, Delete Tweets.",
+        "description": "",
+        "categories": [
+          "Communication",
+          "Marketing"
+        ],
+        "pricing": {
+          "type": "MonthlyDocMaker",
+          "amount": 2,
+          "currency": "USD",
+          "label": "$2/month per Doc Maker"
+        },
+        "maker": {
+          "name": "Benjamin Lupton",
+          "employer": "Bevry",
+          "jobTitle": "Founder",
+          "slug": "balupton"
+        },
+        "packVersion": "27",
+        "releaseId": 6,
+        "releasesCount": 6,
+        "releasesRecorded": 6,
+        "lastReleasedAt": "2022-08-21T16:53:31.842Z",
+        "sdkVersion": "1.0.5",
+        "distributionMode": "installOnly",
+        "packCategoryType": "connector",
+        "sourceCodeVisibility": "private",
+        "termsUrl": "https://github.com/bevry/coda-packs/blob/main/tos.md",
+        "privacyUrl": "https://github.com/bevry/coda-packs/blob/main/privacy.md",
+        "publicDocs": [
+          {
+            "title": "Twitter Pack",
+            "url": "https://coda.io/@balupton/twitter-pack",
+            "slug": "twitter-pack",
+            "creationTimestamp": 1661283368.247654,
+            "lastModifiedTimestamp": 1667840712.516
+          }
+        ],
+        "releases": [
+          {
+            "packVersion": "27",
+            "releaseId": 6,
+            "releaseNotes": "Fetch extra tweet details.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-21T16:53:31.842Z"
+          },
+          {
+            "packVersion": "25",
+            "releaseId": 5,
+            "releaseNotes": "Even better cache handling.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-18T13:58:37.184Z"
+          },
+          {
+            "packVersion": "24",
+            "releaseId": 4,
+            "releaseNotes": "Better cache handling.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-18T13:55:37.341Z"
+          },
+          {
+            "packVersion": "23",
+            "releaseId": 3,
+            "releaseNotes": "Add formulas for active user, listing tweets, and deleting tweets.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-08-18T13:41:33.366Z"
+          },
+          {
+            "packVersion": "13",
+            "releaseId": 2,
+            "releaseNotes": "",
+            "sdkVersion": "0.12.0",
+            "createdAt": "2022-06-09T04:45:00.497Z"
+          },
+          {
+            "packVersion": "11",
+            "releaseId": 1,
+            "releaseNotes": "",
+            "sdkVersion": "0.12.0",
+            "createdAt": "2022-06-04T03:20:12.298Z"
+          }
+        ],
+        "sales": null
+      },
+      {
+        "id": "zapier",
+        "name": "Zapier Hooks",
+        "packId": 11840,
+        "published": true,
+        "packUrl": "https://coda.io/packs/zapier-11840",
+        "repoPath": "packs/zapier",
+        "shortDescription": "Trigger a Zapier Hook",
+        "description": "",
+        "categories": [
+          "Communication",
+          "IT admins"
+        ],
+        "pricing": {
+          "type": "MonthlyDocMaker",
+          "amount": 2,
+          "currency": "USD",
+          "label": "$2/month per Doc Maker"
+        },
+        "maker": {
+          "name": "Benjamin Lupton",
+          "employer": "Bevry",
+          "jobTitle": "Founder",
+          "slug": "balupton"
+        },
+        "packVersion": "11",
+        "releaseId": 5,
+        "releasesCount": 5,
+        "releasesRecorded": 5,
+        "lastReleasedAt": "2022-09-16T03:53:44.125Z",
+        "sdkVersion": "1.0.5",
+        "distributionMode": "installOnly",
+        "packCategoryType": "connector",
+        "sourceCodeVisibility": "private",
+        "termsUrl": "https://gist.github.com/balupton/61eab3a9724cce2da9ce6f9b9bb6a2cf",
+        "privacyUrl": "https://gist.github.com/balupton/61eab3a9724cce2da9ce6f9b9bb6a2cf",
+        "publicDocs": [
+          {
+            "title": "Zapier Hooks Pack",
+            "url": "https://coda.io/@balupton/zapier-hooks-pack",
+            "slug": "zapier-hooks-pack",
+            "creationTimestamp": 1663106243.68248,
+            "lastModifiedTimestamp": 1790041338.478
+          }
+        ],
+        "releases": [
+          {
+            "packVersion": "11",
+            "releaseId": 5,
+            "releaseNotes": "Support an invalid/odd amount of bodyParams/queryParams.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-09-16T03:53:44.125Z"
+          },
+          {
+            "packVersion": "8",
+            "releaseId": 4,
+            "releaseNotes": "Better invalid usage error message.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-09-15T01:12:44.141Z"
+          },
+          {
+            "packVersion": "7",
+            "releaseId": 3,
+            "releaseNotes": "Fixed \"Cannot read property 'length' of undefined\" error.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-09-15T00:17:37.152Z"
+          },
+          {
+            "packVersion": "6",
+            "releaseId": 2,
+            "releaseNotes": "Support body and query params.",
+            "sdkVersion": "1.0.5",
+            "createdAt": "2022-09-13T21:54:55.006Z"
+          },
+          {
+            "packVersion": "2",
+            "releaseId": 1,
+            "releaseNotes": "",
+            "sdkVersion": "0.12.0",
+            "createdAt": "2022-06-04T21:50:24.251Z"
+          }
+        ],
+        "sales": {
+          "observedAt": "2025-04-23",
+          "paidSubscriptions": 20,
+          "grossMrrCents": 11600,
+          "netMrrAfterCodaFeeCents": 8120,
+          "saleNotifications": 18,
+          "note": "Owner-verified aggregate from Coda sale notification emails; customer/workspace names withheld."
+        }
+      },
+      {
+        "id": "cryptocom",
+        "name": "Crypto.com",
+        "packId": 14204,
+        "published": false,
+        "packUrl": null,
+        "repoPath": "packs/cryptocom",
+        "shortDescription": "Repository draft/upcoming pack; no public Coda pack page verified.",
+        "description": "",
+        "categories": [],
+        "pricing": null,
+        "maker": null,
+        "packVersion": null,
+        "releaseId": null,
+        "releasesCount": 0,
+        "releasesRecorded": 0,
+        "lastReleasedAt": null,
+        "sdkVersion": null,
+        "distributionMode": null,
+        "packCategoryType": null,
+        "sourceCodeVisibility": null,
+        "termsUrl": null,
+        "privacyUrl": null,
+        "publicDocs": [],
+        "releases": [],
+        "sales": null
+      },
+      {
+        "id": "daet",
+        "name": "DAET",
+        "packId": 14018,
+        "published": false,
+        "packUrl": null,
+        "repoPath": "packs/daet",
+        "shortDescription": "Repository draft/upcoming pack; no public Coda pack page verified.",
+        "description": "",
+        "categories": [],
+        "pricing": null,
+        "maker": null,
+        "packVersion": null,
+        "releaseId": null,
+        "releasesCount": 0,
+        "releasesRecorded": 0,
+        "lastReleasedAt": null,
+        "sdkVersion": null,
+        "distributionMode": null,
+        "packCategoryType": null,
+        "sourceCodeVisibility": null,
+        "termsUrl": null,
+        "privacyUrl": null,
+        "publicDocs": [],
+        "releases": [],
+        "sales": null
+      },
+      {
+        "id": "ftx",
+        "name": "FTX",
+        "packId": 14017,
+        "published": false,
+        "packUrl": null,
+        "repoPath": "packs/ftx",
+        "shortDescription": "Repository draft/upcoming pack; no public Coda pack page verified.",
+        "description": "",
+        "categories": [],
+        "pricing": null,
+        "maker": null,
+        "packVersion": null,
+        "releaseId": null,
+        "releasesCount": 0,
+        "releasesRecorded": 0,
+        "lastReleasedAt": null,
+        "sdkVersion": null,
+        "distributionMode": null,
+        "packCategoryType": null,
+        "sourceCodeVisibility": null,
+        "termsUrl": null,
+        "privacyUrl": null,
+        "publicDocs": [],
+        "releases": [],
+        "sales": null
+      },
+      {
+        "id": "upmoney",
+        "name": "UpMoney",
+        "packId": 14020,
+        "published": false,
+        "packUrl": null,
+        "repoPath": "packs/upmoney",
+        "shortDescription": "Repository draft/upcoming pack; no public Coda pack page verified.",
+        "description": "",
+        "categories": [],
+        "pricing": null,
+        "maker": null,
+        "packVersion": null,
+        "releaseId": null,
+        "releasesCount": 0,
+        "releasesRecorded": 0,
+        "lastReleasedAt": null,
+        "sdkVersion": null,
+        "distributionMode": null,
+        "packCategoryType": null,
+        "sourceCodeVisibility": null,
+        "termsUrl": null,
+        "privacyUrl": null,
+        "publicDocs": [],
+        "releases": [],
+        "sales": null
+      }
+    ]
   }
 }

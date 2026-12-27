@@ -3400,6 +3400,7 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   const researchgate = options.previous?.researchgate || null;
   const website = options.previous?.website || null;
   const career = options.previous?.career || null;
+  const coda = options.previous?.coda || null;
   const previousTidelift = options.previous?.tidelift || null;
   const tidelift = previousTidelift
     ? {
@@ -3557,6 +3558,11 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         url: "https://github.com/bevry-vibes/impact/blob/main/docs/CV-CLAIMS.md",
         note: "CV experience evidence policy: verified entries published; unverified/legacy claims kept in repo docs; references/recommendations confidential and excluded",
       },
+      {
+        id: "coda.io/packs",
+        url: "https://coda.io/@balupton/packs",
+        note: "Coda Packs public listing pages (6 live pack pages) and owner-verified aggregate sale notification emails (29 paid subscriptions, $304 gross MRR before Coda's 30% fee as of 2025-04-23; customer names withheld)",
+      },
     ],
     fallbacks: {
       github: {
@@ -3584,6 +3590,7 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     ...(researchgate ? { researchgate } : {}),
     ...(website ? { website } : {}),
     ...(career ? { career } : {}),
+    ...(coda ? { coda } : {}),
   };
 }
 
