@@ -374,9 +374,9 @@ export function buildBillingModel(snapshot, providerId = "bevry") {
     },
     {
       id: "annualBilling",
-      label: `${currency} / YEAR`,
+      label: `AVG ${currency} / YEAR`,
       value: formatBillingAmount(metrics.averagePrimaryCurrencyPerActiveYear, currency),
-      caption: `${currency} · yearly average · ${metrics.activeYears ?? 0} active years`,
+      caption: `${currency} · active-year avg · span avg ${formatBillingAmount(metrics.averagePrimaryCurrencyPerSpanYear, currency)}/yr`,
       points: billingPoints,
       chart: "area",
       accent: "c",

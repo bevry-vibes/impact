@@ -233,8 +233,18 @@ test("social data records YouTube, Twitch, Medium, and profiles without invented
   assert.ok(social.twitch.followers > 0);
   assert.equal(social.twitch.url, "https://www.twitch.tv/balupton");
   assert.equal(social.medium.recentArticleCount, social.medium.recentArticles.length);
-  assert.equal(social.medium.followers, null);
-  assert.ok(social.medium.note.includes("latest 10"));
+  assert.equal(social.medium.followers, 1193);
+  assert.equal(social.medium.emailSubscribers, 1);
+  assert.equal(social.medium.statsSummary.articleCount, 51);
+  assert.equal(social.medium.statsSummary.totalViews, 55164);
+  assert.equal(social.medium.statsSummary.totalReads, 19850);
+  assert.equal(social.medium.statsSummary.averageViewsPerArticle, 1082);
+  assert.equal(social.medium.statsSummary.averageReadsPerArticle, 389);
+  assert.equal(social.medium.articleStats.length, 51);
+  assert.ok(social.medium.articleStats.every((article) => article.title && article.url && Number.isFinite(article.views) && Number.isFinite(article.reads)));
+  assert.equal(social.medium.exportSummary.publishedPostFiles, 96);
+  assert.equal(social.medium.exportSummary.draftPostFiles, 21);
+  assert.ok(social.medium.note.includes("Owner-verified"));
   assert.ok(social.profiles.some((profile) => profile.url === "https://x.com/balupton"));
   assert.ok(social.profiles.some((profile) => profile.url === "https://x.com/BevryMe"));
   assert.ok(social.profiles.some((profile) => profile.url === "https://bsky.app/profile/balupton.bsky.social"));
@@ -257,6 +267,16 @@ test("social data records YouTube, Twitch, Medium, and profiles without invented
   assert.ok(social.bluesky.postsList.every((post) => post.uri && post.url && post.createdAt));
   assert.equal(social.inaturalist.observationsList.length, social.inaturalist.observations);
   assert.ok(social.inaturalist.observationsList.every((observation) => observation.id && observation.url));
+  assert.ok(social.bluesky.engagement.total > 0);
+  assert.equal(
+    social.bluesky.engagement.total,
+    social.bluesky.engagement.likes + social.bluesky.engagement.replies + social.bluesky.engagement.reposts + social.bluesky.engagement.quotes,
+  );
+  assert.ok(social.inaturalist.engagement.photos > 0);
+  assert.ok(social.inaturalist.engagement.faves >= 0);
+  assert.ok(social.inaturalist.engagement.comments >= 0);
+  assert.ok(social.inaturalist.speciesObservedListed > 0);
+  assert.ok(social.inaturalist.observationsByYear.length > 1);
 });
 
 test("Cloudflare analytics metrics and series agree", () => {
@@ -319,6 +339,13 @@ test("billing impact is separated by provider id and anonymised", () => {
   assert.equal(billing.providers.balupton.series.invoicesByYear.at(-1).year, "2026");
   assert.equal(billing.providers.bevry.annualAverages.primaryCurrency, "AUD");
   assert.equal(billing.providers.balupton.annualAverages.primaryCurrency, "AUD");
+  assert.equal(billing.providers.bevry.metrics.spanYears, 4);
+  assert.equal(billing.providers.balupton.metrics.spanYears, 20);
+  assert.equal(billing.providers.bevry.metrics.averagePrimaryCurrencyPerSpanYear, 48246.76);
+  assert.equal(billing.providers.balupton.metrics.averagePrimaryCurrencyPerSpanYear, 1430.15);
+  assert.equal(billing.providers.balupton.byCurrency.AUD.averagePerSpanYear, 1430.15);
+  assert.equal(billing.providers.balupton.byCurrency.USD.averagePerSpanYear, 1612.95);
+  assert.ok(billing.providers.bevry.byCurrency.AUD.averagePerActiveYear > billing.providers.bevry.byCurrency.AUD.averagePerSpanYear - 0.01);
   const forbidden = ["client", "clients", "project", "projects", "contact", "email", "invoiceId", "invoiceIds"];
   const walk = (value, path = "") => {
     if (!value || typeof value !== "object") return;

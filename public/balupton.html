@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://impact.balupton.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=20261228d">
+  <link rel="stylesheet" href="/styles.css?v=20261228h">
 </head>
 <body data-page="home" data-site="balupton">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -306,6 +306,7 @@
               <div><strong id="yt-videos">204</strong><span>videos</span></div>
               <div><strong id="yt-views">177,906</strong><span>total views</span></div>
             </div>
+            <p class="muted small"><strong id="yt-avg-views">872</strong> average views per video across <span id="yt-channel-count">4</span> channels · <span id="yt-videos-listed">203</span> videos listed with per-video views.</p>
             <div id="youtube-channels" class="link-list">
               <a href="https://www.youtube.com/user/balupton">Benjamin Lupton <span>421 subscribers · 41 videos</span></a>
               <a href="https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg">Bevry Backstage <span>5 subscribers · 30 videos</span></a>
@@ -315,15 +316,30 @@
             <p><a href="/v1/social.json">Social JSON</a></p>
           </article>
           <article class="panel">
-            <p class="card-kicker">Twitch &amp; Medium</p>
-            <h3>Livestreams and writing</h3>
+            <p class="card-kicker">Twitch</p>
+            <h3>Livestream community</h3>
             <div class="stat-row two">
-              <div><strong id="twitch-followers">63</strong><span>Twitch followers</span></div>
-              <div><strong id="medium-recent-count">10</strong><span>recent Medium articles</span></div>
+              <div><strong id="twitch-followers">63</strong><span>followers</span></div>
+              <div><strong id="twitch-created">Aug 2015</strong><span>on Twitch since</span></div>
             </div>
-            <p class="muted small">Twitch: <a href="https://www.twitch.tv/balupton/about">balupton</a> · joined <span id="twitch-created">Aug 2015</span>. Medium: <a href="https://medium.com/@balupton">@balupton</a> · latest <span id="medium-latest">Dec 2024</span>.</p>
+            <p class="muted small">Channel: <a href="https://www.twitch.tv/balupton/about">twitch.tv/balupton</a> · audience reach is the current follower count; Twitch exposes no public historical series.</p>
+            <p><a href="/v1/social.json">Social JSON</a></p>
+          </article>
+          <article class="panel">
+            <p class="card-kicker">Medium</p>
+            <h3>Medium writing &amp; audience</h3>
+            <div class="stat-row two">
+              <div><strong id="medium-followers">1,193</strong><span>followers</span></div>
+              <div><strong id="medium-subscribers">1</strong><span>email subscribers</span></div>
+            </div>
+            <div class="stat-row two">
+              <div><strong id="medium-views">55,164</strong><span>total story views</span></div>
+              <div><strong id="medium-reads">19,850</strong><span>total reads</span></div>
+            </div>
+            <p class="muted small"><span id="medium-articles-count">51</span> stories with lifetime stats · avg <span id="medium-avg-views">1,082</span> views · <span id="medium-export-count">96</span> published posts in the Medium export (including replies) · latest <span id="medium-latest">Dec 2024</span>.</p>
+            <p class="muted small"><a href="https://medium.com/@balupton">medium.com/@balupton</a> · owner-verified creator Stats and Audience data; monthly December 2026: <span id="medium-monthly-views">28</span> views, <span id="medium-monthly-reads">6</span> reads, <span id="medium-monthly-followers">-1</span> followers.</p>
             <ul class="article-list" id="medium-articles">
-              <li><a href="https://medium.com/@balupton">Read the latest articles on Medium</a></li>
+              <li><a href="https://medium.com/@balupton">Read stories on Medium</a></li>
             </ul>
           </article>
           <article class="panel">
@@ -333,10 +349,12 @@
               <div><strong id="bsky-followers">30</strong><span>Bluesky followers</span></div>
               <div><strong id="bsky-posts">19</strong><span>Bluesky posts</span></div>
             </div>
+            <p class="muted small" id="bsky-engagement">14 engagements across 19 posts · 7 likes · 6 replies · 1 repost · 0 quotes</p>
             <div class="stat-row two">
               <div><strong id="inat-observations">887</strong><span>iNaturalist observations</span></div>
               <div><strong id="inat-species">517</strong><span>species observed</span></div>
             </div>
+            <p class="muted small" id="inat-engagement">3,212 photos · 12 faves · 43 comments across 887 observations · 606 species in listed observations</p>
             <p class="muted small"><a href="https://bsky.app/profile/balupton.bsky.social">@balupton.bsky.social</a> · <a href="https://www.inaturalist.org/people/balupton">iNaturalist/balupton</a></p>
             <p><a href="/v1/social.json">Social JSON</a></p>
           </article>
@@ -358,7 +376,7 @@
           <article class="panel">
             <p class="card-kicker">Consulting &amp; billing</p>
             <h3>Consulting work, anonymised</h3>
-            <p class="muted small">Aggregate invoice counts and amounts from the Strongbox-encrypted records in <a href="https://github.com/bevry/billing">bevry/billing</a> and <a href="https://billing.bevry.me">billing.bevry.me</a>. Client names, contacts, project names, and invoice IDs are never published.</p>
+            <p class="muted small">Aggregate invoice counts and amounts from the Strongbox-encrypted records in <a href="https://github.com/bevry/billing">bevry/billing</a> and <a href="https://billing.bevry.me">billing.bevry.me</a>. <strong>Yearly averages are the meaningful income figure:</strong> all-time totals span many years and are not annual income. Client names, contacts, project names, and invoice IDs are never published.</p>
             <div id="billing-providers" class="billing-providers">
               <p class="muted small">Loading anonymised consulting totals…</p>
             </div>
@@ -460,9 +478,9 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <p>Built by <a href="https://github.com/balupton">Benjamin Lupton</a> · Code licensed under RPL-1.5 · Data from public APIs, updated daily.</p>
-      <p><a href="https://impact.bevry.me/">Bevry impact</a> · <a href="https://github.com/bevry-vibes/impact">Source</a> · <a href="/v1/index.json?v=20261228d">API</a> · <a href="/preview">Owner preview</a></p>
+      <p><a href="https://impact.bevry.me/">Bevry impact</a> · <a href="https://github.com/bevry-vibes/impact">Source</a> · <a href="/v1/index.json?v=20261228h">API</a> · <a href="/preview">Owner preview</a></p>
     </div>
   </footer>
-  <script src="/app.js?v=20261228d"></script>
+  <script src="/app.js?v=20261228h"></script>
 </body>
 </html>

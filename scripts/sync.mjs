@@ -2222,6 +2222,12 @@ export async function syncSocial(now = new Date(), previous = null) {
     } catch (error) {
       console.warn(`  bluesky posts lookup failed: ${error?.message || error}`);
     }
+    const bskyPosts = postsList.slice(0, Math.max(postsList.length, Math.max(0, Number(data.postsCount) || 0)));
+    const bskyLikes = bskyPosts.reduce((sum, post) => sum + (Number(post.likeCount) || 0), 0);
+    const bskyReplies = bskyPosts.reduce((sum, post) => sum + (Number(post.replyCount) || 0), 0);
+    const bskyReposts = bskyPosts.reduce((sum, post) => sum + (Number(post.repostCount) || 0), 0);
+    const bskyQuotes = bskyPosts.reduce((sum, post) => sum + (Number(post.quoteCount) || 0), 0);
+    const bskyEngagementTotal = bskyLikes + bskyReplies + bskyReposts + bskyQuotes;
     bluesky = {
       status: "available",
       did: data.did,
@@ -2232,9 +2238,17 @@ export async function syncSocial(now = new Date(), previous = null) {
       followers: Math.max(0, Number(data.followersCount) || 0),
       follows: Math.max(0, Number(data.followsCount) || 0),
       posts: Math.max(0, Number(data.postsCount) || 0),
-      postsList: postsList.slice(0, Math.max(postsList.length, Math.max(0, Number(data.postsCount) || 0))),
+      postsList: bskyPosts,
+      engagement: {
+        likes: bskyLikes,
+        replies: bskyReplies,
+        reposts: bskyReposts,
+        quotes: bskyQuotes,
+        total: bskyEngagementTotal,
+        averagePerPost: bskyPosts.length ? Math.round((bskyEngagementTotal / bskyPosts.length) * 100) / 100 : 0,
+      },
       createdAt: data.createdAt || null,
-      note: "Current follower, following, and post counts from the public AT Protocol profile API, with all public posts from getAuthorFeed. Bluesky exposes no public historical series.",
+      note: "Current follower, following, and post counts from the public AT Protocol profile API, with all public posts from getAuthorFeed and engagement totals from those posts. Bluesky exposes no public historical series.",
     };
   } catch (error) {
     bluesky = previousSocial?.bluesky
@@ -2260,6 +2274,17 @@ export async function syncSocial(now = new Date(), previous = null) {
     } catch (error) {
       console.warn(`  iNaturalist observations lookup failed: ${error?.message || error}`);
     }
+    const iNatPhotos = observationsList.reduce((sum, observation) => sum + (Number(observation.photos) || 0), 0);
+    const iNatFaves = observationsList.reduce((sum, observation) => sum + (Number(observation.faves) || 0), 0);
+    const iNatComments = observationsList.reduce((sum, observation) => sum + (Number(observation.comments) || 0), 0);
+    const iNatEngagementTotal = iNatFaves + iNatComments;
+    const iNatYears = new Map();
+    const iNatSpecies = new Set();
+    for (const observation of observationsList) {
+      const year = String(observation.observedOn || "").slice(0, 4);
+      if (year) iNatYears.set(year, (iNatYears.get(year) || 0) + 1);
+      if (observation.taxonName) iNatSpecies.add(observation.taxonName);
+    }
     inaturalist = {
       status: "available",
       id: user.id || null,
@@ -2268,6 +2293,16 @@ export async function syncSocial(now = new Date(), previous = null) {
       url: INATURALIST_PROFILE_URL,
       observationsList,
       observationsTotal,
+      engagement: {
+        photos: iNatPhotos,
+        faves: iNatFaves,
+        comments: iNatComments,
+        total: iNatEngagementTotal,
+        averageFavesPerObservation: observationsList.length ? Math.round((iNatFaves / observationsList.length) * 100) / 100 : 0,
+        averageCommentsPerObservation: observationsList.length ? Math.round((iNatComments / observationsList.length) * 100) / 100 : 0,
+      },
+      speciesObservedListed: iNatSpecies.size,
+      observationsByYear: [...iNatYears.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([year, count]) => ({ year, count })),
       observations: Math.max(0, Number(user.observations_count) || 0),
       identifications: Math.max(0, Number(user.identifications_count) || 0),
       species: Math.max(0, Number(user.species_count) || 0),
@@ -2304,6 +2339,22 @@ export async function syncSocial(now = new Date(), previous = null) {
       };
     });
     const dates = items.map((item) => item.publishedAt).filter(Boolean).sort();
+    const previousMedium = previousSocial?.medium || {};
+    const previousMediumStats = previousMedium.articleStats
+      ? {
+          statsStatus: previousMedium.statsStatus || "owner-verified",
+          statsObservedAt: previousMedium.statsObservedAt || null,
+          statsSource: previousMedium.statsSource || null,
+          followers: previousMedium.followers ?? null,
+          followersDeltaLastMonth: previousMedium.followersDeltaLastMonth ?? null,
+          emailSubscribers: previousMedium.emailSubscribers ?? null,
+          emailSubscribersDeltaLastMonth: previousMedium.emailSubscribersDeltaLastMonth ?? null,
+          audienceSince: previousMedium.audienceSince || null,
+          articleStats: previousMedium.articleStats,
+          statsSummary: previousMedium.statsSummary || null,
+          exportSummary: previousMedium.exportSummary || null,
+        }
+      : {};
     medium = {
       status: "partial",
       label: "Medium",
@@ -2313,8 +2364,11 @@ export async function syncSocial(now = new Date(), previous = null) {
       recentArticleCount: items.length,
       recentArticles: items,
       latestPublishedAt: dates.length ? dates[dates.length - 1] : null,
-      followers: null,
-      note: "Medium's public RSS feed exposes the latest 10 stories and publish dates. Follower and total-story counts need a Medium API token and are not estimated.",
+      followers: previousMediumStats.followers ?? null,
+      ...previousMediumStats,
+      note: previousMediumStats.articleStats
+        ? "Owner-verified Medium creator Stats and Audience data plus the public RSS feed (latest 10 stories). Article views, reads, followers, and email subscribers come from the signed-in Medium stats pages; the Medium export provides export counts."
+        : "Medium's public RSS feed exposes the latest 10 stories and publish dates. Follower, subscriber, article, view, and read totals need Medium creator stats access and are not estimated.",
     };
   } catch (error) {
     medium = previousSocial?.medium
@@ -2693,6 +2747,7 @@ export function summarizeBillingData({ entities, invoices, services }) {
           unpaidTotal: roundMoney(row.unpaidTotal),
           unpaidInvoices: row.unpaidInvoices,
           averagePerActiveYear: activeYears ? roundMoney(row.total / activeYears) : 0,
+          averagePerSpanYear: spanYears ? roundMoney(row.total / spanYears) : 0,
           averagePerInvoice: row.invoices ? roundMoney(row.total / row.invoices) : 0,
         },
       ]),
@@ -2720,6 +2775,8 @@ export function summarizeBillingData({ entities, invoices, services }) {
     const averageInvoicesPerSpanYear = spanYears ? Math.round((list.length / spanYears) * 100) / 100 : 0;
     const averageNewClientsPerActiveYear = activeYears ? Math.round((clients.size / activeYears) * 100) / 100 : 0;
     const averagePrimaryCurrencyPerActiveYear = primaryCurrency && activeYears ? roundMoney(byCurrency[primaryCurrency].total / activeYears) : 0;
+    const averagePrimaryCurrencyPerSpanYear = primaryCurrency && spanYears ? roundMoney(byCurrency[primaryCurrency].total / spanYears) : 0;
+    const averageNewClientsPerSpanYear = spanYears ? Math.round((clients.size / spanYears) * 100) / 100 : 0;
     providers[id] = {
       label: group.label,
       entityNames: [...new Set(group.providerIds.map((providerId) => entities?.[providerId]?.name).filter(Boolean))],
@@ -2739,7 +2796,9 @@ export function summarizeBillingData({ entities, invoices, services }) {
         averageInvoicesPerActiveYear,
         averageInvoicesPerSpanYear,
         averageNewClientsPerActiveYear,
+        averageNewClientsPerSpanYear,
         averagePrimaryCurrencyPerActiveYear,
+        averagePrimaryCurrencyPerSpanYear,
       },
       byCurrency: currencies,
       services: serviceSeries,
@@ -2754,12 +2813,14 @@ export function summarizeBillingData({ entities, invoices, services }) {
         invoicesPerActiveYear: averageInvoicesPerActiveYear,
         invoicesPerSpanYear: averageInvoicesPerSpanYear,
         newClientsPerActiveYear: averageNewClientsPerActiveYear,
+        newClientsPerSpanYear: averageNewClientsPerSpanYear,
         primaryCurrency,
         primaryCurrencyPerActiveYear: averagePrimaryCurrencyPerActiveYear,
+        primaryCurrencyPerSpanYear: averagePrimaryCurrencyPerSpanYear,
         byCurrency: Object.fromEntries(
           Object.entries(currencies).map(([currency, row]) => [
             currency,
-            { perActiveYear: row.averagePerActiveYear, perInvoice: row.averagePerInvoice },
+            { perActiveYear: row.averagePerActiveYear, perSpanYear: row.averagePerSpanYear, perInvoice: row.averagePerInvoice },
           ]),
         ),
       },
@@ -2815,7 +2876,7 @@ export async function syncBilling(now = new Date(), previous = null) {
           services: "An invoice can name more than one service, so service invoice counts may overlap.",
           unpaid: "Unpaid invoices are included in total invoice amounts and reported separately.",
           averages:
-            "Active-year averages divide by the number of distinct years with invoices; span-year averages divide by inclusive first-to-last year span. Per-currency averages stay in their recorded currency.",
+            "Active-year averages divide by the number of distinct years with invoices; span-year averages divide by inclusive first-to-last year span. Yearly averages are the meaningful income measure because all-time totals span many years. Per-currency averages stay in their recorded currency.",
           series:
             "Year series include every year from the first to last invoice year, with zero-filled gaps for chart timelines. primaryCurrency is the currency with the most invoices (tie-break by total).",
         },

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T18:12:40.901Z",
+  "generatedAt": "2026-12-27T18:29:56.061Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -81,7 +81,7 @@
     {
       "id": "medium.com",
       "url": "https://medium.com/@balupton",
-      "note": "Medium public RSS feed exposing the latest 10 stories and publish dates"
+      "note": "Medium public RSS feed plus owner-verified Medium creator Stats and Audience data (followers, subscribers, article views/reads) and the 2026-12-27 Medium export summary"
     },
     {
       "id": "cloudflare.com",
@@ -71684,8 +71684,707 @@
         }
       ],
       "latestPublishedAt": "2024-12-09T03:38:24.000Z",
-      "followers": null,
-      "note": "Medium's public RSS feed exposes the latest 10 stories and publish dates. Follower and total-story counts need a Medium API token and are not estimated."
+      "followers": 1193,
+      "note": "Owner-verified Medium creator Stats and Audience data plus the public RSS feed (latest 10 stories). 51 stories with lifetime stats, 1,193 followers, 1 email subscriber, 55,164 views, and 19,850 reads; the Medium export dated 2026-12-27 contains 96 published post files (including replies) and 21 drafts.",
+      "statsStatus": "owner-verified",
+      "statsObservedAt": "2026-12-27T18:26:58.891Z",
+      "statsSource": "Owner-verified Medium creator Stats and Audience pages; Medium data export dated 2026-12-27",
+      "followersDeltaLastMonth": -1,
+      "emailSubscribers": 1,
+      "emailSubscribersDeltaLastMonth": 0,
+      "audienceSince": "2012-12-21",
+      "articleStats": [
+        {
+          "id": "f61340a9d216",
+          "latestPublishedAt": "2024-12-09T05:21:35.116Z",
+          "presentations": null,
+          "publishedAt": "2024-12-09T03:38:24.517Z",
+          "readingTimeMinutes": 3,
+          "reads": 14,
+          "title": "Reforming God",
+          "uniqueSlug": "reforming-god-f61340a9d216",
+          "url": "https://medium.com/ephemeral-living/reforming-god-f61340a9d216",
+          "views": 35,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "70ab7f7fc975",
+          "latestPublishedAt": "2024-12-09T05:29:56.968Z",
+          "presentations": null,
+          "publishedAt": "2024-09-18T17:24:51.118Z",
+          "readingTimeMinutes": 3,
+          "reads": 15,
+          "title": "Israel’s Pager Attack",
+          "uniqueSlug": "israels-pager-attack-70ab7f7fc975",
+          "url": "https://medium.com/ephemeral-living/israels-pager-attack-70ab7f7fc975",
+          "views": 26,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "2794988886cb",
+          "latestPublishedAt": "2023-12-02T10:17:12.511Z",
+          "presentations": null,
+          "publishedAt": "2023-12-02T06:27:29.020Z",
+          "readingTimeMinutes": 4,
+          "reads": 3,
+          "title": "Not just another white dude",
+          "uniqueSlug": "not-just-another-white-dude-2794988886cb",
+          "url": "https://medium.com/ephemeral-living/not-just-another-white-dude-2794988886cb",
+          "views": 6,
+          "visibility": "UNLISTED"
+        },
+        {
+          "id": "f7d3e47bf7f1",
+          "latestPublishedAt": "2023-05-20T16:48:03.981Z",
+          "presentations": null,
+          "publishedAt": "2023-05-20T16:35:21.278Z",
+          "readingTimeMinutes": 1,
+          "reads": 3,
+          "title": "Mortal AI & Godhead",
+          "uniqueSlug": "mortal-ai-godhead-f7d3e47bf7f1",
+          "url": "https://medium.com/ephemeral-living/mortal-ai-godhead-f7d3e47bf7f1",
+          "views": 28,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "a3ad928d81f4",
+          "latestPublishedAt": "2024-12-09T05:35:39.343Z",
+          "presentations": null,
+          "publishedAt": "2023-05-18T00:17:33.128Z",
+          "readingTimeMinutes": 1,
+          "reads": 6,
+          "title": "Nourish, not finish.",
+          "uniqueSlug": "nourish-not-finish-a3ad928d81f4",
+          "url": "https://medium.com/ephemeral-living/nourish-not-finish-a3ad928d81f4",
+          "views": 18,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "db76b6887d3c",
+          "latestPublishedAt": "2023-03-16T19:00:42.505Z",
+          "presentations": null,
+          "publishedAt": "2023-03-16T18:28:53.046Z",
+          "readingTimeMinutes": 1,
+          "reads": 6,
+          "title": "Microsoft’s Future of Work is an Uncanny Valley",
+          "uniqueSlug": "microsofts-future-of-work-is-an-uncanny-valley-db76b6887d3c",
+          "url": "https://medium.com/ephemeral-living/microsofts-future-of-work-is-an-uncanny-valley-db76b6887d3c",
+          "views": 38,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "53a5d31e4a6d",
+          "latestPublishedAt": "2023-01-05T22:32:06.899Z",
+          "presentations": null,
+          "publishedAt": "2023-01-04T09:17:57.171Z",
+          "readingTimeMinutes": 10,
+          "reads": 34,
+          "title": "Indie Open-Source Sustainability",
+          "uniqueSlug": "indie-open-source-sustainability-53a5d31e4a6d",
+          "url": "https://medium.com/bevry/indie-open-source-sustainability-53a5d31e4a6d",
+          "views": 127,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "9d74cdd57a5e",
+          "latestPublishedAt": "2022-11-24T19:28:08.457Z",
+          "presentations": null,
+          "publishedAt": "2022-11-24T18:57:57.037Z",
+          "readingTimeMinutes": 6,
+          "reads": 274,
+          "title": "Jungian analysis of Martha is Dead",
+          "uniqueSlug": "jungian-analysis-of-martha-is-dead-9d74cdd57a5e",
+          "url": "https://medium.com/ephemeral-living/jungian-analysis-of-martha-is-dead-9d74cdd57a5e",
+          "views": 465,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "31d192bdffdc",
+          "latestPublishedAt": "2020-03-26T19:49:02.707Z",
+          "presentations": null,
+          "publishedAt": "2020-03-26T19:49:02.707Z",
+          "readingTimeMinutes": 1,
+          "reads": 23,
+          "title": "Compiling resources that changes minds from what changed you",
+          "uniqueSlug": "compiling-resources-that-changes-minds-from-what-changed-you-31d192bdffdc",
+          "url": "https://medium.com/ephemeral-living/compiling-resources-that-changes-minds-from-what-changed-you-31d192bdffdc",
+          "views": 48,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "19a1ccd85c2a",
+          "latestPublishedAt": "2020-03-26T19:23:21.167Z",
+          "presentations": null,
+          "publishedAt": "2020-03-26T18:18:32.054Z",
+          "readingTimeMinutes": 2,
+          "reads": 9,
+          "title": "Expounding on supremacy, bias, fairness, and meritocracy",
+          "uniqueSlug": "expounding-on-supremacy-and-bias-19a1ccd85c2a",
+          "url": "https://medium.com/ephemeral-living/expounding-on-supremacy-and-bias-19a1ccd85c2a",
+          "views": 33,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "66bd80fce1ed",
+          "latestPublishedAt": "2020-03-18T02:15:19.118Z",
+          "presentations": null,
+          "publishedAt": "2020-03-16T03:33:11.647Z",
+          "readingTimeMinutes": 1,
+          "reads": 16,
+          "title": "Politics or personal development",
+          "uniqueSlug": "politics-or-personal-development-66bd80fce1ed",
+          "url": "https://medium.com/ephemeral-living/politics-or-personal-development-66bd80fce1ed",
+          "views": 48,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "4e5b37cc4d78",
+          "latestPublishedAt": "2020-01-10T22:52:29.899Z",
+          "presentations": null,
+          "publishedAt": "2020-01-10T22:52:29.899Z",
+          "readingTimeMinutes": 1,
+          "reads": 15,
+          "title": "Making a billion high-scale businesses?",
+          "uniqueSlug": "making-a-billion-high-scale-businesses-4e5b37cc4d78",
+          "url": "https://medium.com/ephemeral-living/making-a-billion-high-scale-businesses-4e5b37cc4d78",
+          "views": 25,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "dbf566ab0740",
+          "latestPublishedAt": "2019-11-13T22:36:44.096Z",
+          "presentations": null,
+          "publishedAt": "2019-11-13T22:36:44.096Z",
+          "readingTimeMinutes": 1,
+          "reads": 13,
+          "title": "Revolutionary Road",
+          "uniqueSlug": "revolutionary-road-dbf566ab0740",
+          "url": "https://medium.com/ephemeral-living/revolutionary-road-dbf566ab0740",
+          "views": 26,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "c9183f7c698a",
+          "latestPublishedAt": "2019-08-14T21:52:09.232Z",
+          "presentations": null,
+          "publishedAt": "2019-08-08T09:27:56.054Z",
+          "readingTimeMinutes": 7,
+          "reads": 18,
+          "title": "Where socialism fits",
+          "uniqueSlug": "where-socialism-fits-c9183f7c698a",
+          "url": "https://medium.com/ephemeral-living/where-socialism-fits-c9183f7c698a",
+          "views": 56,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "799f70ae0a44",
+          "latestPublishedAt": "2018-12-30T17:57:17.819Z",
+          "presentations": null,
+          "publishedAt": "2018-12-30T16:56:46.902Z",
+          "readingTimeMinutes": 2,
+          "reads": 23,
+          "title": "Programmers to gain the benefits of philosophy",
+          "uniqueSlug": "programmers-are-starting-to-understand-the-merits-of-reading-and-writing-799f70ae0a44",
+          "url": "https://medium.com/ephemeral-living/programmers-are-starting-to-understand-the-merits-of-reading-and-writing-799f70ae0a44",
+          "views": 57,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "f2f4cb0f2b5e",
+          "latestPublishedAt": "2018-12-14T14:53:21.992Z",
+          "presentations": null,
+          "publishedAt": "2018-12-14T14:53:21.992Z",
+          "readingTimeMinutes": 1,
+          "reads": 28,
+          "title": "He is cruel. She is weak.",
+          "uniqueSlug": "he-is-cruel-she-is-weak-f2f4cb0f2b5e",
+          "url": "https://medium.com/ephemeral-living/he-is-cruel-she-is-weak-f2f4cb0f2b5e",
+          "views": 47,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "6e16b94faf05",
+          "latestPublishedAt": "2018-12-05T14:34:21.890Z",
+          "presentations": null,
+          "publishedAt": "2018-11-09T06:22:00.293Z",
+          "readingTimeMinutes": 10,
+          "reads": 12170,
+          "title": "Why N26 Black is a Scam",
+          "uniqueSlug": "why-n26-black-is-a-scam-6e16b94faf05",
+          "url": "https://medium.com/@balupton/why-n26-black-is-a-scam-6e16b94faf05",
+          "views": 38694,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "e71a121214da",
+          "latestPublishedAt": "2018-06-30T11:06:07.341Z",
+          "presentations": null,
+          "publishedAt": "2018-06-29T16:38:12.512Z",
+          "readingTimeMinutes": 6,
+          "reads": 218,
+          "title": "Ideas that I think can change the world",
+          "uniqueSlug": "ideas-that-i-think-can-change-the-world-e71a121214da",
+          "url": "https://medium.com/ephemeral-living/ideas-that-i-think-can-change-the-world-e71a121214da",
+          "views": 517,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "c5b47073dfb2",
+          "latestPublishedAt": "2018-11-09T07:48:09.713Z",
+          "presentations": null,
+          "publishedAt": "2018-03-07T21:49:09.862Z",
+          "readingTimeMinutes": 1,
+          "reads": 279,
+          "title": "The biggest mistakes I’ve made in my life",
+          "uniqueSlug": "the-biggest-mistakes-ive-made-in-my-life-are-c5b47073dfb2",
+          "url": "https://medium.com/ephemeral-living/the-biggest-mistakes-ive-made-in-my-life-are-c5b47073dfb2",
+          "views": 307,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "74494b567f86",
+          "latestPublishedAt": "2017-10-04T10:48:22.367Z",
+          "presentations": null,
+          "publishedAt": "2017-10-04T10:21:12.579Z",
+          "readingTimeMinutes": 1,
+          "reads": 63,
+          "title": "When truth & words hurt, revise your ego",
+          "uniqueSlug": "when-truth-words-hurt-revise-your-ego-74494b567f86",
+          "url": "https://medium.com/ephemeral-living/when-truth-words-hurt-revise-your-ego-74494b567f86",
+          "views": 106,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "8900612c68d4",
+          "latestPublishedAt": "2018-08-15T10:33:48.083Z",
+          "presentations": null,
+          "publishedAt": "2017-10-02T13:53:30.328Z",
+          "readingTimeMinutes": 2,
+          "reads": 140,
+          "title": "Questions for Anti-White-Male Advocates",
+          "uniqueSlug": "questions-for-isaac-schlueter-8900612c68d4",
+          "url": "https://medium.com/ephemeral-living/questions-for-isaac-schlueter-8900612c68d4",
+          "views": 219,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "52d17cc08a59",
+          "latestPublishedAt": "2017-10-02T12:14:43.359Z",
+          "presentations": null,
+          "publishedAt": "2017-10-02T11:32:57.316Z",
+          "readingTimeMinutes": 2,
+          "reads": 73,
+          "title": "Compassion Tyrants",
+          "uniqueSlug": "compassion-tyrants-52d17cc08a59",
+          "url": "https://medium.com/ephemeral-living/compassion-tyrants-52d17cc08a59",
+          "views": 167,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "c60913a8ca5b",
+          "latestPublishedAt": "2018-06-01T20:16:11.860Z",
+          "presentations": null,
+          "publishedAt": "2017-09-04T04:58:24.169Z",
+          "readingTimeMinutes": 10,
+          "reads": 418,
+          "title": "What vegans and non-vegans alike don’t get about veganism",
+          "uniqueSlug": "what-vegans-and-non-vegans-alike-dont-get-about-veganism-c60913a8ca5b",
+          "url": "https://medium.com/ephemeral-living/what-vegans-and-non-vegans-alike-dont-get-about-veganism-c60913a8ca5b",
+          "views": 1410,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "7e2dab789213",
+          "latestPublishedAt": "2017-05-10T12:22:35.570Z",
+          "presentations": null,
+          "publishedAt": "2017-05-10T12:22:35.570Z",
+          "readingTimeMinutes": 1,
+          "reads": 57,
+          "title": "Better Call Saul S03E05",
+          "uniqueSlug": "better-call-saul-s03e05-7e2dab789213",
+          "url": "https://medium.com/@balupton/better-call-saul-s03e05-7e2dab789213",
+          "views": 101,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "71a18f3b9977",
+          "latestPublishedAt": "2017-12-26T13:40:11.530Z",
+          "presentations": null,
+          "publishedAt": "2017-03-09T05:42:04.494Z",
+          "readingTimeMinutes": 2,
+          "reads": 46,
+          "title": "Government as volunteers implementing digitally voted for policies",
+          "uniqueSlug": "government-as-volunteers-implementing-digital-voted-for-policies-some-thoughts-71a18f3b9977",
+          "url": "https://medium.com/ephemeral-living/government-as-volunteers-implementing-digital-voted-for-policies-some-thoughts-71a18f3b9977",
+          "views": 82,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "10801cd4c934",
+          "latestPublishedAt": "2017-01-27T15:29:55.564Z",
+          "presentations": null,
+          "publishedAt": "2017-01-10T07:11:03.495Z",
+          "readingTimeMinutes": 3,
+          "reads": 276,
+          "title": "Google and Facebook Privacy Concerns",
+          "uniqueSlug": "google-and-facebook-privacy-concerns-10801cd4c934",
+          "url": "https://medium.com/ephemeral-living/google-and-facebook-privacy-concerns-10801cd4c934",
+          "views": 544,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "a1efdf1495e3",
+          "latestPublishedAt": "2017-10-04T10:45:27.931Z",
+          "presentations": null,
+          "publishedAt": "2016-11-22T09:43:49.776Z",
+          "readingTimeMinutes": 1,
+          "reads": 12,
+          "title": "Truth, Debate, Ego",
+          "uniqueSlug": "truth-debate-ego-a1efdf1495e3",
+          "url": "https://medium.com/ephemeral-living/truth-debate-ego-a1efdf1495e3",
+          "views": 21,
+          "visibility": "UNLISTED"
+        },
+        {
+          "id": "f6341824bba9",
+          "latestPublishedAt": "2018-03-30T04:15:51.618Z",
+          "presentations": null,
+          "publishedAt": "2016-11-18T07:56:53.687Z",
+          "readingTimeMinutes": 3,
+          "reads": 503,
+          "title": "Difference between respect and submission",
+          "uniqueSlug": "difference-between-respect-and-submission-f6341824bba9",
+          "url": "https://medium.com/ephemeral-living/difference-between-respect-and-submission-f6341824bba9",
+          "views": 2087,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "3685dbd6c3c1",
+          "latestPublishedAt": "2016-10-26T20:31:24.859Z",
+          "presentations": null,
+          "publishedAt": "2016-10-26T20:27:05.984Z",
+          "readingTimeMinutes": 1,
+          "reads": 17,
+          "title": "What TouchID for Mac could mean",
+          "uniqueSlug": "what-touchid-could-mean-for-mac-3685dbd6c3c1",
+          "url": "https://medium.com/@balupton/what-touchid-could-mean-for-mac-3685dbd6c3c1",
+          "views": 30,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "9cb8fa637188",
+          "latestPublishedAt": "2017-09-17T15:47:08.707Z",
+          "presentations": null,
+          "publishedAt": "2016-10-11T10:41:34.900Z",
+          "readingTimeMinutes": 1,
+          "reads": 22,
+          "title": "Life seems to be a place where you, everyone and everything you love, eventually falls apart…",
+          "uniqueSlug": "life-seems-to-be-a-place-where-you-everyone-and-everything-you-love-eventually-falls-apart-9cb8fa637188",
+          "url": "https://medium.com/@balupton/life-seems-to-be-a-place-where-you-everyone-and-everything-you-love-eventually-falls-apart-9cb8fa637188",
+          "views": 25,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "164c3b7b9f97",
+          "latestPublishedAt": "2020-05-21T04:59:47.989Z",
+          "presentations": null,
+          "publishedAt": "2016-09-27T09:28:55.950Z",
+          "readingTimeMinutes": 5,
+          "reads": 1261,
+          "title": "2017’s Generation of Static Site Generators",
+          "uniqueSlug": "2017s-generation-of-static-site-generators-164c3b7b9f97",
+          "url": "https://medium.com/bevry/2017s-generation-of-static-site-generators-164c3b7b9f97",
+          "views": 2197,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "ddc6854d7c31",
+          "latestPublishedAt": "2016-04-13T11:33:07.058Z",
+          "presentations": null,
+          "publishedAt": "2016-04-13T10:45:27.398Z",
+          "readingTimeMinutes": 1,
+          "reads": 52,
+          "title": "I’d like to draw some attention to this quote.",
+          "uniqueSlug": "i-d-like-to-draw-some-attention-to-this-quote-ddc6854d7c31",
+          "url": "https://medium.com/ephemeral-living/i-d-like-to-draw-some-attention-to-this-quote-ddc6854d7c31",
+          "views": 56,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "b8dbeaae3266",
+          "latestPublishedAt": "2015-11-03T14:09:28.849Z",
+          "presentations": null,
+          "publishedAt": "2015-11-03T13:27:41.928Z",
+          "readingTimeMinutes": 2,
+          "reads": 32,
+          "title": "Intentionally left blank.",
+          "uniqueSlug": "intentionally-left-blank-b8dbeaae3266",
+          "url": "https://medium.com/ephemeral-living/intentionally-left-blank-b8dbeaae3266",
+          "views": 72,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "36ba16a06c2b",
+          "latestPublishedAt": "2015-10-14T11:15:40.991Z",
+          "presentations": null,
+          "publishedAt": "2015-10-14T11:00:19.895Z",
+          "readingTimeMinutes": 8,
+          "reads": 150,
+          "title": "Request for Comment: Open-Source Software Paywalls / DocPad Paid Subscriptions / @balupton goes on…",
+          "uniqueSlug": "request-for-comment-open-source-software-paywalls-docpad-paid-subscriptions-balupton-goes-on-36ba16a06c2b",
+          "url": "https://medium.com/bevry/request-for-comment-open-source-software-paywalls-docpad-paid-subscriptions-balupton-goes-on-36ba16a06c2b",
+          "views": 387,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "85cc9a015461",
+          "latestPublishedAt": "2018-11-27T21:32:38.584Z",
+          "presentations": null,
+          "publishedAt": "2015-10-01T14:07:09.661Z",
+          "readingTimeMinutes": 2,
+          "reads": 138,
+          "title": "Open-Source Business Models / Twitter Rant",
+          "uniqueSlug": "open-source-business-models-twitter-rant-85cc9a015461",
+          "url": "https://medium.com/ephemeral-living/open-source-business-models-twitter-rant-85cc9a015461",
+          "views": 210,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "3a3824dc12dc",
+          "latestPublishedAt": "2015-09-24T23:12:57.536Z",
+          "presentations": null,
+          "publishedAt": "2015-09-24T22:34:31.163Z",
+          "readingTimeMinutes": 4,
+          "reads": 46,
+          "title": "How the new iPhone will change my life.",
+          "uniqueSlug": "how-the-new-iphone-will-change-my-life-3a3824dc12dc",
+          "url": "https://medium.com/ephemeral-living/how-the-new-iphone-will-change-my-life-3a3824dc12dc",
+          "views": 81,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "7f1516cb2580",
+          "latestPublishedAt": "2017-09-17T15:41:44.399Z",
+          "presentations": null,
+          "publishedAt": "2015-09-05T17:55:42.096Z",
+          "readingTimeMinutes": 3,
+          "reads": 23,
+          "title": "Bevry News\n2015 Weeks 34, 35, 36",
+          "uniqueSlug": "bevry-news-2015-weeks-34-35-36-7f1516cb2580",
+          "url": "https://medium.com/bevry/bevry-news-2015-weeks-34-35-36-7f1516cb2580",
+          "views": 165,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "d1e0bd218ccb",
+          "latestPublishedAt": "2015-09-06T20:28:53.611Z",
+          "presentations": null,
+          "publishedAt": "2015-06-23T11:48:31.931Z",
+          "readingTimeMinutes": 2,
+          "reads": 62,
+          "title": "Changes to Bevry",
+          "uniqueSlug": "changes-to-bevry-d1e0bd218ccb",
+          "url": "https://medium.com/bevry/changes-to-bevry-d1e0bd218ccb",
+          "views": 187,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "22e439315171",
+          "latestPublishedAt": "2017-10-04T11:20:09.908Z",
+          "presentations": null,
+          "publishedAt": "2015-06-06T08:33:14.964Z",
+          "readingTimeMinutes": 5,
+          "reads": 26,
+          "title": "Learnings Recap / June 6th 2015",
+          "uniqueSlug": "learnings-recap-june-6th-2015-22e439315171",
+          "url": "https://medium.com/ephemeral-living/learnings-recap-june-6th-2015-22e439315171",
+          "views": 42,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "14c8d1f964ec",
+          "latestPublishedAt": "2017-09-17T15:13:44.854Z",
+          "presentations": null,
+          "publishedAt": "2015-04-26T19:26:02.640Z",
+          "readingTimeMinutes": 5,
+          "reads": 105,
+          "title": "The “give a fuck” line.",
+          "uniqueSlug": "the-give-a-fuck-line-14c8d1f964ec",
+          "url": "https://medium.com/ephemeral-living/the-give-a-fuck-line-14c8d1f964ec",
+          "views": 195,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "8b731374fc84",
+          "latestPublishedAt": "2015-05-06T19:52:23.230Z",
+          "presentations": null,
+          "publishedAt": "2015-02-17T14:07:06.855Z",
+          "readingTimeMinutes": 2,
+          "reads": 51,
+          "title": "The News… Private vs Tracked.",
+          "uniqueSlug": "the-news-private-vs-tracked-8b731374fc84",
+          "url": "https://medium.com/ephemeral-living/the-news-private-vs-tracked-8b731374fc84",
+          "views": 170,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "f99b39ceb059",
+          "latestPublishedAt": "2017-09-17T15:04:06.445Z",
+          "presentations": null,
+          "publishedAt": "2014-09-06T04:38:54.509Z",
+          "readingTimeMinutes": 6,
+          "reads": 352,
+          "title": "Surviving Free Culture",
+          "uniqueSlug": "",
+          "url": "https://medium.com/ephemeral-living/surviving-free-culture-f99b39ceb059",
+          "views": 869,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "8e48ea7551b5",
+          "latestPublishedAt": "2015-05-06T19:53:50.892Z",
+          "presentations": null,
+          "publishedAt": "2014-06-20T08:28:21.024Z",
+          "readingTimeMinutes": 3,
+          "reads": 326,
+          "title": "A mixed dialog",
+          "uniqueSlug": "a-mixed-dialog-8e48ea7551b5",
+          "url": "https://medium.com/ephemeral-living/a-mixed-dialog-8e48ea7551b5",
+          "views": 528,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "4061feb8fd78",
+          "latestPublishedAt": "2015-05-06T19:53:59.548Z",
+          "presentations": null,
+          "publishedAt": "2014-05-24T11:56:32.557Z",
+          "readingTimeMinutes": 1,
+          "reads": 125,
+          "title": "What people don’t see",
+          "uniqueSlug": "",
+          "url": "https://medium.com/ephemeral-living/what-people-dont-see-4061feb8fd78",
+          "views": 196,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "dfeab16a7742",
+          "latestPublishedAt": "2015-05-06T19:54:08.325Z",
+          "presentations": null,
+          "publishedAt": "2014-02-14T11:22:34.346Z",
+          "readingTimeMinutes": 4,
+          "reads": 47,
+          "title": "Events need to be optimised to bring out the best!",
+          "uniqueSlug": "events-need-to-be-optimised-to-bring-out-the-best-dfeab16a7742",
+          "url": "https://medium.com/ephemeral-living/events-need-to-be-optimised-to-bring-out-the-best-dfeab16a7742",
+          "views": 203,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "b94f5c61ec00",
+          "latestPublishedAt": "2015-05-06T19:54:18.057Z",
+          "presentations": null,
+          "publishedAt": "2014-02-10T11:36:40.325Z",
+          "readingTimeMinutes": 3,
+          "reads": 323,
+          "title": "Humans are ridiculous",
+          "uniqueSlug": "",
+          "url": "https://medium.com/ephemeral-living/humans-are-ridiculous-b94f5c61ec00",
+          "views": 585,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "303df2011df0",
+          "latestPublishedAt": "2017-09-17T15:01:52.916Z",
+          "presentations": null,
+          "publishedAt": "2013-12-24T17:16:14.583Z",
+          "readingTimeMinutes": 4,
+          "reads": 1224,
+          "title": "A different way to see Google.",
+          "uniqueSlug": "",
+          "url": "https://medium.com/ephemeral-living/a-different-way-to-see-google-303df2011df0",
+          "views": 1946,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "5d6016b64172",
+          "latestPublishedAt": "2015-05-06T19:54:36.463Z",
+          "presentations": null,
+          "publishedAt": "2013-10-23T02:40:41.003Z",
+          "readingTimeMinutes": 2,
+          "reads": 105,
+          "title": "The strangest secret that nobody knows",
+          "uniqueSlug": "",
+          "url": "https://medium.com/ephemeral-living/the-strangest-secret-that-nobody-knows-5d6016b64172",
+          "views": 227,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "3b0fa98fc49b",
+          "latestPublishedAt": "2017-03-22T06:14:43.672Z",
+          "presentations": null,
+          "publishedAt": "2013-10-01T12:27:09.158Z",
+          "readingTimeMinutes": 3,
+          "reads": 506,
+          "title": "Why is DocPad so interesting?",
+          "uniqueSlug": "",
+          "url": "https://medium.com/@balupton/why-is-docpad-so-interesting-3b0fa98fc49b",
+          "views": 965,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "323d8cc10f8e",
+          "latestPublishedAt": "2019-07-06T03:12:42.649Z",
+          "presentations": null,
+          "publishedAt": "2013-10-01T06:54:13.194Z",
+          "readingTimeMinutes": 2,
+          "reads": 54,
+          "title": "DocPad September 2013",
+          "uniqueSlug": "",
+          "url": "https://medium.com/@balupton/docpad-september-recap-323d8cc10f8e",
+          "views": 240,
+          "visibility": "PUBLIC"
+        },
+        {
+          "id": "db04e578642c",
+          "latestPublishedAt": "2017-09-17T15:00:37.266Z",
+          "presentations": null,
+          "publishedAt": "2013-09-24T13:41:35.720Z",
+          "readingTimeMinutes": 2,
+          "reads": 48,
+          "title": "Thoughts on Stories & Experiences",
+          "uniqueSlug": "",
+          "url": "https://medium.com/ephemeral-living/thoughts-on-stories-experiences-db04e578642c",
+          "views": 250,
+          "visibility": "PUBLIC"
+        }
+      ],
+      "statsSummary": {
+        "articleCount": 51,
+        "totalViews": 55164,
+        "totalReads": 19850,
+        "averageViewsPerArticle": 1082,
+        "averageReadsPerArticle": 389,
+        "totalReadingTimeMinutes": 158,
+        "averageReadingTimeMinutes": 3.1,
+        "earliestPublishedAt": "2013-09-24T13:41:35.720Z",
+        "latestPublishedAt": "2024-12-09T03:38:24.517Z",
+        "latestMonth": {
+          "month": "2026-12",
+          "presentations": 15,
+          "views": 28,
+          "reads": 6,
+          "netFollowersGained": -1,
+          "netSubscribersGained": 0
+        }
+      },
+      "exportSummary": {
+        "fileName": "medium-export-71c38355fecf31308a0bee9aadf48473ece4fba4fd4783a6a49467e0d7c6f62b.zip",
+        "exportedAt": "2026-12-27",
+        "publishedPostFiles": 96,
+        "draftPostFiles": 21,
+        "totalPostFiles": 117,
+        "note": "Export includes all written posts (including replies), drafts, claps, highlights, bookmarks, lists, and profile info. Public dashboard shows story stats from Medium creator stats; response/draft bodies stay local."
+      }
     },
     "bluesky": {
       "status": "available",
@@ -71909,7 +72608,15 @@
         }
       ],
       "createdAt": "2023-07-05T20:26:06.295Z",
-      "note": "Current follower, following, and post counts from the public AT Protocol profile API, with all public posts from getAuthorFeed. Bluesky exposes no public historical series."
+      "note": "Current follower, following, and post counts from the public AT Protocol profile API, with all public posts from getAuthorFeed. Bluesky exposes no public historical series.",
+      "engagement": {
+        "likes": 7,
+        "replies": 6,
+        "reposts": 1,
+        "quotes": 0,
+        "total": 14,
+        "averagePerPost": 0.74
+      }
     },
     "inaturalist": {
       "status": "available",
@@ -84344,7 +85051,82 @@
       "activity": 893,
       "journalPosts": 0,
       "createdAt": "2019-10-10T01:18:02+00:00",
-      "note": "Current observation, identification, species, and activity totals from the public iNaturalist users API. No historical series is exposed."
+      "note": "Current observation, identification, species, and activity totals from the public iNaturalist users API. No historical series is exposed.",
+      "engagement": {
+        "photos": 3212,
+        "faves": 12,
+        "comments": 43,
+        "total": 55,
+        "averageFavesPerObservation": 0.01,
+        "averageCommentsPerObservation": 0.05
+      },
+      "speciesObservedListed": 606,
+      "observationsByYear": [
+        {
+          "year": "2005",
+          "count": 1
+        },
+        {
+          "year": "2010",
+          "count": 2
+        },
+        {
+          "year": "2011",
+          "count": 2
+        },
+        {
+          "year": "2012",
+          "count": 4
+        },
+        {
+          "year": "2015",
+          "count": 4
+        },
+        {
+          "year": "2016",
+          "count": 4
+        },
+        {
+          "year": "2017",
+          "count": 2
+        },
+        {
+          "year": "2018",
+          "count": 10
+        },
+        {
+          "year": "2019",
+          "count": 3
+        },
+        {
+          "year": "2020",
+          "count": 38
+        },
+        {
+          "year": "2021",
+          "count": 376
+        },
+        {
+          "year": "2022",
+          "count": 79
+        },
+        {
+          "year": "2023",
+          "count": 111
+        },
+        {
+          "year": "2024",
+          "count": 60
+        },
+        {
+          "year": "2025",
+          "count": 57
+        },
+        {
+          "year": "2026",
+          "count": 134
+        }
+      ]
     },
     "profiles": [
       {
@@ -84872,7 +85654,9 @@
           "averageInvoicesPerActiveYear": 18.5,
           "averageInvoicesPerSpanYear": 18.5,
           "averageNewClientsPerActiveYear": 3.5,
-          "averagePrimaryCurrencyPerActiveYear": 48246.76
+          "averagePrimaryCurrencyPerActiveYear": 48246.76,
+          "averagePrimaryCurrencyPerSpanYear": 48246.76,
+          "averageNewClientsPerSpanYear": 3.5
         },
         "byCurrency": {
           "AUD": {
@@ -84882,7 +85666,8 @@
             "unpaidTotal": 24432.8,
             "unpaidInvoices": 9,
             "averagePerActiveYear": 48246.76,
-            "averagePerInvoice": 3327.36
+            "averagePerInvoice": 3327.36,
+            "averagePerSpanYear": 48246.76
           },
           "USD": {
             "invoices": 15,
@@ -84891,7 +85676,8 @@
             "unpaidTotal": 2000,
             "unpaidInvoices": 1,
             "averagePerActiveYear": 13000,
-            "averagePerInvoice": 3466.67
+            "averagePerInvoice": 3466.67,
+            "averagePerSpanYear": 13000
           },
           "CAD": {
             "invoices": 1,
@@ -84900,7 +85686,8 @@
             "unpaidTotal": 0,
             "unpaidInvoices": 0,
             "averagePerActiveYear": 266.48,
-            "averagePerInvoice": 1065.93
+            "averagePerInvoice": 1065.93,
+            "averagePerSpanYear": 266.48
           }
         },
         "services": {
@@ -85012,19 +85799,24 @@
           "invoicesPerActiveYear": 18.5,
           "invoicesPerSpanYear": 18.5,
           "newClientsPerActiveYear": 3.5,
+          "newClientsPerSpanYear": 3.5,
           "primaryCurrency": "AUD",
           "primaryCurrencyPerActiveYear": 48246.76,
+          "primaryCurrencyPerSpanYear": 48246.76,
           "byCurrency": {
             "AUD": {
               "perActiveYear": 48246.76,
+              "perSpanYear": 48246.76,
               "perInvoice": 3327.36
             },
             "USD": {
               "perActiveYear": 13000,
+              "perSpanYear": 13000,
               "perInvoice": 3466.67
             },
             "CAD": {
               "perActiveYear": 266.48,
+              "perSpanYear": 266.48,
               "perInvoice": 1065.93
             }
           }
@@ -85054,7 +85846,9 @@
           "averageInvoicesPerActiveYear": 3.27,
           "averageInvoicesPerSpanYear": 1.8,
           "averageNewClientsPerActiveYear": 1.36,
-          "averagePrimaryCurrencyPerActiveYear": 2600.27
+          "averagePrimaryCurrencyPerActiveYear": 2600.27,
+          "averagePrimaryCurrencyPerSpanYear": 1430.15,
+          "averageNewClientsPerSpanYear": 0.75
         },
         "byCurrency": {
           "AUD": {
@@ -85064,7 +85858,8 @@
             "unpaidTotal": 500,
             "unpaidInvoices": 1,
             "averagePerActiveYear": 2600.27,
-            "averagePerInvoice": 1362.05
+            "averagePerInvoice": 1362.05,
+            "averagePerSpanYear": 1430.15
           },
           "EUR": {
             "invoices": 9,
@@ -85073,7 +85868,8 @@
             "unpaidTotal": 0,
             "unpaidInvoices": 0,
             "averagePerActiveYear": 550,
-            "averagePerInvoice": 672.22
+            "averagePerInvoice": 672.22,
+            "averagePerSpanYear": 302.5
           },
           "USD": {
             "invoices": 5,
@@ -85082,7 +85878,8 @@
             "unpaidTotal": 0,
             "unpaidInvoices": 0,
             "averagePerActiveYear": 2932.64,
-            "averagePerInvoice": 6451.8
+            "averagePerInvoice": 6451.8,
+            "averagePerSpanYear": 1612.95
           },
           "GBP": {
             "invoices": 1,
@@ -85091,7 +85888,8 @@
             "unpaidTotal": 0,
             "unpaidInvoices": 0,
             "averagePerActiveYear": 16.36,
-            "averagePerInvoice": 180
+            "averagePerInvoice": 180,
+            "averagePerSpanYear": 9
           }
         },
         "services": {
@@ -85459,23 +86257,29 @@
           "invoicesPerActiveYear": 3.27,
           "invoicesPerSpanYear": 1.8,
           "newClientsPerActiveYear": 1.36,
+          "newClientsPerSpanYear": 0.75,
           "primaryCurrency": "AUD",
           "primaryCurrencyPerActiveYear": 2600.27,
+          "primaryCurrencyPerSpanYear": 1430.15,
           "byCurrency": {
             "AUD": {
               "perActiveYear": 2600.27,
+              "perSpanYear": 1430.15,
               "perInvoice": 1362.05
             },
             "EUR": {
               "perActiveYear": 550,
+              "perSpanYear": 302.5,
               "perInvoice": 672.22
             },
             "USD": {
               "perActiveYear": 2932.64,
+              "perSpanYear": 1612.95,
               "perInvoice": 6451.8
             },
             "GBP": {
               "perActiveYear": 16.36,
+              "perSpanYear": 9,
               "perInvoice": 180
             }
           }

@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228d";
+const ASSET_VERSION = "20261228h";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -405,19 +405,28 @@ function renderBillingProviders(providers, isBevry) {
   const html = entries
     .map((provider) => {
       const metrics = provider.metrics || {};
+      const currency = metrics.primaryCurrency;
+      const avgActive = formatCurrencyAmount(metrics.averagePrimaryCurrencyPerActiveYear ?? 0, currency);
+      const avgSpan = formatCurrencyAmount(metrics.averagePrimaryCurrencyPerSpanYear ?? 0, currency);
       const currencies = Object.entries(provider.byCurrency || {})
-        .map(([currency, row]) => {
-          const unpaid = row.unpaidTotal ? ` · ${formatCurrencyAmount(row.unpaidTotal, currency)} unpaid` : "";
-          return `<li><span>${escapeHtml(currency)}</span><strong>${escapeHtml(formatCurrencyAmount(row.total, currency))}</strong><em>${formatNumber(row.invoices)} invoice${row.invoices === 1 ? "" : "s"}${escapeHtml(unpaid)}</em></li>`;
+        .map(([currencyCode, row]) => {
+          const unpaid = row.unpaidTotal ? ` · ${formatCurrencyAmount(row.unpaidTotal, currencyCode)} unpaid` : "";
+          return `<li><span>${escapeHtml(currencyCode)}</span><strong>${escapeHtml(formatCurrencyAmount(row.averagePerActiveYear, currencyCode))} / active yr</strong><em>${escapeHtml(formatCurrencyAmount(row.averagePerSpanYear, currencyCode))} / span yr · ${escapeHtml(formatCurrencyAmount(row.total, currencyCode))} all-time across ${formatNumber(row.invoices)} invoice${row.invoices === 1 ? "" : "s"}${escapeHtml(unpaid)}</em></li>`;
         })
         .join("");
       const services = Object.keys(provider.services || {});
       return `<article class="billing-card">
         <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· provider id ${escapeHtml((provider.providerIds || []).join(", "))}</span></h4>
         <div class="stat-row">
-          <div><strong>${formatNumber(metrics.invoices)}</strong><span>invoices</span></div>
+          <div><strong>${escapeHtml(avgActive)}</strong><span>avg ${escapeHtml(currency)} / active year</span></div>
+          <div><strong>${escapeHtml(avgSpan)}</strong><span>avg ${escapeHtml(currency)} / calendar year (${formatNumber(metrics.spanYears || 0)}-yr span)</span></div>
+          <div><strong>${Number.isInteger(Number(metrics.averageInvoicesPerActiveYear)) ? formatNumber(metrics.averageInvoicesPerActiveYear || 0) : String(metrics.averageInvoicesPerActiveYear || 0)}</strong><span>avg invoices / active year</span></div>
+        </div>
+        <p class="muted small"><strong>Yearly averages are the meaningful income figure.</strong> All-time recorded totals cover ${escapeHtml(`${metrics.firstYear || "—"}–${metrics.lastYear || "—"}`)} (${formatNumber(metrics.activeYears || 0)} active years, ${formatNumber(metrics.spanYears || 0)}-year span) and are not annual income.</p>
+        <div class="stat-row">
+          <div><strong>${formatNumber(metrics.invoices)}</strong><span>all-time invoices</span></div>
           <div><strong>${formatNumber(metrics.clients)}</strong><span>clients (anonymised)</span></div>
-          <div><strong>${escapeHtml(`${metrics.firstYear || "—"}–${metrics.lastYear || "—"}`)}</strong><span>years active</span></div>
+          <div><strong>${escapeHtml(`${metrics.firstYear || "—"}–${metrics.lastYear || "—"}`)}</strong><span>${formatNumber(metrics.activeYears || 0)} active / ${formatNumber(metrics.spanYears || 0)} span years</span></div>
         </div>
         <ul class="billing-currency">${currencies}</ul>
         <p class="muted small">Services: ${escapeHtml(services.join(", ") || "—")}. ${formatNumber(metrics.unpaidInvoices || 0)} unpaid invoice${metrics.unpaidInvoices === 1 ? "" : "s"}. Amounts stay in their recorded currencies and are never converted.</p>
@@ -520,9 +529,16 @@ async function loadSummary() {
     if (social?.youtube) {
       const yt = social.youtube;
       const channels = (yt.channels || []).filter((channel) => !isBevry || channel.id !== "balupton");
-      setText("yt-subscribers", formatNumber(channels.reduce((sum, channel) => sum + (Number(channel.subscribers) || 0), 0)));
-      setText("yt-videos", formatNumber(channels.reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0)));
-      setText("yt-views", formatNumber(channels.reduce((sum, channel) => sum + (Number(channel.views) || 0), 0)));
+      const subscribers = channels.reduce((sum, channel) => sum + (Number(channel.subscribers) || 0), 0);
+      const videos = channels.reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0);
+      const views = channels.reduce((sum, channel) => sum + (Number(channel.views) || 0), 0);
+      const listedVideos = (yt.videos || []).filter((video) => !isBevry || video.channelId !== "balupton").length;
+      setText("yt-subscribers", formatNumber(subscribers));
+      setText("yt-videos", formatNumber(videos));
+      setText("yt-views", formatNumber(views));
+      setText("yt-avg-views", formatNumber(videos ? Math.round(views / videos) : 0));
+      setText("yt-channel-count", formatNumber(channels.length));
+      setText("yt-videos-listed", formatNumber(listedVideos));
       setHtml(
         "youtube-channels",
         channels
@@ -539,14 +555,30 @@ async function loadSummary() {
       setText("twitch-created", social.twitch.createdAt ? formatMonthYear(social.twitch.createdAt) : "—");
     }
     if (social?.medium) {
-      setText("medium-recent-count", formatNumber(social.medium.recentArticleCount || 0));
-      setText("medium-latest", social.medium.latestPublishedAt ? formatMonthYear(social.medium.latestPublishedAt) : "—");
-      const articles = (social.medium.recentArticles || []).slice(0, 4);
+      const medium = social.medium;
+      const summary = medium.statsSummary || {};
+      const month = summary.latestMonth || {};
+      setText("medium-followers", medium.followers != null ? formatNumber(medium.followers) : "—");
+      setText("medium-subscribers", medium.emailSubscribers != null ? formatNumber(medium.emailSubscribers) : "—");
+      setText("medium-views", summary.totalViews != null ? formatNumber(summary.totalViews) : "—");
+      setText("medium-reads", summary.totalReads != null ? formatNumber(summary.totalReads) : "—");
+      setText("medium-articles-count", formatNumber(summary.articleCount || (medium.articleStats || []).length || medium.recentArticleCount || 0));
+      setText("medium-avg-views", summary.averageViewsPerArticle != null ? formatNumber(summary.averageViewsPerArticle) : "—");
+      setText("medium-export-count", formatNumber(medium.exportSummary?.publishedPostFiles || 0));
+      setText("medium-monthly-views", month.views != null ? formatNumber(month.views) : "—");
+      setText("medium-monthly-reads", month.reads != null ? formatNumber(month.reads) : "—");
+      setText("medium-monthly-followers", month.netFollowersGained != null ? String(month.netFollowersGained) : "—");
+      setText("medium-recent-count", formatNumber(medium.recentArticleCount || 0));
+      setText("medium-latest", medium.latestPublishedAt ? formatMonthYear(medium.latestPublishedAt) : "—");
+      const articleStats = Array.isArray(medium.articleStats) ? medium.articleStats : [];
+      const articles = articleStats.length
+        ? [...articleStats].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).slice(0, 4)
+        : (medium.recentArticles || []).slice(0, 4);
       if (articles.length) {
         setHtml(
           "medium-articles",
           articles
-            .map((article) => `<li><a href="${escapeHtml(article.url)}" target="_blank" rel="noreferrer">${escapeHtml(article.title || "Article")}</a> <span class="muted">${article.publishedAt ? formatDateLabel(article.publishedAt, { day: undefined }) : ""}</span></li>`)
+            .map((article) => `<li><a href="${escapeHtml(article.url)}" target="_blank" rel="noreferrer">${escapeHtml(article.title || "Article")}</a> <span class="muted">${article.views != null ? `${formatNumber(article.views)} views · ${formatNumber(article.reads || 0)} reads` : article.publishedAt ? formatDateLabel(article.publishedAt, { day: undefined }) : ""}</span></li>`)
             .join(""),
         );
       }
@@ -554,10 +586,24 @@ async function loadSummary() {
     if (social?.bluesky) {
       setText("bsky-followers", social.bluesky.followers != null ? formatNumber(social.bluesky.followers) : "—");
       setText("bsky-posts", social.bluesky.posts != null ? formatNumber(social.bluesky.posts) : "—");
+      if (social.bluesky.engagement) {
+        const engagement = social.bluesky.engagement;
+        setText(
+          "bsky-engagement",
+          `${formatNumber(engagement.total)} engagements across ${formatNumber(social.bluesky.posts || 0)} posts · ${formatNumber(engagement.likes)} like${engagement.likes === 1 ? "" : "s"} · ${formatNumber(engagement.replies)} repl${engagement.replies === 1 ? "y" : "ies"} · ${formatNumber(engagement.reposts)} repost${engagement.reposts === 1 ? "" : "s"} · ${formatNumber(engagement.quotes)} quote${engagement.quotes === 1 ? "" : "s"}`,
+        );
+      }
     }
     if (social?.inaturalist) {
       setText("inat-observations", social.inaturalist.observations != null ? formatNumber(social.inaturalist.observations) : "—");
       setText("inat-species", social.inaturalist.species != null ? formatNumber(social.inaturalist.species) : "—");
+      if (social.inaturalist.engagement) {
+        const engagement = social.inaturalist.engagement;
+        setText(
+          "inat-engagement",
+          `${formatNumber(engagement.photos)} photos · ${formatNumber(engagement.faves)} faves · ${formatNumber(engagement.comments)} comments across ${formatNumber(social.inaturalist.observations || 0)} observations · ${formatNumber(social.inaturalist.speciesObservedListed || 0)} species in listed observations`,
+        );
+      }
     }
     if (data.metrics.billing?.providers) {
       renderBillingProviders(data.metrics.billing.providers, isBevry);
@@ -929,18 +975,25 @@ function buildDatasetDefs(site) {
   if (!isBevry) {
     defs.push({
       id: "medium-articles",
-      label: "Medium articles",
-      description: "Medium articles visible in the public RSS feed for @balupton.",
+      label: "Medium articles & stats",
+      description: "All Medium stories with owner-verified creator stats: views, reads, publish date, and reading time.",
       load: async () => {
         const data = await loadJson("/v1/social.json");
+        const medium = data.medium || {};
+        const rows = medium.articleStats?.length ? medium.articleStats : (medium.recentArticles || []);
+        const summary = medium.statsSummary || {};
         return {
-          rows: data.medium?.recentArticles || [],
-          note: "Medium's public RSS feed exposes the latest 10 stories. Follower and total-story counts need a Medium API token and are left null rather than estimated.",
+          rows,
+          note: `${formatNumber(summary.articleCount || rows.length)} stories with lifetime stats: ${formatNumber(summary.totalViews || 0)} views, ${formatNumber(summary.totalReads || 0)} reads, avg ${formatNumber(summary.averageViewsPerArticle || 0)} views and ${formatNumber(summary.averageReadsPerArticle || 0)} reads per story. ${formatNumber(medium.followers || 0)} followers, ${formatNumber(medium.emailSubscribers || 0)} email subscribers. Medium export dated ${medium.exportSummary?.exportedAt || "—"} has ${formatNumber(medium.exportSummary?.publishedPostFiles || 0)} published post files (including replies) and ${formatNumber(medium.exportSummary?.draftPostFiles || 0)} drafts. Stats are owner-verified from Medium creator pages; RSS lists the latest 10 stories.`,
         };
       },
       columns: [
         { label: "Article", accessor: (row) => row.title, link: (row) => row.url, wrap: true },
         { label: "Published", accessor: (row) => row.publishedAt ? String(row.publishedAt).slice(0, 10) : "", format: (value) => value },
+        { label: "Views", accessor: (row) => row.views, format: (value) => value == null ? "—" : formatNumber(value) },
+        { label: "Reads", accessor: (row) => row.reads, format: (value) => value == null ? "—" : formatNumber(value) },
+        { label: "Reading time", accessor: (row) => row.readingTimeMinutes, format: (value) => value == null ? "—" : `${value} min` },
+        { label: "Visibility", accessor: (row) => row.visibility, format: (value) => String(value || "") },
       ],
     });
     defs.push({
@@ -1056,7 +1109,7 @@ function buildDatasetDefs(site) {
       }
       return {
         rows,
-        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Amounts stay in their recorded currencies. Average per active year: ${selected.map(([, provider]) => provider ? `${provider.label} ${provider.metrics.averageInvoicesPerActiveYear} invoices/year` : "").filter(Boolean).join("; ")}.`,
+        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Yearly averages matter: all-time totals span the full year range and are not annual income. ${selected.map(([, provider]) => provider ? `${provider.label}: ${provider.metrics.averageInvoicesPerActiveYear} invoices per active year / ${provider.metrics.averageInvoicesPerSpanYear} per calendar year over ${provider.metrics.spanYears} years; ${provider.metrics.primaryCurrency} ${provider.metrics.averagePrimaryCurrencyPerActiveYear} per active year / ${provider.metrics.averagePrimaryCurrencyPerSpanYear} per calendar year` : "").filter(Boolean).join("; ")}. Amounts stay in their recorded currencies.`,
       };
     },
     columns: [
@@ -1091,14 +1144,16 @@ function buildDatasetDefs(site) {
           invoicesPerActiveYear: averages.invoicesPerActiveYear,
           invoicesPerSpanYear: averages.invoicesPerSpanYear,
           newClientsPerActiveYear: averages.newClientsPerActiveYear,
+          newClientsPerSpanYear: averages.newClientsPerSpanYear,
           primaryCurrency: averages.primaryCurrency,
           primaryCurrencyPerActiveYear: averages.primaryCurrencyPerActiveYear,
+          primaryCurrencyPerSpanYear: averages.primaryCurrencyPerSpanYear,
           byCurrency: provider.byCurrency,
         };
       });
       return {
         rows,
-        note: "Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
+        note: "Yearly averages (per active year and per calendar year across the full span) are the meaningful income figures; all-time totals are not annual income. Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
       };
     },
     columns: [
@@ -1111,9 +1166,11 @@ function buildDatasetDefs(site) {
       { label: "Avg invoices / active year", accessor: (row) => row.invoicesPerActiveYear, format: (value) => String(value ?? "") },
       { label: "Avg invoices / span year", accessor: (row) => row.invoicesPerSpanYear, format: (value) => String(value ?? "") },
       { label: "Avg new clients / active year", accessor: (row) => row.newClientsPerActiveYear, format: (value) => String(value ?? "") },
+      { label: "Avg new clients / span year", accessor: (row) => row.newClientsPerSpanYear, format: (value) => String(value ?? "") },
       { label: "Primary currency", accessor: (row) => row.primaryCurrency, format: (value) => String(value || "") },
       { label: "Avg primary currency / active year", accessor: (row) => row.primaryCurrencyPerActiveYear, format: (value, row) => formatCurrencyAmount(value, row.primaryCurrency) },
-      { label: "By currency", accessor: (row) => Object.entries(row.byCurrency || {}).map(([currency, data]) => `${currency}: ${formatCurrencyAmount(data.total, currency)} total / ${formatCurrencyAmount(data.averagePerActiveYear, currency)} avg per active year`).join(" · "), wrap: true },
+      { label: "Avg primary currency / span year", accessor: (row) => row.primaryCurrencyPerSpanYear, format: (value, row) => formatCurrencyAmount(value, row.primaryCurrency) },
+      { label: "By currency", accessor: (row) => Object.entries(row.byCurrency || {}).map(([currency, data]) => `${currency}: ${formatCurrencyAmount(data.total, currency)} all-time / ${formatCurrencyAmount(data.averagePerActiveYear, currency)} avg per active year / ${formatCurrencyAmount(data.averagePerSpanYear, currency)} avg per span year`).join(" · "), wrap: true },
     ],
   });
 
@@ -1132,6 +1189,102 @@ function buildDatasetDefs(site) {
       { label: "Package", accessor: (row) => row.name, link: (row) => `https://www.npmjs.com/package/${row.name}`, format: (value) => String(value || "") },
       { label: "Platform", accessor: (row) => row.platform, format: (value) => String(value || "") },
       { label: "Estimated monthly income", accessor: (row) => row.estimatedMonthlyIncomeCents, format: formatCurrencyCents },
+    ],
+  });
+
+  defs.push({
+    id: "platform-audience",
+    label: "Platform audience impact",
+    description: isBevry ? "Audience impact and reach for Bevry's public platforms." : "Audience impact and reach for every public platform.",
+    load: async () => {
+      const [social, discourse, cloudflare] = await Promise.all([loadJson("/v1/social.json"), loadJson("/v1/discourse.json"), loadJson("/v1/cloudflare.json")]);
+      const rows = [];
+      const ytChannels = (social.youtube?.channels || []).filter((channel) => !isBevry || channel.id !== "balupton");
+      const ytSubscribers = ytChannels.reduce((sum, channel) => sum + (Number(channel.subscribers) || 0), 0);
+      const ytVideos = ytChannels.reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0);
+      const ytViews = ytChannels.reduce((sum, channel) => sum + (Number(channel.views) || 0), 0);
+      const ytListed = (social.youtube?.videos || []).filter((video) => !isBevry || video.channelId !== "balupton").length;
+      rows.push({
+        platform: "YouTube",
+        audience: `${formatNumber(ytSubscribers)} subscribers`,
+        content: `${formatNumber(ytVideos)} videos · ${formatNumber(ytListed)} listed with per-video stats`,
+        reach: `${formatNumber(ytViews)} total views · avg ${formatNumber(ytVideos ? Math.round(ytViews / ytVideos) : 0)} views/video`,
+        details: `${formatNumber(ytChannels.length)} channels`,
+        url: "https://www.youtube.com",
+      });
+      if (!isBevry) {
+        const medium = social.medium || {};
+        const summary = medium.statsSummary || {};
+        rows.push({
+          platform: "Medium",
+          audience: `${formatNumber(medium.followers || 0)} followers · ${formatNumber(medium.emailSubscribers || 0)} email subscribers`,
+          content: `${formatNumber(summary.articleCount || 0)} stories with stats · ${formatNumber(medium.exportSummary?.publishedPostFiles || 0)} exported posts`,
+          reach: `${formatNumber(summary.totalViews || 0)} views · ${formatNumber(summary.totalReads || 0)} reads · avg ${formatNumber(summary.averageViewsPerArticle || 0)} views/story`,
+          details: `Latest month: ${formatNumber(summary.latestMonth?.views || 0)} views / ${formatNumber(summary.latestMonth?.reads || 0)} reads; ${formatNumber(medium.exportSummary?.draftPostFiles || 0)} drafts`,
+          url: "https://medium.com/@balupton",
+        });
+        const twitch = social.twitch || {};
+        rows.push({
+          platform: "Twitch",
+          audience: `${formatNumber(twitch.followers || 0)} followers`,
+          content: "Livestream channel",
+          reach: "Current follower count; no public historical series",
+          details: `On Twitch since ${twitch.createdAt ? String(twitch.createdAt).slice(0, 10) : "—"}`,
+          url: "https://www.twitch.tv/balupton/about",
+        });
+        const bsky = social.bluesky || {};
+        const bskyEng = bsky.engagement || {};
+        rows.push({
+          platform: "Bluesky",
+          audience: `${formatNumber(bsky.followers || 0)} followers · ${formatNumber(bsky.follows || 0)} following`,
+          content: `${formatNumber(bsky.posts || 0)} posts`,
+          reach: `${formatNumber(bskyEng.total || 0)} engagements (likes/replies/reposts/quotes)`,
+          details: `${formatNumber(bskyEng.likes || 0)} likes · ${formatNumber(bskyEng.replies || 0)} replies · ${formatNumber(bskyEng.reposts || 0)} reposts · ${formatNumber(bskyEng.quotes || 0)} quotes · avg ${bskyEng.averagePerPost || 0}/post`,
+          url: "https://bsky.app/profile/balupton.bsky.social",
+        });
+        const inat = social.inaturalist || {};
+        const inatEng = inat.engagement || {};
+        rows.push({
+          platform: "iNaturalist",
+          audience: `${formatNumber(inat.species || 0)} species · ${formatNumber(inat.observations || 0)} observations`,
+          content: `${formatNumber(inatEng.photos || 0)} photos · ${formatNumber(inat.identifications || 0)} identifications`,
+          reach: `${formatNumber(inatEng.faves || 0)} faves · ${formatNumber(inatEng.comments || 0)} comments`,
+          details: `${formatNumber(inat.speciesObservedListed || 0)} species in listed observations · ${formatNumber(inat.observationsList?.length || 0)} listed observations`,
+          url: "https://www.inaturalist.org/people/balupton",
+        });
+      }
+      rows.push({
+        platform: "Discourse",
+        audience: `${formatNumber(discourse.metrics?.users || 0)} registered users`,
+        content: `${formatNumber(discourse.metrics?.topics || 0)} topics · ${formatNumber(discourse.metrics?.posts || 0)} posts`,
+        reach: `${formatNumber(discourse.metrics?.views || 0)} topic views · ${formatNumber(discourse.metrics?.likes || 0)} likes`,
+        details: `${formatNumber(discourse.metrics?.activeUsers30Days || 0)} active users in 30 days`,
+        url: "https://discourse.bevry.me",
+      });
+      const cfZones = isBevry ? (cloudflare.zones || []).filter((zone) => ["bevry.me", "bevry.dev", "bevry.stream"].includes(zone.name)) : (cloudflare.zones || []);
+      const cfDays = Number(cloudflare.period?.days) || 28;
+      const cfRequests = cfZones.reduce((sum, zone) => sum + (Number(zone.requests) || 0), 0);
+      const cfPageViews = cfZones.reduce((sum, zone) => sum + (Number(zone.pageViews) || 0), 0);
+      const cfUniqueVisitorDays = cfZones.reduce((sum, zone) => sum + (Number(zone.uniqueVisitorDays) || 0), 0);
+      rows.push({
+        platform: "Web (Cloudflare)",
+        audience: `${formatNumber(Math.round(cfUniqueVisitorDays / cfDays))} avg daily unique visitors`,
+        content: `${formatNumber(cfZones.length)} domains`,
+        reach: `${formatNumber(cfRequests)} requests · ${formatNumber(cfPageViews)} page views`,
+        details: `${cfDays}-day window (${cloudflare.period?.from || ""} to ${cloudflare.period?.to || ""})`,
+        url: "https://www.cloudflare.com",
+      });
+      return {
+        rows,
+        note: "Audience details are recorded from each public platform or owner-verified creator page. Only non-public billing and sponsorship details are withheld.",
+      };
+    },
+    columns: [
+      { label: "Platform", accessor: (row) => row.platform, link: (row) => row.url, format: (value) => String(value || "") },
+      { label: "Audience", accessor: (row) => row.audience, wrap: true },
+      { label: "Content", accessor: (row) => row.content, wrap: true },
+      { label: "Reach / engagement", accessor: (row) => row.reach, wrap: true },
+      { label: "Details", accessor: (row) => row.details, wrap: true },
     ],
   });
 
