@@ -3,6 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
+const ASSET_VERSION = "20261228a";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -413,6 +414,7 @@ function renderBillingProviders(providers, isBevry) {
 }
 
 function renderRankList(id, items, valueKey, formatValue, suffix = "") {
+  if (!Array.isArray(items) || items.length === 0) return;
   setHtml(
     id,
     items
@@ -423,7 +425,7 @@ function renderRankList(id, items, valueKey, formatValue, suffix = "") {
 
 async function loadSummary() {
   try {
-    const data = await loadJson("/v1/index.json");
+    const data = await loadJson(`/v1/index.json?v=${ASSET_VERSION}`);
     const bevry = data.metrics.npm.bevryme;
     const balupton = data.metrics.npm.balupton;
     const creations = data.metrics.repos["bevry-creations"];
