@@ -18,8 +18,8 @@ button,input { font:inherit; }
 .crumbs a { text-decoration:none; }
 .crumbs strong { color:var(--ink); }
 .back { text-decoration:none; color:var(--green); font-size:12px; font-weight:750; }
-.shell { max-width:1280px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:270px minmax(0,1fr); gap:26px; }
-.side { padding:20px 0 60px; }
+.shell { max-width:1280px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:270px minmax(0,1fr); gap:26px; height:calc(100vh - 58px); overflow:hidden; align-items:stretch; }
+.side { padding:20px 0 60px; overflow-y:auto; height:100%; min-height:0; }
 .side-search { width:100%; border:1px solid var(--line); background:var(--paper); border-radius:9px; padding:7px 9px; font-size:12px; outline:none; margin-bottom:14px; }
 .side-section { margin-bottom:18px; }
 .side h3 { margin:0 0 5px; padding:0 4px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); display:flex; justify-content:space-between; }
@@ -28,11 +28,13 @@ button,input { font:inherit; }
 .record-btn.active { border-color:var(--green); background:var(--green-soft); }
 .record-btn strong { font-size:12px; font-weight:750; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .record-btn span { color:var(--muted); font-size:10px; white-space:nowrap; }
+.record-btn.all { background:#eef6ef; border-color:#c4d9c9; }
+.record-btn.all strong { color:var(--green); }
 .record-btn.defunct { background:#e5e2d9; border:1px dashed #b6afa0; }
 .record-btn.defunct strong { text-decoration:line-through; color:#64665f; }
 .record-btn.inactive { background:#f8f4eb; border-color:#d7cfc0; opacity:.88; }
 .record-btn.inactive strong, .record-btn.inactive span { color:#7b7d75; }
-.main { padding:24px 0 60px; min-width:0; }
+.main { padding:24px 0 60px; min-width:0; height:100%; overflow-y:auto; min-height:0; }
 .hero { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:18px; }
 .kicker { margin:0 0 8px; font-size:10px; font-weight:850; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
 h1 { margin:0; font:600 clamp(30px,4vw,46px)/1.04 Georgia, serif; letter-spacing:-.03em; }
@@ -89,7 +91,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .footer { margin-top:20px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
 .note { color:var(--muted); font-size:11.5px; margin:8px 0 0; }
 @media (max-width:1050px) { .shell { grid-template-columns:230px minmax(0,1fr); } .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(3,1fr); } }
-@media (max-width:760px) { .shell { display:block; } .side { padding-bottom:12px; } .hero { flex-direction:column; } .hero-actions { justify-content:flex-start; } .kpis { grid-template-columns:repeat(2,1fr); } .related-grid { grid-template-columns:1fr; } }
+@media (max-width:760px) { .shell { display:block; height:auto; overflow:visible; } .side { height:auto; max-height:300px; padding-bottom:12px; } .main { height:auto; overflow:visible; } .hero { flex-direction:column; } .hero-actions { justify-content:flex-start; } .kpis { grid-template-columns:repeat(2,1fr); } .related-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -119,13 +121,13 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
   const compact = (v) => { const n=Number(v)||0; if(Math.abs(n)>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,"")+"B"; if(Math.abs(n)>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if(Math.abs(n)>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K"; return String(Math.round(n)); };
   const fmtMoney = (cents) => "$" + ((Number(cents)||0)/100).toLocaleString("en-US", { minimumFractionDigits: (Number(cents)||0)%100===0?0:2, maximumFractionDigits:2 });
   const groups = [
-    { label: "Packages", kind: "package", items: D.packages.map((p) => ({ id: p.id, name: p.name, meta: compact(p.downloads) + "/30d" })) },
-    { label: "Repositories", kind: "repository", items: D.repositories.map((r) => ({ id: r.id, name: r.name, meta: num(r.stars) + "★" })) },
-    { label: "Ecosystems & platforms", kind: "ecosystem", items: ecoIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "" }; }).filter((x) => x.name) },
-    { label: "Coda Packs", kind: "codaPack", items: D.codaPacks.map((p) => ({ id: p.id, name: p.name, meta: "v" + p.packVersion + " · " + p.releasesCount + " releases" })) },
-    { label: "Education", kind: "education", items: [...D.educationGroups, ...D.educationEvents].map((e) => ({ id: e.id, name: e.name, meta: e.count + " records" })) },
-    { label: "YouTube channels", kind: "channel", items: D.channels.map((c) => ({ id: c.id, name: c.name, meta: num(c.subscribers) + " subs" })) },
-    { label: "Income & funding", kind: "income", items: incomeIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "", status: e?.status }; }).filter((x) => x.name) },
+    { label: "Packages", kind: "package", allId: "packages", allLabel: "All packages", items: D.packages.map((p) => ({ id: p.id, name: p.name, meta: compact(p.downloads) + "/30d" })) },
+    { label: "Repositories", kind: "repository", allId: "repositories", allLabel: "All repositories", items: D.repositories.map((r) => ({ id: r.id, name: r.name, meta: num(r.stars) + "★" })) },
+    { label: "Ecosystems & platforms", kind: "ecosystem", allId: "ecosystems", allLabel: "All ecosystems", items: ecoIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "" }; }).filter((x) => x.name) },
+    { label: "Coda Packs", kind: "codaPack", allId: "codaPacks", allLabel: "All Coda Packs", items: D.codaPacks.map((p) => ({ id: p.id, name: p.name, meta: "v" + p.packVersion + " · " + p.releasesCount + " releases" })) },
+    { label: "Education", kind: "education", allId: "education", allLabel: "All education", items: [...D.educationGroups, ...D.educationEvents].map((e) => ({ id: e.id, name: e.name, meta: e.count + " records" })) },
+    { label: "YouTube channels", kind: "channel", allId: "channels", allLabel: "All channels", items: D.channels.map((c) => ({ id: c.id, name: c.name, meta: num(c.subscribers) + " subs" })) },
+    { label: "Income & funding", kind: "income", allId: "income", allLabel: "All income", items: incomeIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "", status: e?.status }; }).filter((x) => x.name) },
   ];
   function allItems() {
     return groups.flatMap((g) => g.items.map((item) => ({ ...item, kind: g.kind, group: g.label })));
@@ -135,10 +137,11 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     $("record-groups").innerHTML = groups.map((group) => {
       const items = group.items.filter((item) => !q || (item.name + " " + item.meta).toLowerCase().includes(q));
       if (!items.length) return "";
-      return `<div class="side-section"><h3><span>${esc(group.label)}</span><span>${items.length}</span></h3>${items.map((item) => `<button type="button" class="record-btn ${state.kind === group.kind && state.id === item.id ? "active" : ""} ${item.status === "defunct" ? "defunct" : item.status === "inactive" ? "inactive" : ""}" data-kind="${group.kind}" data-id="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(item.meta)}</span></button>`).join("")}</div>`;
+      return `<div class="side-section"><h3><span>${esc(group.label)}</span><span>${items.length}</span></h3><button type="button" class="record-btn all ${state.kind === "all" && state.id === group.allId ? "active" : ""}" data-kind="all" data-id="${esc(group.allId)}"><strong>${esc(group.allLabel)}</strong><span>all ${items.length}</span></button>${items.map((item) => `<button type="button" class="record-btn ${state.kind === group.kind && state.id === item.id ? "active" : ""} ${item.status === "defunct" ? "defunct" : item.status === "inactive" ? "inactive" : ""}" data-kind="${group.kind}" data-id="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(item.meta)}</span></button>`).join("")}</div>`;
     }).join("");
   }
   function findRecord() {
+    if (state.kind === "all") return { all: true, group: state.id };
     if (state.kind === "package") return D.packages.find((p) => p.id === state.id);
     if (state.kind === "repository") return D.repositories.find((r) => r.id === state.id);
     if (state.kind === "ecosystem" || state.kind === "income") return M.ecosystems.find((e) => e.id === state.id);
@@ -264,10 +267,64 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Handle</span><strong>${esc(channel.handle || "—")}</strong></li><li><span>Joined</span><strong>${esc(channel.joinedAt || "—")}</strong></li><li><span>Country</span><strong>${esc(channel.country || "—")}</strong></li><li><span>Studio source</span><strong>${esc(studio?.source || "—")}</strong></li><li><span>Period</span><strong>${esc(studio ? studio.periodFrom + " – " + studio.periodTo : "—")}</strong></li></ul><h3 style="margin-top:18px">Top content</h3><ul class="timeline">${top.map((t) => `<li><span class="t-date">${num(t.views)} views</span><span class="t-title">${esc(t.title)}</span></li>`).join("") || '<li><span class="t-title">—</span></li>'}</ul><h3 style="margin-top:18px">Traffic sources</h3><p class="note">${(studio?.trafficSources || []).map((s) => esc(s.source + " " + s.percent + "%")).join(" · ") || "—"}</p></aside></div>
       ${relatedHtml(relatedFor("channel", channel))}`;
   }
+  function rowButton(kind, id, label) {
+    return `<button type="button" class="link-btn" data-kind="${esc(kind)}" data-id="${esc(id)}" style="border:0;background:transparent;color:var(--green);font-weight:700;cursor:pointer;padding:0;text-align:left">${esc(label)}</button>`;
+  }
+  function renderAllView(group) {
+    const label = (groups.find((g) => g.allId === group)?.allLabel) || "All records";
+    $("crumbs").innerHTML = `<a href="concept-5-a-expanded.html">Overview</a><span>/</span><strong>${esc(label)}</strong>`;
+    if (group === "packages") {
+      const items = D.packages;
+      const total30 = items.reduce((a, p) => a + p.downloads, 0);
+      const totalAll = items.reduce((a, p) => a + p.allTimeDownloads, 0);
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All packages</p><h1>4 recorded npm packages</h1><p class="desc">Every package card opens its own yearly, cumulative, and monthly download history plus releases, dependents, and repository data.</p></div></div><div class="kpis"><div class="kpi"><span>Packages</span><strong>${items.length}</strong></div><div class="kpi"><span>30-day downloads</span><strong>${compact(total30)}</strong></div><div class="kpi"><span>2015–2026 downloads</span><strong>${compact(totalAll)}</strong></div><div class="kpi"><span>Total versions</span><strong>${num(items.reduce((a,p)=>a+p.versions,0))}</strong></div><div class="kpi"><span>Dependent repos</span><strong>${compact(items.reduce((a,p)=>a+p.dependentRepos,0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Packages by 30-day downloads</h2><p class="sub">Click a package name to open its record.</p></div></div><div class="chart">${barChart(items.map((p) => ({ label: p.name, value: p.downloads })), { width: 720, height: 220, color: "#1f6b4f", label: "Packages comparison" })}</div><table class="data-table"><thead><tr><th>Package</th><th>Scope</th><th>30-day downloads</th><th>2015–2026</th><th>Versions</th><th>Dependents</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("package", p.id, p.name)}</td><td>${esc(p.scope)}</td><td>${num(p.downloads)}</td><td>${compact(p.allTimeDownloads)}</td><td>${num(p.versions)}</td><td>${num(p.dependentRepos)}</td></tr>`).join("")}</tbody></table></div>`;
+      return;
+    }
+    if (group === "repositories") {
+      const items = D.repositories;
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All repositories</p><h1>${items.length} recorded repositories</h1><p class="desc">Click any repository name for its record, data points, timeline, and related package series.</p></div></div><div class="kpis"><div class="kpi"><span>Repositories</span><strong>${items.length}</strong></div><div class="kpi"><span>Stars</span><strong>${num(items.reduce((a,r)=>a+r.stars,0))}</strong></div><div class="kpi"><span>Forks</span><strong>${num(items.reduce((a,r)=>a+r.forks,0))}</strong></div><div class="kpi"><span>Contributors</span><strong>${num(items.reduce((a,r)=>a+r.contributors,0))}</strong></div><div class="kpi"><span>Commits</span><strong>${compact(items.reduce((a,r)=>a+r.commits,0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Repositories by stars</h2><p class="sub">Current public GitHub counts.</p></div></div><div class="chart blue">${barChart(items.map((r) => ({ label: r.name.split("/")[1], value: r.stars })), { width: 720, height: 220, color: "#1d5fd0", label: "Repositories" })}</div><table class="data-table"><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Contributors</th><th>Commits</th><th>Created</th></tr></thead><tbody>${items.map((r) => `<tr><td>${rowButton("repository", r.id, r.name)}</td><td>${num(r.stars)}</td><td>${num(r.forks)}</td><td>${num(r.contributors)}</td><td>${num(r.commits)}</td><td>${esc(r.createdAt)}</td></tr>`).join("")}</tbody></table></div>`;
+      return;
+    }
+    if (group === "ecosystems") {
+      const items = ecoIds.map((id) => M.ecosystems.find((x) => x.id === id)).filter(Boolean);
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All ecosystems &amp; platforms</p><h1>${items.length} ecosystem and platform records</h1><p class="desc">Each opens its own time series, source details, and related records.</p></div></div><div class="panel"><table class="data-table"><thead><tr><th>Record</th><th>Category</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("ecosystem", e.id, e.name)}</td><td>${esc(e.category)}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>`;
+      return;
+    }
+    if (group === "codaPacks") {
+      const items = D.codaPacks;
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All Coda Packs</p><h1>${items.length} published Coda Packs</h1><p class="desc">Versions, release history, pricing, public docs, and observed sales per pack.</p></div></div><div class="kpis"><div class="kpi"><span>Published packs</span><strong>${items.length}</strong></div><div class="kpi"><span>Total releases</span><strong>${num(items.reduce((a,p)=>a+p.releasesCount,0))}</strong></div><div class="kpi"><span>Paid subs observed</span><strong>${num(items.reduce((a,p)=>a+(p.sales?.paidSubscriptions||0),0))}</strong></div><div class="kpi"><span>Gross MRR observed</span><strong>${fmtMoney(items.reduce((a,p)=>a+(p.sales?.grossMrrCents||0),0))}</strong></div><div class="kpi"><span>Public docs</span><strong>${num(items.reduce((a,p)=>a+p.publicDocs.length,0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Releases by pack</h2><p class="sub">Click a pack name for its release history and sales snapshot.</p></div></div><div class="chart amber">${barChart(items.map((p) => ({ label: p.name, value: p.releasesCount })), { width: 720, height: 220, color: "#a65f08", label: "Coda Packs releases" })}</div><table class="data-table"><thead><tr><th>Pack</th><th>Version</th><th>Releases</th><th>Pricing</th><th>Paid subs observed</th><th>Gross MRR</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("codaPack", p.id, p.name)}</td><td>v${esc(p.packVersion)}</td><td>${num(p.releasesCount)}</td><td>${esc(p.pricing)}</td><td>${p.sales ? num(p.sales.paidSubscriptions) : "—"}</td><td>${p.sales ? fmtMoney(p.sales.grossMrrCents) : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      return;
+    }
+    if (group === "education") {
+      const items = [...D.educationGroups, ...D.educationEvents];
+      const totals = {}; for (const g of D.educationGroups) for (const y of g.yearly) totals[y.label] = (totals[y.label] || 0) + y.value;
+      const series = Object.entries(totals).map(([label, value]) => ({ label, value }));
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All education</p><h1>${items.length} education groups and events</h1><p class="desc">Delivered talks, workshops, and trainings across conferences, meetups, and training programs.</p></div></div><div class="panel"><div class="panel-head"><div><h2>Delivered records by year</h2><p class="sub">All education groups combined, 2007–2026.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "Education" })}</div><table class="data-table"><thead><tr><th>Name</th><th>Type</th><th>Delivered</th><th>Hosts</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("education", e.id, e.name)}</td><td>${esc(e.kindLabel)}</td><td>${num(e.count)}</td><td>${e.hosts.length}</td></tr>`).join("")}</tbody></table></div>`;
+      return;
+    }
+    if (group === "channels") {
+      const items = D.channels;
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All channels</p><h1>${items.length} YouTube channels</h1><p class="desc">Public channel totals plus owner-signed-in YouTube Studio 28-day insights.</p></div></div><div class="kpis"><div class="kpi"><span>Channels</span><strong>${items.length}</strong></div><div class="kpi"><span>Subscribers</span><strong>${num(items.reduce((a,c)=>a+c.subscribers,0))}</strong></div><div class="kpi"><span>Videos</span><strong>${num(items.reduce((a,c)=>a+c.videos,0))}</strong></div><div class="kpi"><span>Total views</span><strong>${compact(items.reduce((a,c)=>a+c.views,0))}</strong></div><div class="kpi"><span>28-day views</span><strong>${num(items.reduce((a,c)=>a+(c.studio?.views||0),0))}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>Subscribers by channel</h2><p class="sub">Click a channel for Studio insights, top content, and traffic sources.</p></div></div><div class="chart blue">${barChart(items.map((c) => ({ label: c.name, value: c.subscribers })), { width: 720, height: 220, color: "#1d5fd0", label: "YouTube channels" })}</div><table class="data-table"><thead><tr><th>Channel</th><th>Subscribers</th><th>Videos</th><th>Total views</th><th>28-day views</th><th>Watch hours</th></tr></thead><tbody>${items.map((c) => `<tr><td>${rowButton("channel", c.id, c.name)}</td><td>${num(c.subscribers)}</td><td>${num(c.videos)}</td><td>${num(c.views)}</td><td>${c.studio ? num(c.studio.views) : "—"}</td><td>${c.studio ? c.studio.watchTimeHours : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      return;
+    }
+    if (group === "income") {
+      const items = M.ecosystems.filter((e) => e.category === "income");
+      const groupOrder = (M.incomeGroups || []).map((g) => g.id);
+      items.sort((a, b) => groupOrder.indexOf(a.incomeGroup) - groupOrder.indexOf(b.incomeGroup));
+      const active = items.filter((e) => e.status === "active").length;
+      const inactive = items.filter((e) => e.status === "inactive").length;
+      const defunct = items.filter((e) => e.status === "defunct").length;
+      const statusOrder = { active: 0, inactive: 1, defunct: 2 };
+      items.sort((a, b) => groupOrder.indexOf(a.incomeGroup) - groupOrder.indexOf(b.incomeGroup) || statusOrder[a.status] - statusOrder[b.status]);
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All income</p><h1>${items.length} income cards</h1><p class="desc">Projects, consulting, employee, and sponsor income. Active first within each column, then inactive, then defunct.</p></div></div><div class="kpis"><div class="kpi"><span>Active</span><strong>${active}</strong></div><div class="kpi"><span>Inactive</span><strong>${inactive}</strong></div><div class="kpi"><span>Defunct</span><strong>${defunct}</strong></div><div class="kpi"><span>Columns</span><strong>4</strong><small>Projects · Consulting · Employee · Sponsor</small></div><div class="kpi"><span>Timeline</span><strong>2007–2026</strong><small>where a yearly series exists</small></div></div><div class="panel"><table class="data-table"><thead><tr><th>Group</th><th>Income record</th><th>Status</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${esc(M.incomeGroups.find((g) => g.id === e.incomeGroup)?.label || e.incomeGroup)}</td><td>${rowButton("income", e.id, e.name)}</td><td>${esc(e.statusLabel || "")}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>`;
+      return;
+    }
+  }
   function render() {
     renderSidebar();
     const rec = findRecord();
     if (!rec) { $("main").innerHTML = '<p class="note">Select a record.</p>'; return; }
+    if (state.kind === "all") { renderAllView(rec.group); return; }
     if (state.kind === "package") renderPackage(rec);
     else if (state.kind === "repository") renderRepository(rec);
     else if (state.kind === "ecosystem") renderEcosystem(rec, false);
@@ -278,7 +335,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
   }
   document.addEventListener("click", (event) => {
     const record = event.target.closest("[data-kind][data-id]");
-    if (record) { state.kind = record.dataset.kind; state.id = record.dataset.id; state.metric = "yearly"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (record) { state.kind = record.dataset.kind; state.id = record.dataset.id; state.metric = "yearly"; render(); $("main").scrollTo({ top: 0, behavior: "smooth" }); return; }
     const metric = event.target.closest("[data-metric]");
     if (metric) { state.metric = metric.dataset.metric; render(); }
   });

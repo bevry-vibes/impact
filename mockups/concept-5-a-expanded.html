@@ -73,16 +73,17 @@ h3 { font-size:22px; font-weight:600; }
 .node.is-defunct .income-timeline .bar { fill:#8f8b80; }
 .node.is-defunct .income-timeline .zero { fill:#8f8b80; fill-opacity:.25; }
 .node.is-defunct .timeline-note { color:#7b7d75; }
-/* Inactive: subtle desaturated look, no strikethrough */
-.node.is-inactive { background:#f8f4eb; border-color:#d7cfc0; color:#7a7c74; box-shadow:0 4px 12px rgba(50,42,24,.02); opacity:.88; }
-.node.is-inactive:hover { transform:none; box-shadow:0 6px 16px rgba(50,42,24,.04); border-color:#c8bfae; }
-.node.is-inactive .n-name { color:#6b6e66; }
-.node.is-inactive .n-value { color:#7d7f77; }
-.node.is-inactive .n-sub, .node.is-inactive .n-metric { color:#8a8c83; }
-.node.is-inactive .income-timeline { color:#9d998d; }
-.node.is-inactive .income-timeline .bar { fill:#aaa69a; }
-.node.is-inactive .income-timeline .zero { fill:#aaa69a; fill-opacity:.22; }
-.node.is-inactive .timeline-note { color:#8a8c83; }
+/* Inactive: very subtle — keep card readable, just slightly desaturated and quieter */
+.node.is-inactive { background:#fbf8f2; border-color:#e1dacc; box-shadow:0 4px 12px rgba(50,42,24,.02); }
+.node.is-inactive:hover { transform:none; box-shadow:0 6px 16px rgba(50,42,24,.05); border-color:#d3cbbb; }
+.node.is-inactive .n-name { color:#4d544e; }
+.node.is-inactive .n-value { color:#4b534c; }
+.node.is-inactive .n-sub, .node.is-inactive .n-metric { color:#8b8f88; }
+.node.is-inactive .status-pill.inactive { color:#8a8c84; background:#f7f4ec; border-color:#e2dccf; }
+.node.is-inactive .income-timeline { color:#b8b2a5; }
+.node.is-inactive .income-timeline .bar { fill:#c2bcae; }
+.node.is-inactive .income-timeline .zero { fill:#dcd6c9; fill-opacity:.35; }
+.node.is-inactive .timeline-note { color:#9fa097; }
 .timeline { display:grid; gap:0; border-left:2px solid var(--line); margin-left:8px; }
 .tl-item { display:grid; grid-template-columns:124px minmax(0,1fr); gap:18px; padding:14px 0 14px 18px; position:relative; }
 .tl-item::before { content:""; position:absolute; left:-6px; top:21px; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid var(--bg); }

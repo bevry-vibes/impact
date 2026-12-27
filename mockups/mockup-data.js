@@ -1058,105 +1058,6 @@ window.IMPACT_MOCKUP = {
       "incomeGroup": "projects"
     },
     {
-      "id": "billing-consulting",
-      "name": "Non-Bevry project invoices",
-      "category": "income",
-      "sites": [
-        "balupton"
-      ],
-      "metric": "Avg per career year",
-      "value": "AUD 10,884.50",
-      "sub": "90 invoices · 26 clients · invoices in 14 of 20 career years (2007–2026)",
-      "series": [
-        {
-          "label": "2007",
-          "value": 4
-        },
-        {
-          "label": "2008",
-          "value": 4
-        },
-        {
-          "label": "2009",
-          "value": 3
-        },
-        {
-          "label": "2010",
-          "value": 6
-        },
-        {
-          "label": "2011",
-          "value": 18
-        },
-        {
-          "label": "2012",
-          "value": 25
-        },
-        {
-          "label": "2013",
-          "value": 11
-        },
-        {
-          "label": "2014",
-          "value": 6
-        },
-        {
-          "label": "2015",
-          "value": 0
-        },
-        {
-          "label": "2016",
-          "value": 0
-        },
-        {
-          "label": "2017",
-          "value": 2
-        },
-        {
-          "label": "2018",
-          "value": 0
-        },
-        {
-          "label": "2019",
-          "value": 5
-        },
-        {
-          "label": "2020",
-          "value": 0
-        },
-        {
-          "label": "2021",
-          "value": 1
-        },
-        {
-          "label": "2022",
-          "value": 1
-        },
-        {
-          "label": "2023",
-          "value": 3
-        },
-        {
-          "label": "2024",
-          "value": 0
-        },
-        {
-          "label": "2025",
-          "value": 0
-        },
-        {
-          "label": "2026",
-          "value": 1
-        }
-      ],
-      "detail": "Invoices for non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work. 90 invoices across 26 anonymised clients; first invoice 2007, last 2026; invoices in 14 of 20 career years. Averages divide by all 20 career years (2007–2026), including years with no invoice.",
-      "url": "/v1/billing.json",
-      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
-      "status": "inactive",
-      "statusLabel": "Inactive · no active contracts",
-      "incomeGroup": "consulting-employee"
-    },
-    {
       "id": "billing-balupton",
       "name": "All project invoices",
       "category": "income",
@@ -1697,7 +1598,7 @@ window.IMPACT_MOCKUP = {
       "id": "employee-platform-interactive",
       "name": "Platform Interactive",
       "category": "income",
-      "incomeGroup": "consulting-employee",
+      "incomeGroup": "employee",
       "sites": [
         "balupton"
       ],
@@ -1796,7 +1697,7 @@ window.IMPACT_MOCKUP = {
       "id": "employee-news-corp-cxc",
       "name": "News Corp / CXC",
       "category": "income",
-      "incomeGroup": "consulting-employee",
+      "incomeGroup": "employee",
       "sites": [
         "balupton"
       ],
@@ -1890,6 +1791,96 @@ window.IMPACT_MOCKUP = {
       "url": "/v1/employee-income.json",
       "status": "inactive",
       "statusLabel": "Inactive · 2017"
+    },
+    {
+      "id": "consulting-development",
+      "name": "Development, consulting & advisory",
+      "category": "income",
+      "incomeGroup": "consulting",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Invoice mentions",
+      "value": "93 invoices",
+      "sub": "AUD 217,938 · EUR 4,450 · $96,777 · Development, Consulting, Advisory, Security Analysis",
+      "series": [],
+      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
+      "detail": "Development, consulting & advisory: services Development, Consulting, Advisory, Security Analysis; 93 invoice mentions totalling AUD 217,938 · EUR 4,450 · $96,777 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
+      "url": "https://github.com/bevry/billing",
+      "status": "inactive",
+      "statusLabel": "Inactive · no active contracts"
+    },
+    {
+      "id": "consulting-education",
+      "name": "Education & workshops",
+      "category": "income",
+      "incomeGroup": "consulting",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Invoice mentions",
+      "value": "3 invoices",
+      "sub": "AUD 832.8 · Education",
+      "series": [],
+      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
+      "detail": "Education & workshops: services Education; 3 invoice mentions totalling AUD 832.8 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
+      "url": "https://github.com/bevry/billing",
+      "status": "inactive",
+      "statusLabel": "Inactive · no active contracts"
+    },
+    {
+      "id": "consulting-coaching",
+      "name": "Dialect coaching",
+      "category": "income",
+      "incomeGroup": "consulting",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Invoice mentions",
+      "value": "3 invoices",
+      "sub": "EUR 1,600 · Dialect Coach",
+      "series": [],
+      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
+      "detail": "Dialect coaching: services Dialect Coach; 3 invoice mentions totalling EUR 1,600 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
+      "url": "https://github.com/bevry/billing",
+      "status": "inactive",
+      "statusLabel": "Inactive · no active contracts"
+    },
+    {
+      "id": "consulting-reimbursement",
+      "name": "Reimbursement",
+      "category": "income",
+      "incomeGroup": "consulting",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Invoice mentions",
+      "value": "1 invoice",
+      "sub": "AUD 879.23 · Reimbursement",
+      "series": [],
+      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
+      "detail": "Reimbursement: services Reimbursement; 1 invoice mentions totalling AUD 879.23 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
+      "url": "https://github.com/bevry/billing",
+      "status": "inactive",
+      "statusLabel": "Inactive · no active contracts"
+    },
+    {
+      "id": "consulting-affiliate",
+      "name": "Affiliate",
+      "category": "income",
+      "incomeGroup": "consulting",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Invoice mentions",
+      "value": "1 invoice",
+      "sub": "GBP 180 · Affiliate",
+      "series": [],
+      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
+      "detail": "Affiliate: services Affiliate; 1 invoice mentions totalling GBP 180 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
+      "url": "https://github.com/bevry/billing",
+      "status": "inactive",
+      "statusLabel": "Inactive · no active contracts"
     }
   ],
   "billing": [
@@ -3590,7 +3581,11 @@ window.IMPACT_MOCKUP = {
         "sponsors-liberapay",
         "billing-balupton",
         "billing-bevry",
-        "billing-consulting",
+        "consulting-development",
+        "consulting-education",
+        "consulting-coaching",
+        "consulting-reimbursement",
+        "consulting-affiliate",
         "employee-news-corp-cxc",
         "employee-platform-interactive",
         "tidelift"
@@ -6322,12 +6317,17 @@ window.IMPACT_MOCKUP = {
     {
       "id": "projects",
       "label": "Projects",
-      "note": "Invoices for Bevry projects, Coda Packs sales, and TideLift historical."
+      "note": "Bevry/project invoices, Coda Packs sales, and TideLift historical."
     },
     {
-      "id": "consulting-employee",
-      "label": "Consulting & Employee",
-      "note": "Non-Bevry consulting invoices and PAYG employment — all inactive."
+      "id": "consulting",
+      "label": "Consulting",
+      "note": "Non-Bevry client work by billing service category — all inactive; no active contracts."
+    },
+    {
+      "id": "employee",
+      "label": "Employee",
+      "note": "PAYG employment by employer — both inactive."
     },
     {
       "id": "sponsor",
