@@ -70,7 +70,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Monthly downloads",
+      "metric": "downloads in last 30 days",
       "value": "176.1M",
       "sub": "258 packages · 8.1B all-time",
       "series": [
@@ -133,7 +133,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Monthly downloads",
+      "metric": "downloads in last 30 days",
       "value": "449.4M",
       "sub": "64 packages · 33.3B all-time",
       "series": [
@@ -196,7 +196,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Stars",
+      "metric": "GitHub stars",
       "value": "23,121",
       "sub": "397 repos · 655 contributors",
       "series": [
@@ -284,7 +284,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Stars",
+      "metric": "GitHub stars",
       "value": "22,931",
       "sub": "364 repos · 649 contributors",
       "series": [
@@ -372,7 +372,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Crates",
+      "metric": "Rust crates",
       "value": "3",
       "sub": "168 all-time · 32 last 90d",
       "series": [],
@@ -386,7 +386,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Public gists",
+      "metric": "public gists",
       "value": "329",
       "sub": "1,052 stars · 690 files",
       "series": [
@@ -470,7 +470,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Published packs",
+      "metric": "published Coda Packs",
       "value": "6",
       "sub": "75 releases · 29 paid subs · $304 gross MRR",
       "series": [
@@ -509,7 +509,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Stars",
+      "metric": "GitLab stars",
       "value": "191",
       "sub": "3 projects · 0 followers",
       "series": [],
@@ -524,7 +524,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Delivered records",
+      "metric": "delivered records",
       "value": "12",
       "sub": "10 hosts · 9 talks · 3 workshops · 0 trainings",
       "series": [
@@ -621,7 +621,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Delivered records",
+      "metric": "delivered records",
       "value": "9",
       "sub": "7 hosts · 9 talks · 0 workshops · 0 trainings",
       "series": [
@@ -718,7 +718,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Delivered records",
+      "metric": "delivered records",
       "value": "7",
       "sub": "5 hosts · 0 talks · 3 workshops · 4 trainings",
       "series": [
@@ -815,7 +815,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Topic views",
+      "metric": "topic views",
       "value": "1.13M",
       "sub": "649 topics · 1,393 posts · 165 users",
       "series": [
@@ -879,7 +879,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Subscribers",
+      "metric": "YouTube subscribers",
       "value": "848",
       "sub": "204 videos · 177,906 views",
       "series": [],
@@ -893,7 +893,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Followers",
+      "metric": "Medium followers",
       "value": "1,193",
       "sub": "55,164 views · 51 stories",
       "series": [],
@@ -921,7 +921,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Followers / observations",
+      "metric": "Bluesky followers / iNaturalist observations",
       "value": "30 / 887",
       "sub": "19 posts · 517 species · 3,212 photos",
       "series": [],
@@ -935,7 +935,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Followers",
+      "metric": "ResearchGate followers",
       "value": "20",
       "sub": "0 citations · h-index 0 · Bevry affiliation",
       "series": [],
@@ -950,7 +950,7 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Requests · 28 days",
+      "metric": "requests · last 28 days",
       "value": "1.4M",
       "sub": "168.8K page views · 5,208 avg daily uniques",
       "series": [],
@@ -2179,7 +2179,7 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Current views",
+      "metric": "current deck views",
       "value": "34,211",
       "sub": "10 decks · 5 delivered · 4 proposals not given · 1 demo/resource",
       "series": [

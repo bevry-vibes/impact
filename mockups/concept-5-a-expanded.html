@@ -159,6 +159,9 @@ h3 { font-size:22px; font-weight:600; }
 .node .n-name { font-weight:750; font-size:13.5px; }
 .node .n-value { font:600 27px/1 Georgia, serif; margin-top:8px; white-space:nowrap; }
 .node .n-metric { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+.node .n-value-row { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.node .n-value-row .n-value { margin-top:0; }
+.node .n-value-row .n-metric { font-size:10.5px; line-height:1.25; max-width:150px; }
 .node .n-sub { color:var(--muted); font-size:11.5px; margin-top:4px; }
 .node .n-spark { margin-top:10px; height:38px; }
 .node.software .n-spark { color:var(--blue); } .node.education .n-spark { color:var(--education); } .node.community .n-spark { color:var(--community); } .node.income .n-spark { color:var(--income); }
@@ -348,8 +351,8 @@ body.drawer-open .drawer { transform:none; }
     }
     const chartHtml = `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
     return `<button type="button" class="node ${eco.category}" data-eco="${esc(eco.id)}">
-      <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
-      <div class="n-value">${esc(eco.value)}</div>
+      <div class="n-top"><span class="n-name">${esc(eco.name)}</span></div>
+      <div class="n-value-row"><span class="n-value">${esc(eco.value)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
       <div class="n-sub">${esc(eco.sub)}</div>
       ${chartHtml}
       ${eco.seriesNote ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
