@@ -116,6 +116,7 @@ h3 { font-size:22px; font-weight:600; }
 .income-average-card li { display:flex; justify-content:space-between; gap:8px; font-size:10.5px; line-height:1.35; }
 .income-average-card li span { color:var(--muted); }
 .income-average-card li strong { font-weight:750; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.income-average-card li strong small { display:block; margin-top:2px; color:var(--muted); font-size:9px; font-weight:600; line-height:1.3; white-space:normal; }
 .income-average-card .avg-grand { margin-top:14px; padding-top:14px; border-top:2px solid var(--ink); display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
 .income-average-card .avg-grand-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
 .income-average-card .avg-grand-head .tf-kicker { font-size:10px; }
@@ -176,6 +177,8 @@ h3 { font-size:22px; font-weight:600; }
 .edu-sub .node .n-value { font-size:30px; }
 /* income card timeline 2007-present */
 .income-card .n-value { font-size:26px; }
+.node .currency-breakdown { margin-top:4px; color:var(--muted); font-size:10px; font-weight:650; line-height:1.35; font-variant-numeric:tabular-nums; }
+.drawer .drawer-currency-breakdown { margin-top:4px; color:var(--muted); font-size:11px; font-weight:700; line-height:1.4; font-variant-numeric:tabular-nums; }
 .income-card .n-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:10.5px; margin-top:4px; gap:8px; }
 .income-card .n-note { margin-top:6px; }
 .income-card .timeline-note { color:var(--income); font-size:10px; font-weight:700; margin-top:6px; text-transform:uppercase; letter-spacing:.05em; }
@@ -387,11 +390,23 @@ body.drawer-open .drawer { transform:none; }
     if (!target || target === "original" || !amounts || !amounts.length) return null;
     return amounts.reduce((sum, item) => sum + convertAmount(item.amount, item.currency, target, range), 0);
   }
+  function isBillingIncomeEco(eco) {
+    return Boolean(eco && eco.category === "income" && (eco.id.startsWith("billing-") || eco.id.startsWith("consulting-")));
+  }
+  function displayCurrencyFor(eco, tf) {
+    if (state.currency !== "original") return state.currency;
+    if (isBillingIncomeEco(eco)) return tf?.amounts?.[0]?.currency || "USD";
+    return null;
+  }
   function convertedCardValue(eco, tfKey, tf) {
-    if (state.currency === "original") return tf?.value || "";
-    const range = rateRangeFor(eco, tfKey);
-    const converted = sumConvertedAmounts(tf?.amounts, state.currency, range);
-    return converted == null ? (tf?.value || "Not recorded") : formatMoney(converted, state.currency);
+    const target = displayCurrencyFor(eco, tf);
+    if (!target) return tf?.value || "";
+    const converted = sumConvertedAmounts(tf?.amounts, target, rateRangeFor(eco, tfKey));
+    return converted == null ? (tf?.value || "Not recorded") : formatMoney(converted, target);
+  }
+  function cardAmountsBreakdown(tf) {
+    const amounts = tf?.amounts || [];
+    return amounts.length > 1 ? amounts.map((item) => `${item.currency} ${fmtAmount(item.amount)}`).join(" · ") : "";
   }
   function convertCardText(text, eco, tfKey) {
     if (state.currency === "original") return text;
@@ -415,11 +430,15 @@ body.drawer-open .drawer { transform:none; }
         : `<div class="tf-card-note">${esc(timeframe?.scope || "")}</div>`;
       const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
       const disabledClass = eco.status === "defunct" || eco.status === "inactive" ? `is-${eco.status}` : "";
+      const isBilling = isBillingIncomeEco(eco);
       const displayValue = convertedCardValue(eco, state.incomeTimeframe, tf);
-      const displaySub = convertCardText(tf.sub, eco, state.incomeTimeframe);
+      const rawSub = isBilling ? tf.sub.replace(/\s*·\s*also\b.*$/i, "") : tf.sub;
+      const displaySub = convertCardText(rawSub, eco, state.incomeTimeframe);
+      const breakdown = isBilling ? cardAmountsBreakdown(tf) : "";
       return `<button type="button" class="node income income-card ${disabledClass}" data-eco="${esc(eco.id)}" data-timeframe="${esc(state.incomeTimeframe)}">
         <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(tf.metric)}</span></div>
         <div class="n-value">${esc(displayValue)}</div>
+        ${breakdown ? `<div class="currency-breakdown">${esc(breakdown)}</div>` : ""}
         <div class="n-sub">${esc(displaySub)}</div>
         ${status}
         ${chartHtml}
@@ -549,8 +568,9 @@ body.drawer-open .drawer { transform:none; }
           : (colTotal.length ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(fmtCurrency(colTotal[0]))}</strong>${colTotal.length > 1 ? `<small>+ ${esc(fmtCurrencyList(colTotal.slice(1)))}</small>` : ""}</div>` : "");
         return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div>${totalHtml}<ul>${items.map((eco) => {
           const rawVal = eco.timeframes?.yearly?.value || "Not recorded";
-          const displayVal = isConverted ? convertedCardValue(eco, "yearly", eco.timeframes?.yearly) : rawVal;
-          return `<li><span>${esc(eco.name)}</span><strong>${esc(displayVal)}</strong></li>`;
+          const displayVal = convertedCardValue(eco, "yearly", eco.timeframes?.yearly) || rawVal;
+          const breakdown = isBillingIncomeEco(eco) ? cardAmountsBreakdown(eco.timeframes?.yearly) : "";
+          return `<li><span>${esc(eco.name)}</span><strong>${esc(displayVal)}${breakdown ? `<small>${esc(breakdown)}</small>` : ""}</strong></li>`;
         }).join("")}</ul></div>`;
       }).join("")}</div>
       <div class="avg-grand">
@@ -592,13 +612,15 @@ body.drawer-open .drawer { transform:none; }
     const range = isIncome ? rateRangeFor(eco, state.incomeTimeframe) : (eco.id === "coda-packs" ? "2025-2025" : "2026-2026");
     const displayValue = tf ? convertedCardValue(eco, state.incomeTimeframe, tf) : convertMoneyText(eco.value, state.currency, range);
     const displayMetric = tf?.metric || eco.metric;
-    const displaySub = convertMoneyText(tf?.sub || eco.sub, state.currency, range);
+    const drawerSubRaw = isIncome && isBillingIncomeEco(eco) ? (tf?.sub || eco.sub).replace(/\s*·\s*also\b.*$/i, "") : (tf?.sub || eco.sub);
+    const displaySub = convertMoneyText(drawerSubRaw, state.currency, range);
     const categoryColors = { software: "#1d5fd0", education: "#6929c4", community: "#006d6f", income: "#157347" };
     const chartColor = categoryColors[eco.category] || "#1d5fd0";
     const chart = isIncome
       ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : ""
       : hasSeries ? (eco.id.startsWith("education") || eco.category === "community" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";
     const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
+    const breakdown = isIncome && isBillingIncomeEco(eco) ? cardAmountsBreakdown(tf) : "";
     const timeframeList = isIncome ? `<div class="drawer-tf-title">Same timeframe rule · all cards</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
       const itemTf = eco.timeframes?.[item.id] || { value: "Not recorded", metric: "Missing" };
       const displayed = convertedCardValue(eco, item.id, itemTf);
@@ -606,7 +628,7 @@ body.drawer-open .drawer { transform:none; }
     }).join("")}</ul>` : "";
     const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
     const displayDetail = convertMoneyText(eco.detail, state.currency, detailRange);
-    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div><p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
     scheduleCurrencyEmphasis();
