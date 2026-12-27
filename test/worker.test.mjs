@@ -205,6 +205,7 @@ test("serves new data source JSON endpoints and index metadata", async () => {
     ["/v1/website.json", "website"],
     ["/v1/career.json", "career"],
     ["/v1/coda.json", "coda"],
+    ["/v1/employee-income.json", "employee-income"],
     ["/v1/cloudflare.json", "cloudflare"],
     ["/v1/funding.json", "funding"],
     ["/v1/billing.json", "billing"],
@@ -230,10 +231,13 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.equal(index.endpoints.websiteJson, "/v1/website.json");
   assert.equal(index.endpoints.careerJson, "/v1/career.json");
   assert.equal(index.endpoints.codaJson, "/v1/coda.json");
+  assert.equal(index.endpoints.employeeIncomeJson, "/v1/employee-income.json");
   assert.equal(index.endpoints.cloudflareJson, "/v1/cloudflare.json");
   assert.equal(index.metrics.career.entries, 11);
   assert.equal(index.metrics.coda.publishedPacks, 6);
   assert.equal(index.metrics.coda.observedPaidSubscriptions, 29);
+  assert.equal(index.metrics.employeeIncome.employers, 2);
+  assert.equal(index.metrics.employeeIncome.recordedGrossCents, 5561673);
   assert.equal(index.endpoints.fundingJson, "/v1/funding.json");
   assert.equal(index.endpoints.billingJson, "/v1/billing.json");
   assert.equal(index.endpoints.billingBevrySvg, "/v1/billing/bevry.svg");

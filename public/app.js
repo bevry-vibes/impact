@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228q";
+const ASSET_VERSION = "20261228r";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -807,6 +807,17 @@ async function loadSummary() {
       setText("coda-sale-notifications", formatNumber(coda.observedSaleNotifications || 0));
       setText("coda-draft-packs", formatNumber(coda.draftPacks || 0));
       setText("coda-repo-stars", formatNumber(coda.repoStars || 0));
+    }
+    const employeeIncome = data.metrics.employeeIncome;
+    if (employeeIncome) {
+      setText("employee-employers", formatNumber(employeeIncome.employers || 0));
+      setText("employee-records", formatNumber(employeeIncome.records || 0));
+      setText("employee-gross", formatCurrencyCents(employeeIncome.recordedGrossCents || 0));
+      setText("employee-tax", formatCurrencyCents(employeeIncome.recordedTaxCents || 0));
+      setText("employee-net", formatCurrencyCents(employeeIncome.recordedNetCents || 0));
+      setText("employee-bank", formatCurrencyCents(employeeIncome.bankWageCreditsCents || 0));
+      setText("employee-super", formatCurrencyCents(employeeIncome.recordedSuperCents || 0));
+      setText("employee-super-deposit", formatCurrencyCents(employeeIncome.reportedSuperDepositCents || 0));
     }
     if (data.metrics.billing?.providers) {
       renderBillingProviders(data.metrics.billing.providers, isBevry);
@@ -1818,6 +1829,31 @@ function buildDatasetDefs(site) {
         { label: "Current value", accessor: (row) => row.currentValue, format: (value) => value == null ? "—" : formatNumber(value) },
         { label: "Period", accessor: (row) => row.period, format: (value) => String(value || "") },
         { label: "Note", accessor: (row) => row.note, wrap: true },
+      ],
+    });
+
+    defs.push({
+      id: "employee-income",
+      label: "Employee income (PAYG)",
+      description: "Owner-verified employee/PAYG records from Platform Interactive (2008–2009) and News Corp via CXC Corporate Services (2017), separate from billing invoices.",
+      load: async () => {
+        const data = await loadJson("/v1/employee-income.json");
+        return {
+          rows: data.records || [],
+          note: `${formatNumber(data.metrics?.employers || 0)} employers · ${formatNumber(data.metrics?.records || 0)} records (${formatNumber(data.metrics?.payslips || 0)} payslips + ${formatNumber(data.metrics?.paymentSummaries || 0)} PAYG summaries): ${formatCurrencyCents(data.metrics?.recordedGrossCents || 0)} gross, ${formatCurrencyCents(data.metrics?.recordedTaxCents || 0)} tax withheld, ${formatCurrencyCents(data.metrics?.recordedNetCents || 0)} net. Bank wage credits observed: ${formatCurrencyCents(data.metrics?.bankWageCreditsCents || 0)}. Recorded employer super: ${formatCurrencyCents(data.metrics?.recordedSuperCents || 0)}; reported Platform Interactive super deposit: ${formatCurrencyCents(data.metrics?.reportedSuperDepositCents || 0)}. These are employee/PAYG earnings, not invoices; Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted. Personal/tax identifiers excluded.`,
+        };
+      },
+      columns: [
+        { label: "Employer", accessor: (row) => row.employer, format: (value) => String(value || ""), wrap: true },
+        { label: "Type", accessor: (row) => row.type, format: (value) => String(value || "") },
+        { label: "Period", accessor: (row) => row.period, format: (value) => String(value || "") },
+        { label: "Period start", accessor: (row) => row.periodStart || row.payDate || row.monthEnding || "", format: (value) => String(value || "") },
+        { label: "Period end", accessor: (row) => row.periodEnd || row.monthEnding || "", format: (value) => String(value || "") },
+        { label: "Gross", accessor: (row) => row.grossCents, format: formatCurrencyCents },
+        { label: "Tax withheld", accessor: (row) => row.taxCents, format: formatCurrencyCents },
+        { label: "Net", accessor: (row) => row.netCents, format: formatCurrencyCents },
+        { label: "Employer super", accessor: (row) => row.superCents, format: (value) => value == null ? "—" : formatCurrencyCents(value) },
+        { label: "Hours", accessor: (row) => row.hours, format: (value) => value == null ? "—" : formatNumber(value) },
       ],
     });
 

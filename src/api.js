@@ -263,6 +263,21 @@ export function buildCodaPayload(snapshot) {
   };
 }
 
+export function buildEmployeeIncomePayload(snapshot) {
+  const data = snapshot?.employeeIncome;
+  if (!data) return null;
+  return {
+    scope: "employee-income",
+    label: data.label || "Employee income",
+    title: "Employee income (PAYG, not invoices)",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    employers: data.employers || [],
+    records: data.records || [],
+  };
+}
+
 export function buildCareerPayload(snapshot) {
   const data = snapshot?.career;
   if (!data) return null;
@@ -457,6 +472,7 @@ export function buildIndexPayload(snapshot) {
     : null;
   const careerMetrics = snapshot.career ? { ...snapshot.career.metrics } : null;
   const codaMetrics = snapshot.coda ? { ...snapshot.coda.metrics } : null;
+  const employeeIncomeMetrics = snapshot.employeeIncome ? { ...snapshot.employeeIncome.metrics } : null;
   const tideliftMetrics = snapshot.tidelift
     ? {
         status: snapshot.tidelift.status || "defunct",
@@ -527,6 +543,7 @@ export function buildIndexPayload(snapshot) {
       websiteJson: "/v1/website.json",
       careerJson: "/v1/career.json",
       codaJson: "/v1/coda.json",
+      employeeIncomeJson: "/v1/employee-income.json",
       cloudflareJson: "/v1/cloudflare.json",
       fundingJson: "/v1/funding.json",
       billingJson: "/v1/billing.json",
@@ -570,6 +587,7 @@ export function buildIndexPayload(snapshot) {
       website: websiteMetrics,
       career: careerMetrics,
       coda: codaMetrics,
+      employeeIncome: employeeIncomeMetrics,
       cloudflare: cloudflareMetrics,
       billing: billingMetrics,
       tidelift: tideliftMetrics,

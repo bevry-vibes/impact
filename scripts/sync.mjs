@@ -3401,6 +3401,7 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   const website = options.previous?.website || null;
   const career = options.previous?.career || null;
   const coda = options.previous?.coda || null;
+  const employeeIncome = options.previous?.employeeIncome || null;
   const previousTidelift = options.previous?.tidelift || null;
   const tidelift = previousTidelift
     ? {
@@ -3563,6 +3564,11 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         url: "https://coda.io/@balupton/packs",
         note: "Coda Packs public listing pages (6 live pack pages) and owner-verified aggregate sale notification emails (29 paid subscriptions, $304 gross MRR before Coda's 30% fee as of 2025-04-23; customer names withheld)",
       },
+      {
+        id: "employee-income",
+        url: null,
+        note: "Owner-verified employee/PAYG income records (Platform Interactive 2008–2009 payslips/bank credits/offer/super; News Corp via CXC 2017 PAYG payment summaries). Not invoices in billing; identifiers and private details excluded.",
+      },
     ],
     fallbacks: {
       github: {
@@ -3591,6 +3597,7 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     ...(website ? { website } : {}),
     ...(career ? { career } : {}),
     ...(coda ? { coda } : {}),
+    ...(employeeIncome ? { employeeIncome } : {}),
   };
 }
 

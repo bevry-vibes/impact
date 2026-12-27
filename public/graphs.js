@@ -2170,6 +2170,106 @@
     };
   }
 
+  function buildEmployeeIncomeEcosystem(snapshot) {
+    const data = snapshot.employeeIncome;
+    if (!data) return null;
+    const records = data.records || [];
+    const employers = data.employers || [];
+    const items = records.map((record) => {
+      const metrics = [
+        metric("Gross", record.grossCents, formatCurrencyCents),
+        metric("Tax withheld", record.taxCents, formatCurrencyCents),
+        metric("Net", record.netCents, formatCurrencyCents),
+      ];
+      if (record.superCents != null) metrics.push(metric("Employer super", record.superCents, formatCurrencyCents));
+      if (record.hours != null) metrics.push(metric("Hours", record.hours));
+      if (record.hourlyRateCents != null) metrics.push(metric("Hourly rate", record.hourlyRateCents, formatCurrencyCents));
+      const points = [
+        point("Gross", record.grossCents, { format: formatCurrencyCents }),
+        point("Tax withheld", record.taxCents, { format: formatCurrencyCents }),
+        point("Net", record.netCents, { format: formatCurrencyCents }),
+      ];
+      if (record.superCents != null) points.push(point("Employer super", record.superCents, { format: formatCurrencyCents }));
+      return {
+        id: `employee-record:${record.id}`,
+        label: `${record.employer} · ${record.period}`,
+        sublabel: `${record.type} · gross ${formatCurrencyCents(record.grossCents)} · tax withheld ${formatCurrencyCents(record.taxCents)} · net ${formatCurrencyCents(record.netCents)}`,
+        kind: "Employee income record",
+        searchText: [record.employer, record.type, record.period, record.periodStart, record.periodEnd, record.monthEnding, record.payDate, record.id].join(" "),
+        url: "https://impact.balupton.com/v1/employee-income.json",
+        metrics,
+        charts: [
+          seriesChart("employee-record-breakdown", "Recorded earnings breakdown", points, { layout: "h-bars", note: "Owner-verified employment record transcription; personal/tax identifiers excluded. These are employee/PAYG earnings, not invoices in billing." }),
+        ],
+        details: [
+          { label: "Employer", value: record.employer },
+          { label: "Record type", value: record.type },
+          { label: "Period", value: record.period },
+          ...(record.periodStart ? [{ label: "Period start", value: record.periodStart }] : []),
+          ...(record.periodEnd ? [{ label: "Period end", value: record.periodEnd }] : []),
+          ...(record.monthEnding ? [{ label: "Month ending", value: record.monthEnding }] : []),
+          ...(record.payDate ? [{ label: "Pay date", value: record.payDate }] : []),
+          { label: "Gross", value: formatCurrencyCents(record.grossCents) },
+          { label: "Tax withheld", value: formatCurrencyCents(record.taxCents) },
+          { label: "Net", value: formatCurrencyCents(record.netCents) },
+          ...(record.superCents != null ? [{ label: "Employer super", value: formatCurrencyCents(record.superCents) }] : []),
+          ...(record.hours != null ? [{ label: "Hours", value: String(record.hours) }] : []),
+          ...(record.hourlyRateCents != null ? [{ label: "Hourly rate", value: formatCurrencyCents(record.hourlyRateCents) }] : []),
+        ],
+        datasetId: "employee-income",
+      };
+    });
+    const recordIdsFor = (employerId) => records.filter((record) => record.employerId === employerId).map((record) => `employee-record:${record.id}`);
+    const employerLabel = (employerId) => employers.find((employer) => employer.id === employerId)?.name || employerId;
+    const platformPayslips = records.filter((record) => record.employerId === "platform-interactive");
+    const newsRecords = records.filter((record) => record.employerId === "news-corp-cxc");
+    const charts = [
+      seriesChart("employee-gross-by-employer", "Recorded gross income by employer", employers.map((employer) => point(employer.name, employer.totals?.grossCents ?? sum(records.filter((record) => record.employerId === employer.id), "grossCents"), {
+        format: formatCurrencyCents,
+        detail: `${formatCurrencyCents(employer.totals?.grossCents ?? 0)} recorded gross · ${formatCurrencyCents(employer.totals?.taxCents ?? 0)} tax withheld · ${formatCurrencyCents(employer.totals?.netCents ?? 0)} net — click to list records`,
+        drill: { title: `${employer.name} employee income records`, itemIds: recordIdsFor(employer.id) },
+      })), { layout: "h-bars", format: formatCurrencyCents, description: "Owner-verified employee/PAYG records; Platform Interactive covers retained payslips Nov 2008–Mar 2009, News Corp/CXC covers both PAYG payment summaries May–Jul 2017." }),
+      seriesChart("platform-monthly-gross", "Platform Interactive monthly gross (retained payslips)", platformPayslips.map((record) => point(record.period, record.grossCents, {
+        itemId: `employee-record:${record.id}`,
+        format: formatCurrencyCents,
+        detail: `${formatCurrencyCents(record.grossCents)} gross · ${formatCurrencyCents(record.taxCents)} tax withheld · ${formatCurrencyCents(record.netCents)} net · ${formatCurrencyCents(record.superCents || 0)} super — click to open`,
+      })), { format: formatCurrencyCents, description: "Monthly gross from the 5 retained Platform Interactive payslips (Nov 2008–Mar 2009)." }),
+      seriesChart("news-corp-gross-by-fy", "News Corp / CXC gross by PAYG payment summary", newsRecords.map((record) => point(record.period, record.grossCents, {
+        itemId: `employee-record:${record.id}`,
+        format: formatCurrencyCents,
+        detail: `${formatCurrencyCents(record.grossCents)} gross · ${formatCurrencyCents(record.taxCents)} tax withheld · ${formatCurrencyCents(record.netCents)} net — click to open`,
+      })), { format: formatCurrencyCents, description: "Two owner-verified PAYG payment summaries from CXC Corporate Services for News Corp (FY2016-17 and FY2017-18)." }),
+      seriesChart("employee-tax-by-employer", "Tax withheld by employer", employers.map((employer) => point(employer.name, employer.totals?.taxCents ?? 0, {
+        format: formatCurrencyCents,
+        detail: `${formatCurrencyCents(employer.totals?.taxCents ?? 0)} PAYG tax withheld — click to list records`,
+        drill: { title: `${employer.name} tax-withheld records`, itemIds: recordIdsFor(employer.id) },
+      })), { layout: "h-bars", format: formatCurrencyCents }),
+    ];
+    const m = data.metrics || {};
+    return {
+      id: "employee-income",
+      category: "consulting",
+      label: "Employee income · PAYG earnings",
+      kicker: "Employee income (not invoices)",
+      description: "Owner-verified employee/PAYG income from Platform Interactive (Nov 2008–Jul 2009) and News Corp via CXC Corporate Services (May–Jul 2017). These are salary/wages with PAYG tax and super, separate from consulting invoices in billing. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted here. Personal/tax identifiers and private details are excluded.",
+      sourceUrl: "https://impact.balupton.com/v1/employee-income.json",
+      datasetId: "employee-income",
+      itemNoun: "employee income records",
+      metrics: [
+        metric("Employers", m.employers),
+        metric("Records", m.records),
+        metric("Recorded gross", m.recordedGrossCents, formatCurrencyCents),
+        metric("Tax withheld", m.recordedTaxCents, formatCurrencyCents),
+        metric("Recorded net", m.recordedNetCents, formatCurrencyCents),
+        metric("Bank wage credits", m.bankWageCreditsCents, formatCurrencyCents),
+        metric("Recorded super", m.recordedSuperCents, formatCurrencyCents),
+        metric("Reported super deposit", m.reportedSuperDepositCents, formatCurrencyCents),
+      ],
+      charts,
+      items,
+    };
+  }
+
   function buildCodaPacksEcosystem(snapshot) {
     const data = snapshot.coda;
     if (!data) return null;
@@ -2313,6 +2413,7 @@
       add(buildBillingEcosystem(snapshot, "balupton"));
     }
     add(buildBillingActivitiesEcosystem(snapshot));
+    if (!isBevry) add(buildEmployeeIncomeEcosystem(snapshot));
     add(buildCloudflareEcosystem(snapshot, isBevry));
     add(buildSponsorSourceEcosystem(snapshot, "github", isBevry));
     add(buildSponsorSourceEcosystem(snapshot, "opencollective", isBevry));

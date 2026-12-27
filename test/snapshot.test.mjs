@@ -563,6 +563,34 @@ test("career experience is verified and excludes confidential references and leg
   }
 });
 
+test("employee income records Platform Interactive and News Corp/CXC separately from billing invoices", () => {
+  const income = snapshot.employeeIncome;
+  assert.ok(income);
+  assert.equal(income.metrics.employers, 2);
+  assert.equal(income.metrics.records, 7);
+  assert.equal(income.metrics.payslips, 5);
+  assert.equal(income.metrics.paymentSummaries, 2);
+  assert.equal(income.metrics.recordedGrossCents, 5561673);
+  assert.equal(income.metrics.recordedTaxCents, 1670700);
+  assert.equal(income.metrics.recordedNetCents, 3889973);
+  assert.equal(income.metrics.bankWageCredits, 10);
+  assert.equal(income.metrics.bankWageCreditsCents, 2467045);
+  assert.equal(income.metrics.recordedSuperCents, 139569);
+  assert.equal(income.metrics.reportedSuperDepositCents, 178800);
+  const platform = income.employers.find((employer) => employer.id === "platform-interactive");
+  assert.equal(platform.totals.grossCents, 1550773);
+  assert.equal(platform.totals.bankCreditsCents, 1744837);
+  assert.equal(platform.super.reportedDepositCents, 178800);
+  const news = income.employers.find((employer) => employer.id === "news-corp-cxc");
+  assert.equal(news.totals.grossCents, 4010900);
+  assert.equal(news.totals.taxCents, 1433600);
+  assert.equal(news.totals.netCents, 2577300);
+  assert.equal(income.records.length, 7);
+  assert.ok(income.records.every((record) => record.employer && record.type && record.grossCents > 0));
+  assert.ok(income.source.note.includes("accounting artifacts of billing invoices"));
+  assert.ok(!JSON.stringify(income).includes("Bevry Salary"));
+});
+
 test("Coda Packs metadata and owner-verified aggregate sales are recorded without customer names", () => {
   const coda = snapshot.coda;
   assert.ok(coda);

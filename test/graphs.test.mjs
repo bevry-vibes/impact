@@ -15,7 +15,7 @@ test("both public sites include the interactive graph explorer", () => {
     assert.ok(html.includes('id="graph-explorer"'), name);
     assert.ok(html.includes('id="graph-breadcrumb"'), name);
     assert.ok(html.includes('id="graph-view"'), name);
-    assert.match(html, /<script src="\/graphs\.js\?v=20261228q"><\/script>/, name);
+    assert.match(html, /<script src="\/graphs\.js\?v=20261228r"><\/script>/, name);
     assert.match(html, /<a href="#graphs">Graphs<\/a>/, name);
   }
 });
@@ -43,15 +43,23 @@ test("feature cards include explore-all links and total rows", () => {
   assert.ok(baluptonHtml.includes("/v1/career.json"));
   assert.ok(baluptonHtml.includes("/v1/coda.json"));
   assert.ok(indexHtml.includes("/v1/coda.json"));
+  assert.ok(baluptonHtml.includes('id="employee-income"'));
+  assert.ok(baluptonHtml.includes("/v1/employee-income.json"));
+  assert.ok(baluptonHtml.includes('data-graph-link="employee-income"'));
+  assert.ok(!indexHtml.includes('id="employee-income"'));
+  assert.ok(appJs.includes('id: "employee-income"'));
   assert.ok(baluptonHtml.includes('data-graph-link="coda-packs"'));
   assert.ok(indexHtml.includes('data-graph-link="coda-packs"'));
   assert.ok(appJs.includes("renderCareer"));
   assert.ok(appJs.includes("loadCareer"));
   assert.ok(appJs.includes('id: "experience"'));
-  assert.ok(!baluptonHtml.includes("Pty Ltd"));
+  assert.ok(!baluptonHtml.includes("Pty Ltd shut down"));
+  assert.ok(!baluptonHtml.includes("Changes to Bevry"));
   assert.ok(!indexHtml.includes("Pty Ltd"));
-  assert.ok(!appJs.includes("Pty Ltd"));
-  assert.ok(!graphsJs.includes("Pty Ltd"));
+  assert.ok(!appJs.includes("Pty Ltd shut down"));
+  assert.ok(!appJs.includes("Changes to Bevry"));
+  assert.ok(!graphsJs.includes("Pty Ltd shut down"));
+  assert.ok(!graphsJs.includes("Changes to Bevry"));
   assert.ok(appJs.includes("rank-total"));
   assert.ok(appJs.includes("options.total"));
   assert.ok(appJs.includes("data-dataset-jump"));
@@ -81,6 +89,7 @@ test("graph explorer covers every ecosystem and drill-down layer", () => {
     "buildResearchGateEcosystem",
     "buildWebsiteEcosystem",
     "buildCodaPacksEcosystem",
+    "buildEmployeeIncomeEcosystem",
     "buildBillingActivitiesEcosystem",
     "GRAPH_CATEGORIES",
     "renderMiniChart",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T20:10:20.064Z",
+  "generatedAt": "2026-12-27T20:19:58.093Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -171,6 +171,11 @@
       "id": "coda.io/packs",
       "url": "https://coda.io/@balupton/packs",
       "note": "Coda Packs public listing pages (6 live pack pages) and owner-verified aggregate sale notification emails (29 paid subscriptions, $304 gross MRR before Coda's 30% fee as of 2025-04-23; customer names withheld)"
+    },
+    {
+      "id": "employee-income",
+      "url": null,
+      "note": "Owner-verified employee/PAYG income records (Platform Interactive 2008–2009 payslips/bank credits/offer/super; News Corp via CXC 2017 PAYG payment summaries). Not invoices in billing; identifiers and private details excluded."
     }
   ],
   "fallbacks": {
@@ -100021,6 +100026,249 @@
         "publicDocs": [],
         "releases": [],
         "sales": null
+      }
+    ]
+  },
+  "employeeIncome": {
+    "generatedAt": "2026-12-27T20:19:58.093Z",
+    "label": "Employee income",
+    "source": {
+      "label": "Owner-verified employment records",
+      "note": "Transcribed from owner-verified payslips, PAYG payment summaries, bank wage credits, and employment offer/contract documents. Personal/tax identifiers, addresses, bank account numbers, and customer/workspace names are excluded. These are employee/PAYG earnings and are not invoices in bevry/billing. Bevry Pty Ltd salary/director deposits are accounting artifacts of billing invoices, not separate employee income."
+    },
+    "metrics": {
+      "employers": 2,
+      "records": 7,
+      "firstYear": "2008",
+      "lastYear": "2017",
+      "recordedGrossCents": 5561673,
+      "recordedTaxCents": 1670700,
+      "recordedNetCents": 3889973,
+      "payslips": 5,
+      "paymentSummaries": 2,
+      "bankWageCredits": 10,
+      "bankWageCreditsCents": 2467045,
+      "recordedSuperCents": 139569,
+      "reportedSuperDepositCents": 178800
+    },
+    "employers": [
+      {
+        "id": "platform-interactive",
+        "name": "Platform Interactive",
+        "legalName": "Platform Interactive Pty Ltd",
+        "role": "IT Specialist",
+        "employmentType": "Full-time employee",
+        "location": "Perth, Australia",
+        "period": "Nov 2008 – Jul 2009",
+        "startDate": "2008-11-03",
+        "endDate": "2009-07-03",
+        "summary": "Full-time employee on the Platform Interactive CRM calendar/scheduling project; paid wages directly with PAYG tax and employer super.",
+        "offer": {
+          "annualSalaryCents": 4000000,
+          "superRatePercent": 9,
+          "sharesOfferedCents": 500000,
+          "sharesStatus": "Forfeited under 3-year board qualifying period"
+        },
+        "super": {
+          "payslipEmployerContributionsCents": 139569,
+          "reportedDepositCents": 178800,
+          "note": "May 2010 email reports one BT Super deposit of $1,788 (~9% over ~7 months)."
+        },
+        "totals": {
+          "records": 5,
+          "grossCents": 1550773,
+          "taxCents": 237100,
+          "netCents": 1312673,
+          "superCents": 139569,
+          "bankCredits": 8,
+          "bankCreditsCents": 1744837,
+          "reportedSuperDepositCents": 178800,
+          "shareOfferCents": 500000,
+          "shareOfferStatus": "forfeited",
+          "annualSalaryOfferCents": 4000000,
+          "superRatePercent": 9
+        },
+        "bankCredits": [
+          {
+            "date": "2008-12-04",
+            "amountCents": 261501,
+            "description": "Direct Credit PLATFORM INTER AC PI Wages"
+          },
+          {
+            "date": "2009-01-02",
+            "amountCents": 291501,
+            "description": "Direct Credit PLATFORM INTER AC Wages PI"
+          },
+          {
+            "date": "2009-02-04",
+            "amountCents": 291501,
+            "description": "Direct Credit PLATFORM INTER AC PI Wages"
+          },
+          {
+            "date": "2009-03-05",
+            "amountCents": 252170,
+            "description": "Direct Credit PLATFORM INTER AC PI Wages"
+          },
+          {
+            "date": "2009-04-06",
+            "amountCents": 186000,
+            "description": "Direct Credit PLATFORM INTER AC PI WAGES"
+          },
+          {
+            "date": "2009-05-05",
+            "amountCents": 187001,
+            "description": "Direct Credit PLATFORM INTER AC PI WAGES"
+          },
+          {
+            "date": "2009-06-03",
+            "amountCents": 186000,
+            "description": "Direct Credit PLATFORM INTER AC PI WAGES"
+          },
+          {
+            "date": "2009-07-03",
+            "amountCents": 89163,
+            "description": "Direct Credit PLATFORM INTER AC PI WAGES"
+          }
+        ],
+        "recordIds": [
+          "platform-payslip-2008-11",
+          "platform-payslip-2008-12",
+          "platform-payslip-2009-01",
+          "platform-payslip-2009-02",
+          "platform-payslip-2009-03"
+        ]
+      },
+      {
+        "id": "news-corp-cxc",
+        "name": "News Corp / CXC Corporate Services",
+        "legalName": "CXC Corporate Services Pty Ltd",
+        "client": "News Corp — TCOG Node.js template rendering service",
+        "role": "PAYG-employed consultant via CXC",
+        "employmentType": "PAYG employee / contractor engagement",
+        "location": "Australia",
+        "period": "May 2017 – Jul 2017",
+        "startDate": "2017-05-04",
+        "endDate": "2017-07-27",
+        "summary": "PAYG-employed via CXC Corporate Services for News Corp's TCOG Node.js template rendering service; two PAYG payment summaries cover the engagement.",
+        "totals": {
+          "records": 2,
+          "grossCents": 4010900,
+          "taxCents": 1433600,
+          "netCents": 2577300,
+          "bankCredits": 2,
+          "bankCreditsCents": 722208
+        },
+        "recordIds": [
+          "cxc-payment-summary-2016-17",
+          "cxc-payment-summary-2017-18"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "platform-payslip-2008-11",
+        "employerId": "platform-interactive",
+        "employer": "Platform Interactive",
+        "type": "Payslip",
+        "period": "2008-11",
+        "monthEnding": "2008-11-30",
+        "payDate": "2008-12-04",
+        "grossCents": 350001,
+        "taxCents": 58500,
+        "netCents": 291501,
+        "superCents": 31500,
+        "hours": 162.5,
+        "hourlyRateCents": 2154
+      },
+      {
+        "id": "platform-payslip-2008-12",
+        "employerId": "platform-interactive",
+        "employer": "Platform Interactive",
+        "type": "Payslip",
+        "period": "2008-12",
+        "monthEnding": "2008-12-31",
+        "payDate": "2009-01-02",
+        "grossCents": 350001,
+        "taxCents": 58500,
+        "netCents": 291501,
+        "superCents": 31500,
+        "hours": 162.5,
+        "hourlyRateCents": 2154
+      },
+      {
+        "id": "platform-payslip-2009-01",
+        "employerId": "platform-interactive",
+        "employer": "Platform Interactive",
+        "type": "Payslip",
+        "period": "2009-01",
+        "monthEnding": "2009-01-31",
+        "payDate": "2009-02-04",
+        "grossCents": 350001,
+        "taxCents": 58500,
+        "netCents": 291501,
+        "superCents": 31500,
+        "hours": 162.5,
+        "hourlyRateCents": 2154
+      },
+      {
+        "id": "platform-payslip-2009-02",
+        "employerId": "platform-interactive",
+        "employer": "Platform Interactive",
+        "type": "Payslip",
+        "period": "2009-02",
+        "monthEnding": "2009-02-28",
+        "payDate": "2009-03-04",
+        "grossCents": 290770,
+        "taxCents": 38600,
+        "netCents": 252170,
+        "superCents": 26169,
+        "hours": 135,
+        "hourlyRateCents": 2154
+      },
+      {
+        "id": "platform-payslip-2009-03",
+        "employerId": "platform-interactive",
+        "employer": "Platform Interactive",
+        "type": "Payslip",
+        "period": "2009-03",
+        "monthEnding": "2009-03-31",
+        "payDate": "2009-04-06",
+        "grossCents": 210000,
+        "taxCents": 23000,
+        "netCents": 186000,
+        "superCents": 18900,
+        "hours": 97.5,
+        "hourlyRateCents": 2154
+      },
+      {
+        "id": "cxc-payment-summary-2016-17",
+        "employerId": "news-corp-cxc",
+        "employer": "News Corp / CXC Corporate Services",
+        "type": "PAYG payment summary",
+        "period": "FY2016-17",
+        "periodStart": "2017-05-04",
+        "periodEnd": "2017-06-29",
+        "grossCents": 2893100,
+        "taxCents": 1038000,
+        "netCents": 1855100,
+        "superCents": null,
+        "hours": null,
+        "hourlyRateCents": null
+      },
+      {
+        "id": "cxc-payment-summary-2017-18",
+        "employerId": "news-corp-cxc",
+        "employer": "News Corp / CXC Corporate Services",
+        "type": "PAYG payment summary",
+        "period": "FY2017-18",
+        "periodStart": "2017-07-13",
+        "periodEnd": "2017-07-27",
+        "grossCents": 1117800,
+        "taxCents": 395600,
+        "netCents": 722200,
+        "superCents": null,
+        "hours": null,
+        "hourlyRateCents": null
       }
     ]
   }
