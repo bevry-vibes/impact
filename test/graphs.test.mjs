@@ -25,6 +25,10 @@ test("both public sites use the redesigned A+ impact overview", () => {
     assert.ok(html.includes('<script src="/impact-common.js"></script>'), name);
     assert.ok(!html.includes('mockup-data.js'), name);
     assert.ok(!html.includes('detail-a-record-page.html'), name);
+    assert.ok(!html.includes('id="insights"'), name);
+    assert.ok(html.includes("Mobile & tablet layout"), name);
+    assert.ok(html.includes("@media (max-width:600px)"), name);
+    assert.ok(html.includes(".territories { grid-template-columns:1fr; min-width:0; }"), name);
   }
   assert.ok(indexHtml.includes("Bevry impact"));
   assert.ok(!indexHtml.includes('data-host-site="balupton"'));
@@ -54,6 +58,8 @@ test("record detail page supports direct links and all metrics", () => {
   assert.ok(recordHtml.includes("territoryMetricsHtml"));
   assert.ok(recordHtml.includes("All recorded metrics"));
   assert.ok(recordHtml.includes('href="/"'));
+  assert.ok(recordHtml.includes("@media (max-width:760px)"));
+  assert.ok(recordHtml.includes("min-width:480px"));
 });
 
 test("new design data and chart helpers are present", () => {

@@ -108,7 +108,34 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .note { color:var(--muted); font-size:11.5px; margin:8px 0 0; }
 @media (max-width:1050px) { .shell { grid-template-columns:230px minmax(0,1fr); } .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(3,1fr); } .cards-grid { grid-template-columns:1fr; } }
 @media (max-width:700px) { .timeframe-switch { grid-template-columns:1fr; } .timeframe-card { border-left:0; border-top:1px solid var(--line); } .timeframe-card:first-child { border-top:0; } }
-@media (max-width:760px) { .shell { display:block; height:auto; overflow:visible; } .side { height:auto; max-height:300px; padding-bottom:12px; } .main { height:auto; overflow:visible; } .hero { flex-direction:column; } .hero-actions { justify-content:flex-start; } .kpis { grid-template-columns:repeat(2,1fr); } .related-grid { grid-template-columns:1fr; } }
+@media (max-width:760px) {
+  body { overflow-x:hidden; }
+  .topbar-inner { height:auto; min-height:52px; padding:8px 14px; gap:6px 10px; flex-wrap:wrap; }
+  .crumbs { order:3; flex:1 0 100%; font-size:11px; }
+  .back { margin-left:auto; font-size:11px; }
+  .shell { display:block; height:auto; overflow:visible; padding:0 14px; }
+  .side { height:auto; max-height:260px; padding:12px 0; }
+  .main { height:auto; overflow:visible; padding:16px 0 42px; }
+  .panel { padding:12px; border-radius:14px; overflow-x:auto; }
+  .panel-head { flex-wrap:wrap; }
+  .hero { flex-direction:column; gap:14px; margin-bottom:14px; }
+  .hero-actions { justify-content:flex-start; }
+  h1 { font-size:clamp(28px, 9vw, 42px); }
+  .kpis { grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px; }
+  .kpi { padding:10px; border-radius:12px; }
+  .kpi strong { font-size:20px; }
+  .grid { gap:12px; }
+  .chart-foot { flex-wrap:wrap; gap:4px; }
+  .data-table { font-size:11px; min-width:480px; }
+  .tabs { gap:4px; }
+  .tabs button { padding:5px 8px; font-size:10.5px; }
+  .related-grid { grid-template-columns:1fr; gap:8px; }
+}
+@media (max-width:420px) {
+  .kpis { grid-template-columns:1fr; }
+  .side { max-height:220px; }
+  .panel-head h2 { font-size:20px; }
+}
 </style>
 </head>
 <body>

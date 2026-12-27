@@ -97,9 +97,6 @@ h3 { font-size:22px; font-weight:600; }
 .stat strong { display:block; font:500 clamp(28px, 4vw, 40px)/1 Georgia, serif; }
 .stat .s-label { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--green); }
 .stat .s-sub { display:block; margin-top:8px; color:var(--muted); font-size:12px; }
-.insights { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:14px; }
-.insight { background:var(--green-soft); border:1px solid #c5dccf; border-radius:16px; padding:16px; font-size:13px; }
-.insight b { display:block; font-family:Georgia, serif; font-size:20px; font-weight:500; margin-bottom:4px; }
 .details-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
 .detail-panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:17px; box-shadow:0 8px 24px rgba(50,42,24,.05); }
 .detail-panel h3 { font-size:21px; margin-bottom:3px; }
@@ -254,10 +251,86 @@ body.drawer-open .drawer { transform:none; }
 .drawer p { color:var(--muted); font-size:13px; }
 .drawer .chart { margin:16px 0; color:var(--green); }
 .footer { padding:30px 0 52px; color:var(--muted); font-size:12px; }
-@media (max-width:900px) { .hero,.support-grid,.details-grid { grid-template-columns:1fr; } .stats,.insights { grid-template-columns:1fr 1fr; } .topnav { display:none; } }
-@media (max-width:900px) { .income-average-card .avg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) { .hero,.support-grid,.details-grid { grid-template-columns:1fr; } .stats { grid-template-columns:1fr 1fr; } .topnav { display:none; } .income-average-card .avg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:700px) { .timeframe-switch, .timeframe-switch.two-up { grid-template-columns:1fr; } .timeframe-card { border-left:0; border-top:1px solid var(--line); } .timeframe-card:first-child { border-top:0; } .income-average-card .avg-grid { grid-template-columns:1fr; } }
-@media (max-width:600px) { .stats,.insights { grid-template-columns:1fr; } .tl-item { grid-template-columns:1fr; gap:4px; } }
+@media (max-width:600px) { .stats { grid-template-columns:1fr; } .tl-item { grid-template-columns:1fr; gap:4px; } }
+/* Mobile & tablet layout */
+@media (max-width:1050px) {
+  .territories-wrap { overflow-x:visible; padding-bottom:0; }
+  .territories { grid-template-columns:1fr; min-width:0; }
+  .income-columns { grid-template-columns:repeat(2,minmax(0,1fr)); min-width:0; }
+}
+@media (max-width:900px) {
+  .wrap { padding:0 18px; }
+  .topbar-inner { padding:0 18px; gap:10px; }
+  .section { padding:38px 0; }
+  .section-head { align-items:flex-start; flex-direction:column; gap:8px; margin-bottom:18px; }
+  .section-head p { max-width:100%; }
+  .hero, .support-grid, .details-grid { grid-template-columns:minmax(0,1fr); }
+  .detail-panel { min-width:0; }
+  .detail-list strong { overflow-wrap:anywhere; }
+}
+@media (max-width:700px) {
+  .income-columns { grid-template-columns:1fr; }
+  .hero { padding:32px 0 20px; gap:22px; }
+  .hero-card { padding:16px; border-radius:18px; }
+  .hero-mini { gap:10px; }
+  .hero-mini strong { font-size:24px; }
+  .stats { gap:10px; }
+  .stat { padding:14px; border-radius:15px; }
+  .detail-panel { padding:14px; border-radius:15px; }
+  .detail-list li { flex-wrap:wrap; }
+  .detail-list span { min-width:0; }
+  .detail-list strong { white-space:normal; overflow-wrap:anywhere; text-align:right; }
+  .lane { padding:10px; border-radius:16px; }
+  .node { padding:12px; border-radius:14px; }
+  .income-average-card { padding:14px; border-radius:16px; }
+  .income-average-card .avg-grand-values { gap:8px 16px; }
+  .timeframe-card { padding:13px 14px; }
+  .support { padding:38px 0; }
+  .support-card { padding:16px; border-radius:16px; }
+  .footer-owner { padding-top:0; }
+  .drawer { width:min(460px, 100vw); padding:18px; }
+  .owner-modal { width:min(440px,94vw); padding:18px; max-height:92vh; }
+  .drawer h3 { font-size:24px; }
+  .drawer .big { font-size:32px; overflow-wrap:anywhere; }
+  .billing-providers { overflow-x:auto; }
+}
+@media (max-width:600px) {
+  .wrap { padding:0 14px; }
+  .topbar-inner { padding:0 14px; min-height:56px; height:auto; gap:8px; }
+  .brand { gap:7px; font-size:14px; }
+  .brand-mark { width:24px; height:24px; font-size:12px; }
+  .currency-seg button { padding:5px 8px; font-size:11px; }
+  h1 { font-size:clamp(34px, 9vw, 48px); }
+  h2 { font-size:clamp(26px, 7vw, 36px); }
+  .lede { font-size:16px; }
+  .hero-actions { gap:8px; margin-top:16px; }
+  .btn { padding:8px 13px; font-size:12px; }
+  .section { padding:32px 0; }
+  .node .n-top { flex-wrap:wrap; }
+  .node .n-value, .income-card .n-value { font-size:clamp(22px, 7vw, 27px); white-space:normal; overflow-wrap:anywhere; }
+  .node .n-value-row { gap:4px 8px; }
+  .node .n-value-row .n-metric { max-width:none; }
+  .income-average-card .avg-grand-values strong { font-size:24px; }
+  .avg-col { padding:9px 10px; }
+  .timeframe-switch { border-radius:15px; }
+  .timeframe-card .tf-title { font-size:18px; }
+  .footer { padding-bottom:38px; }
+  .footer-row { gap:10px; }
+  .owner-modal { padding:16px; border-radius:16px; }
+  .owner-billing-detail .ob-grid { grid-template-columns:1fr; }
+  .owner-billing-detail table { min-width:460px; }
+  .owner-billing-detail .ob-table-wrap { overflow-x:auto; }
+  .drawer-tf-list li { align-items:flex-start; }
+  .drawer-actions { float:none; justify-content:flex-end; margin-bottom:8px; }
+  .drawer .close { float:none; }
+}
+@media (max-width:380px) {
+  .currency-seg button { padding:4px 7px; font-size:10.5px; }
+  .brand { font-size:13px; }
+  .brand-mark { width:22px; height:22px; }
+}
 </style>
 </head>
 <body data-page="home" data-host-site="balupton" data-production="true">
@@ -289,7 +362,6 @@ body.drawer-open .drawer { transform:none; }
     <section class="section" id="glance">
       <div class="section-head"><div><p class="eyebrow">01 · Headline numbers</p><h2>What the record shows at a glance.</h2></div><p>Recorded totals for the selected view, updated <span id="snapshot-date-2">28 Dec 2026</span>. Open any number for its series and source.</p></div>
       <div class="stats" id="hero-stats"></div>
-      <div class="insights" id="insights"></div>
     </section>
 
     <section class="section" id="details">
@@ -752,10 +824,6 @@ body.drawer-open .drawer { transform:none; }
     }
     $("hero-mini").innerHTML = view.hero.map((item) => `<div><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`).join("");
     $("hero-stats").innerHTML = view.hero.map((item) => `<article class="stat"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></article>`).join("");
-    const insightsHtml = state.site === "bevry"
-      ? `<div class="insight"><b>8.07B npm downloads</b>All-time across 258 @bevryme packages, with 176.1M in the last 30 days.</div><div class="insight"><b>22,931 stars</b>364 public Bevry repositories and 649 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>6 Coda Packs published</b>75 releases; 29 paid subscriptions observed and $304 gross MRR before Coda's 30% fee.</div>`
-      : `<div class="insight"><b>41.3B npm downloads</b>All-time across 322 packages, with 625.4M in the last 30 days.</div><div class="insight"><b>23,121 stars</b>397 owned repositories, 655 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>28 delivered education records</b>12 conferences, 9 meetups, and 7 trainings across 9 active years. Slides.com adds 10 decks: 5 delivered, 4 proposals not given, and 1 demo/resource.</div>`;
-    $("insights").innerHTML = convertMoneyText(insightsHtml, state.currency, "2025-2025");
     renderDetails(view);
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
     const cats = all.categories;
