@@ -250,9 +250,9 @@ body.drawer-open .drawer { transform:none; }
     </section>
 
     <section class="section" id="income">
-      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Average per career year is reference data in its own card above; the joined switch below filters every card in this pane between Active and Lifespan only.</p></div>
+      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Average per career year is reference data in its own card above; the joined switch below filters every card in this pane between Active, Rolling 12 months, and Lifespan.</p></div>
       <div class="income-average-card" id="income-average-card" aria-label="Average per career year reference"></div>
-      <div class="timeframe-switch two-up" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
+      <div class="timeframe-switch" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
       <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
       <p class="footer" style="padding-bottom:0">Income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
     </section>
@@ -459,7 +459,7 @@ body.drawer-open .drawer { transform:none; }
         <div class="avg-grand-sub"><span>All columns average total / yr</span><strong>${esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
         <small>${esc(totals.note || "")}</small>
       </div>`;
-    const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "lifespan");
+    const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "rolling12" || timeframe.id === "lifespan");
     $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
       <span class="tf-kicker">${esc(timeframe.kicker)}</span>
       <strong class="tf-title">${esc(timeframe.title)}</strong>

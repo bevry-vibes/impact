@@ -1071,6 +1071,11 @@ window.IMPACT_MOCKUP = {
           "value": "USD 52,000",
           "metric": "Lifespan total · 2007–2026",
           "sub": "20 invoices · 4 clients · also AUD 3,900 · CAD 1,065.93"
+        },
+        "rolling12": {
+          "value": "$0",
+          "metric": "Rolling 12 months",
+          "sub": "0 invoices recorded in 2026 · trailing 12 months"
         }
       }
     },
@@ -1187,6 +1192,11 @@ window.IMPACT_MOCKUP = {
           "value": "AUD 221,590.03",
           "metric": "Lifespan total · 2007–2026",
           "sub": "110 invoices · 29 clients · also USD 84,259 · EUR 6,050 · GBP 180 · CAD 1,065.93"
+        },
+        "rolling12": {
+          "value": "EUR 1,000",
+          "metric": "Rolling 12 months",
+          "sub": "1 invoice recorded in 2026 · trailing 12 months"
         }
       }
     },
@@ -1304,6 +1314,11 @@ window.IMPACT_MOCKUP = {
           "value": "Not recorded",
           "metric": "Lifespan total · 2007–2026",
           "sub": "No payout ledger; observed MRR is a point-in-time snapshot"
+        },
+        "rolling12": {
+          "value": "Not recorded",
+          "metric": "Rolling 12 months",
+          "sub": "No 12-month revenue ledger; only one MRR snapshot (2025-04-23)"
         }
       }
     },
@@ -1421,6 +1436,11 @@ window.IMPACT_MOCKUP = {
           "value": "USD 12,114",
           "metric": "Lifespan total · 2007–2026",
           "sub": "30 sponsors with payments · USD 10,531 recurring + USD 1,583 one-time"
+        },
+        "rolling12": {
+          "value": "USD 400",
+          "metric": "Rolling 12 months",
+          "sub": "Sponsorship received in 2026 · trailing 12 months"
         }
       }
     },
@@ -1538,6 +1558,11 @@ window.IMPACT_MOCKUP = {
           "value": "USD 160",
           "metric": "Lifespan total · 2007–2026",
           "sub": "3 public contributors · public sponsors only"
+        },
+        "rolling12": {
+          "value": "USD 0",
+          "metric": "Rolling 12 months",
+          "sub": "Sponsorship received in 2026 · trailing 12 months"
         }
       }
     },
@@ -1655,6 +1680,11 @@ window.IMPACT_MOCKUP = {
           "value": "USD 13,200",
           "metric": "Lifespan total · 2007–2026",
           "sub": "50 payments Dec 2022–Dec 2026 · 6 funded packages"
+        },
+        "rolling12": {
+          "value": "USD 3,900",
+          "metric": "Rolling 12 months",
+          "sub": "Payments recorded in 2026 · trailing 12 months"
         }
       }
     },
@@ -1691,6 +1721,11 @@ window.IMPACT_MOCKUP = {
           "value": "Not recorded",
           "metric": "Lifespan total · 2007–2026",
           "sub": "No public per-year history; rolling windows only"
+        },
+        "rolling12": {
+          "value": "USD 219.74",
+          "metric": "Rolling 12 months",
+          "sub": "11 donors · published last-365-day window"
         }
       }
     },
@@ -1727,6 +1762,11 @@ window.IMPACT_MOCKUP = {
           "value": "Not recorded",
           "metric": "Lifespan total · 2007–2026",
           "sub": "No public historical series"
+        },
+        "rolling12": {
+          "value": "Not recorded",
+          "metric": "Rolling 12 months",
+          "sub": "No historical ledger; public current receiving only"
         }
       }
     },
@@ -1843,6 +1883,11 @@ window.IMPACT_MOCKUP = {
           "value": "AUD 15,507.73",
           "metric": "Lifespan total · 2007–2026",
           "sub": "5 retained payslips Nov 2008–Mar 2009 · gross recorded · tax AUD 2,371 · net AUD 13,126.73"
+        },
+        "rolling12": {
+          "value": "AUD 0",
+          "metric": "Rolling 12 months",
+          "sub": "No PAYG gross recorded in 2026 · trailing 12 months"
         }
       }
     },
@@ -1959,6 +2004,11 @@ window.IMPACT_MOCKUP = {
           "value": "AUD 40,109",
           "metric": "Lifespan total · 2007–2026",
           "sub": "2 PAYG summaries May–Jul 2017 · tax AUD 14,336 · net AUD 25,773"
+        },
+        "rolling12": {
+          "value": "AUD 0",
+          "metric": "Rolling 12 months",
+          "sub": "No PAYG gross recorded in 2026 · trailing 12 months"
         }
       }
     },
@@ -1994,6 +2044,11 @@ window.IMPACT_MOCKUP = {
           "value": "AUD 217,938",
           "metric": "Lifespan total · 2007–2026",
           "sub": "93 invoice mentions · also EUR 4,450 · USD 96,777"
+        },
+        "rolling12": {
+          "value": "Not recorded",
+          "metric": "Rolling 12 months",
+          "sub": "Per-service 2026 split not exposed in public snapshot"
         }
       }
     },
@@ -2029,6 +2084,11 @@ window.IMPACT_MOCKUP = {
           "value": "AUD 832.80",
           "metric": "Lifespan total · 2007–2026",
           "sub": "3 invoice mentions · Education"
+        },
+        "rolling12": {
+          "value": "Not recorded",
+          "metric": "Rolling 12 months",
+          "sub": "Per-service 2026 split not exposed in public snapshot"
         }
       }
     },
@@ -2064,6 +2124,11 @@ window.IMPACT_MOCKUP = {
           "value": "EUR 1,600",
           "metric": "Lifespan total · 2007–2026",
           "sub": "3 invoice mentions · Dialect Coach"
+        },
+        "rolling12": {
+          "value": "Not recorded",
+          "metric": "Rolling 12 months",
+          "sub": "Per-service 2026 split not exposed in public snapshot"
         }
       }
     },
@@ -2099,6 +2164,11 @@ window.IMPACT_MOCKUP = {
           "value": "AUD 879.23",
           "metric": "Lifespan total · 2007–2026",
           "sub": "1 invoice mention · Reimbursement"
+        },
+        "rolling12": {
+          "value": "Not recorded",
+          "metric": "Rolling 12 months",
+          "sub": "Per-service 2026 split not exposed in public snapshot"
         }
       }
     },
@@ -2134,6 +2204,11 @@ window.IMPACT_MOCKUP = {
           "value": "GBP 180",
           "metric": "Lifespan total · 2007–2026",
           "sub": "1 invoice mention · Affiliate"
+        },
+        "rolling12": {
+          "value": "Not recorded",
+          "metric": "Rolling 12 months",
+          "sub": "Per-service 2026 split not exposed in public snapshot"
         }
       }
     },
@@ -6911,12 +6986,12 @@ window.IMPACT_MOCKUP = {
       "summary": "What each source is receiving or earning now in the 2026 snapshot. Recurring accounts show their published cadence; inactive and defunct sources show $0 active. No historical or lifetime totals are mixed in."
     },
     {
-      "id": "yearly",
-      "label": "Yearly",
-      "kicker": "Yearly · 2007–2026 avg",
-      "title": "Average per career year",
-      "scope": "20-year career average · 2007–2026",
-      "summary": "One shared timespan for every card: recorded total across 2007–2026 divided by 20 career years (zero-filled). No current rates, single-year snapshots, or lifetime totals are mixed in."
+      "id": "rolling12",
+      "label": "Rolling 12 months",
+      "kicker": "Rolling 12 months",
+      "title": "Rolling 12 months",
+      "scope": "Trailing 12 months · 2026 snapshot",
+      "summary": "One shared trailing 12-month window for every card: recorded income in 2026 yearly ledgers, or ThanksDev's published last-365-day window. No current monthly rates, lifetime totals, or career averages are mixed in."
     },
     {
       "id": "lifespan",
@@ -6925,6 +7000,14 @@ window.IMPACT_MOCKUP = {
       "title": "Lifespan totals",
       "scope": "Full record · 2007–2026",
       "summary": "One shared timespan for every card: full recorded total across the 20-year career span (2007–2026, zero-filled). No current rates or single-year snapshots are mixed in."
+    },
+    {
+      "id": "yearly",
+      "label": "Yearly",
+      "kicker": "Yearly · 2007–2026 avg",
+      "title": "Average per career year",
+      "scope": "20-year career average · 2007–2026",
+      "summary": "One shared timespan for every card: recorded total across 2007–2026 divided by 20 career years (zero-filled). No current rates, single-year snapshots, or lifetime totals are mixed in."
     }
   ],
   "incomeTotals": {

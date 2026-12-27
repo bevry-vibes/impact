@@ -61,7 +61,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .tabs button { border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:5px 9px; font-size:11px; font-weight:700; cursor:pointer; }
 .tabs button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
 .cards-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
-.timeframe-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--paper); margin:0 0 10px; }
+.timeframe-switch { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--paper); margin:0 0 10px; }
 .timeframe-card { border:0; border-left:1px solid var(--line); background:transparent; text-align:left; padding:12px 13px; cursor:pointer; display:flex; flex-direction:column; gap:3px; }
 .timeframe-card:first-child { border-left:0; }
 .timeframe-card:hover { background:#faf5ea; }
