@@ -8031,75 +8031,75 @@ window.IMPACT_MOCKUP = {
           "series": [
             {
               "label": "2009",
-              "value": 0
+              "value": 1
             },
             {
               "label": "2010",
-              "value": 0
+              "value": 10
             },
             {
               "label": "2011",
-              "value": 0
+              "value": 123
             },
             {
               "label": "2012",
-              "value": 0
+              "value": 255
             },
             {
               "label": "2013",
-              "value": 0
+              "value": 616
             },
             {
               "label": "2014",
-              "value": 0
+              "value": 622
             },
             {
               "label": "2015",
-              "value": 0
+              "value": 631
             },
             {
               "label": "2016",
-              "value": 0
+              "value": 631
             },
             {
               "label": "2017",
-              "value": 0
+              "value": 632
             },
             {
               "label": "2018",
-              "value": 0
+              "value": 636
             },
             {
               "label": "2019",
-              "value": 0
+              "value": 636
             },
             {
               "label": "2020",
-              "value": 0
+              "value": 641
             },
             {
               "label": "2021",
-              "value": 0
+              "value": 641
             },
             {
               "label": "2022",
-              "value": 0
+              "value": 642
             },
             {
               "label": "2023",
-              "value": 0
+              "value": 654
             },
             {
               "label": "2024",
-              "value": 0
+              "value": 654
             },
             {
               "label": "2025",
-              "value": 0
+              "value": 655
             },
             {
               "label": "2026",
-              "value": 0
+              "value": 655
             }
           ]
         }

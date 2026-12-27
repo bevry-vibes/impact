@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1 card + Pattern 3 sidebar — interactive mockups</title>
+<style>
+:root { --bg:#f4eee2; --paper:#fffdf8; --ink:#1e2a24; --muted:#667069; --line:#d9d0c0; --green:#1f6b4f; --green-soft:#dfeee5; --software:#1d5fd0; --software-soft:#e4edfb; --education:#6929c4; --education-soft:#efe7fb; --community:#006d6f; --community-soft:#e0f0ef; --shadow:0 16px 40px rgba(50,42,24,.1); }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color:inherit; }
+button { font:inherit; }
+.topbar { position:sticky; top:0; z-index:20; background:rgba(244,238,226,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.topbar-inner { max-width:1240px; margin:0 auto; padding:0 24px; height:58px; display:flex; align-items:center; gap:18px; }
+.brand { display:flex; align-items:center; gap:9px; font-weight:750; }
+.brand-mark { width:26px; height:26px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800; }
+.topnav { display:flex; gap:14px; font-size:12px; color:var(--muted); margin-left:auto; flex-wrap:wrap; }
+.topnav a { text-decoration:none; } .topnav a:hover { color:var(--ink); }
+.wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+.hero { padding:40px 0 20px; }
+.eyebrow { margin:0 0 9px; color:var(--green); text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:800; }
+h1 { margin:0; font:500 clamp(34px,5vw,54px)/1.04 Georgia, serif; letter-spacing:-.03em; }
+.lede { max-width:860px; color:#3e4a43; font-size:16px; margin:14px 0 0; }
+.jump { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+.jump a { text-decoration:none; border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:7px 11px; font-size:11.5px; font-weight:750; }
+.jump a:hover { border-color:var(--green); }
+.selection { padding:34px 0 10px; border-top:1px solid var(--line); margin-top:22px; }
+.selection-head { margin-bottom:14px; }
+.selection-head h2 { margin:0; font:500 30px/1.08 Georgia, serif; letter-spacing:-.02em; }
+.selection-head p { margin:6px 0 0; max-width:840px; color:var(--muted); font-size:12.5px; }
+.badge { display:inline-block; margin-left:8px; vertical-align:middle; border:1px solid #a8cdb8; background:var(--green-soft); color:var(--green); border-radius:999px; padding:2px 7px; font:800 9px/1.4 ui-sans-serif, sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+.sample-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:start; }
+.e1-card { width:100%; text-align:left; border:1px solid var(--line); background:var(--paper); border-radius:16px; padding:14px; cursor:pointer; color:var(--ink); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.e1-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); border-color:#c2b8a5; }
+.e1-card.software { --accent:var(--software); --accent-soft:var(--software-soft); }
+.e1-card.education { --accent:var(--education); --accent-soft:var(--education-soft); }
+.e1-card.community { --accent:var(--community); --accent-soft:var(--community-soft); }
+.e1-card .name { display:block; font-weight:750; font-size:13.5px; }
+.e1-card .value-row { display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-top:10px; }
+.e1-card .value { font:600 30px/1 Georgia, serif; letter-spacing:-.02em; color:var(--accent); white-space:nowrap; }
+.e1-card .metric-chip { display:inline-block; color:var(--accent); background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 25%, white); border-radius:999px; padding:2px 7px; font-size:10px; font-weight:800; line-height:1.35; }
+.e1-card .sub { color:var(--muted); font-size:11px; margin-top:7px; line-height:1.4; }
+.e1-card .proof-row { display:flex; align-items:center; justify-content:space-between; gap:8px; border-top:1px solid var(--line); margin-top:10px; padding-top:7px; color:var(--muted); font-size:10px; font-weight:700; }
+.e1-card .spark { width:72px; height:26px; color:var(--accent); flex:0 0 72px; }
+.e1-card .spark svg { display:block; width:100%; height:26px; }
+.e1-card .metric-count { display:flex; align-items:center; gap:5px; margin-left:auto; white-space:nowrap; }
+.e1-card .metric-count strong { color:var(--accent); font-weight:850; }
+.e1-card .metric-count .n { display:inline-grid; place-items:center; min-width:18px; height:18px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:10px; font-weight:850; }
+/* Overlay / sidebar */
+.overlay-back { position:fixed; inset:0; background:rgba(25,30,25,.4); z-index:40; opacity:0; pointer-events:none; transition:opacity .22s ease; }
+body.overlay-open .overlay-back { opacity:1; pointer-events:auto; }
+.overlay { position:fixed; z-index:41; right:0; top:0; bottom:0; width:min(700px,96vw); background:var(--paper); border-left:1px solid var(--line); box-shadow:-20px 0 60px rgba(0,0,0,.16); transform:translateX(104%); transition:transform .25s ease; padding:24px; overflow:auto; }
+.overlay.xwide { width:min(860px,97vw); }
+body.overlay-open .overlay { transform:none; }
+.overlay-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:10px; }
+.overlay .close { border:1px solid var(--line); background:transparent; border-radius:50%; width:32px; height:32px; cursor:pointer; flex:0 0 32px; }
+.kicker { margin:0 0 5px; font-size:10px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+.overlay h2 { margin:0; font:500 29px/1.08 Georgia, serif; letter-spacing:-.02em; }
+.overlay .desc { color:var(--muted); font-size:12px; margin:6px 0 0; }
+.tip-banner { border:1px solid #c9ddcf; background:var(--green-soft); color:#315b48; border-radius:11px; padding:8px 10px; font-size:11px; margin:10px 0 14px; }
+.metric-stack { display:grid; gap:14px; }
+.metric-block { border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:rgba(255,253,248,.68); }
+.metric-block .block-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+.metric-block .block-title { margin:0; font:600 18px/1.1 Georgia, serif; }
+.metric-block .block-label { color:var(--muted); font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+.metric-block .block-value { font:600 24px/1 Georgia, serif; white-space:nowrap; }
+.metric-note { color:var(--muted); font-size:11.5px; margin:5px 0 0; }
+.chart-host { color:var(--green); margin-top:8px; }
+.axis-readout { margin-top:6px; min-height:17px; color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+.axis-readout strong { color:var(--ink); }
+.no-series { border:1px dashed var(--line); border-radius:11px; padding:12px; color:var(--muted); font-size:11.5px; background:#faf6ec; margin-top:8px; }
+/* Variant 2 linked period dock */
+.period-dock { border:1px solid #c9ddcf; background:linear-gradient(135deg,#f1f8f3 0%,#fffdf8 75%); border-radius:14px; padding:12px 14px; margin:10px 0 14px; }
+.period-dock .pd-kicker { color:var(--green); font-size:9px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.period-dock .pd-main { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2px; }
+.period-dock .pd-year { font:600 26px/1 Georgia, serif; }
+.period-dock .pd-hint { color:var(--muted); font-size:11.5px; }
+.period-dock ul { list-style:none; padding:0; margin:9px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:4px 12px; }
+.period-dock li { display:flex; justify-content:space-between; gap:8px; border-top:1px solid #dce9df; padding-top:4px; font-size:10.5px; }
+.period-dock li span { color:var(--muted); }
+.period-dock li strong { font-variant-numeric:tabular-nums; }
+/* Variant 3 dock layout */
+.dock-layout { display:grid; grid-template-columns:minmax(0,1fr) 235px; gap:14px; align-items:start; margin-top:10px; }
+.detail-dock { position:sticky; top:0; border:1px solid var(--line); border-radius:14px; background:#fffdf8; padding:13px; }
+.detail-dock .dock-kicker { color:var(--green); font-size:9px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.detail-dock .dock-period { font:600 25px/1 Georgia, serif; margin-top:4px; }
+.detail-dock .dock-value { font:500 30px/1 Georgia, serif; margin-top:7px; }
+.detail-dock .dock-metric { color:var(--muted); font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.07em; margin-top:3px; }
+.detail-dock p { color:var(--muted); font-size:11px; margin:8px 0; }
+.detail-dock .dock-axis { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:7px 0; font-size:10.5px; color:var(--muted); line-height:1.5; }
+.detail-dock .dock-axis strong { color:var(--ink); }
+.detail-dock .dock-same { margin-top:8px; }
+.detail-dock .dock-same-title { color:var(--muted); font-size:9px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+.detail-dock ul { list-style:none; padding:0; margin:5px 0 0; display:grid; gap:4px; }
+.detail-dock li { display:flex; justify-content:space-between; gap:8px; font-size:10px; }
+.detail-dock li span { color:var(--muted); }
+.detail-dock li strong { font-variant-numeric:tabular-nums; }
+.overlay-footer { border-top:1px solid var(--line); margin-top:16px; padding-top:12px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:11px; }
+.overlay-footer a { color:var(--green); font-weight:750; text-decoration:none; }
+.footer { padding:34px 0 48px; color:var(--muted); font-size:11.5px; border-top:1px solid var(--line); margin-top:26px; }
+@media (max-width:1050px) { .sample-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:760px) { .sample-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .dock-layout { grid-template-columns:1fr; } .detail-dock { position:static; } }
+@media (max-width:520px) { .sample-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand"><span class="brand-mark">i</span><span>impact · E1 + Pattern 3 sidebar</span></div>
+  <nav class="topnav">
+    <a href="concept-5-a-expanded.html">← A+ home</a>
+    <a href="territory-card-designs.html">Card designs</a>
+    <a href="multi-metric-card-designs.html">Multi-metric</a>
+    <a href="#select-1">S1 · Crosshair</a>
+    <a href="#select-2">S2 · Linked period</a>
+    <a href="#select-3">S3 · Detail dock</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Selected direction · E1 card + Pattern 3 sidebar</p>
+    <h1>Interactive sidebars, with axis details on hover.</h1>
+    <p class="lede">Three more mockups of the selected combination: E1 clean-outline cards open a Pattern 3 sidebar showing all metric graphs stacked. Hovering a graph activates its axis intersection — vertical and horizontal guides meet at the nearest recorded point, with period/value details and a focusable keyboard alternative. Each variant explores a different hover-detail treatment.</p>
+    <div class="jump"><a href="#select-1">S1 · Per-graph crosshair + readout</a><a href="#select-2">S2 · Linked period across all graphs</a><a href="#select-3">S3 · Chart + sticky detail dock</a></div>
+  </section>
+  <div id="selections"></div>
+  <p class="footer">Sample cards and metric series come from mockup-data.js (`territoryMetrics`). All sidebars are scrollable and dismissible with Esc or the backdrop. Charts also respond to keyboard Left/Right arrows when focused.</p>
+</main>
+<div class="overlay-back" id="overlay-back"></div>
+<div class="overlay" id="overlay" aria-live="polite"></div>
+<script src="mockup-data.js"></script><script src="mockup-common.js"></script><script src="interactive-chart.js"></script>
+<script>
+(function () {
+  const { esc, num, sparkline } = window.MockupCommon;
+  const M = window.IMPACT_MOCKUP;
+  const $ = (id) => document.getElementById(id);
+  const sampleIds = ["npm-bevryme", "repos-owned", "coda-packs", "education-conferences", "slides-decks"];
+  const selections = [
+    { id: "select-1", mode: "crosshair", title: "S1 · E1 + Pattern 3 — per-graph crosshair + readout", note: "Each stacked graph has its own hover crosshair and tooltip, plus an inline line below the chart stating the active axis intersection (period × value · metric)." },
+    { id: "select-2", mode: "linked", title: "S2 · E1 + Pattern 3 — linked period across all graphs", note: "Hovering any graph selects that period across every metric: guides move to the same x-axis period on all charts where it exists, and a period dock summarises every metric's value for that period." },
+    { id: "select-3", mode: "dock", title: "S3 · E1 + Pattern 3 — charts + sticky detail dock", note: "The sidebar becomes a master-detail pane: stacked charts on the left and a sticky detail dock on the right showing the active axis intersection, metric label, note, and same-period values for the other metrics." },
+  ];
+  let controllers = {};
+  let activeSelectionId = null;
+  let activeMode = null;
+  let activeEco = null;
+  let activeDef = null;
+  let linkedLabel = null;
+  function ecoById(id) { return M.ecosystems.find((item) => item.id === id); }
+  function metricsFor(eco) {
+    const def = M.territoryMetrics?.[eco.id];
+    if (def) return def;
+    return { primary: "main", metrics: [{ id: "main", label: eco.metric, value: eco.value, note: eco.seriesNote || "Recorded public series.", series: eco.series || [] }] };
+  }
+  function primaryMetric(eco) {
+    const def = metricsFor(eco);
+    return def.metrics.find((m) => m.id === def.primary) || def.metrics[0];
+  }
+  function formatFor(eco, metric) {
+    if (metric.id === "stripe") return (v) => "AUD " + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (eco.id === "npm-bevryme") {
+      return (v) => {
+        const n = Number(v) || 0;
+        if (Math.abs(n) >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, "") + "B";
+        if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+        if (Math.abs(n) >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+        return num(n);
+      };
+    }
+    return (v) => num(v);
+  }
+  function colorFor(eco) { return eco.category === "software" ? "#1d5fd0" : eco.category === "education" ? "#6929c4" : "#006d6f"; }
+  function cardHtml(sel, eco) {
+    const def = metricsFor(eco);
+    const primary = primaryMetric(eco);
+    const spark = primary.series && primary.series.length ? `<div class="spark">${sparkline(primary.series, { width: 110, height: 26, label: eco.name + " " + primary.label })}</div>` : "";
+    return `<button type="button" class="e1-card ${eco.category}" data-selection="${sel.id}" data-eco="${esc(eco.id)}">
+      <span class="name">${esc(eco.name)}</span>
+      <div class="value-row"><span class="value">${esc(primary.value)}</span><span class="metric-chip">${esc(primary.label)}</span></div>
+      <div class="sub">${esc(eco.sub)}</div>
+      <div class="proof-row">${spark}<span class="metric-count"><span class="n">${def.metrics.length}</span> metrics <strong>Open sidebar →</strong></span></div>
+    </button>`;
+  }
+  $("selections").innerHTML = selections.map((sel) => `<section class="selection" id="${sel.id}">
+    <div class="selection-head"><h2>${esc(sel.title)}<span class="badge">E1 + Pattern 3</span></h2><p>${esc(sel.note)}</p></div>
+    <div class="sample-grid">${sampleIds.map(ecoById).filter(Boolean).map((eco) => cardHtml(sel, eco)).join("")}</div>
+  </section>`).join("");
+
+  function rowsAtLabel(eco, def, label) {
+    return def.metrics.map((metric) => {
+      const row = (metric.series || []).find((point) => String(point.label) === String(label));
+      return { metric, value: row ? formatFor(eco, metric)(row.value) : null };
+    });
+  }
+  function updateDock(eco, metric, def, point) {
+    const fmt = formatFor(eco, metric);
+    const rows = rowsAtLabel(eco, def, point.label);
+    $("detail-dock").innerHTML = `
+      <div class="dock-kicker">Active axis intersection</div>
+      <div class="dock-period">${esc(point.label)}</div>
+      <div class="dock-value">${esc(fmt(point.value))}</div>
+      <div class="dock-metric">${esc(metric.label)}</div>
+      <p>${esc(metric.note || "")}</p>
+      <div class="dock-axis"><strong>X axis:</strong> ${esc(point.label)}<br><strong>Y axis:</strong> ${esc(fmt(point.value))}</div>
+      <div class="dock-same"><div class="dock-same-title">Same period · all metrics</div><ul>${rows.map(({ metric: m, value }) => `<li><span>${esc(m.label)}</span><strong>${esc(value || "—")}</strong></li>`).join("")}</ul></div>`;
+  }
+  function updatePeriodDock(eco, def, label) {
+    const rows = rowsAtLabel(eco, def, label);
+    $("period-dock").innerHTML = `
+      <div class="pd-kicker">Active axis intersection · linked across graphs</div>
+      <div class="pd-main"><span class="pd-year">${esc(label)}</span><span class="pd-hint">Selected period · all metric values at this x-axis position</span></div>
+      <ul>${rows.map(({ metric, value }) => `<li><span>${esc(metric.label)}</span><strong>${esc(value || "—")}</strong></li>`).join("")}</ul>`;
+  }
+  function renderBlock(eco, def, metric, index) {
+    return `<article class="metric-block">
+      <div class="block-head"><div><h3 class="block-title">${esc(metric.label)}</h3><div class="block-label">${esc(eco.name)} · metric ${index + 1} of ${def.metrics.length}</div></div><div class="block-value">${esc(metric.value)}</div></div>
+      <p class="metric-note">${esc(metric.note || "")}</p>
+      <div class="chart-host" data-chart-index="${index}"></div>
+      ${activeMode === "crosshair" ? `<div class="axis-readout" data-readout="${index}">Hover a point to inspect the active axis intersection.</div>` : ""}
+    </article>`;
+  }
+  function initCharts(eco, def) {
+    controllers = {};
+    linkedLabel = null;
+    const color = colorFor(eco);
+    def.metrics.forEach((metric, index) => {
+      const host = document.querySelector(`#overlay [data-chart-index="${index}"]`);
+      if (!host) return;
+      if (!metric.series || !metric.series.length) {
+        host.innerHTML = '<div class="no-series">No public yearly series recorded for this metric yet.</div>';
+        return;
+      }
+      const fmt = formatFor(eco, metric);
+      const controller = window.InteractiveChart.render(host, metric.series, {
+        width: activeMode === "dock" ? 430 : 580,
+        height: 172,
+        color,
+        label: metric.label,
+        format: fmt,
+        type: metric.series.length > 9 ? "line" : "bar",
+        onHover: (point) => {
+          if (activeMode === "crosshair") {
+            const readout = document.querySelector(`#overlay [data-readout="${index}"]`);
+            if (readout) readout.innerHTML = `<strong>${esc(point.label)}</strong> × <strong>${esc(fmt(point.value))}</strong> · ${esc(metric.label)}`;
+          } else if (activeMode === "linked") {
+            linkedLabel = point.label;
+            updatePeriodDock(eco, def, point.label);
+            Object.entries(controllers).forEach(([id, c]) => { if (id !== metric.id && c) c.activateByLabel(point.label); });
+          } else if (activeMode === "dock") {
+            updateDock(eco, metric, def, point);
+          }
+        },
+        onLeave: () => {
+          if (activeMode === "crosshair") {
+            const readout = document.querySelector(`#overlay [data-readout="${index}"]`);
+            if (readout) readout.textContent = "Hover a point to inspect the active axis intersection.";
+          }
+        },
+      });
+      if (controller) controllers[metric.id] = controller;
+    });
+  }
+  function renderOverlay() {
+    const sel = selections.find((item) => item.id === activeSelectionId);
+    const eco = activeEco;
+    if (!sel || !eco) return;
+    activeDef = metricsFor(eco);
+    const overlay = $("overlay");
+    overlay.className = "overlay" + (sel.mode === "dock" ? " xwide" : "");
+    const header = `<div class="overlay-head"><div><div class="kicker">${esc(eco.category)} · E1 card + Pattern 3 sidebar · ${activeDef.metrics.length} metrics</div><h2>${esc(eco.name)}</h2><p class="desc">${esc(eco.metric)} · ${esc(eco.sub)}</p></div><button class="close" type="button" id="overlay-close" aria-label="Close">×</button></div>`;
+    const tip = sel.mode === "crosshair"
+      ? '<div class="tip-banner">Hover any graph to activate its axis intersection — vertical and horizontal guides mark the nearest recorded point; the readout below each chart shows period × value × metric.</div>'
+      : sel.mode === "linked"
+        ? '<div class="tip-banner">Hover any graph to select one period across all metrics. The period dock and every matching graph guide update together.</div>'
+        : '<div class="tip-banner">Hover any graph to inspect its active axis intersection in the sticky detail dock on the right.</div>';
+    const footer = `<div class="overlay-footer"><span>Real recorded data · E1 + Pattern 3 interactive sidebar</span><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></div>`;
+    if (sel.mode === "dock") {
+      const blocks = activeDef.metrics.map((metric, i) => renderBlock(eco, activeDef, metric, i)).join("");
+      overlay.innerHTML = `${header}${tip}<div class="dock-layout"><div class="metric-stack">${blocks}</div><aside id="detail-dock" class="detail-dock"><div class="dock-kicker">Active axis intersection</div><div class="dock-period">—</div><p>Hover any graph point to see its period, value, metric note, and same-period values for every other metric.</p></aside></div>${footer}`;
+    } else if (sel.mode === "linked") {
+      const blocks = activeDef.metrics.map((metric, i) => renderBlock(eco, activeDef, metric, i)).join("");
+      overlay.innerHTML = `${header}${tip}<div class="period-dock" id="period-dock"><div class="pd-kicker">Active axis intersection · linked across graphs</div><div class="pd-main"><span class="pd-year">—</span><span class="pd-hint">Hover a graph point to select a period across every metric</span></div></div><div class="metric-stack">${blocks}</div>${footer}`;
+    } else {
+      const blocks = activeDef.metrics.map((metric, i) => renderBlock(eco, activeDef, metric, i)).join("");
+      overlay.innerHTML = `${header}${tip}<div class="metric-stack">${blocks}</div>${footer}`;
+    }
+    document.body.classList.add("overlay-open");
+    $("overlay-close").onclick = closeOverlay;
+    initCharts(eco, activeDef);
+  }
+  function openOverlay(selectionId, ecoId) {
+    const sel = selections.find((item) => item.id === selectionId);
+    if (!sel) return;
+    activeSelectionId = selectionId;
+    activeMode = sel.mode;
+    activeEco = ecoById(ecoId);
+    if (!activeEco) return;
+    renderOverlay();
+  }
+  function closeOverlay() {
+    document.body.classList.remove("overlay-open");
+    controllers = {};
+    activeSelectionId = null; activeMode = null; activeEco = null; activeDef = null;
+  }
+  document.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-selection][data-eco]");
+    if (card) { openOverlay(card.dataset.selection, card.dataset.eco); return; }
+    if (event.target.id === "overlay-back") closeOverlay();
+  });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeOverlay(); });
+})();
+</script>
+</body>
+</html>

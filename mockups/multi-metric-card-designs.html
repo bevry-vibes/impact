@@ -76,6 +76,8 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
 .metric-table th { text-align:left; padding:7px 9px; color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.08em; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper); }
 .metric-table td { padding:6px 9px; border-bottom:1px solid #ece5d8; font-variant-numeric:tabular-nums; }
 .metric-table tr:last-child td { border-bottom:0; }
+.overlay .chart-host { margin-top:8px; color:var(--green); }
+.overlay .tip-banner { border:1px solid #c9ddcf; background:var(--green-soft); color:#315b48; border-radius:11px; padding:8px 10px; font-size:11px; margin:10px 0; }
 .overlay-footer { border-top:1px solid var(--line); margin-top:16px; padding-top:12px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:11px; }
 .overlay-footer a { color:var(--green); font-weight:750; text-decoration:none; }
 /* Pattern 2: centered modal master-detail */
@@ -125,7 +127,7 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
 </main>
 <div class="overlay-back" id="overlay-back"></div>
 <div class="overlay" id="overlay" aria-live="polite"></div>
-<script src="mockup-data.js"></script><script src="mockup-common.js"></script>
+<script src="mockup-data.js"></script><script src="mockup-common.js"></script><script src="interactive-chart.js"></script>
 <script>
 (function () {
   const { esc, num, lineChart, barChart, sparkline } = window.MockupCommon;
@@ -197,6 +199,25 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
       ${chartFor(eco, metric)}
       ${compact ? "" : tableFor(eco, metric)}`;
   }
+  function initInteractiveStack(eco, def) {
+    const color = eco.category === "software" ? "#1d5fd0" : eco.category === "education" ? "#6929c4" : "#006d6f";
+    def.metrics.forEach((metric, index) => {
+      const host = document.querySelector(`#overlay [data-chart-index="${index}"]`);
+      if (!host) return;
+      if (!metric.series || !metric.series.length) {
+        host.innerHTML = '<div class="no-series">No public yearly series recorded for this metric yet.</div>';
+        return;
+      }
+      window.InteractiveChart.render(host, metric.series, {
+        width: 580,
+        height: 168,
+        color,
+        label: metric.label,
+        format: formatFor(eco, metric),
+        type: metric.series.length > 9 ? "line" : "bar",
+      });
+    });
+  }
   function renderOverlay() {
     const pattern = patterns.find((item) => item.id === state.pattern);
     const eco = ecoById(state.ecoId);
@@ -215,11 +236,12 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
       const list = `<div class="metric-list">${def.metrics.map((item) => `<button type="button" class="${item.id === metric.id ? "active" : ""}" data-select-metric="${esc(item.id)}"><span class="ml-label">${esc(item.label)}</span><span class="ml-value">${esc(item.value)}</span></button>`).join("")}</div>`;
       overlay.innerHTML = `${header}<div class="modal-grid"><aside>${list}</aside><div class="modal-main">${metricView(eco, metric, false)}</div></div>${footer}`;
     } else {
-      const blocks = def.metrics.map((item) => `<article class="metric-block"><div class="block-head"><div><h3 class="block-title">${esc(item.label)}</h3><div class="block-label">${esc(eco.name)} · metric</div></div><div class="block-value">${esc(item.value)}</div></div><p class="metric-note">${esc(item.note || "")}</p>${chartFor(eco, item)}</article>`).join("");
-      overlay.innerHTML = `${header}<div class="metric-stack">${blocks}</div>${footer}`;
+      const blocks = def.metrics.map((item, index) => `<article class="metric-block"><div class="block-head"><div><h3 class="block-title">${esc(item.label)}</h3><div class="block-label">${esc(eco.name)} · metric</div></div><div class="block-value">${esc(item.value)}</div></div><p class="metric-note">${esc(item.note || "")}</p><div class="chart-host" data-chart-index="${index}"></div></article>`).join("");
+      overlay.innerHTML = `${header}<div class="tip-banner">Hover any graph point to activate its axis intersection — vertical and horizontal guides mark the nearest recorded point with period/value details.</div><div class="metric-stack">${blocks}</div>${footer}`;
     }
     document.body.classList.add("overlay-open");
     $("overlay-close").onclick = closeOverlay;
+    if (pattern.mode === "stacked") initInteractiveStack(eco, def);
   }
   function openOverlay(pattern, ecoId) {
     const def = metricsFor(ecoById(ecoId));
