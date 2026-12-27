@@ -19,3 +19,6 @@ CLOUDFLARE_API_TOKEN=
 
 # Use the bundled snapshot while developing locally.
 SNAPSHOT_URL=local
+
+# Optional local path to a strongbox-decrypted bevry/billing checkout for consulting impact.
+BILLING_REPO_PATH=../billing

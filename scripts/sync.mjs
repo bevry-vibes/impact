@@ -6,9 +6,10 @@
 // Writes data/snapshot.json. Values are recorded from public APIs, never estimated.
 
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpdir } from "node:os";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SNAPSHOT_PATH = resolve(ROOT, "data/snapshot.json");
@@ -59,20 +60,27 @@ export const SPONSOR_SOURCE_DEFAULTS = {
   patreon: { label: "Patreon", account: "bevry", url: "https://www.patreon.com/bevry", defaultKey: "badges.config.patreonUsername", category: "alternative", kind: "donation" },
   liberapay: { label: "Liberapay", account: "bevry", url: "https://liberapay.com/bevry", defaultKey: "badges.config.liberapayUsername", category: "alternative", kind: "donation" },
   buymeacoffee: { label: "Buy Me A Coffee", account: "balupton", url: "https://buymeacoffee.com/balupton", defaultKey: "badges.config.buymeacoffeeUsername", category: "alternative", kind: "donation" },
-  flattr: { label: "Flattr", account: "balupton", url: "https://bevry.me/flattr", defaultKey: "badges.config.flattrUsername", category: "alternative", kind: "donation" },
   crypto: { label: "Cryptocurrency", account: null, url: "https://bevry.me/crypto", defaultKey: "badges.config.cryptoURL", category: "crypto", kind: "crypto" },
   paypal: { label: "PayPal", account: null, url: "https://bevry.me/paypal", defaultKey: "badges.config.paypalURL", category: "alternative", kind: "donation" },
   wise: { label: "Wise", account: null, url: "https://wise.com/pay/me/benjaminl52", defaultKey: null, category: "recommended", kind: "donation" },
   venmo: { label: "Venmo", account: null, url: "https://www.venmo.com/u/balupton", defaultKey: null, category: "alternative", kind: "donation" },
   kofi: { label: "Ko-fi", account: "balupton", url: "https://ko-fi.com/balupton", defaultKey: null, category: "alternative", kind: "donation" },
-  stackaid: { label: "StackAid", account: null, url: "https://www.stackaid.us/invite?code=XPjRcdJeDz", defaultKey: null, category: "indirect", kind: "indirect" },
   tidelift: { label: "TideLift", account: null, url: TIDELIFT_TASKS_URL, receiptsUrl: TIDELIFT_RECEIPTS_URL, defaultKey: null, category: "indirect", kind: "indirect" },
-  ringerhq: { label: "RingerHQ", account: "balupton", url: "https://www.ringerhq.com/experts/balupton", defaultKey: null, category: "support", kind: "support" },
   gitcoin: { label: "Gitcoin", account: null, url: "https://gitcoin.co", defaultKey: null, category: "bounty", kind: "bounty" },
-  bountysource: { label: "Bountysource", account: null, url: "https://www.bountysource.com", defaultKey: null, category: "bounty", kind: "bounty" },
-  fundrequest: { label: "FundRequest", account: null, url: "https://fundrequest.io", defaultKey: null, category: "bounty", kind: "bounty" },
-  bounties: { label: "Bevry bounties", account: null, url: "https://bevry.me/bounties", defaultKey: null, category: "bounty", kind: "bounty" },
 };
+
+// Defunct funding services are documented on the Bevry Discourse funding post,
+// not listed as active funding options in the public impact registry.
+export const DEFUNCT_FUNDING_SERVICES = [
+  { id: "flattr", label: "Flattr", url: "https://bevry.me/flattr" },
+  { id: "stackaid", label: "StackAid", url: "https://www.stackaid.us/invite?code=XPjRcdJeDz" },
+  { id: "ringerhq", label: "RingerHQ", url: "https://www.ringerhq.com/experts/balupton" },
+  { id: "bountysource", label: "Bountysource", url: "https://www.bountysource.com" },
+  { id: "fundrequest", label: "FundRequest", url: "https://fundrequest.io" },
+  { id: "gitcash", label: "GitCash", url: "https://gitcash.io" },
+  { id: "boostlab", label: "Boost Lab", url: "https://boost-lab.app" },
+  { id: "givethanks", label: "Give Thanks", url: "https://givethanks.app" },
+];
 const DOWNLOADS_START_YEAR = 2015;
 const DOWNLOADS_START_DATE = "2015-01-10";
 const NPM_BULK_LIMIT = 128;
@@ -2320,6 +2328,173 @@ export async function syncCloudflare(now = new Date(), previous = null) {
   }
 }
 
+
+function roundMoney(value) {
+  return Math.round((Number(value) || 0) * 100) / 100;
+}
+
+function billingYear(issued) {
+  const text = String(issued || "");
+  const iso = text.match(/^(\d{4})/);
+  if (iso) return iso[1];
+  const parsed = Date.parse(text);
+  if (Number.isFinite(parsed)) return String(new Date(parsed).getUTCFullYear());
+  const any = text.match(/(\d{4})/);
+  return any ? any[1] : "unknown";
+}
+
+export function summarizeBillingData({ entities, invoices, services }) {
+  const rows = Object.values(invoices || {});
+  const groups = {
+    bevry: { label: "Bevry", providerIds: ["bevry"] },
+    balupton: { label: "Benjamin Lupton", providerIds: ["balupton", "balupton-my"] },
+  };
+  const providers = {};
+  for (const [id, group] of Object.entries(groups)) {
+    const list = rows.filter((invoice) => group.providerIds.includes(invoice.provider));
+    const byCurrency = {};
+    const byYear = new Map();
+    const byService = {};
+    const clients = new Set();
+    for (const invoice of list) {
+      const currency = String(invoice.currency || "unknown");
+      const amount = Number(invoice.amount) || 0;
+      const paid = Boolean(invoice.paid);
+      const currencyRow = byCurrency[currency] || { invoices: 0, total: 0, paidTotal: 0, unpaidTotal: 0, unpaidInvoices: 0 };
+      currencyRow.invoices += 1;
+      currencyRow.total += amount;
+      if (paid) currencyRow.paidTotal += amount;
+      else {
+        currencyRow.unpaidTotal += amount;
+        currencyRow.unpaidInvoices += 1;
+      }
+      byCurrency[currency] = currencyRow;
+      if (invoice.client) clients.add(invoice.client);
+      const year = billingYear(invoice.issued);
+      const yearRow = byYear.get(year) || { year, invoices: 0, byCurrency: {} };
+      yearRow.invoices += 1;
+      yearRow.byCurrency[currency] = (yearRow.byCurrency[currency] || 0) + amount;
+      byYear.set(year, yearRow);
+      for (const serviceKey of invoice.services || []) {
+        const label = services?.[serviceKey] || String(serviceKey);
+        const serviceRow = byService[label] || { invoices: 0, byCurrency: {} };
+        serviceRow.invoices += 1;
+        serviceRow.byCurrency[currency] = (serviceRow.byCurrency[currency] || 0) + amount;
+        byService[label] = serviceRow;
+      }
+    }
+    const years = [...byYear.values()].sort((a, b) => a.year.localeCompare(b.year));
+    const currencies = Object.fromEntries(
+      Object.entries(byCurrency).map(([currency, row]) => [
+        currency,
+        {
+          invoices: row.invoices,
+          total: roundMoney(row.total),
+          paidTotal: roundMoney(row.paidTotal),
+          unpaidTotal: roundMoney(row.unpaidTotal),
+          unpaidInvoices: row.unpaidInvoices,
+        },
+      ]),
+    );
+    const serviceSeries = Object.fromEntries(
+      Object.entries(byService)
+        .sort((a, b) => b[1].invoices - a[1].invoices)
+        .map(([label, row]) => [
+          label,
+          {
+            invoices: row.invoices,
+            byCurrency: Object.fromEntries(Object.entries(row.byCurrency).map(([currency, amount]) => [currency, roundMoney(amount)])),
+          },
+        ]),
+    );
+    const yearSeries = years.map((row) => ({
+      year: row.year,
+      invoices: row.invoices,
+      byCurrency: Object.fromEntries(Object.entries(row.byCurrency).map(([currency, amount]) => [currency, roundMoney(amount)])),
+    }));
+    const unpaidInvoices = Object.values(byCurrency).reduce((sum, row) => sum + row.unpaidInvoices, 0);
+    providers[id] = {
+      label: group.label,
+      entityNames: [...new Set(group.providerIds.map((providerId) => entities?.[providerId]?.name).filter(Boolean))],
+      providerIds: group.providerIds,
+      metrics: {
+        invoices: list.length,
+        paidInvoices: list.length - unpaidInvoices,
+        unpaidInvoices,
+        clients: clients.size,
+        currencies: Object.keys(currencies).length,
+        services: Object.keys(serviceSeries).length,
+        firstYear: yearSeries.length ? yearSeries[0].year : null,
+        lastYear: yearSeries.length ? yearSeries[yearSeries.length - 1].year : null,
+      },
+      byCurrency: currencies,
+      services: serviceSeries,
+      series: { invoicesByYear: yearSeries },
+    };
+  }
+  return providers;
+}
+
+export async function syncBilling(now = new Date(), previous = null) {
+  try {
+    const repoPath = resolve(process.env.BILLING_REPO_PATH || resolve(ROOT, "../billing"));
+    const temp = await mkdtemp(join(tmpdir(), "impact-billing-"));
+    try {
+      await mkdir(join(temp, "lib"), { recursive: true });
+      await mkdir(join(temp, "data"), { recursive: true });
+      await writeFile(join(temp, "package.json"), JSON.stringify({ type: "module" }));
+      await writeFile(join(temp, "lib", "email.ts"), 'export function normaliseEmail(email: string) { return String(email || "").trim().toLowerCase() }\n');
+      await writeFile(join(temp, "lib", "util.ts"), "export function isInvalidDate() { return false }\n");
+      for (const name of ["entities", "invoices", "services"]) {
+        let source = await readFile(join(repoPath, "source", "data", `${name}.ts`), "utf8");
+        source = source
+          .replaceAll("'lib/email'", "'../lib/email.ts'")
+          .replaceAll('"lib/email"', '"../lib/email.ts"')
+          .replaceAll("'lib/util'", "'../lib/util.ts'")
+          .replaceAll('"lib/util"', '"../lib/util.ts"')
+          .replaceAll("'data/", "'./")
+          .replaceAll('"data/', '"./');
+        await writeFile(join(temp, "data", `${name}.ts`), source);
+      }
+      const entities = (await import(pathToFileURL(join(temp, "data", "entities.ts")).href)).default;
+      const invoices = (await import(pathToFileURL(join(temp, "data", "invoices.ts")).href)).default;
+      const services = (await import(pathToFileURL(join(temp, "data", "services.ts")).href)).default;
+      const providers = summarizeBillingData({ entities, invoices, services });
+      const result = {
+        label: "Consulting and billing",
+        title: "Consulting and billing impact",
+        generatedAt: now.toISOString(),
+        source: {
+          repo: "https://github.com/bevry/billing",
+          portal: "https://billing.bevry.me",
+          note: "Strongbox-encrypted invoice records aggregated locally from the bevry/billing checkout.",
+        },
+        anonymisation:
+          "Only aggregate counts and amounts by provider, currency, year, and service are published. Client names, contacts, project names, and invoice IDs are never exported.",
+        providers,
+        methodology: {
+          invoices: "Invoice records from the bevry/billing source data, grouped by provider entity id.",
+          providers:
+            "Bevry uses provider id bevry. Benjamin Lupton combines provider ids balupton and balupton-my.",
+          currencies:
+            "Amounts stay in their recorded invoice currency and are never converted or summed across currencies.",
+          clients: "Count of distinct client entity ids per provider; client identities are not published.",
+          services: "An invoice can name more than one service, so service invoice counts may overlap.",
+          unpaid: "Unpaid invoices are included in total invoice amounts and reported separately.",
+        },
+      };
+      console.log(`  billing: providers=${Object.keys(providers).join(",")} invoices=${Object.values(providers).reduce((sum, provider) => sum + provider.metrics.invoices, 0)}`);
+      return result;
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
+  } catch (error) {
+    console.warn(`  billing sync failed: ${error?.message || error}`);
+    if (previous?.billing) return { ...previous.billing, reusedPreviousSnapshot: true };
+    return null;
+  }
+}
+
 export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {}, previous = null) {
   const sources = {};
   sources.github = {
@@ -2396,15 +2571,29 @@ export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {},
   sources.paypal = { ...SPONSOR_SOURCE_DEFAULTS.paypal, status: "not-supported", history: false, note: "Static donation URL; no public ledger API." };
   sources.wise = { ...SPONSOR_SOURCE_DEFAULTS.wise, status: "not-supported", history: false, note: "Recommended one-time donation link from bevry.me/fund; no public ledger API." };
   sources.venmo = { ...SPONSOR_SOURCE_DEFAULTS.venmo, status: "not-supported", history: false, note: "One-time donation link from bevry.me/fund; no public ledger API." };
-  sources.kofi = { ...SPONSOR_SOURCE_DEFAULTS.kofi, status: "not-supported", history: false, note: "Ko-fi page links from bevry.me/fund; no public revenue ledger." };
-  sources.stackaid = { ...SPONSOR_SOURCE_DEFAULTS.stackaid, status: "not-supported", history: false, note: "Indirect donation service listed on bevry.me/fund; no public ledger API." };
-  sources.tidelift = { ...SPONSOR_SOURCE_DEFAULTS.tidelift, status: "requires-auth", history: false, receiptsUrl: TIDELIFT_RECEIPTS_URL, note: "Tidelift lifter income requires a signed-in Tidelift account or API key; payout receipts live in Hyperwallet, whose receipt list has a limited date range." };
-  sources.ringerhq = { ...SPONSOR_SOURCE_DEFAULTS.ringerhq, status: "not-supported", history: false, note: "Paid support service from bevry.me/fund; not sponsorship revenue." };
+  sources.kofi = { ...SPONSOR_SOURCE_DEFAULTS.kofi, status: "not-supported", history: false, note: "Ko-fi page linked from bevry.me/fund; no public revenue ledger." };
+  const previousTidelift = previous?.tidelift || null;
+  const tideliftExtra = previous?.sponsorSources?.tidelift?.observedAt
+    ? {
+        status: "owner-verified",
+        observedAt: previous.sponsorSources.tidelift.observedAt,
+        estimatedMonthlyIncomeCents: previous.sponsorSources.tidelift.estimatedMonthlyIncomeCents,
+        nextPayDate: previous.sponsorSources.tidelift.nextPayDate,
+        lastPayDate: previous.sponsorSources.tidelift.lastPayDate,
+        lastPaymentCents: previous.sponsorSources.tidelift.lastPaymentCents,
+        fundedPackages: previous.sponsorSources.tidelift.fundedPackages,
+      }
+    : previousTidelift
+      ? { status: "owner-verified", observedAt: previousTidelift.generatedAt, estimatedMonthlyIncomeCents: previousTidelift.metrics?.estimatedMonthlyIncomeCents }
+      : { status: "requires-auth" };
+  sources.tidelift = {
+    ...SPONSOR_SOURCE_DEFAULTS.tidelift,
+    ...tideliftExtra,
+    history: false,
+    receiptsUrl: TIDELIFT_RECEIPTS_URL,
+    note: "Tidelift lifter income and Hyperwallet payout receipts require Tidelift/Hyperwallet authentication. Owner-verified figures are snapshotted from the signed-in lifter pages; Hyperwallet's receipt list has a limited date range.",
+  };
   sources.gitcoin = { ...SPONSOR_SOURCE_DEFAULTS.gitcoin, status: "not-supported", history: false, note: "Bounty service listed on bevry.me/fund; no public ledger connected." };
-  sources.bountysource = { ...SPONSOR_SOURCE_DEFAULTS.bountysource, status: "not-supported", history: false, note: "Bounty service listed on bevry.me/fund; no public ledger connected." };
-  sources.fundrequest = { ...SPONSOR_SOURCE_DEFAULTS.fundrequest, status: "not-supported", history: false, note: "Bounty service listed on bevry.me/fund; no public ledger connected." };
-  sources.bounties = { ...SPONSOR_SOURCE_DEFAULTS.bounties, status: "not-supported", history: false, note: "Bevry bounty guidance page linked from bevry.me/fund." };
-  void previous;
   return sources;
 }
 
@@ -2547,6 +2736,8 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   const crates = await syncCrates(now, options.previous);
   const social = await syncSocial(now, options.previous);
   const cloudflare = await syncCloudflare(now, options.previous);
+  const billing = await syncBilling(now, options.previous);
+  const tidelift = options.previous?.tidelift || null;
   const latestMonth = latestCompleteMonth(now);
   return {
     schemaVersion: 1,
@@ -2655,7 +2846,13 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         id: "tidelift.com",
         url: TIDELIFT_TASKS_URL,
         receiptsUrl: TIDELIFT_RECEIPTS_URL,
-        note: "Tidelift lifter income page and Hyperwallet payout receipts recorded as funding sources; both require Tidelift/Hyperwallet authentication and the Hyperwallet receipt list has a limited date range",
+        note: "Tidelift lifter income page and Hyperwallet payout receipts; owner-verified figures are snapshotted from the signed-in pages. Hyperwallet's receipt list has a limited date range.",
+      },
+      {
+        id: "billing.bevry.me",
+        url: "https://billing.bevry.me",
+        repo: "https://github.com/bevry/billing",
+        note: "Strongbox-decrypted invoice records aggregated and anonymised by provider id (bevry and balupton) for consulting impact",
       },
     ],
     fallbacks: {
@@ -2675,6 +2872,8 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     ...(crates ? { crates } : {}),
     ...(social ? { social } : {}),
     ...(cloudflare ? { cloudflare } : {}),
+    ...(billing ? { billing } : {}),
+    ...(tidelift ? { tidelift } : {}),
   };
 }
 
@@ -2711,6 +2910,8 @@ async function main() {
     console.log(`  social: youtubeChannels=${snapshot.social.youtube.totals.channels} youtubeSubscribers=${snapshot.social.youtube.totals.subscribers} youtubeViews=${snapshot.social.youtube.totals.views} twitchFollowers=${snapshot.social.twitch.followers} mediumRecentArticles=${snapshot.social.medium.recentArticleCount}`);
   }
   if (snapshot.cloudflare) console.log(`  cloudflare: zones=${snapshot.cloudflare.metrics.zones} requests=${snapshot.cloudflare.metrics.requests} pageViews=${snapshot.cloudflare.metrics.pageViews} avgDailyUniques=${snapshot.cloudflare.metrics.averageDailyUniqueVisitors}`);
+  if (snapshot.billing) console.log(`  billing: ${Object.entries(snapshot.billing.providers).map(([id, provider]) => `${id}=${provider.metrics.invoices} invoices`).join(" ")}`);
+  if (snapshot.tidelift) console.log(`  tidelift: monthlyCents=${snapshot.tidelift.metrics.estimatedMonthlyIncomeCents}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

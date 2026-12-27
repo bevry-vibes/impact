@@ -182,9 +182,12 @@ test("sponsor source registry records defaults, availability, and caveats", () =
   assert.ok(sources.thanksdev.windows.last365Days.donors.every((donor) => donor.cents > 0));
   assert.equal(sources.liberapay.status, "available");
   assert.equal(sources.liberapay.patrons, 0);
-  for (const id of ["patreon", "buymeacoffee", "flattr", "crypto", "paypal"]) {
+  for (const id of ["patreon", "buymeacoffee", "crypto", "paypal"]) {
     assert.equal(sources[id].status, "not-supported", id);
     assert.equal(sources[id].history, false, id);
+  }
+  for (const id of ["flattr", "stackaid", "ringerhq", "bountysource", "fundrequest", "bounties"]) {
+    assert.equal(sources[id], undefined, id);
   }
 });
 
@@ -252,13 +255,17 @@ test("Cloudflare analytics metrics and series agree", () => {
   assert.ok(data.zones.every((zone) => typeof zone.name === "string"));
 });
 
-test("funding registry mirrors bevry.me/fund and records auth limits", () => {
+test("funding registry lists active services only and records owner-verified TideLift", () => {
   const sources = snapshot.sponsorSources;
-  for (const id of ["wise", "venmo", "kofi", "stackaid", "tidelift", "ringerhq", "gitcoin", "bountysource", "fundrequest", "bounties"]) {
+  for (const id of ["github", "opencollective", "thanksdev", "liberapay", "patreon", "buymeacoffee", "crypto", "paypal", "wise", "venmo", "kofi", "tidelift", "gitcoin"]) {
     assert.ok(sources[id], id);
     assert.ok(sources[id].url, id);
   }
-  assert.equal(sources.tidelift.status, "requires-auth");
+  for (const id of ["flattr", "stackaid", "ringerhq", "bountysource", "fundrequest", "bounties", "gitcash"]) {
+    assert.equal(sources[id], undefined, id);
+  }
+  assert.equal(sources.tidelift.status, "owner-verified");
+  assert.equal(sources.tidelift.estimatedMonthlyIncomeCents, 30000);
   assert.equal(sources.tidelift.url, "https://tidelift.com/lifter/income");
   assert.equal(sources.tidelift.receiptsUrl, "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml");
   assert.equal(sources.opencollective.dashboardUrl, "https://opencollective.com/dashboard/bevry");
@@ -269,6 +276,51 @@ test("funding registry mirrors bevry.me/fund and records auth limits", () => {
   assert.ok(snapshot.sources.some((source) => source.id === "bsky.app"));
   assert.ok(snapshot.sources.some((source) => source.id === "inaturalist.org"));
   assert.ok(snapshot.sources.some((source) => source.id === "tidelift.com"));
+  assert.ok(snapshot.sources.some((source) => source.id === "billing.bevry.me"));
+});
+
+test("billing impact is separated by provider id and anonymised", () => {
+  const billing = snapshot.billing;
+  assert.ok(billing, "billing section is present");
+  assert.deepEqual(Object.keys(billing.providers).sort(), ["balupton", "bevry"]);
+  assert.deepEqual(billing.providers.bevry.providerIds, ["bevry"]);
+  assert.deepEqual(billing.providers.balupton.providerIds, ["balupton", "balupton-my"]);
+  assert.equal(billing.providers.bevry.metrics.invoices, 74);
+  assert.equal(billing.providers.balupton.metrics.invoices, 36);
+  assert.equal(billing.providers.bevry.metrics.clients, 14);
+  assert.equal(billing.providers.balupton.metrics.clients, 15);
+  assert.deepEqual(Object.keys(billing.providers.bevry.byCurrency).sort(), ["AUD", "CAD", "USD"]);
+  assert.deepEqual(Object.keys(billing.providers.balupton.byCurrency).sort(), ["AUD", "EUR", "GBP", "USD"]);
+  assert.equal(billing.providers.bevry.byCurrency.AUD.total, 192987.03);
+  assert.equal(billing.providers.balupton.byCurrency.USD.total, 32259);
+  assert.equal(billing.providers.bevry.series.invoicesByYear.length, 4);
+  assert.equal(billing.providers.balupton.series.invoicesByYear.length, 11);
+  const forbidden = ["client", "clients", "project", "projects", "contact", "email", "invoiceId", "invoiceIds"];
+  const walk = (value, path = "") => {
+    if (!value || typeof value !== "object") return;
+    for (const [key, child] of Object.entries(value)) {
+      assert.ok(!forbidden.includes(key) || key === "clients" && typeof child === "number", `billing exposes forbidden field ${path}${key}`);
+      if (!(key === "clients" && typeof child === "number")) walk(child, `${path}${key}.`);
+    }
+  };
+  for (const provider of Object.values(billing.providers)) walk(provider);
+});
+
+test("TideLift owner-verified income and impact metrics are recorded", () => {
+  const tidelift = snapshot.tidelift;
+  assert.ok(tidelift, "tidelift section is present");
+  assert.equal(tidelift.metrics.estimatedMonthlyIncomeCents, 30000);
+  assert.equal(tidelift.metrics.fundedPackages, 6);
+  assert.equal(tidelift.metrics.approvedLiftings, 7);
+  assert.equal(tidelift.metrics.awaitingFundingLiftings, 260);
+  assert.equal(tidelift.metrics.totalLiftings, 267);
+  assert.equal(tidelift.metrics.nextPayDate, "2027-01-05");
+  assert.equal(tidelift.metrics.lastPayDate, "2026-11-30");
+  assert.equal(tidelift.metrics.receiptsVisibleTotalCents, 600);
+  assert.equal(tidelift.packages.length, 6);
+  assert.equal(tidelift.metrics.maintainerImpact.maintainedPackages, 8386);
+  assert.equal(tidelift.source.incomeUrl, "https://tidelift.com/lifter/income");
+  assert.equal(tidelift.source.receiptsUrl, "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml");
 });
 
 test("Discourse public metrics and series agree", () => {

@@ -80,3 +80,42 @@ https://bsky.app/profile/balupton.bsky.social
 
 balupton's inaturalist is:
 https://www.inaturalist.org/people/balupton
+
+
+---
+
+# prompt: Domain split, defunct funding, billing, redirects, OpenCode Browse
+
+``` json
+{ "harness": "opencode", "session": "ses_d478fdaf5ffeSxx3azwjPy88pD", "time": "2026-12-28T00:30:00.000Z" }
+```
+
+have impact.bevry.me only be bevry branded impact, and have impact.balupton.com be all my impact
+
+don't list flattr, stackaid, ringerhq, bountysource, funreqeust and other defunct services (move them to the defunct options in https://discourse.bevry.me/t/bevrys-funding-services/649 - see `GitCash` for how to mark them as defunct)
+
+i've signed into more services, let me know those you still need me to sign into
+
+---
+
+# prompt: balupton.com redirect, billing, OpenCode Browse
+
+``` json
+{ "harness": "opencode", "session": "ses_d478fdaf5ffeSxx3azwjPy88pD", "time": "2026-12-28T00:35:00.000Z" }
+```
+
+have balupton.com temp redirect to impact.balupton.com
+
+you can also pull in our data from billing.bevry.me (anonymise it however) so we can know the inmpact from our consulting work for both bevry and balupton (they have different provider ids)
+
+use OpenCode Browse - you can find details in bevry-vibes/skills which this project should have been scaffolded with
+
+---
+
+# prompt: Billing repo
+
+``` json
+{ "harness": "opencode", "session": "ses_d478fdaf5ffeSxx3azwjPy88pD", "time": "2026-12-28T00:37:00.000Z" }
+```
+
+the billing stuff you can find in the bevry/billing repo

@@ -13,6 +13,10 @@ Goals:
 - Hide design comparison behind an owner login wall using bevry-vibes/bevry-auth: `/preview` and `/preview.html` are server-gated, magic-link sign-in, owner allowlist, encrypted cookie, idle refresh, logout, fail-closed email delivery, and tests.
 - Keep Aurora as the public design; owner preview shows Aurora, Ledger, and Compact with theme switching and copyable embed snippets.
 - Add data sources: crates.io Rust crates, YouTube channels (balupton, Bevry Backstage, Bevry Study Group, Bevry Readings), Twitch (balupton), Medium RSS, Bluesky public profile API (balupton.bsky.social), iNaturalist public users API (balupton), Cloudflare analytics for all active Bevry domains and the impact Worker, the complete bevry.me/fund registry, Open Collective dashboard link, and Tidelift lifter income plus Hyperwallet payout receipts (marked requires-auth). X profiles are `@balupton` and `@BevryMe`.
+- Split branding by host: `impact.bevry.me` is Bevry-branded impact only; `impact.balupton.com` is all Benjamin Lupton impact; `balupton.com` and `www.balupton.com` temporarily 302 redirect to `impact.balupton.com` preserving path and query.
+- Remove defunct funding services (Flattr, StackAid, RingerHQ, Bountysource, FundRequest, plus existing GitCash, Boost Lab, Give Thanks) from the public registry and move them to a Defunct Services section on the Bevry Discourse funding post.
+- Add anonymised consulting/billing aggregates from the strongbox-decrypted `bevry/billing` checkout, separated by provider id (`bevry` vs `balupton`/`balupton-my`), with no client/project/contact/invoice identifiers.
+- Pull owner-verified TideLift lifter income, Hyperwallet receipts, and maintainer impact from the signed-in pages via OpenCode Browse.
 - Update the balupton profile README and GitHub Sponsors infographics with the new Aurora npm banners.
 - Keep ecosyste.ms as the primary public repository source instead of scraping GitHub Insights/traffic, which requires push-authorized tokens.
 

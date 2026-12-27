@@ -9,6 +9,7 @@ const env = {
     async fetch(request) {
       const path = new URL(request.url).pathname;
       if (path === "/") return new Response("<!doctype html><title>landing</title>", { headers: { "Content-Type": "text/html" } });
+      if (path === "/balupton.html") return new Response("<!doctype html><title>balupton landing</title>", { headers: { "Content-Type": "text/html" } });
       return new Response("Not found\n", { status: 404 });
     },
   },
@@ -16,6 +17,10 @@ const env = {
 
 function get(path, init = {}) {
   return handleRequest(new Request(`https://impact.bevry.me${path}`, init), env);
+}
+
+function getHost(host, path, init = {}) {
+  return handleRequest(new Request(`https://${host}${path}`, init), env);
 }
 
 test("serves SVG banners with cache and resource headers", async () => {
@@ -192,6 +197,8 @@ test("serves new data source JSON endpoints and index metadata", async () => {
     ["/v1/social.json", "social"],
     ["/v1/cloudflare.json", "cloudflare"],
     ["/v1/funding.json", "funding"],
+    ["/v1/billing.json", "billing"],
+    ["/v1/tidelift.json", "tidelift"],
   ]) {
     const response = await get(path);
     assert.equal(response.status, 200, path);
@@ -204,11 +211,33 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.equal(index.endpoints.socialJson, "/v1/social.json");
   assert.equal(index.endpoints.cloudflareJson, "/v1/cloudflare.json");
   assert.equal(index.endpoints.fundingJson, "/v1/funding.json");
+  assert.equal(index.endpoints.billingJson, "/v1/billing.json");
+  assert.equal(index.endpoints.tideliftJson, "/v1/tidelift.json");
   assert.ok(index.metrics.crates.crates >= 0);
   assert.ok(index.metrics.social.youtube.channels.length > 0);
   assert.ok(index.metrics.cloudflare.metrics.requests >= 0);
   assert.ok(index.metrics.highlights.topPackages.length > 0);
   assert.ok(Object.keys(index.metrics.sponsorSources).includes("tidelift"));
+  assert.ok(index.metrics.billing.providers.bevry.metrics.invoices > 0);
+  assert.ok(index.metrics.tidelift.metrics.estimatedMonthlyIncomeCents > 0);
+});
+
+test("splits Bevry and Benjamin Lupton impact by host and redirects balupton.com", async () => {
+  const bevry = await getHost("impact.bevry.me", "/");
+  assert.equal(bevry.status, 200);
+  assert.match(await bevry.text(), /landing/);
+  const balupton = await getHost("impact.balupton.com", "/");
+  assert.equal(balupton.status, 200);
+  assert.match(await balupton.text(), /balupton landing/);
+  const direct = await get("/balupton.html");
+  assert.equal(direct.status, 301);
+  assert.equal(direct.headers.get("location"), "https://impact.balupton.com/");
+  const apex = await getHost("balupton.com", "/projects?ref=impact");
+  assert.equal(apex.status, 302);
+  assert.equal(apex.headers.get("location"), "https://impact.balupton.com/projects?ref=impact");
+  const www = await getHost("www.balupton.com", "/");
+  assert.equal(www.status, 302);
+  assert.equal(www.headers.get("location"), "https://impact.balupton.com/");
 });
 
 test("hides the owner preview behind the login wall", async () => {

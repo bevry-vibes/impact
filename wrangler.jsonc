@@ -15,7 +15,11 @@
   },
   "routes": [
     { "pattern": "impact.bevry.me", "custom_domain": true },
-    { "pattern": "impact.bevry.me/*", "zone_name": "bevry.me" }
+    { "pattern": "impact.bevry.me/*", "zone_name": "bevry.me" },
+    { "pattern": "impact.balupton.com", "custom_domain": true },
+    { "pattern": "impact.balupton.com/*", "zone_name": "balupton.com" },
+    { "pattern": "balupton.com/*", "zone_name": "balupton.com" },
+    { "pattern": "www.balupton.com/*", "zone_name": "balupton.com" }
   ],
   "workers_dev": true,
   "observability": {

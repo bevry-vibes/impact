@@ -194,6 +194,37 @@ export function buildFundingPayload(snapshot) {
   };
 }
 
+export function buildBillingPayload(snapshot) {
+  const data = snapshot?.billing;
+  if (!data) return null;
+  return {
+    scope: "billing",
+    label: data.label,
+    title: data.title,
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    anonymisation: data.anonymisation,
+    providers: data.providers,
+    methodology: data.methodology,
+  };
+}
+
+export function buildTideliftPayload(snapshot) {
+  const data = snapshot?.tidelift;
+  if (!data) return null;
+  return {
+    scope: "tidelift",
+    label: "TideLift",
+    title: "TideLift lifter income and impact",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    packages: data.packages || [],
+    receipts: data.receipts || null,
+    methodology: data.methodology,
+  };
+}
+
 export function buildIndexPayload(snapshot) {
   const reposMetrics = Object.fromEntries(
     Object.entries(snapshot.repos).map(([id, data]) => [
@@ -250,6 +281,21 @@ export function buildIndexPayload(snapshot) {
         worker: snapshot.cloudflare.worker || null,
       }
     : null;
+  const billingMetrics = snapshot.billing
+    ? {
+        generatedAt: snapshot.billing.generatedAt,
+        anonymisation: snapshot.billing.anonymisation,
+        providers: snapshot.billing.providers,
+      }
+    : null;
+  const tideliftMetrics = snapshot.tidelift
+    ? {
+        generatedAt: snapshot.tidelift.generatedAt,
+        metrics: snapshot.tidelift.metrics,
+        packages: snapshot.tidelift.packages || [],
+        receipts: snapshot.tidelift.receipts || null,
+      }
+    : null;
   const topPackages = Object.entries(snapshot.npm || {})
     .flatMap(([id, data]) => (data.packages || []).map((pkg) => ({ ...pkg, scope: id })))
     .sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0))
@@ -294,6 +340,8 @@ export function buildIndexPayload(snapshot) {
       socialJson: "/v1/social.json",
       cloudflareJson: "/v1/cloudflare.json",
       fundingJson: "/v1/funding.json",
+      billingJson: "/v1/billing.json",
+      tideliftJson: "/v1/tidelift.json",
       snapshotJson: "/v1/snapshot.json",
     },
     queryParameters: {
@@ -320,6 +368,8 @@ export function buildIndexPayload(snapshot) {
       crates: cratesMetrics,
       social: socialMetrics,
       cloudflare: cloudflareMetrics,
+      billing: billingMetrics,
+      tidelift: tideliftMetrics,
       highlights: { topPackages, topRepositories },
     },
   };

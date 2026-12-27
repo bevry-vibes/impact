@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T17:13:49.514Z",
+  "generatedAt": "2026-12-27T17:29:45.568Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -96,7 +96,7 @@
     {
       "id": "tidelift.com",
       "url": "https://tidelift.com/lifter/income",
-      "note": "Tidelift lifter income page and Hyperwallet payout receipts recorded as funding sources; both require Tidelift/Hyperwallet authentication and the Hyperwallet receipt list has a limited date range",
+      "note": "Tidelift lifter income page and Hyperwallet payout receipts; owner-verified figures are snapshotted from the signed-in pages. Hyperwallet's receipt list has a limited date range.",
       "receiptsUrl": "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml"
     },
     {
@@ -108,6 +108,12 @@
       "id": "inaturalist.org",
       "url": "https://www.inaturalist.org/people/balupton",
       "note": "Public iNaturalist users API for balupton observations, identifications, species, and activity totals"
+    },
+    {
+      "id": "billing.bevry.me",
+      "url": "https://billing.bevry.me",
+      "repo": "https://github.com/bevry/billing",
+      "note": "Strongbox-decrypted invoice records aggregated and anonymised by provider id (bevry and balupton) for consulting impact"
     }
   ],
   "fallbacks": {
@@ -13144,17 +13150,6 @@
       "history": false,
       "note": "Configured badge username only; github-backers has no Buy Me A Coffee fetcher and no public revenue history API."
     },
-    "flattr": {
-      "label": "Flattr",
-      "account": "balupton",
-      "url": "https://bevry.me/flattr",
-      "defaultKey": "badges.config.flattrUsername",
-      "category": "alternative",
-      "kind": "donation",
-      "status": "not-supported",
-      "history": false,
-      "note": "Configured badge username only; github-backers has no Flattr fetcher."
-    },
     "crypto": {
       "label": "Cryptocurrency",
       "account": null,
@@ -13210,17 +13205,6 @@
       "history": false,
       "note": "Ko-fi page linked from bevry.me/fund; no public revenue ledger."
     },
-    "stackaid": {
-      "label": "StackAid",
-      "account": null,
-      "url": "https://www.stackaid.us/invite?code=XPjRcdJeDz",
-      "defaultKey": null,
-      "category": "indirect",
-      "kind": "indirect",
-      "status": "not-supported",
-      "history": false,
-      "note": "Indirect donation service listed on bevry.me/fund; no public ledger API."
-    },
     "tidelift": {
       "label": "TideLift",
       "account": null,
@@ -13229,20 +13213,15 @@
       "defaultKey": null,
       "category": "indirect",
       "kind": "indirect",
-      "status": "requires-auth",
+      "status": "owner-verified",
       "history": false,
-      "note": "Tidelift lifter income requires a signed-in Tidelift account or API key; payout receipts live in Hyperwallet, whose receipt list has a limited date range."
-    },
-    "ringerhq": {
-      "label": "RingerHQ",
-      "account": "balupton",
-      "url": "https://www.ringerhq.com/experts/balupton",
-      "defaultKey": null,
-      "category": "support",
-      "kind": "support",
-      "status": "not-supported",
-      "history": false,
-      "note": "Paid support service from bevry.me/fund; not sponsorship revenue."
+      "note": "Tidelift lifter income and Hyperwallet payout receipts are owner-verified snapshots from the signed-in pages. Hyperwallet's receipt list has a limited date range.",
+      "observedAt": "2026-12-27T17:29:45.568Z",
+      "estimatedMonthlyIncomeCents": 30000,
+      "nextPayDate": "2027-01-05",
+      "lastPayDate": "2026-11-30",
+      "lastPaymentCents": 30000,
+      "fundedPackages": 6
     },
     "gitcoin": {
       "label": "Gitcoin",
@@ -13254,39 +13233,6 @@
       "status": "not-supported",
       "history": false,
       "note": "Bounty service listed on bevry.me/fund; no public ledger connected."
-    },
-    "bountysource": {
-      "label": "Bountysource",
-      "account": null,
-      "url": "https://www.bountysource.com",
-      "defaultKey": null,
-      "category": "bounty",
-      "kind": "bounty",
-      "status": "not-supported",
-      "history": false,
-      "note": "Bounty service listed on bevry.me/fund; no public ledger connected."
-    },
-    "fundrequest": {
-      "label": "FundRequest",
-      "account": null,
-      "url": "https://fundrequest.io",
-      "defaultKey": null,
-      "category": "bounty",
-      "kind": "bounty",
-      "status": "not-supported",
-      "history": false,
-      "note": "Bounty service listed on bevry.me/fund; no public ledger connected."
-    },
-    "bounties": {
-      "label": "Bevry bounties",
-      "account": null,
-      "url": "https://bevry.me/bounties",
-      "defaultKey": null,
-      "category": "bounty",
-      "kind": "bounty",
-      "status": "not-supported",
-      "history": false,
-      "note": "Bevry bounty guidance page linked from bevry.me/fund."
     }
   },
   "discourse": {
@@ -14234,6 +14180,396 @@
       "pageViews": "Sum of Cloudflare zone page views across active zones for the 28-day window.",
       "uniques": "Cloudflare reports one uniq count per zone per day. uniqueVisitorDays sums those daily counts across zones; averageDailyUniqueVisitors divides by the 28 days.",
       "worker": "Workers analytics for the impact script across the same 28-day window, when the token can read account analytics."
+    }
+  },
+  "billing": {
+    "label": "Consulting and billing",
+    "title": "Consulting and billing impact",
+    "generatedAt": "2026-12-27T17:29:45.568Z",
+    "source": {
+      "repo": "https://github.com/bevry/billing",
+      "portal": "https://billing.bevry.me",
+      "note": "Strongbox-encrypted invoice records aggregated locally from the bevry/billing checkout."
+    },
+    "anonymisation": "Only aggregate counts and amounts by provider, currency, year, and service are published. Client names, contacts, project names, and invoice IDs are never exported.",
+    "providers": {
+      "bevry": {
+        "label": "Bevry",
+        "entityNames": [
+          "Bevry Pty Ltd"
+        ],
+        "providerIds": [
+          "bevry"
+        ],
+        "metrics": {
+          "invoices": 74,
+          "paidInvoices": 64,
+          "unpaidInvoices": 10,
+          "clients": 14,
+          "currencies": 3,
+          "services": 4,
+          "firstYear": "2011",
+          "lastYear": "2014"
+        },
+        "byCurrency": {
+          "AUD": {
+            "invoices": 58,
+            "total": 192987.03,
+            "paidTotal": 168554.23,
+            "unpaidTotal": 24432.8,
+            "unpaidInvoices": 9
+          },
+          "USD": {
+            "invoices": 15,
+            "total": 52000,
+            "paidTotal": 50000,
+            "unpaidTotal": 2000,
+            "unpaidInvoices": 1
+          },
+          "CAD": {
+            "invoices": 1,
+            "total": 1065.93,
+            "paidTotal": 1065.93,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0
+          }
+        },
+        "services": {
+          "Development": {
+            "invoices": 51,
+            "byCurrency": {
+              "AUD": 187925
+            }
+          },
+          "Sponsorship": {
+            "invoices": 20,
+            "byCurrency": {
+              "AUD": 3900,
+              "USD": 52000,
+              "CAD": 1065.93
+            }
+          },
+          "Education": {
+            "invoices": 2,
+            "byCurrency": {
+              "AUD": 282.8
+            }
+          },
+          "Reimbursement": {
+            "invoices": 1,
+            "byCurrency": {
+              "AUD": 879.23
+            }
+          }
+        },
+        "series": {
+          "invoicesByYear": [
+            {
+              "year": "2011",
+              "invoices": 12,
+              "byCurrency": {
+                "AUD": 44800
+              }
+            },
+            {
+              "year": "2012",
+              "invoices": 25,
+              "byCurrency": {
+                "AUD": 95065
+              }
+            },
+            {
+              "year": "2013",
+              "invoices": 26,
+              "byCurrency": {
+                "AUD": 33422.03,
+                "USD": 40000,
+                "CAD": 1065.93
+              }
+            },
+            {
+              "year": "2014",
+              "invoices": 11,
+              "byCurrency": {
+                "USD": 12000,
+                "AUD": 19700
+              }
+            }
+          ]
+        }
+      },
+      "balupton": {
+        "label": "Benjamin Lupton",
+        "entityNames": [
+          "Benjamin Lupton"
+        ],
+        "providerIds": [
+          "balupton",
+          "balupton-my"
+        ],
+        "metrics": {
+          "invoices": 36,
+          "paidInvoices": 35,
+          "unpaidInvoices": 1,
+          "clients": 15,
+          "currencies": 4,
+          "services": 7,
+          "firstYear": "2007",
+          "lastYear": "2026"
+        },
+        "byCurrency": {
+          "AUD": {
+            "invoices": 21,
+            "total": 28603,
+            "paidTotal": 28103,
+            "unpaidTotal": 500,
+            "unpaidInvoices": 1
+          },
+          "EUR": {
+            "invoices": 9,
+            "total": 6050,
+            "paidTotal": 6050,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0
+          },
+          "USD": {
+            "invoices": 5,
+            "total": 32259,
+            "paidTotal": 32259,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0
+          },
+          "GBP": {
+            "invoices": 1,
+            "total": 180,
+            "paidTotal": 180,
+            "unpaidTotal": 0,
+            "unpaidInvoices": 0
+          }
+        },
+        "services": {
+          "Development": {
+            "invoices": 31,
+            "byCurrency": {
+              "AUD": 28053,
+              "EUR": 4450,
+              "USD": 32259
+            }
+          },
+          "Consulting": {
+            "invoices": 5,
+            "byCurrency": {
+              "USD": 32259
+            }
+          },
+          "Advisory": {
+            "invoices": 5,
+            "byCurrency": {
+              "USD": 32259
+            }
+          },
+          "Dialect Coach": {
+            "invoices": 3,
+            "byCurrency": {
+              "EUR": 1600
+            }
+          },
+          "Security Analysis": {
+            "invoices": 1,
+            "byCurrency": {
+              "AUD": 1960
+            }
+          },
+          "Education": {
+            "invoices": 1,
+            "byCurrency": {
+              "AUD": 550
+            }
+          },
+          "Affiliate": {
+            "invoices": 1,
+            "byCurrency": {
+              "GBP": 180
+            }
+          }
+        },
+        "series": {
+          "invoicesByYear": [
+            {
+              "year": "2007",
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3160
+              }
+            },
+            {
+              "year": "2008",
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3150
+              }
+            },
+            {
+              "year": "2009",
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 8918
+              }
+            },
+            {
+              "year": "2010",
+              "invoices": 6,
+              "byCurrency": {
+                "AUD": 8825
+              }
+            },
+            {
+              "year": "2011",
+              "invoices": 6,
+              "byCurrency": {
+                "EUR": 3750,
+                "AUD": 3000
+              }
+            },
+            {
+              "year": "2017",
+              "invoices": 2,
+              "byCurrency": {
+                "EUR": 700
+              }
+            },
+            {
+              "year": "2019",
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            },
+            {
+              "year": "2021",
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 550
+              }
+            },
+            {
+              "year": "2022",
+              "invoices": 1,
+              "byCurrency": {
+                "EUR": 300
+              }
+            },
+            {
+              "year": "2023",
+              "invoices": 3,
+              "byCurrency": {
+                "GBP": 180,
+                "AUD": 1000,
+                "EUR": 300
+              }
+            },
+            {
+              "year": "2026",
+              "invoices": 1,
+              "byCurrency": {
+                "EUR": 1000
+              }
+            }
+          ]
+        }
+      }
+    },
+    "methodology": {
+      "invoices": "Invoice records from the bevry/billing source data, grouped by provider entity id.",
+      "providers": "Bevry uses provider id bevry. Benjamin Lupton combines provider ids balupton and balupton-my.",
+      "currencies": "Amounts stay in their recorded invoice currency and are never converted or summed across currencies.",
+      "clients": "Count of distinct client entity ids per provider; client identities are not published.",
+      "services": "An invoice can name more than one service, so service invoice counts may overlap.",
+      "unpaid": "Unpaid invoices are included in total invoice amounts and reported separately."
+    }
+  },
+  "tidelift": {
+    "generatedAt": "2026-12-27T17:29:45.568Z",
+    "observedAt": "2026-12-27T17:29:45.568Z",
+    "source": {
+      "incomeUrl": "https://tidelift.com/lifter/income",
+      "receiptsUrl": "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
+      "note": "Owner-verified figures from the signed-in TideLift lifter income page and Hyperwallet transaction history."
+    },
+    "metrics": {
+      "estimatedMonthlyIncomeCents": 30000,
+      "lastPayDate": "2026-11-30",
+      "lastPaymentCents": 30000,
+      "nextPayDate": "2027-01-05",
+      "approvedLiftings": 7,
+      "fundedPackages": 6,
+      "awaitingFundingLiftings": 260,
+      "totalLiftings": 267,
+      "maintainerImpact": {
+        "maintainedPackages": 8386,
+        "vulnerabilityReviews": 1780,
+        "falsePositives": 105,
+        "ongoingSecurityCommitments": 30257,
+        "liftedPackageReleasesLast30Days": 5540,
+        "managedDependencies": 82962
+      },
+      "receiptsVisibleTotalCents": 600,
+      "visibleReceiptCount": 4,
+      "visiblePaymentCount": 2
+    },
+    "packages": [
+      {
+        "name": "binaryextensions",
+        "platform": "npm",
+        "estimatedMonthlyIncomeCents": 5000
+      },
+      {
+        "name": "domain-browser",
+        "platform": "npm",
+        "estimatedMonthlyIncomeCents": 5000
+      },
+      {
+        "name": "editions",
+        "platform": "npm",
+        "estimatedMonthlyIncomeCents": 5000
+      },
+      {
+        "name": "errlop",
+        "platform": "npm",
+        "estimatedMonthlyIncomeCents": 5000
+      },
+      {
+        "name": "istextorbinary",
+        "platform": "npm",
+        "estimatedMonthlyIncomeCents": 5000
+      },
+      {
+        "name": "textextensions",
+        "platform": "npm",
+        "estimatedMonthlyIncomeCents": 5000
+      }
+    ],
+    "receipts": {
+      "visibleRangeNote": "Hyperwallet's receipt list has a limited date range; the current page showed 4 entries (2 TideLift payments of $300 and 2 bank transfers of $300).",
+      "visiblePaymentCount": 2,
+      "visibleTotalCents": 600,
+      "payments": [
+        {
+          "date": "2026-12-19",
+          "amountCents": 30000,
+          "description": "Payment from Tidelift Inc."
+        },
+        {
+          "date": "2026-12-04",
+          "amountCents": 30000,
+          "description": "Payment from Tidelift Inc."
+        }
+      ]
+    },
+    "methodology": {
+      "income": "Current estimated monthly income from the signed-in TideLift lifter income page, $50 per funded package across 6 packages.",
+      "receipts": "Hyperwallet transaction history visible in its limited date range; only TideLift payments are included in the receipt total.",
+      "maintainerImpact": "TideLift maintainer impact data endpoint for the signed-in lifter account."
     }
   }
 }

@@ -504,7 +504,7 @@ h4 {
 
 .funding-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1rem;
 }
 
@@ -762,6 +762,51 @@ h4 {
 .article-list li {
   border-top: 1px solid var(--border);
   padding-top: 0.4rem;
+}
+
+.billing-providers {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.9rem 0;
+}
+
+.billing-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  padding: 0.85rem;
+}
+
+.billing-card h4 {
+  margin-bottom: 0.5rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.billing-currency {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.billing-currency li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.2rem 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.35rem;
+}
+
+.billing-currency em {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-style: normal;
+  font-size: 0.75rem;
 }
 
 .docs-grid {

@@ -8,10 +8,10 @@ The [balupton profile README](https://github.com/balupton/balupton/blob/master/R
 
 Goals:
 
-- Redesign the public site at `https://impact.bevry.me/` for strangers: explain who Bevry and Benjamin Lupton are, show concrete projects, make the evidence and funding gap legible, and give clear sponsor/grant/partnership calls to action.
+- Redesign the public sites for strangers: `https://impact.bevry.me/` is Bevry-branded impact only, and `https://impact.balupton.com/` is all of Benjamin Lupton's impact. `balupton.com` and `www.balupton.com` temporarily redirect (302) to `impact.balupton.com`. Explain who Bevry and Benjamin Lupton are, show concrete projects, make the evidence and funding gap legible, and give clear sponsor/grant/partnership calls to action.
 - Hide design previews behind an owner login wall using [bevry-auth](https://github.com/bevry-vibes/bevry-auth) magic-link sessions. The public shows Aurora; the owner preview shows Aurora, Ledger, and Compact with themes and copyable snippets.
 - Keep and expand embeddable SVG and JSON banners: npm `bevryme` and `balupton`, GitHub `bevry-creations`, `balupton-contributions`, and `owned`, GitHub Sponsors and Open Collective revenue, and Discourse.
-- Add data sources: crates.io Rust crates, YouTube channels, Twitch, Medium RSS, Cloudflare web analytics, the complete `bevry.me/fund` registry, Open Collective dashboard link, and Tidelift income/Hyperwallet receipt links.
+- Add data sources: crates.io Rust crates, YouTube channels (balupton, Bevry Backstage, Bevry Study Group, Bevry Readings), Twitch (balupton), Medium RSS, Bluesky public profile API (balupton.bsky.social), iNaturalist public users API (balupton), Cloudflare web analytics, active `bevry.me/fund` options (defunct services removed and moved to the Discourse funding post), Open Collective dashboard link, owner-verified Tidelift lifter income and Hyperwallet receipts, and anonymised consulting/billing aggregates from `bevry/billing`. X profiles are `@balupton` and `@BevryMe`.
 - Update the balupton profile README and GitHub Sponsors infographics with the new SVG banners.
 - Use ecosyste.ms services and direct npm queries as primary sources. Use the GitHub API as fallback when ecosyste.ms data is unavailable, and use GitHub Sponsors GraphQL for sponsor data. Cache API responses heavily.
 - Never estimate totals or fabricate historical series. Every value is recorded and labelled with its window or current-snapshot limitation.
@@ -24,7 +24,7 @@ Non-goals:
 - Editing the profile README or sponsors page before design approval (now approved for the new equivalents).
 - Publishing private sponsor identities in public JSON or images.
 - Storing or publishing GitHub repository Insights traffic data, which requires push-authorized tokens and is not public; ecosyste.ms remains the public repository source.
-- Guessing Tidelift lifter revenue without credentials. The source is registered as `requires-auth`.
+- Guessing Tidelift lifter revenue without credentials. Owner-verified figures are snapshotted from signed-in pages; automation without credentials stays `requires-auth`.
 - Raster images or scripts inside banners.
 
 ## architecture
@@ -39,7 +39,8 @@ Non-goals:
 | `src/api.js` | Builds JSON payloads. |
 | `worker/index.js` | Routes `/v1/*` and auth/preview paths, validates parameters, sets cache and ETag headers, gates the owner preview, serves static assets. |
 | `worker/auth.js` | Stateless bevry-auth magic-link flow: AES-GCM cookie, browser-bound one-hour link, three-day idle session refresh, owner allowlist, Reloop email adapter, fail-closed configuration, same-origin and rate-limit checks. |
-| `public/index.html`, `public/app.js`, `public/styles.css` | Public stranger-facing impact hub plus shared preview chart interactions. |
+| `public/index.html`, `public/app.js`, `public/styles.css` | Bevry-only public impact hub, site-specific rendering, shared preview chart interactions. |
+| `public/balupton.html` | All of Benjamin Lupton's impact at `impact.balupton.com`; the Worker serves it for that host and redirects `balupton.com`/`www.balupton.com` there. |
 | `public/preview.html`, `public/auth-page.js` | Owner-only design gallery shell and magic-link sign-in form. |
 | `.github/workflows/sync.yml` | Daily sync with `actions/cache` for `.cache/sync`, tests, and snapshot commit. |
 
@@ -57,8 +58,11 @@ Non-goals:
 - `/v1/crates.json` (CRATES, ALL-TIME DOWNLOADS, RECENT 90-DAY DOWNLOADS, yearly series, crate list)
 - `/v1/social.json` (YouTube channels and totals, Twitch, Medium recent articles, Bluesky, iNaturalist, social profiles)
 - `/v1/cloudflare.json` (28-day requests, page views, daily unique visitor average, zone summaries, impact Worker totals)
-- `/v1/funding.json` (all bevry.me/fund sources with statuses, sponsor metrics, public sponsors)
+- `/v1/funding.json` (active bevry.me/fund sources with statuses, sponsor metrics, public sponsors; defunct services omitted)
+- `/v1/billing.json` (anonymised consulting aggregates by provider id, currency, year, service)
+- `/v1/tidelift.json` (owner-verified TideLift income, packages, receipts, maintainer impact)
 - `/v1/index.json`, `/v1/snapshot.json`, `/healthz`
+- Host routing: `impact.bevry.me` serves `public/index.html`; `impact.balupton.com` serves `public/balupton.html`; `balupton.com` and `www.balupton.com` return 302 to `impact.balupton.com` preserving path and query.
 - `/preview` serves a login page until signed in, then the owner design gallery; `/preview.html` redirects unless signed in.
 - `/api/auth/request`, `/api/auth/verify` (GET confirm, POST promote), `/api/auth/session`, `/api/auth/logout`.
 - Query parameters: `design=aurora|ledger|compact` (default `aurora`), `theme=auto|light|dark` (default `auto`).
@@ -88,7 +92,9 @@ Non-goals:
 | social: Bluesky | public AT Protocol profile API for `balupton.bsky.social`: current followers, follows, posts, creation date | current figures only; no historical series |
 | social: iNaturalist | public users API for `balupton`: current observations, identifications, species, activity, journal posts | current figures only; no historical series |
 | cloudflare analytics | 28-day `httpRequests1dGroups` across active zones in the Bevry account (7 domains) and `workersInvocationsAdaptive` for `impact`; daily zone uniques are summed as visitor-days and averaged daily | requests, page views, average daily unique visitors, zone list, Worker requests |
-| funding registry | mirrors every option on `bevry.me/fund` plus `github-backers` defaults, with status `available`, `requires-auth`, `unavailable`, or `not-supported`; Open Collective dashboard URL and Tidelift income/Hyperwallet receipt links recorded | funding list and sourcing honesty |
+| funding registry | mirrors active options on `bevry.me/fund` plus `github-backers` defaults, with status `available`, `owner-verified`, `requires-auth`, `unavailable`, or `not-supported`; defunct services (Flattr, StackAid, RingerHQ, Bountysource, FundRequest, GitCash, Boost Lab, Give Thanks) are excluded from the public registry and marked defunct on the Discourse funding post; Open Collective dashboard URL and Tidelift/Hyperwallet links recorded | funding list and sourcing honesty |
+| consulting and billing | strongbox-decrypted `bevry/billing` invoices aggregated locally by provider id: `bevry` (74 invoices, 14 anonymised clients, 2011–2014, AUD/USD/CAD) and `balupton`+`balupton-my` (36 invoices, 15 anonymised clients, 2007–2026, AUD/EUR/USD/GBP); amounts stay in original currencies; no client names, contacts, projects, or invoice IDs | anonymised billing impact, provider-separated |
+| TideLift | owner-verified from signed-in lifter pages: $300/month estimated from 6 funded packages, $300 last payment 2026-11-30, next pay 2027-01-05, 267 liftings (7 approved, 260 awaiting funding), maintainer impact 8,386 maintained packages / 30,257 security commitments / 5,540 releases last 30 days; Hyperwallet visible range shows 2 payments totalling $600 | funding and maintainer impact cards |
 
 ### timeline markers
 
@@ -138,6 +144,7 @@ Non-goals:
 - **Ledger and compact title fit.** Georgia bold uses a 0.66 width factor; compact reserves 296 px for the brand so `balupton contributions` fits.
 - **Worker snapshot freshness.** Raw GitHub served the prior snapshot for minutes after a commit, overriding a fresh deploy. The Worker now compares `generatedAt` and keeps the newer snapshot; memory TTL is 5 minutes.
 - **2026-12-28: stranger-facing redesign and owner gate.** The public page became an impact hub for sponsors, grant reviewers, advertisers, and partners. The developer design gallery moved behind `/preview` with bevry-auth magic-link sessions; the public page renders Aurora. The profile README and sponsors page now use the new npm banners.
+- **2026-12-28: domain split, defunct funding, billing, and owner-verified TideLift.** `impact.bevry.me` became Bevry-only; `impact.balupton.com` serves all Benjamin Lupton impact; `balupton.com`/`www.balupton.com` 302-redirect there. Removed defunct funding services from the public registry and moved them to a Defunct Services section on the Discourse funding post. Added anonymised consulting aggregates from `bevry/billing` separated by provider id (`bevry`, `balupton`, `balupton-my`) and owner-verified TideLift income/Hyperwallet/maintainer impact from signed-in pages via OpenCode Browse.
 - **2026-12-28: new sources and honesty limits.** Added crates.io, YouTube, Twitch, Medium RSS, Bluesky, iNaturalist, Cloudflare analytics, Open Collective dashboard URL, the full bevry.me/fund registry, and Tidelift income/Hyperwallet receipt links. X profiles are `@balupton` and `@BevryMe`; X exposes no public metrics. GitHub repository Insights/traffic was considered and declined because it requires push-authorized tokens and ecosyste.ms already supplies the public repository metrics. Cloudflare zones include all active Bevry domains and sum daily unique visitors as visitor-days. Tidelift requires authentication and is marked `requires-auth`.
 
 ## decision register
@@ -156,7 +163,10 @@ Non-goals:
 | Public shows Aurora; all designs behind owner login | Public visitors need one clear page, while the owner still compares designs/themes and copies snippets. | Owner chooses another public design. |
 | bevry-auth magic-link sessions gate `/preview` server-side | Matches Bevry auth strategy; stateless cookie avoids a session store. | Need for multi-user accounts or revocation. |
 | No GitHub Insights/traffic scraping | Traffic requires push-authorized tokens and is not public; ecosyste.ms supplies public repo metrics. | Owner supplies a public traffic source or wants owner-only traffic. |
-| Tidelift registered as `requires-auth` | Lifter income and Hyperwallet receipts need login and Hyperwallet has a limited receipt range. | Owner supplies a Tidelift/Hyperwallet export or API key. |
+| Tidelift registered as `owner-verified` | Lifter income and Hyperwallet receipts need login; owner signed in via OpenCode Browse and figures are snapshotted. Hyperwallet has a limited receipt range. | Owner supplies an API key/export or wants automated refresh. |
+| Split impact by host | `impact.bevry.me` is Bevry-branded only; `impact.balupton.com` is all Benjamin Lupton impact; `balupton.com` 302-redirects to `impact.balupton.com`. | Branding or domain ownership changes. |
+| Defunct funding services excluded from public registry and marked defunct on Discourse | Flattr, StackAid, RingerHQ, Bountysource, FundRequest (plus existing GitCash, Boost Lab, Give Thanks) are no longer active. | A service becomes active or defunct again. |
+| Billing aggregates read from local strongbox checkout | Owner data lives in `bevry/billing`; anonymised aggregates can be generated without exposing clients in CI. | CI should refresh billing or a public billing API exists. |
 | Interactive hover only in landing previews | Keeps embedded static SVG and JSON contracts unchanged while allowing year inspection. | Owner wants interactivity in an embeddable form. |
 | Public Discourse latest stream for banner series | About totals include non-public/deleted content; keep both and label methodology honestly. | Owner provides admin API access or wants about totals plotted. |
 | Sponsor sources without ledgers recorded as unavailable/not-supported | Avoids fabricating revenue history for Patreon/Liberapay/Buy Me A Coffee/others; ThanksDev's rolling windows are recorded without a fake yearly series. | Credentials or exports provide real historical data. |
@@ -171,3 +181,5 @@ Non-goals:
 - Owner-supplied Tidelift lifter income and Hyperwallet receipt exports or credentials can replace the `requires-auth` placeholder with real historical payout data; Hyperwallet's receipt list has a limited date range.
 - Consider owner-supplied exports or credentials for Patreon, Liberapay, Buy Me A Coffee, Ko-fi, Flattr, PayPal, or crypto if historical sponsor graphs are wanted beyond GitHub Sponsors and Open Collective. ThanksDev only exposes rolling-day windows, so per-year history would need owner-supplied exports.
 - Medium followers and total story count need a Medium API token; the sync currently uses only the public RSS feed (latest 10 stories).
+- Billing sync needs a local strongbox-decrypted `bevry/billing` checkout via `BILLING_REPO_PATH`; CI reuses the previous billing section. TideLift/Hyperwallet figures are owner-verified snapshots; automate only with owner-supplied API keys/exports.
+- OpenCode Browse remains the route for owner-authenticated services (TideLift, Hyperwallet, Open Collective, Discourse); the billing portal sign-in is not needed while the repo checkout is available.

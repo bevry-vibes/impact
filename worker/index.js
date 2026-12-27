@@ -2,7 +2,7 @@
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
-import { buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildFundingPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSocialPayload, buildSponsorsPayload } from "../src/api.js";
+import { buildBillingPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildFundingPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSocialPayload, buildSponsorsPayload, buildTideliftPayload } from "../src/api.js";
 import { DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
 import { buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
@@ -111,6 +111,15 @@ export async function handleRequest(request, env = {}, ctx = {}) {
   const url = new URL(request.url);
   const pathname = url.pathname;
   const isHead = request.method === "HEAD";
+  const host = url.hostname.toLowerCase();
+
+  if (host === "balupton.com" || host === "www.balupton.com") {
+    const target = new URL(`https://impact.balupton.com${pathname}${url.search}`);
+    return new Response(null, {
+      status: 302,
+      headers: { Location: target.toString(), "Cache-Control": "no-store" },
+    });
+  }
 
   if (pathname.startsWith("/api/auth/")) {
     if (pathname === "/api/auth/request") {
@@ -203,6 +212,18 @@ export async function handleRequest(request, env = {}, ctx = {}) {
     return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no funding sources"));
   }
 
+  if (pathname === "/v1/billing.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildBillingPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no billing data"));
+  }
+
+  if (pathname === "/v1/tidelift.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildTideliftPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no TideLift data"));
+  }
+
   if (pathname.startsWith("/v1/")) {
     const scope = parseScope(pathname);
     if (!scope) return finish(errorResponse(404, "Not found"));
@@ -243,7 +264,18 @@ export async function handleRequest(request, env = {}, ctx = {}) {
     return finish(new Response(renderBanner(model, options), { status: 200, headers }));
   }
 
+  if (pathname === "/balupton.html" && host !== "impact.balupton.com") {
+    return new Response(null, { status: 301, headers: { Location: "https://impact.balupton.com/" } });
+  }
+
   if (env?.ASSETS?.fetch) {
+    if (host === "impact.balupton.com" && (pathname === "/" || pathname === "/index.html")) {
+      const assetRequest = new Request(new URL("/balupton.html", url).toString(), {
+        method: request.method,
+        headers: request.headers,
+      });
+      return env.ASSETS.fetch(assetRequest);
+    }
     return env.ASSETS.fetch(request);
   }
   return new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -35,7 +35,10 @@ function formatCurrencyCents(cents) {
 function formatCurrencyAmount(amount, currency = "USD") {
   const value = Number(amount) || 0;
   const symbol = currency === "USD" ? "$" : `${currency} `;
-  return Number.isInteger(value) ? `${symbol}${formatNumber(value)}` : `${symbol}${value.toFixed(2)}`;
+  const fixed = Math.abs(value).toFixed(2);
+  const [whole, fraction] = fixed.split(".");
+  const formatted = `${formatNumber(Number(whole))}${fraction === "00" ? "" : `.${fraction}`}`;
+  return value < 0 ? `-${symbol}${formatted}` : `${symbol}${formatted}`;
 }
 
 function formatPanelValue(value, type) {
@@ -295,9 +298,10 @@ function renderFundingSources(sources) {
     ["bounty", "Bounties"],
   ];
   const entries = Object.entries(sources || {}).map(([id, source]) => ({ id, ...source }));
-  const statusLabel = (status) => {
+  const statusLabel = (status, source) => {
     if (status === "available") return "Live metrics";
-    if (status === "requires-auth") return "Sign-in required";
+    if (status === "owner-verified") return "Owner-verified";
+    if (status === "requires-auth") return source?.estimatedMonthlyIncomeCents != null ? "Owner-verified" : "Sign-in required";
     if (status === "unavailable") return "Unavailable";
     if (status === "partial") return "Partial public data";
     return "Link only";
@@ -316,8 +320,9 @@ function renderFundingSources(sources) {
           if (source.patrons != null) extras.push(`${formatNumber(source.patrons)} patrons`);
           if (source.windows?.last30Days) extras.push(`${formatCurrencyCents(source.windows.last30Days.totalCents)} last 30d`);
           if (source.windows?.last365Days) extras.push(`${formatCurrencyCents(source.windows.last365Days.totalCents)} last 365d`);
+          if (source.estimatedMonthlyIncomeCents != null) extras.push(`${formatCurrencyCents(source.estimatedMonthlyIncomeCents)} estimated monthly income`);
           return `<article class="funding-item">
-            <div class="funding-item-head"><strong><a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${label}</a></strong><span class="tag status-${escapeHtml(status)}">${escapeHtml(statusLabel(status))}</span></div>
+            <div class="funding-item-head"><strong><a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${label}</a></strong><span class="tag status-${escapeHtml(status)}">${escapeHtml(statusLabel(status, source))}</span></div>
             <p class="muted small">${escapeHtml(source.note || "")}${extras.length ? ` <span class="funding-extra">${escapeHtml(extras.join(" · "))}</span>` : ""}</p>
           </article>`;
         })
@@ -374,6 +379,39 @@ async function loadCrates() {
   }
 }
 
+function renderBillingProviders(providers, isBevry) {
+  const entries = isBevry
+    ? [providers?.bevry].filter(Boolean)
+    : [providers?.bevry, providers?.balupton].filter(Boolean);
+  if (!entries.length) {
+    setHtml("billing-providers", '<p class="muted small">No anonymised billing data in the snapshot.</p>');
+    return;
+  }
+  const html = entries
+    .map((provider) => {
+      const metrics = provider.metrics || {};
+      const currencies = Object.entries(provider.byCurrency || {})
+        .map(([currency, row]) => {
+          const unpaid = row.unpaidTotal ? ` · ${formatCurrencyAmount(row.unpaidTotal, currency)} unpaid` : "";
+          return `<li><span>${escapeHtml(currency)}</span><strong>${escapeHtml(formatCurrencyAmount(row.total, currency))}</strong><em>${formatNumber(row.invoices)} invoice${row.invoices === 1 ? "" : "s"}${escapeHtml(unpaid)}</em></li>`;
+        })
+        .join("");
+      const services = Object.keys(provider.services || {});
+      return `<article class="billing-card">
+        <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· provider id ${escapeHtml((provider.providerIds || []).join(", "))}</span></h4>
+        <div class="stat-row">
+          <div><strong>${formatNumber(metrics.invoices)}</strong><span>invoices</span></div>
+          <div><strong>${formatNumber(metrics.clients)}</strong><span>clients (anonymised)</span></div>
+          <div><strong>${escapeHtml(`${metrics.firstYear || "—"}–${metrics.lastYear || "—"}`)}</strong><span>years active</span></div>
+        </div>
+        <ul class="billing-currency">${currencies}</ul>
+        <p class="muted small">Services: ${escapeHtml(services.join(", ") || "—")}. ${formatNumber(metrics.unpaidInvoices || 0)} unpaid invoice${metrics.unpaidInvoices === 1 ? "" : "s"}. Amounts stay in their recorded currencies and are never converted.</p>
+      </article>`;
+    })
+    .join("");
+  setHtml("billing-providers", html);
+}
+
 function renderRankList(id, items, valueKey, formatValue, suffix = "") {
   setHtml(
     id,
@@ -397,12 +435,21 @@ async function loadSummary() {
     const social = data.metrics.social;
     const cloudflare = data.metrics.cloudflare;
 
-    setText("hero-alltime-downloads", formatCompact(bevry.allTimeDownloads + balupton.allTimeDownloads));
-    setText("hero-monthly-downloads", formatCompact(bevry.monthlyDownloads + balupton.monthlyDownloads));
-    setText("hero-packages", formatNumber(bevry.packageCount + balupton.packageCount));
-    setText("hero-repos", formatNumber(creations.repositories));
-    setText("hero-stars", formatNumber(creations.stars));
-    setText("hero-contributors", formatNumber(creations.contributors));
+    const site = document.body.dataset.site === "balupton" ? "balupton" : "bevry";
+    const isBevry = site === "bevry";
+    const owned = data.metrics.repos.owned || creations;
+    setText(
+      "hero-alltime-downloads",
+      formatCompact(isBevry ? bevry.allTimeDownloads : bevry.allTimeDownloads + balupton.allTimeDownloads),
+    );
+    setText(
+      "hero-monthly-downloads",
+      formatCompact(isBevry ? bevry.monthlyDownloads : bevry.monthlyDownloads + balupton.monthlyDownloads),
+    );
+    setText("hero-packages", formatNumber(isBevry ? bevry.packageCount : bevry.packageCount + balupton.packageCount));
+    setText("hero-repos", formatNumber(isBevry ? creations.repositories : owned.repositories));
+    setText("hero-stars", formatNumber(isBevry ? creations.stars : owned.stars));
+    setText("hero-contributors", formatNumber(isBevry ? creations.contributors : owned.contributors));
     setText("hero-views", formatCompact(discourse.views));
     setText("hero-topics", formatNumber(discourse.topics));
     setText("hero-posts", formatNumber(discourse.posts));
@@ -453,12 +500,13 @@ async function loadSummary() {
     }
     if (social?.youtube) {
       const yt = social.youtube;
-      setText("yt-subscribers", formatNumber(yt.totals?.subscribers || 0));
-      setText("yt-videos", formatNumber(yt.totals?.videos || 0));
-      setText("yt-views", formatNumber(yt.totals?.views || 0));
+      const channels = (yt.channels || []).filter((channel) => !isBevry || channel.id !== "balupton");
+      setText("yt-subscribers", formatNumber(channels.reduce((sum, channel) => sum + (Number(channel.subscribers) || 0), 0)));
+      setText("yt-videos", formatNumber(channels.reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0)));
+      setText("yt-views", formatNumber(channels.reduce((sum, channel) => sum + (Number(channel.views) || 0), 0)));
       setHtml(
         "youtube-channels",
-        (yt.channels || [])
+        channels
           .map((channel) =>
             channel.status === "available"
               ? `<a href="${escapeHtml(channel.url)}" target="_blank" rel="noreferrer">${escapeHtml(channel.name)} <span>${formatNumber(channel.subscribers)} subscribers · ${formatNumber(channel.videos)} videos</span></a>`
@@ -492,20 +540,50 @@ async function loadSummary() {
       setText("inat-observations", social.inaturalist.observations != null ? formatNumber(social.inaturalist.observations) : "—");
       setText("inat-species", social.inaturalist.species != null ? formatNumber(social.inaturalist.species) : "—");
     }
+    if (data.metrics.tidelift?.metrics) {
+      const tidelift = data.metrics.tidelift.metrics;
+      setText("funding-tidelift-monthly", formatCurrencyCents(tidelift.estimatedMonthlyIncomeCents || 0));
+      setText("funding-tidelift-packages", formatNumber(tidelift.fundedPackages || 0));
+      setText("funding-tidelift-receipts", formatCurrencyCents(tidelift.receiptsVisibleTotalCents || 0));
+      setText(
+        "funding-tidelift-meta",
+        `Estimated monthly income · last pay ${tidelift.lastPayDate || "—"} · next pay ${tidelift.nextPayDate || "—"} · ${formatNumber(tidelift.visibleReceiptCount || 0)} Hyperwallet entries in the visible date range.`,
+      );
+    }
+    if (data.metrics.billing?.providers) {
+      renderBillingProviders(data.metrics.billing.providers, isBevry);
+    }
     if (cloudflare?.metrics) {
-      setText("cf-requests", formatCompact(cloudflare.metrics.requests));
-      setText("cf-pageviews", formatCompact(cloudflare.metrics.pageViews));
-      setText("cf-uniques", formatNumber(cloudflare.metrics.averageDailyUniqueVisitors));
       const period = cloudflare.period || {};
+      const days = Number(period.days) || 28;
+      let zones = cloudflare.zones || [];
+      if (isBevry) {
+        const bevryZones = zones.filter((zone) => ["bevry.me", "bevry.dev", "bevry.stream"].includes(zone.name));
+        if (bevryZones.length) zones = bevryZones;
+      }
+      const requests = zones.reduce((sum, zone) => sum + (Number(zone.requests) || 0), 0);
+      const pageViews = zones.reduce((sum, zone) => sum + (Number(zone.pageViews) || 0), 0);
+      const uniqueVisitorDays = zones.reduce((sum, zone) => sum + (Number(zone.uniqueVisitorDays) || 0), 0);
+      setText("cf-requests", formatCompact(requests));
+      setText("cf-pageviews", formatCompact(pageViews));
+      setText("cf-uniques", formatNumber(Math.round(uniqueVisitorDays / days)));
       setText(
         "cf-meta",
-        `${period.days || 28}-day aggregate${period.from && period.to ? ` (${period.from} to ${period.to})` : ""} across ${formatNumber(cloudflare.metrics.zones || 0)} active Bevry domains.`,
+        `${days}-day aggregate${period.from && period.to ? ` (${period.from} to ${period.to})` : ""} across ${formatNumber(zones.length || cloudflare.metrics.zones || 0)} ${isBevry ? "Bevry" : "active"} domains.`,
       );
     }
     if (social?.profiles) {
+      const profiles = isBevry
+        ? social.profiles.filter((profile) => {
+            if (profile.platform === "GitHub") return profile.url === "https://github.com/bevry";
+            if (profile.platform === "X") return profile.url.toLowerCase().includes("bevryme");
+            if (profile.platform === "YouTube") return profile.id !== "youtube-balupton";
+            return profile.platform === "Discourse";
+          })
+        : social.profiles;
       setHtml(
         "social-links",
-        social.profiles
+        profiles
           .map((profile) => `<a href="${escapeHtml(profile.url)}" target="_blank" rel="noreferrer">${escapeHtml(profile.platform)} · ${escapeHtml(profile.label)}</a>`)
           .join(""),
       );
