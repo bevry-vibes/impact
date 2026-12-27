@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Mockup A — Record page · impact redesign</title>
+<style>
+:root { --bg:#f4eee2; --paper:#fffdf8; --ink:#1e2a24; --muted:#667069; --green:#1f6b4f; --green-soft:#dfeee5; --line:#d9d0c0; --gold:#b07c32; --blue:#1d5fd0; --blue-soft:#e4edfb; --shadow:0 16px 40px rgba(50,42,24,.08); }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color:inherit; }
+button { font:inherit; }
+.topbar { position:sticky; top:0; z-index:20; background:rgba(244,238,226,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.topbar-inner { max-width:1280px; margin:0 auto; padding:0 24px; height:58px; display:flex; align-items:center; gap:18px; }
+.brand { display:flex; align-items:center; gap:9px; font-weight:750; }
+.brand-mark { width:26px; height:26px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800; }
+.crumbs { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; flex:1; overflow:hidden; white-space:nowrap; }
+.crumbs a { text-decoration:none; }
+.crumbs strong { color:var(--ink); }
+.back { text-decoration:none; color:var(--green); font-size:12px; font-weight:750; }
+.shell { max-width:1280px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:260px minmax(0,1fr); gap:26px; }
+.side { padding:24px 0 60px; }
+.side h3 { margin:0 0 7px; font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+.side-section { margin-bottom:22px; }
+.record-btn { width:100%; text-align:left; border:1px solid var(--line); background:var(--paper); border-radius:12px; padding:10px 11px; margin:6px 0; cursor:pointer; display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+.record-btn:hover { border-color:#b7c9b7; }
+.record-btn.active { border-color:var(--green); background:var(--green-soft); }
+.record-btn strong { font-size:12.5px; font-weight:750; }
+.record-btn span { color:var(--muted); font-size:10px; white-space:nowrap; }
+.main { padding:24px 0 60px; min-width:0; }
+.hero { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:18px; }
+.kicker { margin:0 0 8px; font-size:10px; font-weight:850; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
+h1 { margin:0; font:600 clamp(32px,4vw,48px)/1.02 Georgia, serif; letter-spacing:-.03em; }
+h2 { margin:0; font:500 24px/1.1 Georgia, serif; letter-spacing:-.02em; }
+.desc { margin:10px 0 0; max-width:680px; color:#465049; font-size:14px; }
+.badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.badge { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:4px 8px; font-size:10px; font-weight:750; color:var(--muted); }
+.badge.green { background:var(--green-soft); color:var(--green); border-color:#a8cdb8; }
+.hero-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:8px 12px; text-decoration:none; font-size:12px; font-weight:750; }
+.btn.primary { background:var(--green); color:#fff; border-color:var(--green); }
+.kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+.kpi { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:13px; }
+.kpi span { display:block; color:var(--muted); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+.kpi strong { display:block; margin-top:6px; font:600 25px/1 Georgia, serif; letter-spacing:-.03em; }
+.kpi small { color:var(--muted); font-size:10px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(260px,.78fr); gap:16px; align-items:start; }
+.panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:0 8px 24px rgba(50,42,24,.04); }
+.panel-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; }
+.panel-head .sub { color:var(--muted); font-size:11.5px; margin:4px 0 0; }
+.tabs { display:flex; gap:5px; flex-wrap:wrap; }
+.tabs button { border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:5px 9px; font-size:11px; font-weight:700; cursor:pointer; }
+.tabs button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+.chart { color:var(--green); margin-top:8px; }
+.chart svg { display:block; width:100%; height:auto; }
+.chart-foot { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:8px; }
+.data-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12px; }
+.data-table th { text-align:left; color:var(--muted); font-size:9.5px; text-transform:uppercase; letter-spacing:.08em; padding:6px 5px; border-bottom:1px solid var(--line); }
+.data-table td { padding:6px 5px; border-bottom:1px solid #ece5d8; font-variant-numeric:tabular-nums; }
+.data-table tr:last-child td { border-bottom:0; }
+.side-panel h3 { margin:0 0 10px; font-size:16px; font-family:Georgia,serif; }
+.detail-list { list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.detail-list li { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line); font-size:12px; }
+.detail-list li:first-child { border-top:0; padding-top:0; }
+.detail-list span { color:var(--muted); }
+.detail-list strong { font-weight:650; text-align:right; overflow-wrap:anywhere; }
+.timeline { list-style:none; margin:10px 0 0; padding:0 0 0 13px; border-left:2px solid var(--line); display:grid; gap:10px; }
+.timeline li { position:relative; font-size:12px; }
+.timeline li::before { content:""; position:absolute; left:-19px; top:5px; width:8px; height:8px; border-radius:50%; background:var(--green); border:2px solid var(--paper); }
+.timeline .t-date { display:block; font:700 10px ui-monospace, monospace; color:var(--green); }
+.timeline .t-title { font-weight:650; }
+.timeline .t-note { color:var(--muted); font-size:11px; }
+.related { margin-top:16px; }
+.related-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:8px; }
+.related-card { border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--paper); cursor:pointer; text-align:left; }
+.related-card:hover { border-color:var(--green); }
+.related-card strong { display:block; font-size:12px; }
+.related-card span { color:var(--muted); font-size:10.5px; }
+.footer { margin-top:20px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+@media (max-width:1050px) { .shell { grid-template-columns:220px minmax(0,1fr); } .grid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:760px) { .shell { display:block; } .side { padding-bottom:12px; } .hero { flex-direction:column; } .hero-actions { justify-content:flex-start; } .side-section { display:flex; gap:8px; overflow-x:auto; } .side-section h3 { display:none; } .record-btn { min-width:170px; } .kpis { grid-template-columns:repeat(2,1fr); } .related-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand"><span class="brand-mark">i</span><span>impact</span></div>
+  <div class="crumbs" id="crumbs"></div>
+  <a class="back" href="concept-5-a-expanded.html">← Back to overview</a>
+</div></header>
+<div class="shell">
+  <aside class="side">
+    <div class="side-section">
+      <h3>Packages</h3>
+      <div id="package-list"></div>
+    </div>
+    <div class="side-section">
+      <h3>Repositories</h3>
+      <div id="repo-list"></div>
+    </div>
+    <p class="footer" style="margin:0;padding-top:10px;border-top:1px solid var(--line)">Every row opens the same record page pattern: identity, current totals, time series across data points, events, source links, and related records.</p>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<script src="mockup-data.js"></script><script src="mockup-common.js"></script>
+<script>
+(function () {
+  const { esc, num, money, lineChart, barChart } = window.MockupCommon;
+  const D = window.IMPACT_MOCKUP.detailData;
+  const state = { kind: "package", id: "domain-browser", metric: "yearly" };
+  const $ = (id) => document.getElementById(id);
+  const compact = (v) => {
+    const n = Number(v) || 0;
+    if (Math.abs(n) >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, "") + "B";
+    if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    if (Math.abs(n) >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+    return String(Math.round(n));
+  };
+  const findRecord = () => state.kind === "package" ? D.packages.find((p) => p.id === state.id) : D.repositories.find((r) => r.id === state.id);
+  function renderLists() {
+    $("package-list").innerHTML = D.packages.map((p) => `<button class="record-btn ${state.kind === "package" && state.id === p.id ? "active" : ""}" data-kind="package" data-id="${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${compact(p.downloads)}/30d</span></button>`).join("");
+    $("repo-list").innerHTML = D.repositories.map((r) => `<button class="record-btn ${state.kind === "repository" && state.id === r.id ? "active" : ""}" data-kind="repository" data-id="${esc(r.id)}"><strong>${esc(r.name.split("/")[1])}</strong><span>${num(r.stars)}★</span></button>`).join("");
+  }
+  function chartForPackage(pkg) {
+    const series = pkg.yearly || [];
+    if (state.metric === "cumulative") {
+      let running = 0;
+      const pts = series.map((row) => ({ label: row.label, value: (running += row.value) }));
+      return lineChart(pts, { width: 720, height: 240, color: "#1f6b4f", label: pkg.name + " cumulative downloads" });
+    }
+    if (state.metric === "monthly") {
+      const pts = series.map((row) => ({ label: row.label, value: row.value / 12 }));
+      return lineChart(pts, { width: 720, height: 240, color: "#1f6b4f", label: pkg.name + " average monthly downloads" });
+    }
+    return barChart(series, { width: 720, height: 240, color: "#1f6b4f", label: pkg.name + " yearly downloads" });
+  }
+  function render() {
+    renderLists();
+    const rec = findRecord();
+    if (!rec) return;
+    if (state.kind === "package") {
+      const pkg = rec;
+      const maxYear = pkg.yearly[pkg.yearly.length - 1]?.value || 0;
+      $("crumbs").innerHTML = `<a href="concept-5-a-expanded.html">Overview</a><span>/</span><a href="#">Software</a><span>/</span><a href="#">npm ${esc(pkg.scope)}</a><span>/</span><strong>${esc(pkg.name)}</strong>`;
+      $("main").innerHTML = `
+        <div class="hero">
+          <div><p class="kicker">npm package · ${esc(pkg.scope)}</p><h1>${esc(pkg.name)}</h1><p class="desc">${esc(pkg.description || "Public npm package record.")}</p><div class="badges"><span class="badge green">Package</span><span class="badge">First release ${esc(pkg.firstRelease || "—")}</span><span class="badge">Latest release ${esc(pkg.latestRelease || "—")}</span><span class="badge">${num(pkg.versions)} versions</span></div></div>
+          <div class="hero-actions"><a class="btn primary" href="https://www.npmjs.com/package/${esc(pkg.name)}" target="_blank" rel="noreferrer">npm ↗</a><a class="btn" href="${esc(pkg.repository || "#")}" target="_blank" rel="noreferrer">GitHub repo ↗</a></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Downloads · 30 days</span><strong>${compact(pkg.downloads)}</strong><small>last-month snapshot</small></div>
+          <div class="kpi"><span>Downloads · 2015–2026</span><strong>${compact(pkg.allTimeDownloads)}</strong><small>sum of recorded years</small></div>
+          <div class="kpi"><span>Latest year · 2026</span><strong>${compact(maxYear)}</strong><small>year-to-date recorded</small></div>
+          <div class="kpi"><span>Dependent repos</span><strong>${num(pkg.dependentRepos)}</strong><small>${num(pkg.dependentPackages)} dependent packages</small></div>
+          <div class="kpi"><span>Versions</span><strong>${num(pkg.versions)}</strong><small>${num(pkg.stars)} repo stars · ${num(pkg.commits)} commits</small></div>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <div class="panel-head"><div><h2>${esc(pkg.name)} over time</h2><p class="sub">Click a metric tab to change the data points; hover any point for its exact value.</p></div><div class="tabs"><button type="button" data-metric="yearly" class="${state.metric === "yearly" ? "active" : ""}">Yearly downloads</button><button type="button" data-metric="cumulative" class="${state.metric === "cumulative" ? "active" : ""}">Cumulative</button><button type="button" data-metric="monthly" class="${state.metric === "monthly" ? "active" : ""}">Monthly average</button></div></div>
+            <div class="chart" id="main-chart">${chartForPackage(pkg)}</div>
+            <div class="chart-foot"><span>2015–2026 · npm recorded downloads</span><span>Source: npm downloads API · monthly snapshot</span></div>
+            <table class="data-table"><thead><tr><th>Year</th><th>Downloads</th><th>Avg / month</th></tr></thead><tbody>${pkg.yearly.slice().reverse().map((r) => `<tr><td>${esc(r.label)}</td><td>${num(r.value)}</td><td>${compact(r.value / 12)}</td></tr>`).join("")}</tbody></table>
+          </div>
+          <aside class="panel side-panel">
+            <h3>Record data</h3>
+            <ul class="detail-list">
+              <li><span>Scope</span><strong>${esc(pkg.scope)}</strong></li>
+              <li><span>Repository</span><strong>${esc(pkg.repoName || "—")}</strong></li>
+              <li><span>Stars / forks</span><strong>${num(pkg.stars)} / ${num(pkg.forks)}</strong></li>
+              <li><span>Contributors</span><strong>${num(pkg.contributors)}</strong></li>
+              <li><span>Commits</span><strong>${num(pkg.commits)}</strong></li>
+              <li><span>Language</span><strong>${esc(pkg.language || "—")}</strong></li>
+              <li><span>Created</span><strong>${esc(pkg.createdAt || "—")}</strong></li>
+              <li><span>Homepage</span><strong>${esc(pkg.homepage || "—")}</strong></li>
+            </ul>
+            <h3 style="margin-top:18px">Timeline</h3>
+            <ul class="timeline">
+              <li><span class="t-date">${esc(pkg.createdAt || "—")}</span><span class="t-title">Repository created</span><span class="t-note">${esc(pkg.repoName || pkg.repository)}</span></li>
+              <li><span class="t-date">${esc(pkg.firstRelease || "—")}</span><span class="t-title">First npm release</span><span class="t-note">Package published</span></li>
+              <li><span class="t-date">${esc(pkg.latestRelease || "—")}</span><span class="t-title">Latest npm release</span><span class="t-note">${num(pkg.versions)} versions total</span></li>
+            </ul>
+            <p class="footer">${esc(pkg.repository || "")}</p>
+          </aside>
+        </div>
+        <section class="related">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Related records</h2><p class="sub">Continue drilling into the same ecosystem or a related package/repository.</p></div></div>
+            <div class="related-grid">
+              ${pkg.repoName ? `<button class="related-card" type="button" data-kind="repository" data-id="${esc(pkg.repoName)}"><strong>${esc(pkg.repoName)}</strong><span>Repository · ${num(pkg.stars)}★</span></button>` : ""}
+              ${D.packages.filter((p) => p.id !== pkg.id).slice(0, 3).map((p) => `<button class="related-card" type="button" data-kind="package" data-id="${esc(p.id)}"><strong>${esc(p.name)}</strong><span>Package · ${compact(p.downloads)}/30d</span></button>`).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    } else {
+      const repo = rec;
+      const metrics = [
+        { label: "Stars", value: repo.stars },
+        { label: "Forks", value: repo.forks },
+        { label: "Contributors", value: repo.contributors },
+        { label: "Commits", value: repo.commits },
+      ];
+      const relatedPkg = repo.relatedPackage ? D.packages.find((p) => p.name === repo.relatedPackage) : null;
+      $("crumbs").innerHTML = `<a href="concept-5-a-expanded.html">Overview</a><span>/</span><a href="#">Software</a><span>/</span><a href="#">Repositories</a><span>/</span><strong>${esc(repo.name)}</strong>`;
+      $("main").innerHTML = `
+        <div class="hero">
+          <div><p class="kicker">GitHub repository · ${esc(repo.owner)}</p><h1>${esc(repo.name)}</h1><p class="desc">${esc(repo.description || "")}</p><div class="badges"><span class="badge green">Repository</span><span class="badge">${esc(repo.language || "—")}</span><span class="badge">Created ${esc(repo.createdAt || "—")}</span><span class="badge">${repo.archived ? "Archived" : "Public"}</span></div></div>
+          <div class="hero-actions"><a class="btn primary" href="${esc(repo.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>${repo.homepage ? `<a class="btn" href="${esc(repo.homepage)}" target="_blank" rel="noreferrer">Homepage ↗</a>` : ""}</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Stars</span><strong>${num(repo.stars)}</strong><small>current public count</small></div>
+          <div class="kpi"><span>Forks</span><strong>${num(repo.forks)}</strong><small>current public count</small></div>
+          <div class="kpi"><span>Contributors</span><strong>${num(repo.contributors)}</strong><small>unique human committers</small></div>
+          <div class="kpi"><span>Commits</span><strong>${num(repo.commits)}</strong><small>recorded repository commits</small></div>
+          <div class="kpi"><span>Created</span><strong>${esc(String(repo.createdAt || "").slice(0, 4))}</strong><small>${esc(repo.createdAt || "—")}</small></div>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <div class="panel-head"><div><h2>${repo.relatedPackageSeries?.length ? `${esc(repo.relatedPackage)} package downloads over time` : "Current repository metrics"}</h2><p class="sub">${repo.relatedPackageSeries?.length ? `This repository is the source for the ${esc(repo.relatedPackage)} npm package; the yearly series below belongs to that package.` : "Public GitHub APIs expose current stars/forks/contributors/commits; no per-year repository series is public."}</p></div></div>
+            <div class="chart">${repo.relatedPackageSeries?.length ? lineChart(repo.relatedPackageSeries, { width: 720, height: 240, color: "#1f6b4f", label: repo.relatedPackage + " yearly downloads" }) : barChart(metrics, { width: 720, height: 240, color: "#1d5fd0", label: repo.name + " current metrics" })}</div>
+            ${repo.relatedPackageSeries?.length ? `<div class="chart-foot"><span>2015–2026 · npm downloads for ${esc(repo.relatedPackage)}</span><span>Source: npm downloads API</span></div>` : `<div class="chart-foot"><span>Current recorded metrics</span><span>Source: repos.ecosyste.ms / GitHub API</span></div>`}
+            <table class="data-table"><thead><tr><th>Data point</th><th>Value</th><th>Unit</th></tr></thead><tbody><tr><td>Stars</td><td>${num(repo.stars)}</td><td>GitHub stars</td></tr><tr><td>Forks</td><td>${num(repo.forks)}</td><td>GitHub forks</td></tr><tr><td>Contributors</td><td>${num(repo.contributors)}</td><td>human committers</td></tr><tr><td>Commits</td><td>${num(repo.commits)}</td><td>recorded commits</td></tr><tr><td>Created</td><td>${esc(repo.createdAt || "—")}</td><td>date</td></tr><tr><td>Language</td><td>${esc(repo.language || "—")}</td><td>primary language</td></tr></tbody></table>
+          </div>
+          <aside class="panel side-panel">
+            <h3>Record data</h3>
+            <ul class="detail-list">
+              <li><span>Owner</span><strong>${esc(repo.owner)}</strong></li>
+              <li><span>Repository</span><strong>${esc(repo.name)}</strong></li>
+              <li><span>Created</span><strong>${esc(repo.createdAt || "—")}</strong></li>
+              <li><span>Language</span><strong>${esc(repo.language || "—")}</strong></li>
+              <li><span>Archived</span><strong>${repo.archived ? "Yes" : "No"}</strong></li>
+              <li><span>Homepage</span><strong>${esc(repo.homepage || "—")}</strong></li>
+            </ul>
+            <h3 style="margin-top:18px">Timeline</h3>
+            <ul class="timeline">
+              <li><span class="t-date">${esc(repo.createdAt || "—")}</span><span class="t-title">Repository created</span><span class="t-note">Public source begins</span></li>
+              ${relatedPkg ? `<li><span class="t-date">Package series</span><span class="t-title">${esc(relatedPkg.name)}</span><span class="t-note">First release ${esc(relatedPkg.firstRelease || "—")} · latest ${esc(relatedPkg.latestRelease || "—")} · ${num(relatedPkg.versions)} versions</span></li>` : ""}
+              <li><span class="t-date">Current</span><span class="t-title">${num(repo.stars)} stars · ${num(repo.forks)} forks</span><span class="t-note">${num(repo.contributors)} contributors · ${num(repo.commits)} commits</span></li>
+            </ul>
+            <p class="footer">${esc(repo.url)}</p>
+          </aside>
+        </div>
+        <section class="related">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Related records</h2><p class="sub">This repository connects to packages and sibling repositories.</p></div></div>
+            <div class="related-grid">
+              ${repo.relatedPackage ? `<button class="related-card" type="button" data-kind="package" data-id="${esc(repo.relatedPackage)}"><strong>${esc(repo.relatedPackage)}</strong><span>Npm package · source of downloads series</span></button>` : ""}
+              ${D.repositories.filter((r) => r.id !== repo.id).slice(0, 3).map((r) => `<button class="related-card" type="button" data-kind="repository" data-id="${esc(r.id)}"><strong>${esc(r.name)}</strong><span>Repository · ${num(r.stars)}★</span></button>`).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+  }
+  document.addEventListener("click", (event) => {
+    const record = event.target.closest("[data-kind][data-id]");
+    if (record) { state.kind = record.dataset.kind; state.id = record.dataset.id; state.metric = "yearly"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const metric = event.target.closest("[data-metric]");
+    if (metric) { state.metric = metric.dataset.metric; render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -62,6 +62,15 @@ h3 { font-size:22px; font-weight:600; }
 .status-pill.active { color:var(--green); background:var(--green-soft); border-color:#a8cdb8; }
 .status-pill.historical { color:var(--amber); background:var(--amber-soft); border-color:#e0c590; }
 .status-pill.inactive, .status-pill.defunct { color:var(--muted); background:#efe9dc; border-color:var(--line); }
+.node.is-defunct, .node.is-inactive { background:#ebe8df; border-color:#c9c2b4; color:#777970; box-shadow:none; }
+.node.is-defunct:hover, .node.is-inactive:hover { transform:none; box-shadow:none; border-color:#b9b19f; }
+.node.is-defunct .n-name, .node.is-inactive .n-name { text-decoration:line-through; text-decoration-thickness:1.5px; color:#696b63; }
+.node.is-defunct .n-value, .node.is-inactive .n-value, .node.is-defunct .n-sub, .node.is-inactive .n-sub { color:#777970; }
+.node.is-defunct .n-metric, .node.is-inactive .n-metric { color:#8a8b82; }
+.node.is-defunct .income-timeline, .node.is-inactive .income-timeline { color:#8d8a80; }
+.node.is-defunct .income-timeline .bar, .node.is-inactive .income-timeline .bar { fill:#99958a; }
+.node.is-defunct .income-timeline .zero, .node.is-inactive .income-timeline .zero { fill:#99958a; fill-opacity:.25; }
+.node.is-defunct .timeline-note, .node.is-inactive .timeline-note { color:#8a8b82; }
 .timeline { display:grid; gap:0; border-left:2px solid var(--line); margin-left:8px; }
 .tl-item { display:grid; grid-template-columns:124px minmax(0,1fr); gap:18px; padding:14px 0 14px 18px; position:relative; }
 .tl-item::before { content:""; position:absolute; left:-6px; top:21px; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid var(--bg); }
@@ -70,7 +79,8 @@ h3 { font-size:22px; font-weight:600; }
 .tl-body p { margin:5px 0 0; color:var(--muted); font-size:13px; }
 /* Territories: four columns from C, income last */
 .territories-wrap { overflow-x:auto; padding-bottom:4px; }
-.territories { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; min-width:1080px; align-items:start; }
+.territories { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; min-width:860px; align-items:start; }
+.income-columns { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; align-items:start; min-width:1080px; }
 .lane { border-radius:20px; padding:12px; border:1px solid var(--line); background:rgba(255,253,248,.62); }
 .lane-title { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding:4px 5px 12px; }
 .lane-title i { width:9px; height:9px; border-radius:50%; display:inline-block; }
@@ -171,8 +181,13 @@ body.drawer-open .drawer { transform:none; }
     </section>
 
     <section class="section" id="bodies">
-      <div class="section-head"><div><p class="eyebrow">04 · Browse the data</p><h2>Software, education, community &amp; reach, and income.</h2></div><p>Cards are ranked most impressive first within each area. Income is ordered active first, then historical or inactive, with 2007–present timelines where a series exists.</p></div>
+      <div class="section-head"><div><p class="eyebrow">04 · Software, education, community &amp; reach</p><h2>What has been built, taught, and reached.</h2></div><p>Cards are ranked most impressive first within each column. Open any card for its own record, series, and source.</p></div>
       <div class="territories-wrap"><div class="territories" id="territories-grid"></div></div>
+    </section>
+
+    <section class="section" id="income">
+      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Active sources first, then historical, defunct, or dormant; timelines cover 2007–present where a yearly series exists.</p></div>
+      <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
       <p class="footer" style="padding-bottom:0">Income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
     </section>
   </div>
@@ -180,7 +195,7 @@ body.drawer-open .drawer { transform:none; }
   <section class="support" id="support">
     <div class="wrap support-grid">
       <div>
-        <p class="eyebrow">05 · Sponsor</p>
+        <p class="eyebrow">06 · Sponsor</p>
         <h2>Sponsor open-source maintenance.</h2>
         <p>Direct sponsorship funds ongoing maintenance across packages, repositories, Dorothy, writing, and public community work. Public sponsors are listed; private sponsors count only in totals.</p>
         <div class="support-actions">
@@ -242,7 +257,8 @@ body.drawer-open .drawer { transform:none; }
       ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : `<div class="timeline-note">No public yearly series</div>`
       : `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
     const status = isIncome && eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
-    return `<button type="button" class="node ${eco.category} ${isIncome ? "income-card" : ""}" data-eco="${esc(eco.id)}">
+    const disabledClass = isIncome && (eco.status === "defunct" || eco.status === "inactive") ? `is-${eco.status}` : "";
+    return `<button type="button" class="node ${eco.category} ${isIncome ? "income-card" : ""} ${disabledClass}" data-eco="${esc(eco.id)}">
       <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
       <div class="n-value">${esc(eco.value)}</div>
       <div class="n-sub">${esc(eco.sub)}</div>
@@ -308,28 +324,36 @@ body.drawer-open .drawer { transform:none; }
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
     const cats = all.categories;
     const ranking = all.siteRanking?.[state.site] || {};
-    const territoryHtml = cats.map((cat) => {
-      const items = view.ecosystems.filter((eco) => eco.category === cat.id);
-      const order = ranking[cat.id] || [];
-      items.sort((a, b) => {
-        const ai = order.indexOf(a.id), bi = order.indexOf(b.id);
-        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
-      });
+    const sortFor = (items, order) => items.slice().sort((a, b) => {
+      const ai = order.indexOf(a.id), bi = order.indexOf(b.id);
+      return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+    });
+    const territoryHtml = cats.filter((cat) => cat.id !== "income").map((cat) => {
+      const items = sortFor(view.ecosystems.filter((eco) => eco.category === cat.id), ranking[cat.id] || []);
       if (!items.length) return "";
       const note = cat.id === "education"
         ? "11 conferences · 8 meetups · 7 trainings."
-        : cat.id === "income"
-          ? "Active first, then historical or inactive. Timelines 2007–2026 where a yearly series exists."
-          : cat.id === "software"
-            ? "Ranked by reach: npm downloads, stars, then gists, packs, and crates."
-            : "Ranked by reach: web traffic, forum, reputation, and audiences.";
-      return `<section class="lane ${cat.id}" ${cat.id === "income" ? 'id="income"' : ""}>
+        : cat.id === "software"
+          ? "Ranked by reach: npm downloads, stars, then gists, packs, and crates."
+          : "Ranked by reach: web traffic, forum, reputation, and audiences.";
+      return `<section class="lane ${cat.id}">
         <div class="lane-title"><i></i><span>${esc(cat.label)}</span><small>${items.length} cards</small></div>
         <p class="lane-note">${esc(note)}</p>
         <div class="lane-list ${cat.id === "education" ? "edu-sub" : ""}">${items.map((eco) => cardHtml(eco)).join("")}</div>
       </section>`;
     }).join("");
     $("territories-grid").innerHTML = territoryHtml;
+    const incomeItems = sortFor(view.ecosystems.filter((eco) => eco.category === "income"), ranking.income || []);
+    const incomeGroups = all.incomeGroups || [];
+    $("income-columns").innerHTML = incomeGroups.map((group) => {
+      const items = incomeItems.filter((eco) => eco.incomeGroup === group.id);
+      if (!items.length) return "";
+      return `<section class="lane income">
+        <div class="lane-title"><i></i><span>${esc(group.label)}</span><small>${items.length} cards</small></div>
+        <p class="lane-note">${esc(group.note)}</p>
+        <div class="lane-list">${items.map((eco) => cardHtml(eco)).join("")}</div>
+      </section>`;
+    }).join("");
   }
   function openEco(id) {
     const view = siteData(state.site);

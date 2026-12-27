@@ -54,8 +54,8 @@ footer { padding:24px 0 46px; border-top:1px solid var(--line); color:var(--mute
     <article class="card" style="grid-column:1/-1;border-color:#1f6b4f">
       <div class="card-head"><div><span class="tag" style="background:#dfeee5;color:#1f6b4f;border-color:#a8cdb8">Concept A+ · Expanded direction</span><h2>Guided narrative × four territory columns</h2></div></div>
       <div class="preview"><div class="p-row"><div class="p-block big accent"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div></div>
-      <p><b>Idea:</b> keep A's editorial story, add the full current snapshot details (top npm packages, top repositories, channels/forum, web reach and API links), then browse by four columns. Education is split into conferences, meetups, and trainings; community includes Cloudflare reach; income is last and ordered active first, then historical/inactive, with 2007–present timelines where a series exists; sponsorship calls follow income.</p>
-      <ul><li>Cards ranked most impressive first within each area; income ranked active → historical/defunct/inactive.</li><li>Bevry view includes Bevry npm, repositories, Discourse/YouTube/Cloudflare details, Coda Packs, funding sources, and invoices — not a reduced shell.</li><li>No misc column, no website archive references.</li></ul>
+      <p><b>Idea:</b> keep A's editorial story, add current snapshot details (top npm packages, top repositories, channels/forum, web reach and API links), then a pane for Software / Education / Community &amp; Reach, a separate Income pane with four columns (Projects, Consulting, Employee, Sponsor), and a separate Sponsor pane.</p>
+      <ul><li>Cards ranked most impressive first within each area; income columns ordered active first, then historical/defunct/inactive.</li><li>Coda Packs and TideLift sit under Projects; employee income separate; sponsors separate.</li><li>Bevry view includes full Bevry npm, repositories, Discourse/YouTube/Cloudflare details, Coda Packs, funding sources, and invoices. No misc column or website archive references.</li></ul>
       <a class="open" href="concept-5-a-expanded.html">Open Concept A+ ↗</a>
     </article>
     <article class="card">
@@ -91,6 +91,31 @@ footer { padding:24px 0 46px; border-top:1px solid var(--line); color:var(--mute
       <a class="open" href="concept-4-ledger.html">Open Concept D ↗</a>
     </article>
   </div>
+  <section style="padding:8px 0 26px">
+    <p class="eyebrow" style="margin-bottom:8px">Detail drill-down mockups</p>
+    <h2 style="margin:0 0 8px;font:500 30px/1.1 Georgia, serif;letter-spacing:-.02em">How every package, repository, and ecosystem opens into its own data over time.</h2>
+    <p style="color:#4e534b;margin:0 0 18px;max-width:760px">Three patterns for the finer detail layer. Each example uses the same underlying data: yearly npm downloads 2015–2026, version/release counts, dependents, repository stars/forks/contributors/commits, created dates, and source links.</p>
+    <div class="grid" style="padding:0">
+      <article class="card">
+        <div class="card-head"><div><span class="tag">Detail A · Record page</span><h2>Full record dossier</h2></div></div>
+        <p><b>Idea:</b> every package, repository, and ecosystem has a shareable page: breadcrumb, identity header, KPI strip, metric tabs over time, data table, event timeline, record fields, source links, and related-record buttons.</p>
+        <ul><li>Best for direct links, evidence, SEO, and deep reading.</li><li>Shows package yearly/cumulative/monthly downloads and repository metrics/related package series in one place.</li><li>Tradeoff: clicking moves away from the grid/overview context.</li></ul>
+        <a class="open" href="detail-a-record-page.html">Open Detail A ↗</a>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><span class="tag">Detail B · Inspector</span><h2>Split-pane context inspector</h2></div></div>
+        <p><b>Idea:</b> a searchable record list stays on the left while the selected package/repository opens in the main pane and a compact inspector on the right.</p>
+        <ul><li>Best for fast comparison and browsing every package/repository without losing your place.</li><li>Metric tabs switch the center chart; related records jump selection in place.</li><li>Tradeoff: narrower chart area and dense on tablet/mobile.</li></ul>
+        <a class="open" href="detail-b-inspector.html">Open Detail B ↗</a>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><span class="tag">Detail C · Expand + compare</span><h2>Expandable grid &amp; overlay compare</h2></div></div>
+        <p><b>Idea:</b> cards expand inline to reveal KPI strips, charts, data tables, timelines, and related links; compare mode overlays up to three package series on one chart.</p>
+        <ul><li>Best for scanning a grid, mobile browsing, and comparing packages over time.</li><li>Repository cards open their data points or related package download series in place.</li><li>Tradeoff: expanded cards can make long pages; compare works for packages with shared series.</li></ul>
+        <a class="open" href="detail-c-compare-grid.html">Open Detail C ↗</a>
+      </article>
+    </div>
+  </section>
   <section class="recommend">
     <h2>How to choose</h2>
     <p><b>If the site is mainly for strangers, sponsors, and grant reviewers:</b> Concept A gives the clearest first read. <b>If it is mainly for analysts and power users:</b> Concept B is the strongest working tool. <b>If breadth and exploration matter most:</b> Concept C communicates the ecosystem map best. <b>If financial transparency and evidence are the headline:</b> Concept D makes the accounting boundaries explicit. My recommendation is to pick one primary direction and optionally borrow one or two interaction ideas from the others (for example: the ledger’s income table inside the narrative concept, or the workbench inspector inside the atlas).</p>

@@ -1054,7 +1054,8 @@ window.IMPACT_MOCKUP = {
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
       "status": "historical",
-      "statusLabel": "Historical · 2013–2014"
+      "statusLabel": "Historical · 2013–2014",
+      "incomeGroup": "projects"
     },
     {
       "id": "billing-consulting",
@@ -1152,7 +1153,8 @@ window.IMPACT_MOCKUP = {
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
       "status": "active",
-      "statusLabel": "Active · invoices through 2026"
+      "statusLabel": "Active · invoices through 2026",
+      "incomeGroup": "consulting"
     },
     {
       "id": "billing-balupton",
@@ -1250,7 +1252,8 @@ window.IMPACT_MOCKUP = {
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
       "status": "active",
-      "statusLabel": "Active · invoices through 2026"
+      "statusLabel": "Active · invoices through 2026",
+      "incomeGroup": "projects"
     },
     {
       "id": "employee-income",
@@ -1348,7 +1351,8 @@ window.IMPACT_MOCKUP = {
       "url": "/v1/employee-income.json",
       "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; Platform Interactive retained payslips Nov 2008–Mar 2009 and News Corp/CXC PAYG summaries May–Jul 2017.",
       "status": "historical",
-      "statusLabel": "Historical · 2008–2017"
+      "statusLabel": "Historical · 2008–2017",
+      "incomeGroup": "employee"
     },
     {
       "id": "coda-packs-income",
@@ -1447,7 +1451,8 @@ window.IMPACT_MOCKUP = {
       "detail": "Observed paid Coda Pack subscriptions from owner-verified Coda sale notification emails (2025-04-23): CoinGecko 6 paid subs/$168 gross MRR, Zapier Hooks 20/$116, Formatting 3/$20; total 29 paid subscriptions/$304 gross MRR → $212.80 net after Coda's 30% fee. Customer/workspace names withheld; no Stripe Express payout export available.",
       "url": "https://coda.io/@balupton/packs",
       "status": "active",
-      "statusLabel": "Active · published packs"
+      "statusLabel": "Active · published packs",
+      "incomeGroup": "projects"
     },
     {
       "id": "sponsors-github",
@@ -1546,7 +1551,8 @@ window.IMPACT_MOCKUP = {
       "url": "https://github.com/sponsors/balupton",
       "seriesNote": "Monthly recurring GitHub sponsorship at each year end (USD), zero-filled 2007–2026; no public series before 2019.",
       "status": "active",
-      "statusLabel": "Active · current monthly"
+      "statusLabel": "Active · current monthly",
+      "incomeGroup": "sponsor"
     },
     {
       "id": "sponsors-opencollective",
@@ -1645,11 +1651,12 @@ window.IMPACT_MOCKUP = {
       "detail": "Open Collective for the bevry collective: $160 all-time from 3 public contributors (2016–2023); all historical orders cancelled or errored, so 0 active sponsors and $0/month. Public sponsors only.",
       "url": "https://opencollective.com/bevry",
       "status": "inactive",
-      "statusLabel": "Inactive · $0 monthly"
+      "statusLabel": "Inactive · $0 monthly",
+      "incomeGroup": "sponsor"
     },
     {
       "id": "tidelift",
-      "name": "TideLift (defunct)",
+      "name": "TideLift",
       "category": "income",
       "sites": [
         "balupton",
@@ -1744,7 +1751,8 @@ window.IMPACT_MOCKUP = {
       "url": "https://tidelift.com/lifter/income",
       "seriesNote": "TideLift payments received per year (USD), 2007–2026 zero-filled; 50 payments Dec 2022–Dec 2026, program defunct Dec 2026.",
       "status": "defunct",
-      "statusLabel": "Defunct · Dec 2026"
+      "statusLabel": "Defunct · Dec 2026",
+      "incomeGroup": "projects"
     },
     {
       "id": "sponsors-thanksdev",
@@ -1762,7 +1770,8 @@ window.IMPACT_MOCKUP = {
       "detail": "ThanksDev public dependee API for gh/bevry: $10.07 from 1 donor in the last 30 days; $219.74 from 11 donors in the last 365 days (4 qualifying at the 100-cent threshold). No per-year history.",
       "url": "https://thanks.dev/d/gh/bevry",
       "status": "active",
-      "statusLabel": "Active · rolling window"
+      "statusLabel": "Active · rolling window",
+      "incomeGroup": "sponsor"
     },
     {
       "id": "sponsors-liberapay",
@@ -1780,7 +1789,8 @@ window.IMPACT_MOCKUP = {
       "detail": "Liberapay public.json for bevry reports 0 patrons and $0.00 current receiving; no historical ledger is available.",
       "url": "https://liberapay.com/bevry",
       "status": "inactive",
-      "statusLabel": "Inactive · $0 weekly"
+      "statusLabel": "Inactive · $0 weekly",
+      "incomeGroup": "sponsor"
     }
   ],
   "billing": [
@@ -3513,5 +3523,522 @@ window.IMPACT_MOCKUP = {
         "sponsors-liberapay"
       ]
     }
-  }
+  },
+  "detailData": {
+    "packages": [
+      {
+        "id": "domain-browser",
+        "kind": "package",
+        "name": "domain-browser",
+        "scope": "@bevryme",
+        "ecosystemId": "npm-bevryme",
+        "description": "Node's domain module for the web browser",
+        "downloads": 51301635,
+        "allTimeDownloads": 4247169116,
+        "firstRelease": "2013-09-18",
+        "latestRelease": "2023-12-29",
+        "versions": 91,
+        "dependentRepos": 776804,
+        "dependentPackages": 687,
+        "repository": "https://github.com/bevry/domain-browser",
+        "repoName": "bevry/domain-browser",
+        "stars": 32,
+        "forks": 13,
+        "contributors": 6,
+        "commits": 69,
+        "language": "JavaScript",
+        "createdAt": "2013-09-18",
+        "homepage": null,
+        "yearly": [
+          {
+            "label": "2015",
+            "value": 9865221
+          },
+          {
+            "label": "2016",
+            "value": 29603998
+          },
+          {
+            "label": "2017",
+            "value": 72500154
+          },
+          {
+            "label": "2018",
+            "value": 166773605
+          },
+          {
+            "label": "2019",
+            "value": 290035017
+          },
+          {
+            "label": "2020",
+            "value": 461946583
+          },
+          {
+            "label": "2021",
+            "value": 632781259
+          },
+          {
+            "label": "2022",
+            "value": 622939417
+          },
+          {
+            "label": "2023",
+            "value": 515537179
+          },
+          {
+            "label": "2024",
+            "value": 426054464
+          },
+          {
+            "label": "2025",
+            "value": 470937994
+          },
+          {
+            "label": "2026",
+            "value": 548194225
+          }
+        ]
+      },
+      {
+        "id": "stream-browserify",
+        "kind": "package",
+        "name": "stream-browserify",
+        "scope": "@balupton",
+        "ecosystemId": "npm-balupton",
+        "description": "https://github.com/browserify/stream-browserify",
+        "downloads": 126828660,
+        "allTimeDownloads": 5317203336,
+        "firstRelease": "2013-12-03",
+        "latestRelease": "2020-04-16",
+        "versions": 14,
+        "dependentRepos": 818738,
+        "dependentPackages": 5224,
+        "repository": "https://github.com/browserify/stream-browserify",
+        "repoName": "browserify/stream-browserify",
+        "stars": null,
+        "forks": null,
+        "contributors": null,
+        "commits": null,
+        "language": null,
+        "createdAt": null,
+        "homepage": null,
+        "yearly": [
+          {
+            "label": "2015",
+            "value": 11351463
+          },
+          {
+            "label": "2016",
+            "value": 34353131
+          },
+          {
+            "label": "2017",
+            "value": 79224386
+          },
+          {
+            "label": "2018",
+            "value": 155809115
+          },
+          {
+            "label": "2019",
+            "value": 296825905
+          },
+          {
+            "label": "2020",
+            "value": 476062852
+          },
+          {
+            "label": "2021",
+            "value": 669529319
+          },
+          {
+            "label": "2022",
+            "value": 688928603
+          },
+          {
+            "label": "2023",
+            "value": 620194929
+          },
+          {
+            "label": "2024",
+            "value": 559918990
+          },
+          {
+            "label": "2025",
+            "value": 669655891
+          },
+          {
+            "label": "2026",
+            "value": 1055348752
+          }
+        ]
+      },
+      {
+        "id": "binaryextensions",
+        "kind": "package",
+        "name": "binaryextensions",
+        "scope": "@bevryme",
+        "ecosystemId": "npm-bevryme",
+        "description": "The definitive listing of filename extensions that are used for binary files.",
+        "downloads": 24831632,
+        "allTimeDownloads": 679583270,
+        "firstRelease": "2013-12-10",
+        "latestRelease": "2023-12-29",
+        "versions": 119,
+        "dependentRepos": 85980,
+        "dependentPackages": 51,
+        "repository": "https://github.com/bevry/binaryextensions",
+        "repoName": "bevry/binaryextensions",
+        "stars": 8,
+        "forks": 4,
+        "contributors": 1,
+        "commits": 60,
+        "language": "TypeScript",
+        "createdAt": "2013-12-10",
+        "homepage": null,
+        "yearly": [
+          {
+            "label": "2015",
+            "value": 1990094
+          },
+          {
+            "label": "2016",
+            "value": 8311202
+          },
+          {
+            "label": "2017",
+            "value": 12294586
+          },
+          {
+            "label": "2018",
+            "value": 27417424
+          },
+          {
+            "label": "2019",
+            "value": 30427480
+          },
+          {
+            "label": "2020",
+            "value": 38242062
+          },
+          {
+            "label": "2021",
+            "value": 49819378
+          },
+          {
+            "label": "2022",
+            "value": 59340540
+          },
+          {
+            "label": "2023",
+            "value": 58180314
+          },
+          {
+            "label": "2024",
+            "value": 72241450
+          },
+          {
+            "label": "2025",
+            "value": 100625891
+          },
+          {
+            "label": "2026",
+            "value": 220692849
+          }
+        ]
+      },
+      {
+        "id": "docpad",
+        "kind": "package",
+        "name": "docpad",
+        "scope": "@bevryme",
+        "ecosystemId": "npm-bevryme",
+        "description": "Empower your website frontends with layouts, meta-data, pre-processors (markdown, jade, coffeescript, etc.), partials, skeletons, file watching, querying, and an amazing plugin system. DocPad will streamline your web development process allowing you to craft powerful static sites quicker than ever before.",
+        "downloads": 4018,
+        "allTimeDownloads": 1135238,
+        "firstRelease": "2011-05-08",
+        "latestRelease": "2020-09-08",
+        "versions": 415,
+        "dependentRepos": 1793,
+        "dependentPackages": 151,
+        "repository": "https://github.com/docpad/docpad",
+        "repoName": "docpad/docpad",
+        "stars": 3045,
+        "forks": 235,
+        "contributors": 48,
+        "commits": 1282,
+        "language": "CoffeeScript",
+        "createdAt": "2011-03-17",
+        "homepage": "https://docpad.bevry.me",
+        "yearly": [
+          {
+            "label": "2015",
+            "value": 480177
+          },
+          {
+            "label": "2016",
+            "value": 120287
+          },
+          {
+            "label": "2017",
+            "value": 101940
+          },
+          {
+            "label": "2018",
+            "value": 70951
+          },
+          {
+            "label": "2019",
+            "value": 44409
+          },
+          {
+            "label": "2020",
+            "value": 44586
+          },
+          {
+            "label": "2021",
+            "value": 40391
+          },
+          {
+            "label": "2022",
+            "value": 63551
+          },
+          {
+            "label": "2023",
+            "value": 50425
+          },
+          {
+            "label": "2024",
+            "value": 45439
+          },
+          {
+            "label": "2025",
+            "value": 21271
+          },
+          {
+            "label": "2026",
+            "value": 51811
+          }
+        ]
+      }
+    ],
+    "repositories": [
+      {
+        "id": "docpad/docpad",
+        "kind": "repository",
+        "name": "docpad/docpad",
+        "owner": "docpad",
+        "description": "Empower your website frontends with layouts, meta-data, pre-processors (markdown, jade, coffeescript, etc.), partials, skeletons, file watching, querying, and an amazing plugin system. DocPad will streamline your web development process allowing you to craft powerful static sites quicker than ever before.",
+        "url": "https://github.com/docpad/docpad",
+        "homepage": "https://docpad.bevry.me",
+        "stars": 3045,
+        "forks": 235,
+        "contributors": 48,
+        "commits": 1282,
+        "createdAt": "2011-03-17",
+        "language": "CoffeeScript",
+        "archived": false,
+        "ecosystemId": "repos-bevry",
+        "relatedPackage": "docpad",
+        "relatedPackageSeries": [
+          {
+            "label": "2015",
+            "value": 480177
+          },
+          {
+            "label": "2016",
+            "value": 120287
+          },
+          {
+            "label": "2017",
+            "value": 101940
+          },
+          {
+            "label": "2018",
+            "value": 70951
+          },
+          {
+            "label": "2019",
+            "value": 44409
+          },
+          {
+            "label": "2020",
+            "value": 44586
+          },
+          {
+            "label": "2021",
+            "value": 40391
+          },
+          {
+            "label": "2022",
+            "value": 63551
+          },
+          {
+            "label": "2023",
+            "value": 50425
+          },
+          {
+            "label": "2024",
+            "value": 45439
+          },
+          {
+            "label": "2025",
+            "value": 21271
+          },
+          {
+            "label": "2026",
+            "value": 51811
+          }
+        ]
+      },
+      {
+        "id": "browserstate/history.js",
+        "kind": "repository",
+        "name": "browserstate/history.js",
+        "owner": "browserstate",
+        "description": "History.js gracefully supports the HTML5 History/State APIs (pushState, replaceState, onPopState) in all browsers. Including continued support for data, titles, replaceState. Supports jQuery, MooTools and Prototype.  For HTML5 browsers this means that you can modify the URL directly, without needing to use hashes anymore. For HTML4 browsers it will revert back to using the old onhashchange functionality.",
+        "url": "https://github.com/browserstate/history.js",
+        "homepage": "http://browserstate.github.com/history.js/demo/",
+        "stars": 10635,
+        "forks": 1294,
+        "contributors": 26,
+        "commits": 257,
+        "createdAt": "2011-01-20",
+        "language": "JavaScript",
+        "archived": false,
+        "ecosystemId": "repos-bevry",
+        "relatedPackage": null,
+        "relatedPackageSeries": []
+      },
+      {
+        "id": "bevry/dorothy",
+        "kind": "repository",
+        "name": "bevry/dorothy",
+        "owner": "bevry",
+        "description": "🧙🏻‍♀️ Terminal ecosystem, featuring: ① Framework for cross-shell/cli/tui scripting: bash/nu/deno/unix/… ② Overlay for cross-shell/env/dotfile interop: bash/zsh/fish/nu/… ③ Manager for cross-source packages/apps/utilities: github/brew/apt/flatpak/appimage/cargo/npm/… ④ Hundreds of cross-os commands: macos/linux/windows, x86/arm.",
+        "url": "https://github.com/bevry/dorothy",
+        "homepage": null,
+        "stars": 585,
+        "forks": 37,
+        "contributors": 12,
+        "commits": 3951,
+        "createdAt": "2013-03-28",
+        "language": "Shell",
+        "archived": false,
+        "ecosystemId": "repos-bevry",
+        "relatedPackage": null,
+        "relatedPackageSeries": []
+      },
+      {
+        "id": "bevry/domain-browser",
+        "kind": "repository",
+        "name": "bevry/domain-browser",
+        "owner": "bevry",
+        "description": "Node's domain module for the web browser",
+        "url": "https://github.com/bevry/domain-browser",
+        "homepage": null,
+        "stars": 32,
+        "forks": 13,
+        "contributors": 6,
+        "commits": 69,
+        "createdAt": "2013-09-18",
+        "language": "JavaScript",
+        "archived": false,
+        "ecosystemId": "repos-bevry",
+        "relatedPackage": "domain-browser",
+        "relatedPackageSeries": [
+          {
+            "label": "2015",
+            "value": 9865221
+          },
+          {
+            "label": "2016",
+            "value": 29603998
+          },
+          {
+            "label": "2017",
+            "value": 72500154
+          },
+          {
+            "label": "2018",
+            "value": 166773605
+          },
+          {
+            "label": "2019",
+            "value": 290035017
+          },
+          {
+            "label": "2020",
+            "value": 461946583
+          },
+          {
+            "label": "2021",
+            "value": 632781259
+          },
+          {
+            "label": "2022",
+            "value": 622939417
+          },
+          {
+            "label": "2023",
+            "value": 515537179
+          },
+          {
+            "label": "2024",
+            "value": 426054464
+          },
+          {
+            "label": "2025",
+            "value": 470937994
+          },
+          {
+            "label": "2026",
+            "value": 548194225
+          }
+        ]
+      },
+      {
+        "id": "bevry/coda-packs",
+        "kind": "repository",
+        "name": "bevry/coda-packs",
+        "owner": "bevry",
+        "description": "Monorepo of Coda packs",
+        "url": "https://github.com/bevry/coda-packs",
+        "homepage": null,
+        "stars": 14,
+        "forks": 1,
+        "contributors": 1,
+        "commits": 35,
+        "createdAt": "2022-08-01",
+        "language": "TypeScript",
+        "archived": false,
+        "ecosystemId": "repos-bevry",
+        "relatedPackage": null,
+        "relatedPackageSeries": []
+      }
+    ]
+  },
+  "incomeGroups": [
+    {
+      "id": "projects",
+      "label": "Projects",
+      "note": "Own-project invoices, Coda Packs, and TideLift historical."
+    },
+    {
+      "id": "consulting",
+      "label": "Consulting",
+      "note": "Non-Bevry client invoices."
+    },
+    {
+      "id": "employee",
+      "label": "Employee",
+      "note": "PAYG wages, separate from invoices."
+    },
+    {
+      "id": "sponsor",
+      "label": "Sponsor",
+      "note": "Sponsorship, donations, and TideLift."
+    }
+  ]
 };
