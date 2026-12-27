@@ -107,6 +107,14 @@ test("record page detail copy stays visitor-focused", () => {
   for (const html of [indexHtml, baluptonHtml]) {
     assert.ok(html.includes("/api/owner/billing"));
     assert.ok(html.includes("Owner-only de-anonymised client aggregates"));
+    assert.ok(html.includes("owner-only-badge"));
+    assert.ok(html.includes("const chartHtml = hasSeries ?"));
+  }
+  for (const marker of ["detectDefaultCurrency", "convertedCardValue", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge"]) {
+    assert.ok(recordHtml.includes(marker), marker);
+  }
+  for (const marker of ["Stack Overflow reputation snapshots from the Wayback Machine", "Videos with publish dates in the YouTube Takeout archive", "Current story views grouped by publish year", "Daily page views across active zones"]) {
+    assert.ok(impactDataJs.includes(marker), marker);
   }
 });
 

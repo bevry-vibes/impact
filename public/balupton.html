@@ -31,7 +31,8 @@ button { font:inherit; }
 .currency-seg button:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
 .owner-access { border:0; background:transparent; color:var(--muted); padding:2px 0; font-size:10.5px; font-weight:650; cursor:pointer; white-space:nowrap; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:2px; }
 .owner-access:hover { color:var(--green); }
-.owner-access.is-owner { color:var(--green); }
+.owner-access.is-owner { color:var(--green); border:1px dashed #a8cdb8; background:var(--green-soft); border-radius:999px; padding:2px 7px; text-decoration:none; }
+.owner-only-badge { display:inline-block; vertical-align:middle; background:#2b2620; color:#fffdf8; border-radius:999px; padding:2px 7px; font:850 9px/1.4 ui-sans-serif, sans-serif; letter-spacing:.07em; text-transform:uppercase; margin-left:6px; }
 .footer-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
 .footer-row .footer { flex:1 1 460px; }
 .footer-owner { flex:0 0 auto; padding-top:30px; }
@@ -54,9 +55,11 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
 .owner-modal .om-status.error { color:var(--rose); }
 .owner-modal .om-status.success { color:var(--green); }
 .owner-modal .om-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-.owner-billing-detail, .owner-billing-locked { margin-top:16px; border-top:1px solid var(--line); padding-top:14px; }
-.owner-billing-locked { background:#f7f1e5; border:1px dashed #cfc4b1; border-radius:13px; padding:13px; }
-.owner-billing-locked .ob-title, .owner-billing-detail .ob-title { font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; color:var(--green); margin-bottom:5px; }
+.owner-billing-detail, .owner-billing-locked { margin-top:16px; border-radius:14px; padding:13px; }
+.owner-billing-locked { background:#f7f1e5; border:1px dashed #cfc4b1; }
+.owner-billing-detail { background:#f6f1e6; border:1px dashed #9a8f7c; }
+.owner-billing-locked .ob-title, .owner-billing-detail .ob-title { font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; color:var(--green); margin-bottom:5px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.owner-billing-detail .ob-title { color:#2b2620; }
 .owner-billing-locked p { margin:0 0 9px; color:var(--muted); font-size:12px; }
 .owner-billing-detail .ob-section { margin-top:12px; }
 .owner-billing-detail .ob-section h4 { margin:0 0 6px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
@@ -749,7 +752,7 @@ body.drawer-open .drawer { transform:none; }
     const map = def?.cardMap?.[eco.id];
     if (!map) return "";
     if (!state.owner) {
-      return `<section class="owner-billing-locked"><div class="ob-title">Owner billing data · sign in</div><p>Sign in with b@lupton.cc or b@bevry.me to see the billing data that comprises this card.</p><button type="button" class="btn" data-owner-open>Owner sign in</button></section>`;
+      return `<section class="owner-billing-locked"><div class="ob-title">Owner billing data <span class="owner-only-badge">Owner only</span></div><p>Sign in with b@lupton.cc or b@bevry.me to see the billing data that comprises this card.</p><button type="button" class="btn" data-owner-open>Owner sign in</button></section>`;
     }
     const provider = def.providers?.[map.provider];
     if (!provider) return "";
@@ -758,7 +761,7 @@ body.drawer-open .drawer { transform:none; }
     const serviceRows = Object.entries(provider.services || {}).map(([name, row]) => `<tr class="${name === map.service ? "is-selected" : ""}"><td>${esc(name)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
     const yearRows = (provider.series?.invoicesByYear || []).filter((row) => row.invoices > 0 || Object.keys(row.byCurrency || {}).length).map((row) => `<tr><td>${esc(row.year)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
     return `<section class="owner-billing-detail">
-      <div class="ob-title">Owner billing data · comprises this card</div>
+      <div class="ob-title">Owner billing data · comprises this card <span class="owner-only-badge">Owner only</span></div>
       <p class="ob-note">Source: <a href="${esc(def.source.url)}" target="_blank" rel="noreferrer">${esc(def.source.label)}</a> · signed in as ${esc(state.owner.email)}</p>
       <div class="ob-section"><h4>Provider summary · ${esc(provider.label)}</h4><div class="ob-grid">
         <div class="ob-stat"><span>Invoices</span><strong>${num(provider.metrics.invoices)}</strong></div>
@@ -784,7 +787,7 @@ body.drawer-open .drawer { transform:none; }
           const years = client.firstYear === client.lastYear ? client.firstYear : `${client.firstYear}–${client.lastYear}`;
           return `<tr><td><strong>${esc(client.name)}</strong>${client.projects?.length ? `<div style="color:var(--muted);font-size:9.5px">${esc(client.projects.join(", "))}</div>` : ""}</td><td>${num(client.invoices)}</td><td>${esc(years || "—")}</td><td>${esc(currencies || "—")}</td><td>${esc(services || "—")}</td></tr>`;
         }).join("");
-        return `<div class="ob-section"><h4>Clients · ${esc(provider.label)} (${num(ownerProvider.clients.length)})</h4><div class="ob-table-wrap"><table><thead><tr><th>Client</th><th>Invoices</th><th>Years</th><th>Recorded currencies</th><th>Services</th></tr></thead><tbody>${rows}</tbody></table></div><p class="ob-note">Owner-only de-anonymised client aggregates; contacts, addresses, tax identifiers and invoice IDs are not shown.</p></div>`;
+        return `<div class="ob-section"><h4>Clients · ${esc(provider.label)} (${num(ownerProvider.clients.length)}) <span class="owner-only-badge">Owner only</span></h4><div class="ob-table-wrap"><table><thead><tr><th>Client</th><th>Invoices</th><th>Years</th><th>Recorded currencies</th><th>Services</th></tr></thead><tbody>${rows}</tbody></table></div><p class="ob-note">Owner-only de-anonymised client aggregates; contacts, addresses, tax identifiers and invoice IDs are not shown.</p></div>`;
       })()}
       <p class="ob-note">Currencies are shown in their recorded units and never converted or summed in this source view.</p>
     </section>`;
@@ -825,7 +828,8 @@ body.drawer-open .drawer { transform:none; }
     const range = eco.id === "coda-packs" ? "2025-2025" : "2026-2026";
     const displayValue = convertMoneyText(eco.value, state.currency, range);
     const displaySub = convertMoneyText(eco.sub, state.currency, range);
-    const chartHtml = `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
+    const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
+    const chartHtml = hasSeries ? `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>` : "";
     return `<button type="button" class="node ${eco.category}" data-eco="${esc(eco.id)}">
       <div class="n-top"><span class="n-name">${esc(eco.name)}</span></div>
       <div class="n-value-row"><span class="n-value">${esc(displayValue)}</span><span class="n-metric">${esc(eco.metric)}</span></div>

@@ -882,9 +882,27 @@ window.IMPACT_MOCKUP = {
       "metric": "YouTube subscribers",
       "value": "848",
       "sub": "204 videos · 177,906 views",
-      "series": [],
+      "series": [
+        {
+          "label": "2014",
+          "value": 9
+        },
+        {
+          "label": "2015",
+          "value": 8
+        },
+        {
+          "label": "2016",
+          "value": 5
+        },
+        {
+          "label": "2020",
+          "value": 14
+        }
+      ],
       "detail": "4 public channels: Benjamin Lupton (421 subscribers, 41 videos, 142,123 views), Bevry Study Group (398 subscribers, 127 videos, 34,720 views), Bevry Readings (24 subscribers, 6 videos, 800 views) and Bevry Backstage (5 subscribers, 30 videos, 263 views).",
-      "url": "https://www.youtube.com/user/balupton"
+      "url": "https://www.youtube.com/user/balupton",
+      "seriesNote": "Videos with publish dates in the YouTube Takeout archive (36 dated videos, 2014–2020); subscriber counts are current only."
     },
     {
       "id": "medium",
@@ -896,9 +914,55 @@ window.IMPACT_MOCKUP = {
       "metric": "Medium followers",
       "value": "1,193",
       "sub": "55,164 views · 51 stories",
-      "series": [],
+      "series": [
+        {
+          "label": "2013",
+          "value": 3628
+        },
+        {
+          "label": "2014",
+          "value": 2381
+        },
+        {
+          "label": "2015",
+          "value": 1509
+        },
+        {
+          "label": "2016",
+          "value": 4416
+        },
+        {
+          "label": "2017",
+          "value": 2629
+        },
+        {
+          "label": "2018",
+          "value": 39622
+        },
+        {
+          "label": "2019",
+          "value": 82
+        },
+        {
+          "label": "2020",
+          "value": 154
+        },
+        {
+          "label": "2022",
+          "value": 465
+        },
+        {
+          "label": "2023",
+          "value": 217
+        },
+        {
+          "label": "2024",
+          "value": 61
+        }
+      ],
       "detail": "Medium: 1,193 followers, 1 email subscriber and 51 stories, with 55,164 views and 19,850 reads. December 2026 recorded 28 views, 6 reads and -1 follower.",
-      "url": "https://medium.com/@balupton"
+      "url": "https://medium.com/@balupton",
+      "seriesNote": "Current story views grouped by publish year (2013–2024); historical view snapshots are not available."
     },
     {
       "id": "stackexchange",
@@ -910,9 +974,43 @@ window.IMPACT_MOCKUP = {
       "metric": "Stack Overflow reputation",
       "value": "49,209",
       "sub": "326 answers · 355 badges · 58 accounts",
-      "series": [],
+      "series": [
+        {
+          "label": "2009",
+          "value": 810
+        },
+        {
+          "label": "2011",
+          "value": 4215
+        },
+        {
+          "label": "2012",
+          "value": 5725
+        },
+        {
+          "label": "2013",
+          "value": 12460
+        },
+        {
+          "label": "2014",
+          "value": 17446
+        },
+        {
+          "label": "2016",
+          "value": 23994
+        },
+        {
+          "label": "2020",
+          "value": 39734
+        },
+        {
+          "label": "2026",
+          "value": 49209
+        }
+      ],
       "detail": "58 Stack Exchange network accounts. Stack Overflow: 49,209 reputation, 326 answers, 76 questions and 355 badges. Network totals: 57,626 reputation and 606 badges.",
-      "url": "https://stackoverflow.com/users/130638/balupton"
+      "url": "https://stackoverflow.com/users/130638/balupton",
+      "seriesNote": "Stack Overflow reputation snapshots from the Wayback Machine (2009–2020) and current 2026 total."
     },
     {
       "id": "bluesky",
@@ -1051,9 +1149,123 @@ window.IMPACT_MOCKUP = {
       "metric": "requests · last 28 days",
       "value": "1.4M",
       "sub": "168.8K page views · 5,208 avg daily uniques",
-      "series": [],
+      "series": [
+        {
+          "label": "11-29",
+          "value": 3828
+        },
+        {
+          "label": "11-30",
+          "value": 3969
+        },
+        {
+          "label": "12-01",
+          "value": 3916
+        },
+        {
+          "label": "12-02",
+          "value": 3543
+        },
+        {
+          "label": "12-03",
+          "value": 3701
+        },
+        {
+          "label": "12-04",
+          "value": 4446
+        },
+        {
+          "label": "12-05",
+          "value": 3657
+        },
+        {
+          "label": "12-06",
+          "value": 3595
+        },
+        {
+          "label": "12-07",
+          "value": 4560
+        },
+        {
+          "label": "12-08",
+          "value": 3473
+        },
+        {
+          "label": "12-09",
+          "value": 4294
+        },
+        {
+          "label": "12-10",
+          "value": 5765
+        },
+        {
+          "label": "12-11",
+          "value": 5055
+        },
+        {
+          "label": "12-12",
+          "value": 4478
+        },
+        {
+          "label": "12-13",
+          "value": 4661
+        },
+        {
+          "label": "12-14",
+          "value": 5561
+        },
+        {
+          "label": "12-15",
+          "value": 9200
+        },
+        {
+          "label": "12-16",
+          "value": 7735
+        },
+        {
+          "label": "12-17",
+          "value": 5337
+        },
+        {
+          "label": "12-18",
+          "value": 8620
+        },
+        {
+          "label": "12-19",
+          "value": 7647
+        },
+        {
+          "label": "12-20",
+          "value": 7865
+        },
+        {
+          "label": "12-21",
+          "value": 9450
+        },
+        {
+          "label": "12-22",
+          "value": 11418
+        },
+        {
+          "label": "12-23",
+          "value": 11344
+        },
+        {
+          "label": "12-24",
+          "value": 7667
+        },
+        {
+          "label": "12-25",
+          "value": 7298
+        },
+        {
+          "label": "12-26",
+          "value": 6729
+        }
+      ],
       "detail": "Cloudflare 28-day analytics: 7 active domains, 1,367,947 requests, 168,812 page views and 5,208 average daily unique visitors. Top domain: bevry.me with 924,386 requests.",
-      "url": "https://www.cloudflare.com"
+      "url": "https://www.cloudflare.com",
+      "seriesNote": "Daily page views across active zones for the last 28 days (29 Nov–26 Dec 2026)."
     },
     {
       "id": "billing-bevry",
