@@ -75,6 +75,32 @@ h1 { margin:0; font:500 clamp(34px,5vw,54px)/1.04 Georgia, serif; letter-spacing
 .card.design-d .metric { text-transform:none; letter-spacing:0; font-weight:750; font-size:10.5px; color:var(--accent); background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 25%, white); border-radius:999px; padding:2px 7px; }
 .card.design-d .foot { display:flex; justify-content:space-between; gap:8px; align-items:center; border-top:1px solid var(--line); margin-top:10px; padding-top:7px; color:var(--muted); font-size:10px; font-weight:700; }
 .card.design-d .foot strong { color:var(--accent); font-weight:800; }
+/* Combined B + D variants */
+.card.combo { --chip-border:color-mix(in srgb, var(--accent) 25%, white); }
+.card.combo .metric-chip { display:inline-block; color:var(--accent); background:var(--accent-soft); border:1px solid var(--chip-border); border-radius:999px; padding:2px 7px; font-size:10px; font-weight:800; letter-spacing:.02em; line-height:1.35; }
+.card.combo .foot { display:flex; justify-content:space-between; gap:8px; align-items:center; border-top:1px solid var(--line); margin-top:10px; padding-top:7px; color:var(--muted); font-size:10px; font-weight:700; }
+.card.combo .foot strong { color:var(--accent); font-weight:800; }
+/* E: figure-ledger hybrid */
+.card.design-e { border-left:4px solid var(--accent); }
+.card.design-e .value-row { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.card.design-e .value { color:var(--accent); font-size:32px; }
+.card.design-e .metric-chip { transform:translateY(-2px); }
+/* F: tinted evidence panel */
+.card.design-f { border-top:3px solid var(--accent); }
+.card.design-f .panel-figure { background:var(--accent-soft); border:1px solid var(--chip-border); border-radius:12px; padding:10px 11px; margin-top:9px; }
+.card.design-f .value-row { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.card.design-f .value { color:var(--accent); font-size:31px; }
+.card.design-f .sub { margin-top:8px; }
+/* G: compact proof strip */
+.card.design-g { border-top:3px solid var(--accent); padding:13px 14px; }
+.card.design-g .proof-row { display:flex; justify-content:space-between; gap:12px; align-items:flex-end; margin-top:8px; }
+.card.design-g .proof-main { min-width:0; }
+.card.design-g .value-row { display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; }
+.card.design-g .value { color:var(--accent); font-size:27px; }
+.card.design-g .metric-chip { font-size:9.5px; padding:2px 6px; }
+.card.design-g .spark { width:72px; flex:0 0 72px; height:30px; margin-top:0; }
+.card.design-g .spark svg { height:30px; }
+.card.design-g .sub { margin-top:6px; }
 .drawer-back { position:fixed; inset:0; background:rgba(25,30,25,.34); z-index:40; display:none; }
 .drawer { position:fixed; right:0; top:0; bottom:0; width:min(430px,94vw); background:var(--paper); z-index:41; border-left:1px solid var(--line); box-shadow:-20px 0 60px rgba(0,0,0,.14); transform:translateX(105%); transition:transform .2s ease; padding:24px; overflow:auto; }
 body.drawer-open .drawer-back { display:block; }
@@ -100,14 +126,17 @@ body.drawer-open .drawer { transform:none; }
     <a href="#design-b">B · Figure</a>
     <a href="#design-c">C · Split</a>
     <a href="#design-d">D · Evidence</a>
+    <a href="#design-e">E · B+D Ledger</a>
+    <a href="#design-f">F · B+D Panel</a>
+    <a href="#design-g">G · B+D Proof</a>
   </nav>
 </div></header>
 <main class="wrap">
   <section class="hero">
     <p class="eyebrow">Section 04 · What has been built, taught, and reached.</p>
-    <h1>Four clearer card designs.</h1>
-    <p class="lede">Every design puts the descriptor for the big number right next to it, so values like <strong>3</strong>, <strong>12</strong>, or <strong>30 / 887</strong> are never ambiguous. Same real data and date for all four; click any card to open its record drawer.</p>
-    <div class="jump"><a href="#design-a">A · Inline baseline (now in A+)</a><a href="#design-b">B · Figure panel</a><a href="#design-c">C · Number-first split</a><a href="#design-d">D · Evidence card</a></div>
+    <h1>Seven clearer card designs.</h1>
+    <p class="lede">Every design puts the descriptor for the big number right next to it, so values like <strong>3</strong>, <strong>12</strong>, or <strong>30 / 887</strong> are never ambiguous. Designs A–D are the original explorations; E–G combine the best of B (figure-led accent) and D (evidence chip + open-record footer). Same real data and date; click any card to open its record drawer.</p>
+    <div class="jump"><a href="#design-a">A · Inline baseline (now in A+)</a><a href="#design-b">B · Figure panel</a><a href="#design-c">C · Number-first split</a><a href="#design-d">D · Evidence card</a><a href="#design-e">E · B+D Figure ledger</a><a href="#design-f">F · B+D Tinted panel</a><a href="#design-g">G · B+D Compact proof</a></div>
   </section>
   <div id="designs"></div>
   <p class="footer">Sample cards use actual snapshot data from mockup-data.js. Design A is applied to concept-5-a-expanded.html. Descriptor labels clarify what each headline number measures; currencies/counts keep their recorded units.</p>
@@ -134,6 +163,9 @@ body.drawer-open .drawer { transform:none; }
     { id: "b", title: "Design B · Figure panel", note: "The big number is coloured in the category accent and paired with a stacked descriptor block on its right; a coloured rule anchors the card." },
     { id: "c", title: "Design C · Number-first split", note: "A compact analytical tile: value + descriptor left, sparkline right, supporting detail beneath." },
     { id: "d", title: "Design D · Evidence card", note: "A tighter ledger-style card with the descriptor as a visible chip beside the value and a clear “Open record” affordance." },
+    { id: "e", title: "Design E · B+D Figure ledger", note: "Combines B's coloured figure and accent rule with D's descriptor chip and evidence footer: a clear value-led card with a source-style footer.", combo: true },
+    { id: "f", title: "Design F · B+D Tinted panel", note: "Combines B's figure-panel emphasis with D's evidence framing: the value and descriptor chip sit together inside a tinted panel, followed by supporting detail and an open-record footer.", combo: true },
+    { id: "g", title: "Design G · B+D Compact proof", note: "Combines B's accent-led figure with D's terse ledger card: value + descriptor chip and compact sparkline share a proof row, with supporting detail and footer below.", combo: true },
   ];
   function eco(id) { return M.ecosystems.find((item) => item.id === id); }
   function chartHtml(eco) {
@@ -161,6 +193,30 @@ body.drawer-open .drawer { transform:none; }
         <div class="sub">${esc(eco.sub)}</div>
       </button>`;
     }
+    if (design === "e") {
+      return `<button type="button" class="card design-e combo ${eco.category}" data-eco="${esc(eco.id)}">
+        <span class="name">${esc(eco.name)}</span>
+        <div class="value-row"><span class="value">${esc(eco.value)}</span><span class="metric-chip">${esc(eco.metric)}</span></div>
+        <div class="sub">${esc(eco.sub)}</div>${spark}
+        <div class="foot"><span>Real recorded data</span><strong>Open record →</strong></div>
+      </button>`;
+    }
+    if (design === "f") {
+      return `<button type="button" class="card design-f combo ${eco.category}" data-eco="${esc(eco.id)}">
+        <span class="name">${esc(eco.name)}</span>
+        <div class="panel-figure"><div class="value-row"><span class="value">${esc(eco.value)}</span><span class="metric-chip">${esc(eco.metric)}</span></div></div>
+        <div class="sub">${esc(eco.sub)}</div>${spark}
+        <div class="foot"><span>Real recorded data</span><strong>Open record →</strong></div>
+      </button>`;
+    }
+    if (design === "g") {
+      return `<button type="button" class="card design-g combo ${eco.category}" data-eco="${esc(eco.id)}">
+        <span class="name">${esc(eco.name)}</span>
+        <div class="proof-row"><div class="proof-main"><div class="value-row"><span class="value">${esc(eco.value)}</span><span class="metric-chip">${esc(eco.metric)}</span></div></div>${spark}</div>
+        <div class="sub">${esc(eco.sub)}</div>
+        <div class="foot"><span>Real recorded data</span><strong>Open record →</strong></div>
+      </button>`;
+    }
     return `<button type="button" class="card design-d ${eco.category}" data-eco="${esc(eco.id)}">
       <span class="name">${esc(eco.name)}</span>
       <div class="value-row"><span class="value">${esc(eco.value)}</span><span class="metric">${esc(eco.metric)}</span></div>
@@ -169,7 +225,7 @@ body.drawer-open .drawer { transform:none; }
     </button>`;
   }
   $("designs").innerHTML = designs.map((design) => `<section class="design" id="design-${design.id}">
-    <div class="design-head"><div><h2>${esc(design.title)}${design.current ? '<span class="badge">Now in A+</span>' : ""}</h2><p>${esc(design.note)}</p></div></div>
+    <div class="design-head"><div><h2>${esc(design.title)}${design.current ? '<span class="badge">Now in A+</span>' : ""}${design.combo ? '<span class="badge" style="border-color:#cbb8ee;background:#efe7fb;color:#6929c4">Combines B + D</span>' : ""}</h2><p>${esc(design.note)}</p></div></div>
     <div class="lanes">${lanes.map((lane) => `<section class="lane ${lane.id}">
       <div class="lane-title"><i></i><span>${esc(lane.label)}</span></div>
       <p class="lane-note">${esc(lane.note)}</p>
