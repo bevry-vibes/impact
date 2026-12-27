@@ -7,7 +7,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": false
+    "run_worker_first": true
   },
   "vars": {
     // The worker refreshes the snapshot from this URL every 10 minutes and falls back to the bundled copy.

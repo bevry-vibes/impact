@@ -1,8 +1,10 @@
 # impact
 
-Generate live SVG and JSON banners for the measurable impact of Bevry and Benjamin Lupton: npm packages, GitHub repositories, sponsor revenue, and the Bevry Discourse community. Embed the banners in a GitHub profile README or a GitHub Sponsors page, or open the live gallery to preview interactive hover graphs.
+Public impact hub for Bevry and Benjamin Lupton, built for strangers, sponsors, grant programs, advertisers, and partners. It shows measurable open-source work across npm packages, GitHub repositories, Rust crates, the Bevry Discourse community, social channels, Cloudflare web analytics, and transparent funding sources.
 
-Live site and design gallery: <https://impact.bevry.me/>
+Live site: <https://impact.bevry.me/>
+
+Embeddable SVG and JSON banners remain available for GitHub profile READMEs and GitHub Sponsors pages. The owner-only design preview at <https://impact.bevry.me/preview> is gated by [bevry-auth](https://github.com/bevry-vibes/bevry-auth) magic-link sessions and shows every design, theme, and embed snippet; the public site shows one chosen design (Aurora).
 
 <p align="center">
   <picture>
@@ -23,11 +25,17 @@ Live site and design gallery: <https://impact.bevry.me/>
 | **Open Collective revenue** | `/v1/sponsors/opencollective.svg` | `/v1/sponsors/opencollective.json` | active sponsors, monthly sponsorship, total sponsorship for the Bevry collective |
 | **Discourse community** | `/v1/discourse.svg` | `/v1/discourse.json` | public topics, posts in public topics, and topic views from discourse.bevry.me |
 | owned repositories (extra) | `/v1/repos.svg`, `/v1/repos/owned.svg` | `/v1/repos.json`, `/v1/repos/owned.json` | combined source repositories across `balupton` and the 13 organisations |
-| index | — | `/v1/index.json` | endpoint list, designs, themes, and current headline metrics |
-| snapshot | — | `/v1/snapshot.json` | complete data snapshot with series, owners, packages, sponsors, and gaps |
+| Rust crates | — | `/v1/crates.json` | crates owned by balupton on crates.io: crate count, all-time downloads, last-90-day downloads, yearly series, package list |
+| audience and channels | — | `/v1/social.json` | YouTube channels, Twitch followers, Medium recent articles, and social profiles |
+| web analytics | — | `/v1/cloudflare.json` | Cloudflare zone HTTP requests, page views, daily unique visitors, 28-day series, and impact Worker requests |
+| funding options | — | `/v1/funding.json` | bevry.me/fund and github-backers funding registry, statuses, sponsor metrics, and public sponsors |
+| index | — | `/v1/index.json` | endpoint list, designs, themes, headline metrics, highlights, social, analytics, crates, and funding registry |
+| snapshot | — | `/v1/snapshot.json` | complete data snapshot with series, owners, packages, sponsors, new sources, and gaps |
 | health | — | `/healthz` | worker health and snapshot timestamp |
+| owner preview | — | `/preview` | server-gated owner design gallery; `/preview.html` redirects unless signed in |
+| auth | — | `/api/auth/request`, `/api/auth/verify`, `/api/auth/session`, `/api/auth/logout` | bevry-auth magic-link flow for owner access |
 
-All banners carry three metrics, and each metric has a graph over the years. JSON endpoints return the same metrics with the yearly series and source details. The static SVG and JSON contracts are unchanged by gallery interactivity: the landing page injects the same SVG inline to update a metric total and replace the time legend with the hovered year.
+All banners carry three metrics, and each metric has a graph over the years. JSON endpoints return the same metrics with the yearly series and source details. The static SVG and JSON contracts are unchanged by preview interactivity: the public evidence section and owner preview inject the same SVG inline to update a metric total and replace the time legend with the hovered year.
 
 ### query parameters
 
@@ -58,7 +66,24 @@ All designs use the same marker rules:
 - **Intermediate labels**: stated only when the chart has adequate room and spacing from the start label, end label, and other intermediate labels. The 10-year label takes priority over the 5-year label when space is tight.
 - With the standard 1200 px width, charts show centred edge labels plus 2015 and 2020 style intermediate labels where they fit; narrow charts fall back to the centred start and end labels alone.
 
-Open <https://impact.bevry.me/> to compare all designs and scopes in light and dark previews. Hover a graph (or focus it and use ← →) to update that panel's headline total and replace the bottom year legend with only the hovered year.
+Open <https://impact.bevry.me/> for the public impact hub. Sign in at <https://impact.bevry.me/preview> to compare all designs and scopes in light and dark previews. Hover a graph (or focus it and use ← →) to update that panel's headline total and replace the bottom year legend with only the hovered year.
+
+## owner preview and auth
+
+The public page is written for people who have never heard of Bevry or Benjamin Lupton: it explains the work, shows the evidence, lists funding options, and points to the open data. Design comparison lives behind a login wall:
+
+- `/preview` serves a magic-link sign-in page until an owner session cookie is present, then serves the owner design gallery.
+- `/preview.html` is never served without a session; unauthenticated requests redirect to `/preview`.
+- Auth follows [bevry-auth](https://github.com/bevry-vibes/bevry-auth): one AES-GCM encrypted `__Host-impact-session` cookie, browser-bound one-hour magic links that store only the token hash in a pending cookie, a three-day idle session refreshed on every authenticated request, same-origin POST checks, rate-limit hook, and fail-closed email delivery.
+- Owner accounts default to `b@lupton.cc` and `b@bevry.me`; override with `OWNER_EMAILS`.
+- Required production secrets: `SESSION_ENCRYPTION_KEY` (32 random bytes in base64url), `RELOOP_API_KEY`, and `EMAIL_FROM` (an address on a Reloop-verified domain). Set `AUTH_DEV_LINK=true` only for local development; it returns the link instead of emailing it.
+- ```sh
+  npx wrangler secret put SESSION_ENCRYPTION_KEY
+  npx wrangler secret put RELOOP_API_KEY
+  npx wrangler secret put EMAIL_FROM
+  ```
+
+Owner preview controls: theme (`auto`/`light`/`dark`), all three designs (`aurora`, `ledger`, `compact`), all eight scopes, and copyable embed snippets. The public page renders the Aurora design.
 
 ## embedding
 
@@ -87,7 +112,9 @@ SVG and JSON responses set `Cache-Control: public, max-age=300, s-maxage=300, st
 
 ## data and methodology
 
-The sync uses ecosyste.ms services, the official npm downloads API, the GitHub API as a fallback for ecosyste.ms gaps and for GitHub Sponsors data, Open Collective GraphQL, and the Discourse public JSON API. API responses are cached on disk under `.cache/sync` with TTLs and shared across CI runs through `actions/cache`.
+The sync uses ecosyste.ms services, the official npm downloads API, the GitHub API as a fallback for ecosyste.ms gaps and for GitHub Sponsors data, Open Collective GraphQL, ThanksDev, Liberapay, the Discourse public JSON API, crates.io, YouTube public channel pages, Twitch, Medium RSS, Cloudflare analytics, and the bevry.me/fund registry. API responses are cached on disk under `.cache/sync` with TTLs and shared across CI runs through `actions/cache`.
+
+GitHub repository Insights tabs (traffic views, clones, referrers, popular content) require push-authorized tokens and are not public. ecosyste.ms already supplies the public repository measurements used here (stars, contributors, commits, issues), so Insights traffic is not scraped or published.
 
 | source | fields | use |
 | --- | --- | --- |
@@ -103,6 +130,13 @@ The sync uses ecosyste.ms services, the official npm downloads API, the GitHub A
 | [ThanksDev API](https://api.thanks.dev/v1/vip/dependee/gh/bevry) | public dependee donors for platform `gh` and username `bevry` (from the `@bevry/github-api` default), last 30 days (`age=30`) and last 365 days (`age=365`) | current donor counts and donation totals in `sponsorSources.thanksdev`; no per-year history |
 | [Liberapay public JSON](https://liberapay.com/bevry/public.json) | `npatrons`, `receiving` | recorded current totals only (0 patrons, 0.00 USD); no historical ledger |
 | [Discourse JSON API](https://discourse.bevry.me/about.json) | `about.json`, paginated `latest.json` topics | public topic, post, and view counts with yearly series |
+| [crates.io API](https://crates.io/api/v1) | `crates?user_id=437022`, per-crate `downloads` | Rust crate count, all-time downloads, recent 90-day downloads, yearly series, crate list |
+| [YouTube](https://www.youtube.com) | public channel about pages for @balupton, Bevry Backstage, Bevry Study Group, Bevry Readings | subscribers, videos, total views, join date, channel links |
+| [Twitch](https://www.twitch.tv/balupton) | public channel response for balupton | current follower total and account creation date |
+| [Medium RSS](https://medium.com/feed/@balupton) | latest 10 stories and publish dates | recent article list and latest publication; followers and total stories are not estimated |
+| [Cloudflare analytics](https://developers.cloudflare.com/analytics/) | zone `httpRequests1dGroups` across active Bevry domains and `workersInvocationsAdaptive` for `impact` | 28-day requests, page views, daily unique visitor average, zone totals, Worker requests |
+| [bevry.me/fund](https://bevry.me/fund) | recommended, alternative, indirect, crypto, support, and bounty funding links | funding registry mirroring all fund options; status records whether public metrics exist |
+| [Tidelift](https://tidelift.com/lifter/income) / [Hyperwallet receipts](https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml) | lifter income and payout receipts | registered as `requires-auth`; no public revenue API, and Hyperwallet receipts have a limited date range |
 
 ### current snapshot
 
@@ -115,6 +149,12 @@ The sync uses ecosyste.ms services, the official npm downloads API, the GitHub A
 | GitHub Sponsors | 3 active sponsors | $9 per month | $12,114 total |
 | Open Collective | 0 active sponsors | $0 per month | $160 total |
 | Discourse community | 648 public topics | 1,392 posts in public topics | 1,133,159 topic views |
+| Rust crates | 3 crates | 32 downloads in last 90 days | 168 all-time downloads |
+| YouTube | 848 subscribers | 204 videos | 177,906 total views across 4 channels |
+| Twitch | 63 followers | — | — |
+| Medium | 10 recent feed articles | latest December 2024 | — |
+| Cloudflare (28 days) | 1,367,947 requests | 168,812 page views | 5,208 average daily unique visitors |
+| Funding registry | 19 source entries | GitHub Sponsors + Open Collective history | ThanksDev and Liberapay current windows |
 
 Definitions:
 
@@ -132,13 +172,16 @@ Definitions:
 - **Open Collective**: public GraphQL data for the `bevry` collective. The banner sums CREDIT CONTRIBUTION transactions for total sponsorship ($160 from 3 public contributors across 2016–2023). Open monthly orders are active; all 5 historical orders are cancelled or errored, so active sponsors and monthly sponsorship are both 0. Cancelled monthly orders stop at the month after their last contribution. The public `sponsors` array contains only public Open Collective contributors.
 - **Discourse community**: public data from `discourse.bevry.me`. Topics, posts, and views use the 648 public topics in the paginated `latest.json` topic stream, attributed to the topic creation year; `about.json` totals (674 topics, 2,331 posts) and user count (163) stay in JSON metrics for honesty. 26 topics and 939 posts are absent from the public latest stream.
 - **ThanksDev**: public dependee API for `gh/bevry` using the `gh` platform code and `bevry` default from `@bevry/github-api`. ThanksDev uses the platform code `gh` (not `github`); the sync fetches the last 30 days (`?age=30`) and last 365 days (`?age=365`), which matches `github-backers`' monthly/yearly lookup. Current values: $10.07 from 1 donor in the last 30 days, and $219.74 from 11 donors in the last 365 days. The API exposes rolling windows only, so ThanksDev stays in `sponsorSources` and has no fabricated yearly banner series.
-- **Sponsor privacy**: the public GitHub `sponsors` array includes PUBLIC sponsorship records only (22 entries). Private sponsors (5) and activity-only sponsors with unknown privacy (3) count toward aggregate metrics without disclosure. No private sponsor identity appears in SVG, public JSON, or the snapshot.
+- **Sponsor privacy**: the public GitHub `sponsors` array includes PUBLIC sponsorship records only (22 entries). Private sponsors (5) and activity-only sponsors with unknown privacy (3) count toward aggregate metrics without disclosure. No private sponsor identity appears in SVG, public JSON, or the snapshot. The Open Collective dashboard at `opencollective.com/dashboard/bevry` is recorded as the private dashboard URL; public metrics continue to come from the public Open Collective GraphQL ledger.
+- **Rust crates**: crates owned by the crates.io user `balupton` (id 437022): `aural`, `macos-tcc`, and `plex-media-location-rename`. All-time downloads sum crates.io crate totals (168); yearly history aggregates `version_downloads` by date (starts 2026, when the first crate was published). Recent downloads use crates.io `recent_downloads` (rolling 90 days).
+- **Social reach**: YouTube subscribers, video counts, total views, and join dates come from each public channel about page. Twitch follower count comes from Twitch's public channel response. Medium's public RSS feed exposes the latest 10 stories and publish dates; follower and total-story counts need Medium API access and are left null. None of these platforms expose public historical series, so no yearly series is fabricated.
+- **Cloudflare analytics**: 28-day aggregate over all active zones in the Bevry Cloudflare account (7 domains: balupton.com, bevry.dev, bevry.me, bevry.stream, lupton.cc, peaceplacepati.org, peacerevolution.news). Requests, page views, and bytes are sums; Cloudflare reports daily uniques per zone, so `uniqueVisitorDays` sums daily zone uniques and `averageDailyUniqueVisitors` divides by 28. Impact Worker invocations are recorded separately. The sync uses `CLOUDFLARE_API_TOKEN` in CI and can reuse the local Wrangler OAuth token when absent.
 
 Limitations:
 
 - 11 repositories in the balupton committer record are unavailable on both repos.ecosyste.ms and GitHub. They stay in `repos["balupton-contributions"].unavailableRepositories`.
 - Sponsor source defaults mirror `github-backers` from `@bevry/github-api`: GitHub Sponsors `balupton`, Open Collective `bevry`, ThanksDev `bevry` (platform `gh`), Patreon `bevry`, Liberapay `bevry`, Buy Me A Coffee `balupton`, Flattr `balupton`, crypto `https://bevry.me/crypto`, and PayPal `https://bevry.me/paypal`. `github-backers` fetches only GitHub Sponsors, ThanksDev, and Open Collective; its Patreon fetcher is a TODO. The snapshot's `sponsorSources` registry records each source status, account, note, and available current figures; sources without a public historical ledger are marked unavailable or not-supported rather than estimated.
-- ThanksDev exposes only rolling windows (no per-year history), recorded in `sponsorSources.thanksdev.windows`. Patreon, Buy Me A Coffee, Flattr, PayPal, and crypto have no public historical revenue API; Liberapay `public.json` reports 0 patrons and 0.00 USD current receiving with no history. Only GitHub Sponsors and Open Collective expose enough history to produce sponsor banners.
+- ThanksDev exposes only rolling windows (no per-year history), recorded in `sponsorSources.thanksdev.windows`. Patreon, Buy Me A Coffee, Ko-fi, Flattr, Wise, Venmo, PayPal, StackAid, crypto, RingerHQ, Gitcoin, Bountysource, and FundRequest have no public historical revenue API and are recorded as link-only/not-supported rather than estimated. Liberapay `public.json` reports 0 patrons and 0.00 USD current receiving with no history. Tidelift lifter income and Hyperwallet payout receipts require authentication and are marked `requires-auth`; Hyperwallet's receipt list also has a limited date range. Only GitHub Sponsors and Open Collective expose enough history to produce sponsor banners.
 - Discourse `about.json` counts include non-public or deleted content, so banner values use the public topic stream and keep raw `about` totals in `metrics.about*`.
 - GitHub REST fallback fills the previous ecosyste.ms gaps: `bevry-actions` owner list, 14 contributed repository metadata records, 65 commit-detail records, and 112 authored-issue repositories. `farenessdev` returned 0 public repositories.
 - The sync reuses the previous sponsor section when the GitHub token cannot read balupton's sponsorships. Locally set `GITHUB_TOKEN` to a token with `read:user` (for example `export GITHUB_TOKEN=$(gh auth token)`). In GitHub Actions, set the optional repository secret `SPONSORS_GITHUB_TOKEN`; otherwise the workflow uses the default token and keeps the previous sponsor data.
@@ -153,7 +196,7 @@ Limitations:
 
 `/v1/sponsors.json` returns GitHub Sponsor data with `scope: "sponsors"`, `id: "github"`, `generatedAt`, `sourceUrls`, `metrics` (`activeSponsors`, `monthlySponsorshipCents`, `totalSponsorshipCents`, `oneTimeSponsorshipCents`, `monthlyRecurringSponsorshipCents`, `goal`, sponsor counts), `series` (`activeSponsors`, `monthlySponsorship`, `totalSponsorship`), `sponsors` (PUBLIC sponsors only), and `methodology`. `/v1/sponsors/opencollective.json` uses the same shape with `id: "opencollective"` and Open Collective methodology.
 
-`/v1/discourse.json` returns `scope: "discourse"`, `id: "community"`, `generatedAt`, source metadata, `metrics` (public topics, posts, views, plus about totals, users, likes, and 30-day activity), `series` (`topics`, `posts`, `views`, `likes`), and `methodology`. `/v1/index.json` also exposes the `sponsorSources` registry, including `sponsorSources.thanksdev.windows.last30Days` and `last365Days` donor lists, totals, and the 100-cent `github-backers` threshold fields.
+`/v1/discourse.json` returns `scope: "discourse"`, `id: "community"`, `generatedAt`, source metadata, `metrics` (public topics, posts, views, plus about totals, users, likes, and 30-day activity), `series` (`topics`, `posts`, `views`, `likes`), and `methodology`. `/v1/crates.json` returns `scope: "crates"`, `metrics`, `series`, `packages`, and `methodology`. `/v1/social.json` returns YouTube channels and totals, Twitch, Medium recent articles, company profiles, and methodology. `/v1/cloudflare.json` returns the 28-day period, metrics, daily series, zone summaries, and impact Worker totals. `/v1/funding.json` returns every funding source plus sponsor metrics and public sponsors. `/v1/index.json` exposes headline metrics (including `crates`, `social`, `cloudflare`, `highlights`) and the `sponsorSources` registry, including `sponsorSources.thanksdev.windows.last30Days` and `last365Days` donor lists, totals, and the 100-cent `github-backers` threshold fields.
 
 ```json
 {
@@ -192,13 +235,13 @@ npm run deploy
 ```
 
 - `npm test` runs the snapshot, renderer, Worker, and API tests with `node --test`.
-- `npm run dev` starts the Worker locally with Wrangler. Set `SNAPSHOT_URL=local` in a local `.dev.vars` file to use the bundled snapshot.
-- `npm run sync` refreshes `data/snapshot.json`. It reuses complete past download years from the previous snapshot, refreshes repositories, commits, issues, and sponsors, and caches API responses under `.cache/sync`. Add `--refresh` to bypass cache reads; add `--full` to refetch every download year.
-- `npm run deploy` deploys to `impact.bevry.me` with Wrangler OAuth.
+- `npm run dev` starts the Worker locally with Wrangler. Copy `.dev.vars.example` to a local `.dev.vars` file for `SNAPSHOT_URL=local`, a generated `SESSION_ENCRYPTION_KEY`, and `AUTH_DEV_LINK=true` to test the owner magic-link flow without email delivery.
+- `npm run sync` refreshes `data/snapshot.json`. It reuses complete past download years from the previous snapshot, refreshes repositories, commits, issues, sponsors, crates, social, and Cloudflare data, and caches API responses under `.cache/sync`. Add `--refresh` to bypass cache reads; add `--full` to refetch every download year. Locally, Cloudflare analytics can use the signed-in Wrangler OAuth token when `CLOUDFLARE_API_TOKEN` is absent.
+- `npm run deploy` deploys to `impact.bevry.me` with Wrangler OAuth. Set `SESSION_ENCRYPTION_KEY`, `RELOOP_API_KEY`, and `EMAIL_FROM` with `wrangler secret put` before using owner sign-in in production.
 
 The Worker imports `data/snapshot.json` as a bundled fallback. At runtime it refreshes the snapshot from the raw GitHub URL in the `SNAPSHOT_URL` variable every 5 minutes, and always keeps the snapshot with the newer `generatedAt` value.
 
-The scheduled workflow at `.github/workflows/sync.yml` runs the sync daily with a persistent actions cache, runs the tests, and commits a changed snapshot. The live Worker picks up the committed snapshot without a new deploy. Set the repository secret `SPONSORS_GITHUB_TOKEN` to a balupton token with `read:user` to refresh private sponsor revenue in CI.
+The scheduled workflow at `.github/workflows/sync.yml` runs the sync daily with a persistent actions cache, runs the tests, and commits a changed snapshot. The live Worker picks up the committed snapshot without a new deploy. Set the repository secret `SPONSORS_GITHUB_TOKEN` to a balupton token with `read:user` to refresh private sponsor revenue in CI, and `CLOUDFLARE_API_TOKEN` with account analytics read to refresh zone and Worker analytics.
 
 ## license
 

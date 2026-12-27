@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner design preview · impact</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="preview">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="/" aria-label="impact home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span><strong>Owner preview</strong><small>impact.bevry.me</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Owner preview controls">
+        <a href="/">Public site</a>
+        <span class="owner-name" id="owner-name">Owner</span>
+        <button type="button" class="button small secondary" id="logout-button">Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap preview-main">
+    <section class="preview-intro">
+      <p class="eyebrow">Owner-only design preview</p>
+      <h1>Designs, themes, and embeds</h1>
+      <p class="lede">The public site shows the chosen <strong>Aurora</strong> design for strangers and funders. Use this owner preview to compare Aurora, Ledger, and Compact across every scope and theme, and copy embed snippets for the profile README or sponsors page.</p>
+      <div class="toolbar" aria-label="Preview controls">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Preview theme</span>
+          <div class="segmented" role="group" aria-label="Preview theme">
+            <button type="button" data-theme-choice="auto" class="is-active">Auto</button>
+            <button type="button" data-theme-choice="light">Light</button>
+            <button type="button" data-theme-choice="dark">Dark</button>
+          </div>
+          <span class="toolbar-hint">Hover a graph to inspect any year · use ← → when focused</span>
+        </div>
+        <p class="toolbar-note" id="data-updated">Loading snapshot metadata…</p>
+      </div>
+    </section>
+    <div id="preview-gallery"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Owner preview is gated by <a href="https://github.com/bevry-vibes/bevry-auth">bevry-auth</a> magic-link sessions.</p>
+      <p><a href="/">Public site</a> · <a href="/v1/index.json">API index</a></p>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

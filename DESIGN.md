@@ -4,28 +4,27 @@
 
 ## problem and goals
 
-The [balupton profile README](https://github.com/balupton/balupton/blob/master/README.md) and the [GitHub Sponsors page](https://github.com/sponsors/balupton/) show static npm-stat screenshots from earlier years. They do not show current package counts, recent monthly downloads, all-time downloads, repository impact, or sponsor revenue.
+The [balupton profile README](https://github.com/balupton/balupton/blob/master/README.md) and the [GitHub Sponsors page](https://github.com/sponsors/balupton/) used static npm-stat screenshots from earlier years. The first impact iteration generated live banners but presented them as a developer design gallery for the owner. The site must now work for strangers who do not know Benjamin Lupton or Bevry, and act as an undeniable evidence hub for funding, sponsorships, OSS grants, advertisers, and AI lab open-source programs.
 
 Goals:
 
-- Generate SVG and JSON banners for the npm maintainers `bevryme` (own packages) and `balupton` (associated packages), spanning npm, GitHub repositories, sponsor revenue, and the Bevry Discourse community.
-- Generate GitHub banners: `bevry-creations` for the 13 Bevry GitHub organisations, `balupton-contributions` for repositories with balupton commits (repos, commits, issues), and `owned` as a combined extra scope.
-- Generate sponsor revenue banners with active sponsors, monthly sponsorship, and total sponsorship for GitHub Sponsors and Open Collective, plus a registry for every `github-backers` source default.
-- Generate a Discourse community banner for public topics, posts in public topics, and topic views.
-- Add timeline markers to every chart. Always state and centre start and end years on the graph edges with the strongest emphasis; show intermediate 5-year and 10-year labels only when spacing allows.
-- Mark `100%` at the chart top and `50%` at mid-height in a left legend gutter on every chart across all designs; map the maximum value to 100% with no headroom.
-- Make gallery previews interactive by injecting the existing SVG inline and updating the metric total plus a single hovered-year legend on hover or keyboard focus, without changing static SVG or JSON endpoints.
+- Redesign the public site at `https://impact.bevry.me/` for strangers: explain who Bevry and Benjamin Lupton are, show concrete projects, make the evidence and funding gap legible, and give clear sponsor/grant/partnership calls to action.
+- Hide design previews behind an owner login wall using [bevry-auth](https://github.com/bevry-vibes/bevry-auth) magic-link sessions. The public shows Aurora; the owner preview shows Aurora, Ledger, and Compact with themes and copyable snippets.
+- Keep and expand embeddable SVG and JSON banners: npm `bevryme` and `balupton`, GitHub `bevry-creations`, `balupton-contributions`, and `owned`, GitHub Sponsors and Open Collective revenue, and Discourse.
+- Add data sources: crates.io Rust crates, YouTube channels, Twitch, Medium RSS, Cloudflare web analytics, the complete `bevry.me/fund` registry, Open Collective dashboard link, and Tidelift income/Hyperwallet receipt links.
+- Update the balupton profile README and GitHub Sponsors infographics with the new SVG banners.
 - Use ecosyste.ms services and direct npm queries as primary sources. Use the GitHub API as fallback when ecosyste.ms data is unavailable, and use GitHub Sponsors GraphQL for sponsor data. Cache API responses heavily.
-- Never estimate download totals. Every download value is a recorded number.
+- Never estimate totals or fabricate historical series. Every value is recorded and labelled with its window or current-snapshot limitation.
+- Add timeline markers, centred start/end years, and 100%/50% legends to every chart across all designs.
 - Adapt to light and dark mode with one automatic SVG URL and explicit `theme=light` / `theme=dark` URLs for GitHub `<picture>`.
-- Serve from `https://impact.bevry.me` on a Cloudflare Worker renamed from `ecosystems-banner`.
-- Present three designs to the owner before changing the profile or sponsors content.
+- Serve from `https://impact.bevry.me` on a Cloudflare Worker.
 
 Non-goals:
 
-- Editing the profile README or sponsors page before design approval.
+- Editing the profile README or sponsors page before design approval (now approved for the new equivalents).
 - Publishing private sponsor identities in public JSON or images.
-- Authentication, user accounts, or per-request writes.
+- Storing or publishing GitHub repository Insights traffic data, which requires push-authorized tokens and is not public; ecosyste.ms remains the public repository source.
+- Guessing Tidelift lifter revenue without credentials. The source is registered as `requires-auth`.
 - Raster images or scripts inside banners.
 
 ## architecture
@@ -38,8 +37,10 @@ Non-goals:
 | `src/palettes.js` | Colour tokens per design and theme, emitted as SVG CSS custom properties. |
 | `src/render.js` | Renders SVG for three designs, themes, and scopes. Contains the timeline marker layout rules. |
 | `src/api.js` | Builds JSON payloads. |
-| `worker/index.js` | Routes `/v1/*`, validates parameters, sets cache and ETag headers, serves static assets. |
-| `public/` | Static landing page with interactive inline SVG previews (hover/keyboard totals and year legend), theme switch, copyable embeds, and docs. |
+| `worker/index.js` | Routes `/v1/*` and auth/preview paths, validates parameters, sets cache and ETag headers, gates the owner preview, serves static assets. |
+| `worker/auth.js` | Stateless bevry-auth magic-link flow: AES-GCM cookie, browser-bound one-hour link, three-day idle session refresh, owner allowlist, Reloop email adapter, fail-closed configuration, same-origin and rate-limit checks. |
+| `public/index.html`, `public/app.js`, `public/styles.css` | Public stranger-facing impact hub plus shared preview chart interactions. |
+| `public/preview.html`, `public/auth-page.js` | Owner-only design gallery shell and magic-link sign-in form. |
 | `.github/workflows/sync.yml` | Daily sync with `actions/cache` for `.cache/sync`, tests, and snapshot commit. |
 
 ## protocol and data decisions
@@ -53,9 +54,15 @@ Non-goals:
 - `/v1/sponsors.svg`, `/v1/sponsors.json`, `/v1/sponsors/github.svg`, `/v1/sponsors/github.json` (GitHub Sponsors: ACTIVE SPONSORS, MONTHLY SPONSORSHIP, TOTAL SPONSORSHIP)
 - `/v1/sponsors/opencollective.svg`, `/v1/sponsors/opencollective.json` (Open Collective: ACTIVE SPONSORS, MONTHLY SPONSORSHIP, TOTAL SPONSORSHIP)
 - `/v1/discourse.svg`, `/v1/discourse.json` (TOPICS, POSTS, VIEWS)
+- `/v1/crates.json` (CRATES, ALL-TIME DOWNLOADS, RECENT 90-DAY DOWNLOADS, yearly series, crate list)
+- `/v1/social.json` (YouTube channels and totals, Twitch, Medium recent articles, social profiles)
+- `/v1/cloudflare.json` (28-day requests, page views, daily unique visitor average, zone summaries, impact Worker totals)
+- `/v1/funding.json` (all bevry.me/fund sources with statuses, sponsor metrics, public sponsors)
 - `/v1/index.json`, `/v1/snapshot.json`, `/healthz`
+- `/preview` serves a login page until signed in, then the owner design gallery; `/preview.html` redirects unless signed in.
+- `/api/auth/request`, `/api/auth/verify` (GET confirm, POST promote), `/api/auth/session`, `/api/auth/logout`.
 - Query parameters: `design=aurora|ledger|compact` (default `aurora`), `theme=auto|light|dark` (default `auto`).
-- GET and HEAD only. SVG and JSON carry `Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=86400`, CORS headers, and an `ETag` with 304 handling.
+- GET and HEAD for data and pages; POST only for auth endpoints. SVG and JSON carry `Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=86400`, CORS headers, and an `ETag` with 304 handling. Auth and preview responses use `Cache-Control: no-store` and `Referrer-Policy: no-referrer`.
 
 ### data rules
 
@@ -74,6 +81,12 @@ Non-goals:
 | sponsors: total sponsorship | one-time amounts plus monthly tier amounts for elapsed billing months, replayed from GitHub `sponsorsActivities(period: ALL)` | cumulative calculated cents at each year end |
 | Open Collective sponsors | CREDIT CONTRIBUTION transactions from the `bevry` collective public GraphQL ledger | active monthly orders and cumulative contribution cents at each year end |
 | Discourse community | 648 public topics in the paginated `latest.json` stream, with 1,392 posts and 1,133,159 views attributed to topic creation year; `about.json` totals (674 topics, 2,331 posts) and 163 users stay in JSON | cumulative topics, posts, and views by topic year |
+| Rust crates | crates owned by crates.io user balupton (id 437022): 3 crates, 168 all-time downloads, 32 recent 90-day downloads; yearly history aggregates `version_downloads` by date | package/crate count and download series, starting at the first crate year 2026 |
+| social: YouTube | public about pages for @balupton, Bevry Backstage, Bevry Study Group, and Bevry Readings: current subscribers, videos, total views, join dates; no public history | current figures and channel cards only |
+| social: Twitch | public channel response for balupton: current followers and account creation date; no public history | current figures only |
+| social: Medium | public RSS feed for @balupton exposes the latest 10 stories and publish dates; followers and total stories need Medium API access and stay null | recent article list and latest publication |
+| cloudflare analytics | 28-day `httpRequests1dGroups` across active zones in the Bevry account (7 domains) and `workersInvocationsAdaptive` for `impact`; daily zone uniques are summed as visitor-days and averaged daily | requests, page views, average daily unique visitors, zone list, Worker requests |
+| funding registry | mirrors every option on `bevry.me/fund` plus `github-backers` defaults, with status `available`, `requires-auth`, `unavailable`, or `not-supported`; Open Collective dashboard URL and Tidelift income/Hyperwallet receipt links recorded | funding list and sourcing honesty |
 
 ### timeline markers
 
@@ -92,6 +105,9 @@ Non-goals:
 - Caching is disk-backed under `.cache/sync` with SHA-256 keys, in-memory read-through, and in-flight request dedupe. TTLs: 6 hours for ecosyste.ms reads, 12-24 hours for GitHub repository, contributor, and issue reads, 30 days for past-year commit search counts, 12 hours for the current year.
 - The sync workflow restores and saves `.cache/sync` with `actions/cache`, keyed on the sync script hash and run id with restore keys.
 - `GITHUB_TOKEN` must exist for GitHub fallback calls. `gh auth token` locally includes `read:user` after `gh auth refresh -h github.com -s read:user`. The workflow prefers the optional `SPONSORS_GITHUB_TOKEN` secret and otherwise uses the default `GITHUB_TOKEN`, which cannot read private sponsorships.
+- `CLOUDFLARE_API_TOKEN` supplies Cloudflare analytics in CI. Locally, `sync.mjs` can reuse the signed-in Wrangler OAuth token at `~/.wrangler/config/default.toml` when the env var is absent. Cloudflare GraphQL responses that contain an `errors` array are not cached.
+- Owner sign-in follows bevry-auth: `SESSION_ENCRYPTION_KEY` (32 random bytes base64url), `RELOOP_API_KEY`, `EMAIL_FROM` on a Reloop-verified domain, `OWNER_EMAILS` (defaults to `b@lupton.cc,b@bevry.me`), `OWNER_NAME`, optional `AUTH_DEV_LINK=true` for local-only link return, optional `AUTH_RATE_LIMIT` binding, and `PUBLIC_ORIGIN`. Missing keys fail closed without returning or logging a magic link unless the explicit local flag is set.
+- Public profile and sponsors content updated: the `balupton/balupton` README now embeds the live Aurora npm banners with light/dark `<picture>` sources and links to impact.bevry.me; GitHub Sponsors renders the same README.
 
 ### sponsor revenue and privacy
 
@@ -119,6 +135,8 @@ Non-goals:
 - **Bevry avatar.** The GitHub avatar for `bevry` is a cropped "Be" wordmark, so Bevry banners use a monogram tile. Balupton banners embed a 96 px avatar data URI.
 - **Ledger and compact title fit.** Georgia bold uses a 0.66 width factor; compact reserves 296 px for the brand so `balupton contributions` fits.
 - **Worker snapshot freshness.** Raw GitHub served the prior snapshot for minutes after a commit, overriding a fresh deploy. The Worker now compares `generatedAt` and keeps the newer snapshot; memory TTL is 5 minutes.
+- **2026-12-28: stranger-facing redesign and owner gate.** The public page became an impact hub for sponsors, grant reviewers, advertisers, and partners. The developer design gallery moved behind `/preview` with bevry-auth magic-link sessions; the public page renders Aurora. The profile README and sponsors page now use the new npm banners.
+- **2026-12-28: new sources and honesty limits.** Added crates.io, YouTube, Twitch, Medium RSS, Cloudflare analytics, Open Collective dashboard URL, the full bevry.me/fund registry, and Tidelift income/Hyperwallet receipt links. GitHub repository Insights/traffic was considered and declined because it requires push-authorized tokens and ecosyste.ms already supplies the public repository metrics. Cloudflare zones include all active Bevry domains and sum daily unique visitors as visitor-days. Tidelift requires authentication and is marked `requires-auth`.
 
 ## decision register
 
@@ -133,16 +151,21 @@ Non-goals:
 | Disk cache plus Actions cache | Avoids GitHub and ecosyste.ms rate limits across runs. | Cache size growth. |
 | Public sponsors only in JSON; private in aggregates | Respects GitHub sponsorship privacy. | Owner requests otherwise. |
 | Calculated total sponsorship from activity replay | GraphQL lifetime values returned null; activity data is real event history. | GitHub fixes lifetime values or API access changes. |
-| Three designs deployed for review | Owner asked for options before content changes. | Owner selects final design. |
+| Public shows Aurora; all designs behind owner login | Public visitors need one clear page, while the owner still compares designs/themes and copies snippets. | Owner chooses another public design. |
+| bevry-auth magic-link sessions gate `/preview` server-side | Matches Bevry auth strategy; stateless cookie avoids a session store. | Need for multi-user accounts or revocation. |
+| No GitHub Insights/traffic scraping | Traffic requires push-authorized tokens and is not public; ecosyste.ms supplies public repo metrics. | Owner supplies a public traffic source or wants owner-only traffic. |
+| Tidelift registered as `requires-auth` | Lifter income and Hyperwallet receipts need login and Hyperwallet has a limited receipt range. | Owner supplies a Tidelift/Hyperwallet export or API key. |
 | Interactive hover only in landing previews | Keeps embedded static SVG and JSON contracts unchanged while allowing year inspection. | Owner wants interactivity in an embeddable form. |
 | Public Discourse latest stream for banner series | About totals include non-public/deleted content; keep both and label methodology honestly. | Owner provides admin API access or wants about totals plotted. |
 | Sponsor sources without ledgers recorded as unavailable/not-supported | Avoids fabricating revenue history for Patreon/Liberapay/Buy Me A Coffee/others; ThanksDev's rolling windows are recorded without a fake yearly series. | Credentials or exports provide real historical data. |
 
 ## open items
 
-- Owner selects one design before the profile README and sponsors page change.
-- Sponsors page content is separate from the profile README and needs an edit path after approval.
+- Set `SESSION_ENCRYPTION_KEY`, `RELOOP_API_KEY`, and `EMAIL_FROM` as Worker secrets so owner magic-link sign-in works in production. Local development uses `AUTH_DEV_LINK=true`.
+- Set `CLOUDFLARE_API_TOKEN` as a repository secret for daily CI Cloudflare analytics refreshes; without it the workflow keeps the previous Cloudflare section.
 - Set `SPONSORS_GITHUB_TOKEN` in the repository secrets for daily CI sponsor refreshes with private data; without it the workflow reuses the previous sponsor snapshot.
 - CI deploy still runs locally with Wrangler OAuth; an automated deploy needs a Cloudflare API token secret.
 - Recheck `lifetimeReceivedSponsorshipValues` on GitHub GraphQL after any API fix to replace the calculated sponsor total with the official lifetime ledger.
-- Consider owner-supplied exports or credentials for Patreon, Liberapay, Buy Me A Coffee, Flattr, PayPal, or crypto if historical sponsor graphs are wanted beyond GitHub Sponsors and Open Collective. ThanksDev only exposes rolling-day windows, so per-year history would need owner-supplied exports.
+- Owner-supplied Tidelift lifter income and Hyperwallet receipt exports or credentials can replace the `requires-auth` placeholder with real historical payout data; Hyperwallet's receipt list has a limited date range.
+- Consider owner-supplied exports or credentials for Patreon, Liberapay, Buy Me A Coffee, Ko-fi, Flattr, PayPal, or crypto if historical sponsor graphs are wanted beyond GitHub Sponsors and Open Collective. ThanksDev only exposes rolling-day windows, so per-year history would need owner-supplied exports.
+- Medium followers and total story count need a Medium API token; the sync currently uses only the public RSS feed (latest 10 stories).

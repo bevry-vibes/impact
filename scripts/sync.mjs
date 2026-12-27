@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Data sync for impact.
-// Sources: ecosyste.ms packages, repos, and commits APIs, plus the official npm downloads API.
-// Writes data/snapshot.json. No other API sources are used.
+// Sources: ecosyste.ms packages, repos, commits, and issues APIs; the official npm downloads API;
+// GitHub REST/GraphQL; Open Collective GraphQL; ThanksDev; Liberapay; Discourse; crates.io;
+// YouTube public channel pages; Twitch public channel response; Medium RSS; Cloudflare analytics.
+// Writes data/snapshot.json. Values are recorded from public APIs, never estimated.
 
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -22,16 +24,48 @@ const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 const OPENCOLLECTIVE_GRAPHQL = "https://api.opencollective.com/graphql/v2";
 const DISCOURSE_BASE = "https://discourse.bevry.me";
-const SPONSOR_SOURCE_DEFAULTS = {
-  github: { label: "GitHub Sponsors", account: "balupton", url: "https://github.com/sponsors/balupton", defaultKey: "badges.config.githubSponsorsUsername" },
-  opencollective: { label: "Open Collective", account: "bevry", url: "https://opencollective.com/bevry", defaultKey: "badges.config.opencollectiveUsername" },
-  thanksdev: { label: "ThanksDev", account: "bevry", platform: "gh", url: "https://thanks.dev/d/gh/bevry", defaultKey: "badges.config.thanksdevGithubUsername" },
-  patreon: { label: "Patreon", account: "bevry", url: "https://www.patreon.com/bevry", defaultKey: "badges.config.patreonUsername" },
-  liberapay: { label: "Liberapay", account: "bevry", url: "https://liberapay.com/bevry", defaultKey: "badges.config.liberapayUsername" },
-  buymeacoffee: { label: "Buy Me A Coffee", account: "balupton", url: "https://buymeacoffee.com/balupton", defaultKey: "badges.config.buymeacoffeeUsername" },
-  flattr: { label: "Flattr", account: "balupton", url: "https://flattr.com/@balupton", defaultKey: "badges.config.flattrUsername" },
-  crypto: { label: "Cryptocurrency", account: null, url: "https://bevry.me/crypto", defaultKey: "badges.config.cryptoURL" },
-  paypal: { label: "PayPal", account: null, url: "https://bevry.me/paypal", defaultKey: "badges.config.paypalURL" },
+const CRATES_API = "https://crates.io/api/v1";
+const CRATES_USER_ID = 437022;
+const CLOUDFLARE_API = "https://api.cloudflare.com/client/v4";
+const MEDIUM_PROFILE_URL = "https://medium.com/@balupton";
+const MEDIUM_FEED_URL = "https://medium.com/feed/@balupton";
+const TIDELIFT_TASKS_URL = "https://tidelift.com/lifter/income";
+const TIDELIFT_RECEIPTS_URL = "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml";
+const YOUTUBE_CHANNELS = [
+  { id: "balupton", name: "Benjamin Lupton", url: "https://www.youtube.com/user/balupton", fetchUrl: "https://www.youtube.com/@balupton/about" },
+  { id: "bevry-backstage", name: "Bevry Backstage", url: "https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg", fetchUrl: "https://www.youtube.com/@bevry-backstage/about" },
+  { id: "bevry-study-group", name: "Bevry Study Group", url: "https://www.youtube.com/@bevry-study-group", fetchUrl: "https://www.youtube.com/@bevry-study-group/about" },
+  { id: "bevry-readings", name: "Bevry Readings", url: "https://www.youtube.com/@bevry-readings", fetchUrl: "https://www.youtube.com/@bevry-readings/about" },
+];
+const SOCIAL_PROFILES = [
+  { id: "github-balupton", platform: "GitHub", label: "Benjamin Lupton on GitHub", url: "https://github.com/balupton", metric: "commits" },
+  { id: "github-bevry", platform: "GitHub", label: "Bevry on GitHub", url: "https://github.com/bevry", metric: "repositories" },
+  { id: "x-balupton", platform: "X", label: "Benjamin Lupton on X", url: "https://x.com/balupton", metric: null },
+  { id: "x-bevry", platform: "X", label: "Bevry on X", url: "https://x.com/bevryme", metric: null },
+  { id: "twitch-balupton", platform: "Twitch", label: "balupton on Twitch", url: "https://www.twitch.tv/balupton", metric: "followers" },
+  { id: "medium-balupton", platform: "Medium", label: "Benjamin Lupton on Medium", url: MEDIUM_PROFILE_URL, metric: null },
+  { id: "discourse-bevry", platform: "Discourse", label: "Bevry Discourse forum", url: "https://discourse.bevry.me", metric: "views" },
+];
+export const SPONSOR_SOURCE_DEFAULTS = {
+  github: { label: "GitHub Sponsors", account: "balupton", url: "https://github.com/sponsors/balupton", defaultKey: "badges.config.githubSponsorsUsername", category: "recommended", kind: "donation" },
+  opencollective: { label: "Open Collective", account: "bevry", url: "https://opencollective.com/bevry", dashboardUrl: "https://opencollective.com/dashboard/bevry", defaultKey: "badges.config.opencollectiveUsername", category: "alternative", kind: "donation" },
+  thanksdev: { label: "ThanksDev", account: "bevry", platform: "gh", url: "https://thanks.dev/d/gh/bevry", defaultKey: "badges.config.thanksdevGithubUsername", category: "indirect", kind: "indirect" },
+  patreon: { label: "Patreon", account: "bevry", url: "https://www.patreon.com/bevry", defaultKey: "badges.config.patreonUsername", category: "alternative", kind: "donation" },
+  liberapay: { label: "Liberapay", account: "bevry", url: "https://liberapay.com/bevry", defaultKey: "badges.config.liberapayUsername", category: "alternative", kind: "donation" },
+  buymeacoffee: { label: "Buy Me A Coffee", account: "balupton", url: "https://buymeacoffee.com/balupton", defaultKey: "badges.config.buymeacoffeeUsername", category: "alternative", kind: "donation" },
+  flattr: { label: "Flattr", account: "balupton", url: "https://bevry.me/flattr", defaultKey: "badges.config.flattrUsername", category: "alternative", kind: "donation" },
+  crypto: { label: "Cryptocurrency", account: null, url: "https://bevry.me/crypto", defaultKey: "badges.config.cryptoURL", category: "crypto", kind: "crypto" },
+  paypal: { label: "PayPal", account: null, url: "https://bevry.me/paypal", defaultKey: "badges.config.paypalURL", category: "alternative", kind: "donation" },
+  wise: { label: "Wise", account: null, url: "https://wise.com/pay/me/benjaminl52", defaultKey: null, category: "recommended", kind: "donation" },
+  venmo: { label: "Venmo", account: null, url: "https://www.venmo.com/u/balupton", defaultKey: null, category: "alternative", kind: "donation" },
+  kofi: { label: "Ko-fi", account: "balupton", url: "https://ko-fi.com/balupton", defaultKey: null, category: "alternative", kind: "donation" },
+  stackaid: { label: "StackAid", account: null, url: "https://www.stackaid.us/invite?code=XPjRcdJeDz", defaultKey: null, category: "indirect", kind: "indirect" },
+  tidelift: { label: "TideLift", account: null, url: TIDELIFT_TASKS_URL, receiptsUrl: TIDELIFT_RECEIPTS_URL, defaultKey: null, category: "indirect", kind: "indirect" },
+  ringerhq: { label: "RingerHQ", account: "balupton", url: "https://www.ringerhq.com/experts/balupton", defaultKey: null, category: "support", kind: "support" },
+  gitcoin: { label: "Gitcoin", account: null, url: "https://gitcoin.co", defaultKey: null, category: "bounty", kind: "bounty" },
+  bountysource: { label: "Bountysource", account: null, url: "https://www.bountysource.com", defaultKey: null, category: "bounty", kind: "bounty" },
+  fundrequest: { label: "FundRequest", account: null, url: "https://fundrequest.io", defaultKey: null, category: "bounty", kind: "bounty" },
+  bounties: { label: "Bevry bounties", account: null, url: "https://bevry.me/bounties", defaultKey: null, category: "bounty", kind: "bounty" },
 };
 const DOWNLOADS_START_YEAR = 2015;
 const DOWNLOADS_START_DATE = "2015-01-10";
@@ -185,6 +219,47 @@ async function cachedFetch(url, options = {}) {
       data: result.data,
     });
     return { data: result.data, response: result.response, cached: false };
+  })();
+  cacheInFlight.set(cacheKey, promise);
+  try {
+    return await promise;
+  } finally {
+    cacheInFlight.delete(cacheKey);
+  }
+}
+
+// Disk-backed text cache for HTML/XML endpoints that do not return JSON.
+async function cachedText(url, options = {}) {
+  const { cacheTtlMs = 6 * HOUR_MS, cacheKey = url, headers = {}, retries = 3, timeoutMs = 30_000 } = options;
+  const cached = await readCacheEntry(cacheKey, cacheTtlMs);
+  if (cached) return { data: String(cached.data ?? ""), response: { status: cached.status }, cached: true };
+  if (cacheInFlight.has(cacheKey)) return cacheInFlight.get(cacheKey);
+  const promise = (async () => {
+    let lastError;
+    for (let attempt = 0; attempt <= retries; attempt += 1) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, {
+          headers: { "User-Agent": USER_AGENT, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", ...headers },
+          signal: controller.signal,
+        });
+        if (response.ok) {
+          const text = await response.text();
+          await writeCacheEntry(cacheKey, { key: cacheKey, url, fetchedAt: Date.now(), status: response.status, data: text });
+          return { data: text, response, cached: false };
+        }
+        lastError = new Error(`HTTP ${response.status} for ${url}`);
+        if (![429, 403, 500, 502, 503, 504].includes(response.status) || attempt >= retries) throw lastError;
+      } catch (error) {
+        lastError = error;
+        if (attempt >= retries) break;
+      } finally {
+        clearTimeout(timer);
+      }
+      await sleep(Math.min(15_000, 1500 * 2 ** attempt));
+    }
+    throw lastError;
   })();
   cacheInFlight.set(cacheKey, promise);
   try {
@@ -1747,6 +1822,440 @@ export function parseThanksDevDonors(data, { thresholdCents = 100 } = {}) {
   };
 }
 
+
+function parseMetricNumber(value) {
+  const match = String(value ?? "").replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*([KMB])?/i);
+  if (!match) return null;
+  const base = Number(match[1]);
+  if (!Number.isFinite(base)) return null;
+  const multiplier = { k: 1_000, m: 1_000_000, b: 1_000_000_000 }[String(match[2] || "").toLowerCase()] || 1;
+  return Math.round(base * multiplier);
+}
+
+function parseJoinedDate(value) {
+  const text = String(value ?? "").replace(/^Joined\s+/i, "");
+  const parsed = Date.parse(text);
+  return Number.isFinite(parsed) ? new Date(parsed).toISOString().slice(0, 10) : null;
+}
+
+export function parseYouTubeAbout(html, channel) {
+  const match = String(html || "").match(/var ytInitialData = (\{.*?\});<\/script>/s);
+  if (!match) throw new Error(`YouTube page for ${channel.id} has no ytInitialData`);
+  const data = JSON.parse(match[1]);
+  const stack = [data];
+  let about = null;
+  while (stack.length) {
+    const node = stack.pop();
+    if (!node || typeof node !== "object") continue;
+    if (node.aboutChannelViewModel) {
+      about = node.aboutChannelViewModel;
+      break;
+    }
+    for (const child of Object.values(node)) stack.push(child);
+  }
+  if (!about) throw new Error(`YouTube page for ${channel.id} has no aboutChannelViewModel`);
+  const metadata = data.metadata?.channelMetadataRenderer || {};
+  const canonicalUrl = about.canonicalChannelUrl ? String(about.canonicalChannelUrl).replace(/^http:/, "https:") : channel.url;
+  return {
+    id: channel.id,
+    channelId: about.channelId || metadata.externalId || null,
+    name: metadata.title || channel.name,
+    handle: canonicalUrl.match(/@([^/?#]+)/)?.[0] || null,
+    description: String(about.description || metadata.description || "").trim(),
+    url: channel.url,
+    canonicalUrl,
+    subscribers: parseMetricNumber(about.subscriberCountText) ?? 0,
+    videos: parseMetricNumber(about.videoCountText) ?? 0,
+    views: parseMetricNumber(about.viewCountText) ?? 0,
+    joinedAt: parseJoinedDate(about.joinedDateText?.content),
+    country: about.country || null,
+    status: "available",
+    source: "youtube.com public channel about page",
+  };
+}
+
+export async function syncSocial(now = new Date(), previous = null) {
+  const previousSocial = previous?.social || null;
+  const youtubeChannels = [];
+  for (const channel of YOUTUBE_CHANNELS) {
+    try {
+      const { data: html } = await cachedText(channel.fetchUrl, {
+        cacheTtlMs: 12 * HOUR_MS,
+        cacheKey: `youtube:about:${channel.id}`,
+        timeoutMs: 40_000,
+      });
+      youtubeChannels.push(parseYouTubeAbout(html, channel));
+    } catch (error) {
+      const oldChannel = previousSocial?.youtube?.channels?.find((entry) => entry.id === channel.id);
+      if (oldChannel) youtubeChannels.push({ ...oldChannel, reusedPreviousSnapshot: true });
+      else youtubeChannels.push({ id: channel.id, name: channel.name, url: channel.url, status: "unavailable", error: String(error?.message || error).slice(0, 180) });
+    }
+  }
+  const availableYouTube = youtubeChannels.filter((channel) => channel.status === "available");
+  const youtube = {
+    status: availableYouTube.length ? "available" : "unavailable",
+    channels: youtubeChannels,
+    totals: {
+      channels: availableYouTube.length,
+      subscribers: availableYouTube.reduce((sum, channel) => sum + (Number(channel.subscribers) || 0), 0),
+      videos: availableYouTube.reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0),
+      views: availableYouTube.reduce((sum, channel) => sum + (Number(channel.views) || 0), 0),
+    },
+    note: "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. YouTube exposes current totals only; no historical series is public.",
+  };
+
+  let twitch;
+  try {
+    const { data } = await cachedFetch("https://gql.twitch.tv/gql", {
+      method: "POST",
+      headers: {
+        "Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        {
+          operationName: "ImpactChannel",
+          variables: { login: "balupton" },
+          query: "query ImpactChannel($login: String!) { user(login: $login) { id login displayName description createdAt followers { totalCount } } }",
+        },
+      ]),
+      cacheTtlMs: 12 * HOUR_MS,
+      cacheKey: "social:twitch:balupton",
+      timeoutMs: 20_000,
+    });
+    const user = Array.isArray(data) ? data[0]?.data?.user : data?.data?.user;
+    if (!user) throw new Error("Twitch returned no user for balupton");
+    twitch = {
+      status: "available",
+      id: user.id || null,
+      login: user.login || "balupton",
+      name: user.displayName || "balupton",
+      description: user.description || "",
+      url: "https://www.twitch.tv/balupton",
+      followers: Number(user.followers?.totalCount) || 0,
+      createdAt: user.createdAt || null,
+      note: "Current follower count from Twitch's public channel GraphQL response. Twitch exposes no historical follower series publicly.",
+    };
+  } catch (error) {
+    twitch = previousSocial?.twitch
+      ? { ...previousSocial.twitch, reusedPreviousSnapshot: true }
+      : { status: "unavailable", url: "https://www.twitch.tv/balupton", followers: null, error: String(error?.message || error).slice(0, 180) };
+  }
+
+  let medium;
+  try {
+    const { data: xml } = await cachedText(MEDIUM_FEED_URL, {
+      cacheTtlMs: 12 * HOUR_MS,
+      cacheKey: "social:medium:balupton:rss",
+      timeoutMs: 30_000,
+    });
+    const items = [...String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => {
+      const block = match[1];
+      const pick = (tag) => {
+        const found = block.match(new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/${tag}>`, "i"));
+        return found ? found[1].trim() : null;
+      };
+      const pubDate = pick("pubDate");
+      const published = pubDate ? Date.parse(pubDate) : NaN;
+      return {
+        title: pick("title"),
+        url: pick("link"),
+        publishedAt: Number.isFinite(published) ? new Date(published).toISOString() : null,
+      };
+    });
+    const dates = items.map((item) => item.publishedAt).filter(Boolean).sort();
+    medium = {
+      status: "partial",
+      label: "Medium",
+      handle: "balupton",
+      url: MEDIUM_PROFILE_URL,
+      feedUrl: MEDIUM_FEED_URL,
+      recentArticleCount: items.length,
+      recentArticles: items,
+      latestPublishedAt: dates.length ? dates[dates.length - 1] : null,
+      followers: null,
+      note: "Medium's public RSS feed exposes the latest 10 stories and publish dates. Follower and total-story counts need a Medium API token and are not estimated.",
+    };
+  } catch (error) {
+    medium = previousSocial?.medium
+      ? { ...previousSocial.medium, reusedPreviousSnapshot: true }
+      : { status: "unavailable", label: "Medium", url: MEDIUM_PROFILE_URL, feedUrl: MEDIUM_FEED_URL, recentArticleCount: 0, recentArticles: [], latestPublishedAt: null, followers: null, error: String(error?.message || error).slice(0, 180) };
+  }
+
+  const profiles = [
+    ...SOCIAL_PROFILES,
+    ...youtubeChannels.map((channel) => ({
+      id: `youtube-${channel.id}`,
+      platform: "YouTube",
+      label: channel.name,
+      url: channel.url,
+      metric: "subscribers",
+    })),
+  ];
+  return {
+    generatedAt: now.toISOString(),
+    youtube,
+    twitch,
+    medium,
+    profiles,
+  };
+}
+
+export async function syncCrates(now = new Date(), previous = null) {
+  try {
+    const crates = [];
+    let page = 1;
+    let total = 0;
+    do {
+      const { data } = await cachedFetch(`${CRATES_API}/crates?user_id=${CRATES_USER_ID}&per_page=100&page=${page}`, {
+        cacheTtlMs: 12 * HOUR_MS,
+        cacheKey: `crates:user:${CRATES_USER_ID}:page:${page}`,
+        timeoutMs: 30_000,
+      });
+      const batch = Array.isArray(data?.crates) ? data.crates : [];
+      total = Number(data?.meta?.total) || batch.length;
+      crates.push(...batch);
+      if (!data?.meta?.next_page || batch.length === 0) break;
+      page += 1;
+    } while (page <= 10 && crates.length < total);
+
+    const packages = [];
+    const yearlyDownloads = new Map();
+    let downloadsThrough = null;
+    for (const crate of crates) {
+      let history = [];
+      try {
+        const { data } = await cachedFetch(`${CRATES_API}/crates/${crate.id}/downloads`, {
+          cacheTtlMs: 12 * HOUR_MS,
+          cacheKey: `crates:downloads:${crate.id}`,
+          timeoutMs: 30_000,
+        });
+        history = Array.isArray(data?.version_downloads) ? data.version_downloads : [];
+        for (const point of history) {
+          const date = String(point?.date || "");
+          const year = date.slice(0, 4);
+          const downloads = Math.max(0, Number(point?.downloads) || 0);
+          if (!year || !downloads) continue;
+          yearlyDownloads.set(year, (yearlyDownloads.get(year) || 0) + downloads);
+          if (!downloadsThrough || date > downloadsThrough) downloadsThrough = date;
+        }
+      } catch {
+        // Keep the crate totals from the list response even if per-day history is unavailable.
+      }
+      packages.push({
+        id: crate.id,
+        name: crate.name,
+        description: crate.description || "",
+        url: `https://crates.io/crates/${crate.name}`,
+        repository: crate.repository || null,
+        createdAt: crate.created_at || null,
+        updatedAt: crate.updated_at || null,
+        versions: Number(crate.num_versions) || 0,
+        downloads: Math.max(0, Number(crate.downloads) || 0),
+        recentDownloads: Math.max(0, Number(crate.recent_downloads) || 0),
+      });
+    }
+    packages.sort((a, b) => b.downloads - a.downloads || a.name.localeCompare(b.name));
+    const currentYear = now.getUTCFullYear();
+    const packageYears = new Map();
+    for (const pkg of packages) {
+      const year = yearOf(pkg.createdAt);
+      if (year) packageYears.set(year, (packageYears.get(year) || 0) + 1);
+    }
+    const allTimeDownloads = packages.reduce((sum, pkg) => sum + pkg.downloads, 0);
+    const yearKeys = [...yearlyDownloads.keys()].map(Number).filter(Number.isFinite);
+    const firstYear = Math.min(
+      ...[[...packageYears.keys()].map(Number), ...yearKeys, currentYear].flat().filter(Number.isFinite),
+    );
+    const packageSeries = [];
+    const downloadSeries = [];
+    let packageCumulative = 0;
+    let downloadCumulative = 0;
+    let unallocatedDownloads = Math.max(0, allTimeDownloads - [...yearlyDownloads.values()].reduce((sum, value) => sum + value, 0));
+    for (let year = firstYear; year <= currentYear; year += 1) {
+      const key = String(year);
+      const addedPackages = packageYears.get(key) || 0;
+      packageCumulative += addedPackages;
+      let addedDownloads = yearlyDownloads.get(key) || 0;
+      if (year === currentYear) addedDownloads += unallocatedDownloads;
+      downloadCumulative += addedDownloads;
+      packageSeries.push({ year: key, count: packageCumulative, added: addedPackages });
+      downloadSeries.push({ year: key, downloads: downloadCumulative, added: addedDownloads });
+    }
+    const result = {
+      label: "Rust crates",
+      title: "Bevry and Benjamin Lupton Rust crates",
+      generatedAt: now.toISOString(),
+      source: {
+        url: `https://crates.io/users/${CRATES_USER_ID}`,
+        apiUrl: `${CRATES_API}/crates?user_id=${CRATES_USER_ID}`,
+        user: { id: CRATES_USER_ID, login: "balupton", name: "Benjamin Lupton" },
+      },
+      metrics: {
+        crates: packages.length,
+        allTimeDownloads,
+        recentDownloads: packages.reduce((sum, pkg) => sum + pkg.recentDownloads, 0),
+        recentDownloadsPeriod: "last 90 days",
+        versions: packages.reduce((sum, pkg) => sum + pkg.versions, 0),
+        downloadsThrough: downloadsThrough || now.toISOString().slice(0, 10),
+      },
+      series: {
+        packages: packageSeries,
+        allTimeDownloads: downloadSeries,
+      },
+      packages,
+      methodology: {
+        crates: "Crates owned by the crates.io user balupton (id 437022).",
+        recentDownloads: "Sum of crates.io recent_downloads (rolling 90-day window).",
+        allTimeDownloads: "Sum of crates.io crate downloads; yearly series aggregates crates.io version_downloads by date.",
+        historicalSeries: "crates.io exposes download history only from crate publication (2026), so the series starts at the first crate year.",
+      },
+    };
+    console.log(`  crates: crates=${result.metrics.crates} totalDownloads=${result.metrics.allTimeDownloads} recentDownloads=${result.metrics.recentDownloads}`);
+    return result;
+  } catch (error) {
+    console.warn(`  crates sync failed: ${error?.message || error}`);
+    if (previous?.crates) return { ...previous.crates, reusedPreviousSnapshot: true };
+    return null;
+  }
+}
+
+async function readWranglerOAuthToken() {
+  try {
+    const configPath = resolve(process.env.HOME || "", ".wrangler/config/default.toml");
+    const text = await readFile(configPath, "utf8");
+    const match = text.match(/oauth_token\s*=\s*"([^"]+)"/);
+    return match?.[1] || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function syncCloudflare(now = new Date(), previous = null) {
+  try {
+    const token = process.env.CLOUDFLARE_API_TOKEN || (await readWranglerOAuthToken());
+    if (!token) throw new Error("CLOUDFLARE_API_TOKEN is missing and no local wrangler OAuth token was found");
+    const authHeaders = { Authorization: `Bearer ${token}` };
+    const { data: zonesData } = await cachedFetch(`${CLOUDFLARE_API}/zones?per_page=100`, {
+      headers: authHeaders,
+      cacheTtlMs: 6 * HOUR_MS,
+      cacheKey: "cloudflare:zones",
+      timeoutMs: 30_000,
+    });
+    if (!zonesData?.success) throw new Error(`Cloudflare zones lookup failed: ${JSON.stringify(zonesData?.errors || []).slice(0, 180)}`);
+    const zones = (zonesData.result || []).filter((zone) => zone.status === "active").map((zone) => ({ id: zone.id, name: zone.name, status: zone.status }));
+    if (!zones.length) throw new Error("Cloudflare returned no active zones");
+
+    const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 1));
+    const start = new Date(end.getTime() - 27 * DAY_MS);
+    const toDate = end.toISOString().slice(0, 10);
+    const fromDate = start.toISOString().slice(0, 10);
+    const days = 28;
+    const graphql = async (cacheKey, query, variables) => {
+      const { data } = await fetchJson(`${CLOUDFLARE_API}/graphql`, {
+        method: "POST",
+        headers: { ...authHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({ query, variables }),
+        timeoutMs: 30_000,
+      });
+      if (data?.errors?.length) throw new Error(`Cloudflare GraphQL error: ${String(data.errors[0]?.message || "unknown").slice(0, 180)}`);
+      return data?.data?.viewer;
+    };
+
+    const dailyMap = new Map();
+    const zoneSummaries = [];
+    for (const zone of zones) {
+      const viewer = await graphql(
+        `zone:${zone.id}:${fromDate}:${toDate}`,
+        "query($zoneTag:String!,$from:Date!,$to:Date!){viewer{zones(filter:{zoneTag:$zoneTag}){httpRequests1dGroups(limit:100,filter:{date_geq:$from,date_leq:$to}){dimensions{date} sum{requests pageViews bytes} uniq{uniques}}}}}",
+        { zoneTag: zone.id, from: fromDate, to: toDate },
+      );
+      const groups = viewer?.zones?.[0]?.httpRequests1dGroups || [];
+      const summary = { name: zone.name, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
+      for (const group of groups) {
+        const date = group.dimensions?.date;
+        if (!date) continue;
+        const requests = Number(group.sum?.requests) || 0;
+        const pageViews = Number(group.sum?.pageViews) || 0;
+        const bytes = Number(group.sum?.bytes) || 0;
+        const uniques = Number(group.uniq?.uniques) || 0;
+        summary.requests += requests;
+        summary.pageViews += pageViews;
+        summary.bytes += bytes;
+        summary.uniqueVisitorDays += uniques;
+        const day = dailyMap.get(date) || { date, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
+        day.requests += requests;
+        day.pageViews += pageViews;
+        day.bytes += bytes;
+        day.uniqueVisitorDays += uniques;
+        dailyMap.set(date, day);
+      }
+      zoneSummaries.push(summary);
+    }
+    const daily = [...dailyMap.values()].sort((a, b) => a.date.localeCompare(b.date));
+    const totals = {
+      zones: zones.length,
+      requests: daily.reduce((sum, day) => sum + day.requests, 0),
+      pageViews: daily.reduce((sum, day) => sum + day.pageViews, 0),
+      bytes: daily.reduce((sum, day) => sum + day.bytes, 0),
+      uniqueVisitorDays: daily.reduce((sum, day) => sum + day.uniqueVisitorDays, 0),
+    };
+
+    let worker = null;
+    try {
+      const account = zonesData.result?.[0]?.account?.id;
+      if (account) {
+        const viewer = await graphql(
+          `worker:impact:${fromDate}:${toDate}`,
+          "query($account:String!,$from:Date!,$to:Date!){viewer{accounts(filter:{accountTag:$account}){workersInvocationsAdaptive(limit:1000,filter:{date_geq:$from,date_leq:$to}){dimensions{date scriptName} sum{requests errors subrequests}}}}}",
+          { account, from: fromDate, to: toDate },
+        );
+        const rows = (viewer?.accounts?.[0]?.workersInvocationsAdaptive || []).filter((row) => row.dimensions?.scriptName === "impact");
+        worker = {
+          scriptName: "impact",
+          requests: rows.reduce((sum, row) => sum + (Number(row.sum?.requests) || 0), 0),
+          errors: rows.reduce((sum, row) => sum + (Number(row.sum?.errors) || 0), 0),
+          subrequests: rows.reduce((sum, row) => sum + (Number(row.sum?.subrequests) || 0), 0),
+        };
+      }
+    } catch {
+      worker = previous?.cloudflare?.worker || null;
+    }
+
+    const result = {
+      generatedAt: now.toISOString(),
+      source: {
+        url: "https://dash.cloudflare.com",
+        apiUrl: "https://api.cloudflare.com/client/v4/graphql",
+        accountId: zonesData.result?.[0]?.account?.id || null,
+        zones: zones.map((zone) => ({ id: zone.id, name: zone.name })),
+      },
+      period: { from: fromDate, to: toDate, days },
+      metrics: {
+        ...totals,
+        averageDailyUniqueVisitors: Math.round(totals.uniqueVisitorDays / days),
+        workerRequests: worker?.requests ?? null,
+        workerErrors: worker?.errors ?? null,
+      },
+      series: { daily },
+      zones: zoneSummaries.sort((a, b) => b.requests - a.requests),
+      worker,
+      methodology: {
+        requests: "Sum of Cloudflare zone HTTP requests across active zones for the 28-day window.",
+        pageViews: "Sum of Cloudflare zone page views across active zones for the 28-day window.",
+        uniques: "Cloudflare reports one uniq count per zone per day. uniqueVisitorDays sums those daily counts across zones; averageDailyUniqueVisitors divides by the 28 days.",
+        worker: "Workers analytics for the impact script across the same 28-day window, when the token can read account analytics.",
+      },
+    };
+    console.log(`  cloudflare: zones=${totals.zones} requests=${totals.requests} pageViews=${totals.pageViews} avgDailyUniques=${result.metrics.averageDailyUniqueVisitors}`);
+    return result;
+  } catch (error) {
+    console.warn(`  cloudflare sync failed: ${error?.message || error}`);
+    if (previous?.cloudflare) return { ...previous.cloudflare, reusedPreviousSnapshot: true };
+    return null;
+  }
+}
+
 export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {}, previous = null) {
   const sources = {};
   sources.github = {
@@ -1757,9 +2266,10 @@ export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {},
   };
   sources.opencollective = {
     ...SPONSOR_SOURCE_DEFAULTS.opencollective,
+    dashboardUrl: "https://opencollective.com/dashboard/bevry",
     status: sponsors.opencollective ? "available" : "unavailable",
     history: true,
-    note: "Open Collective public GraphQL orders and contributions for the bevry collective.",
+    note: "Open Collective public GraphQL orders and contributions for the bevry collective. The private dashboard is at opencollective.com/dashboard/bevry.",
   };
   try {
     const account = SPONSOR_SOURCE_DEFAULTS.thanksdev.account;
@@ -1818,8 +2328,18 @@ export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {},
   sources.patreon = { ...SPONSOR_SOURCE_DEFAULTS.patreon, status: "not-supported", history: false, note: "@bevry/github-api has a Patreon fetcher TODO and Patreon exposes no public revenue ledger." };
   sources.buymeacoffee = { ...SPONSOR_SOURCE_DEFAULTS.buymeacoffee, status: "not-supported", history: false, note: "Configured badge username only; github-backers has no Buy Me A Coffee fetcher and no public revenue history API." };
   sources.flattr = { ...SPONSOR_SOURCE_DEFAULTS.flattr, status: "not-supported", history: false, note: "Configured badge username only; github-backers has no Flattr fetcher." };
-  sources.crypto = { ...SPONSOR_SOURCE_DEFAULTS.crypto, status: "not-supported", history: false, note: "Static donation URL; no public ledger API." };
+  sources.crypto = { ...SPONSOR_SOURCE_DEFAULTS.crypto, status: "not-supported", history: false, note: "Coinbase Commerce donation page linked from bevry.me/fund; no public ledger API." };
   sources.paypal = { ...SPONSOR_SOURCE_DEFAULTS.paypal, status: "not-supported", history: false, note: "Static donation URL; no public ledger API." };
+  sources.wise = { ...SPONSOR_SOURCE_DEFAULTS.wise, status: "not-supported", history: false, note: "Recommended one-time donation link from bevry.me/fund; no public ledger API." };
+  sources.venmo = { ...SPONSOR_SOURCE_DEFAULTS.venmo, status: "not-supported", history: false, note: "One-time donation link from bevry.me/fund; no public ledger API." };
+  sources.kofi = { ...SPONSOR_SOURCE_DEFAULTS.kofi, status: "not-supported", history: false, note: "Ko-fi page links from bevry.me/fund; no public revenue ledger." };
+  sources.stackaid = { ...SPONSOR_SOURCE_DEFAULTS.stackaid, status: "not-supported", history: false, note: "Indirect donation service listed on bevry.me/fund; no public ledger API." };
+  sources.tidelift = { ...SPONSOR_SOURCE_DEFAULTS.tidelift, status: "requires-auth", history: false, receiptsUrl: TIDELIFT_RECEIPTS_URL, note: "Tidelift lifter income requires a signed-in Tidelift account or API key; payout receipts live in Hyperwallet, whose receipt list has a limited date range." };
+  sources.ringerhq = { ...SPONSOR_SOURCE_DEFAULTS.ringerhq, status: "not-supported", history: false, note: "Paid support service from bevry.me/fund; not sponsorship revenue." };
+  sources.gitcoin = { ...SPONSOR_SOURCE_DEFAULTS.gitcoin, status: "not-supported", history: false, note: "Bounty service listed on bevry.me/fund; no public ledger connected." };
+  sources.bountysource = { ...SPONSOR_SOURCE_DEFAULTS.bountysource, status: "not-supported", history: false, note: "Bounty service listed on bevry.me/fund; no public ledger connected." };
+  sources.fundrequest = { ...SPONSOR_SOURCE_DEFAULTS.fundrequest, status: "not-supported", history: false, note: "Bounty service listed on bevry.me/fund; no public ledger connected." };
+  sources.bounties = { ...SPONSOR_SOURCE_DEFAULTS.bounties, status: "not-supported", history: false, note: "Bevry bounty guidance page linked from bevry.me/fund." };
   void previous;
   return sources;
 }
@@ -1960,6 +2480,9 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   sponsors.opencollective = await syncOpenCollectiveSponsors(now, options.previous);
   const sponsorSources = await syncSponsorSourceRegistry(now, sponsors, options.previous);
   const discourse = await syncDiscourse(now, options.previous);
+  const crates = await syncCrates(now, options.previous);
+  const social = await syncSocial(now, options.previous);
+  const cloudflare = await syncCloudflare(now, options.previous);
   const latestMonth = latestCompleteMonth(now);
   return {
     schemaVersion: 1,
@@ -2024,6 +2547,42 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         url: "https://discourse.bevry.me",
         note: "Discourse public about, directory, user, and latest topic JSON endpoints",
       },
+      {
+        id: "crates.io",
+        url: "https://crates.io",
+        note: "Rust crates owned by balupton and version download history from the crates.io API",
+      },
+      {
+        id: "youtube.com",
+        url: "https://www.youtube.com",
+        note: "Public YouTube channel about pages for @balupton, Bevry Backstage, Bevry Study Group, and Bevry Readings",
+      },
+      {
+        id: "twitch.tv",
+        url: "https://www.twitch.tv/balupton",
+        note: "Twitch public channel follower total for balupton",
+      },
+      {
+        id: "medium.com",
+        url: "https://medium.com/@balupton",
+        note: "Medium public RSS feed exposing the latest 10 stories and publish dates",
+      },
+      {
+        id: "cloudflare.com",
+        url: "https://www.cloudflare.com",
+        note: "Cloudflare zone HTTP analytics across active Bevry domains and impact Worker invocations over the latest 28 days",
+      },
+      {
+        id: "bevry.me/fund",
+        url: "https://bevry.me/fund",
+        note: "Bevry funding services registry: recommended, alternative, indirect, crypto, support, and bounty funding options",
+      },
+      {
+        id: "tidelift.com",
+        url: TIDELIFT_TASKS_URL,
+        receiptsUrl: TIDELIFT_RECEIPTS_URL,
+        note: "Tidelift lifter income page and Hyperwallet payout receipts recorded as funding sources; both require Tidelift/Hyperwallet authentication and the Hyperwallet receipt list has a limited date range",
+      },
     ],
     fallbacks: {
       github: {
@@ -2039,6 +2598,9 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     sponsors,
     sponsorSources,
     discourse,
+    ...(crates ? { crates } : {}),
+    ...(social ? { social } : {}),
+    ...(cloudflare ? { cloudflare } : {}),
   };
 }
 
@@ -2070,6 +2632,11 @@ async function main() {
     console.log(`  sponsors/${id}: active=${sponsors.metrics.activeSponsors} monthlyCents=${sponsors.metrics.monthlySponsorshipCents} totalCents=${sponsors.metrics.totalSponsorshipCents} publicSponsors=${sponsors.sponsors.length}`);
   }
   console.log(`  discourse: users=${snapshot.discourse.metrics.users} topics=${snapshot.discourse.metrics.topics} posts=${snapshot.discourse.metrics.posts} views=${snapshot.discourse.metrics.views}`);
+  if (snapshot.crates) console.log(`  crates: crates=${snapshot.crates.metrics.crates} allTimeDownloads=${snapshot.crates.metrics.allTimeDownloads} recentDownloads=${snapshot.crates.metrics.recentDownloads}`);
+  if (snapshot.social) {
+    console.log(`  social: youtubeChannels=${snapshot.social.youtube.totals.channels} youtubeSubscribers=${snapshot.social.youtube.totals.subscribers} youtubeViews=${snapshot.social.youtube.totals.views} twitchFollowers=${snapshot.social.twitch.followers} mediumRecentArticles=${snapshot.social.medium.recentArticleCount}`);
+  }
+  if (snapshot.cloudflare) console.log(`  cloudflare: zones=${snapshot.cloudflare.metrics.zones} requests=${snapshot.cloudflare.metrics.requests} pageViews=${snapshot.cloudflare.metrics.pageViews} avgDailyUniques=${snapshot.cloudflare.metrics.averageDailyUniqueVisitors}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

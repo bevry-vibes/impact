@@ -186,6 +186,41 @@ test("validates query parameters and paths", async () => {
   assert.match(await landing.text(), /landing/);
 });
 
+test("serves new data source JSON endpoints and index metadata", async () => {
+  for (const [path, scope] of [
+    ["/v1/crates.json", "crates"],
+    ["/v1/social.json", "social"],
+    ["/v1/cloudflare.json", "cloudflare"],
+    ["/v1/funding.json", "funding"],
+  ]) {
+    const response = await get(path);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get("content-type"), /application\/json/);
+    const payload = await response.json();
+    assert.equal(payload.scope, scope, path);
+  }
+  const index = await (await get("/v1/index.json")).json();
+  assert.equal(index.endpoints.cratesJson, "/v1/crates.json");
+  assert.equal(index.endpoints.socialJson, "/v1/social.json");
+  assert.equal(index.endpoints.cloudflareJson, "/v1/cloudflare.json");
+  assert.equal(index.endpoints.fundingJson, "/v1/funding.json");
+  assert.ok(index.metrics.crates.crates >= 0);
+  assert.ok(index.metrics.social.youtube.channels.length > 0);
+  assert.ok(index.metrics.cloudflare.metrics.requests >= 0);
+  assert.ok(index.metrics.highlights.topPackages.length > 0);
+  assert.ok(Object.keys(index.metrics.sponsorSources).includes("tidelift"));
+});
+
+test("hides the owner preview behind the login wall", async () => {
+  const preview = await get("/preview");
+  assert.equal(preview.status, 200);
+  const body = await preview.text();
+  assert.ok(body.includes("Design preview sign in"));
+  const direct = await get("/preview.html");
+  assert.equal(direct.status, 302);
+  assert.equal(direct.headers.get("location"), "/preview");
+});
+
 test("supports HEAD requests without a body", async () => {
   const response = await get("/v1/npm/bevryme.svg", { method: "HEAD" });
   assert.equal(response.status, 200);

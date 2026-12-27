@@ -1,0 +1,21 @@
+# Local development values for wrangler dev. Never commit real secrets.
+# Generate SESSION_ENCRYPTION_KEY as 32 random bytes in base64url.
+SESSION_ENCRYPTION_KEY=replace-with-32-byte-base64url-key
+# Local-only magic-link mode: returns the link in the response instead of emailing it.
+AUTH_DEV_LINK=true
+OWNER_EMAILS=b@lupton.cc,b@bevry.me
+OWNER_NAME=Benjamin Lupton
+PUBLIC_ORIGIN=http://localhost:8787
+
+# Production email delivery through Reloop (required when AUTH_DEV_LINK is not true).
+RELOOP_API_KEY=
+# Must be an address on a domain verified in Reloop for this application.
+EMAIL_FROM=impact@REPLACE-WITH-VERIFIED-DOMAIN
+RELOOP_BASE_URL=https://reloop.sh
+
+# Optional local Cloudflare analytics token. When absent locally, sync.mjs reuses
+# the signed-in Wrangler OAuth token from ~/.wrangler/config/default.toml.
+CLOUDFLARE_API_TOKEN=
+
+# Use the bundled snapshot while developing locally.
+SNAPSHOT_URL=local

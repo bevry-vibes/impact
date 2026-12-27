@@ -39,6 +39,8 @@ jobs:
         env:
           # SPONSORS_GITHUB_TOKEN is an optional balupton token with read:user for private sponsor revenue.
           GITHUB_TOKEN: ${{ secrets.SPONSORS_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          # CLOUDFLARE_API_TOKEN needs account analytics read for zone HTTP and Worker metrics.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/sync.mjs ${{ inputs.full == true && '--full' || '' }}
 
       - name: Run tests
@@ -53,5 +55,5 @@ jobs:
             echo "No snapshot changes"
             exit 0
           fi
-          git commit --no-gpg-sign -m "chore(data): refresh impact snapshot" -m "Regenerate data/snapshot.json from ecosyste.ms, npm, GitHub, Open Collective, and Discourse."
+          git commit --no-gpg-sign -m "chore(data): refresh impact snapshot" -m "Regenerate data/snapshot.json from ecosyste.ms, npm, GitHub, Open Collective, ThanksDev, Liberapay, Discourse, crates.io, YouTube, Twitch, Medium RSS, Cloudflare analytics, and the bevry.me/fund registry."
           git push

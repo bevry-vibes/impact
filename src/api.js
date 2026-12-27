@@ -107,6 +107,89 @@ export function buildDiscoursePayload(snapshot) {
   };
 }
 
+export function buildCratesPayload(snapshot) {
+  const data = snapshot?.crates;
+  if (!data) return null;
+  return {
+    scope: "crates",
+    label: data.label,
+    title: data.title,
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    series: data.series,
+    packages: data.packages,
+    methodology: data.methodology,
+  };
+}
+
+export function buildSocialPayload(snapshot) {
+  const data = snapshot?.social;
+  if (!data) return null;
+  return {
+    scope: "social",
+    label: "Audience and channels",
+    title: "Audience and channels",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    youtube: data.youtube,
+    twitch: data.twitch,
+    medium: data.medium,
+    profiles: data.profiles || [],
+    methodology: {
+      youtube: "Current subscribers, videos, total views, and join date from each public YouTube channel about page. No historical series is public on YouTube.",
+      twitch: "Current follower total from Twitch's public channel response.",
+      medium: "Medium's public RSS feed exposes the latest 10 stories and publish dates; total stories and followers require Medium API access and are not estimated.",
+    },
+  };
+}
+
+export function buildCloudflarePayload(snapshot) {
+  const data = snapshot?.cloudflare;
+  if (!data) return null;
+  return {
+    scope: "cloudflare",
+    label: "Cloudflare web analytics",
+    title: "Cloudflare web analytics",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: {
+      url: data.source?.url,
+      apiUrl: data.source?.apiUrl,
+      zones: data.source?.zones || [],
+    },
+    period: data.period,
+    metrics: data.metrics,
+    series: data.series,
+    zones: data.zones || [],
+    worker: data.worker || null,
+    methodology: data.methodology || {},
+  };
+}
+
+export function buildFundingPayload(snapshot) {
+  const sources = snapshot?.sponsorSources;
+  if (!sources) return null;
+  return {
+    scope: "funding",
+    label: "Funding options",
+    title: "Bevry funding options",
+    generatedAt: snapshot.generatedAt,
+    sources: Object.entries(sources).map(([id, source]) => ({ id, ...source })),
+    sponsorMetrics: Object.fromEntries(
+      Object.entries(snapshot.sponsors || {})
+        .filter(([, data]) => data && data.metrics)
+        .map(([id, data]) => [id, data.metrics]),
+    ),
+    publicSponsors: {
+      github: (snapshot.sponsors?.github?.sponsors || []).filter((sponsor) => sponsor.privacy === "PUBLIC"),
+      opencollective: (snapshot.sponsors?.opencollective?.sponsors || []).filter((sponsor) => sponsor.privacy === "PUBLIC"),
+    },
+    methodology: {
+      registry: "Funding options mirror the services listed on https://bevry.me/fund and the default accounts in @bevry/github-api's github-backers badge configuration.",
+      status: "available means a public metric source exists; requires-auth means the service needs owner credentials; not-supported means the service is a link without a public revenue or history API.",
+    },
+  };
+}
+
 export function buildIndexPayload(snapshot) {
   const reposMetrics = Object.fromEntries(
     Object.entries(snapshot.repos).map(([id, data]) => [
@@ -144,6 +227,34 @@ export function buildIndexPayload(snapshot) {
         users: snapshot.discourse.metrics.users,
       }
     : null;
+  const cratesMetrics = snapshot.crates ? snapshot.crates.metrics : null;
+  const socialMetrics = snapshot.social
+    ? {
+        youtube: snapshot.social.youtube,
+        twitch: snapshot.social.twitch,
+        medium: snapshot.social.medium,
+        profiles: snapshot.social.profiles || [],
+      }
+    : null;
+  const cloudflareMetrics = snapshot.cloudflare
+    ? {
+        period: snapshot.cloudflare.period,
+        metrics: snapshot.cloudflare.metrics,
+        zones: snapshot.cloudflare.zones || [],
+        worker: snapshot.cloudflare.worker || null,
+      }
+    : null;
+  const topPackages = Object.entries(snapshot.npm || {})
+    .flatMap(([id, data]) => (data.packages || []).map((pkg) => ({ ...pkg, scope: id })))
+    .sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0))
+    .slice(0, 12)
+    .map((pkg) => ({ name: pkg.name, downloads: pkg.downloads, scope: pkg.scope }));
+  const topRepositories = Object.values(snapshot.repos || {})
+    .flatMap((data) => data.topRepositories || [])
+    .filter((repo, index, list) => list.findIndex((entry) => (entry.fullName || entry.name) === (repo.fullName || repo.name)) === index)
+    .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
+    .slice(0, 12)
+    .map((repo) => ({ name: repo.fullName || repo.name || repo.repository, stars: repo.stars, forks: repo.forks }));
   return {
     name: "impact",
     description: "Measurable impact of Bevry and Benjamin Lupton across npm, GitHub, sponsors, and community",
@@ -173,6 +284,10 @@ export function buildIndexPayload(snapshot) {
       sponsorsOpencollectiveJson: "/v1/sponsors/opencollective.json",
       discourseSvg: "/v1/discourse.svg",
       discourseJson: "/v1/discourse.json",
+      cratesJson: "/v1/crates.json",
+      socialJson: "/v1/social.json",
+      cloudflareJson: "/v1/cloudflare.json",
+      fundingJson: "/v1/funding.json",
       snapshotJson: "/v1/snapshot.json",
     },
     queryParameters: {
@@ -196,6 +311,10 @@ export function buildIndexPayload(snapshot) {
       sponsorsBySource,
       sponsorSources: snapshot.sponsorSources || {},
       discourse: discourseMetrics,
+      crates: cratesMetrics,
+      social: socialMetrics,
+      cloudflare: cloudflareMetrics,
+      highlights: { topPackages, topRepositories },
     },
   };
 }

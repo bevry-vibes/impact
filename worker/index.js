@@ -2,10 +2,21 @@
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
-import { buildDiscoursePayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSponsorsPayload } from "../src/api.js";
+import { buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildFundingPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSocialPayload, buildSponsorsPayload } from "../src/api.js";
 import { DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
 import { buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
+import {
+  authErrorPage,
+  authJson,
+  getPreviewSession,
+  handleAuthLogout,
+  handleAuthRequest,
+  handleAuthSession,
+  handleAuthVerifyGet,
+  handleAuthVerifyPost,
+  loginPage,
+} from "./auth.js";
 
 const SNAPSHOT_CACHE_TTL_MS = 5 * 60 * 1000;
 const CACHE_CONTROL = "public, max-age=300, s-maxage=300, stale-while-revalidate=86400";
@@ -89,16 +100,68 @@ function methodAllowed(method) {
   return method === "GET" || method === "HEAD";
 }
 
-export async function handleRequest(request, env = {}) {
+function methodNotAllowed(allow) {
+  return new Response(JSON.stringify({ error: "Method not allowed" }) + "\n", {
+    status: 405,
+    headers: baseHeaders("application/json; charset=utf-8", { Allow: allow }),
+  });
+}
+
+export async function handleRequest(request, env = {}, ctx = {}) {
   const url = new URL(request.url);
   const pathname = url.pathname;
-  if (!methodAllowed(request.method)) {
-    return new Response(JSON.stringify({ error: "Method not allowed" }) + "\n", {
-      status: 405,
-      headers: baseHeaders("application/json; charset=utf-8", { Allow: "GET, HEAD" }),
-    });
-  }
   const isHead = request.method === "HEAD";
+
+  if (pathname.startsWith("/api/auth/")) {
+    if (pathname === "/api/auth/request") {
+      if (request.method !== "POST") return methodNotAllowed("POST");
+      return handleAuthRequest(request, env, ctx);
+    }
+    if (pathname === "/api/auth/verify") {
+      if (request.method === "GET" || request.method === "HEAD") {
+        const response = await handleAuthVerifyGet(request, env);
+        return isHead ? new Response(null, { status: response.status, headers: response.headers }) : response;
+      }
+      if (request.method === "POST") return handleAuthVerifyPost(request, env);
+      return methodNotAllowed("GET, HEAD, POST");
+    }
+    if (pathname === "/api/auth/session") {
+      if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed("GET, HEAD");
+      const response = await handleAuthSession(request, env);
+      return isHead ? new Response(null, { status: response.status, headers: response.headers }) : response;
+    }
+    if (pathname === "/api/auth/logout") {
+      if (request.method !== "POST") return methodNotAllowed("POST");
+      return handleAuthLogout(request, env);
+    }
+    return authErrorPage(404, "Not found", "Unknown auth endpoint.");
+  }
+
+  if (pathname === "/preview" || pathname === "/preview.html") {
+    if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed("GET, HEAD");
+    const session = await getPreviewSession(request, env);
+    if (!session) {
+      if (pathname === "/preview.html") {
+        return new Response(null, { status: 302, headers: { Location: "/preview", "Cache-Control": "no-store" } });
+      }
+      const response = loginPage(env);
+      return isHead ? new Response(null, { status: response.status, headers: response.headers }) : response;
+    }
+    if (!env?.ASSETS?.fetch) return authErrorPage(503, "Preview unavailable", "The preview page asset is not available.");
+    const assetResponse = await env.ASSETS.fetch(new Request(new URL("/preview.html", url).toString(), { method: "GET", headers: request.headers }));
+    if (!assetResponse.ok) return authErrorPage(503, "Preview unavailable", "The preview page asset could not be loaded.");
+    const headers = new Headers(assetResponse.headers);
+    headers.set("Cache-Control", "no-store");
+    headers.set("Referrer-Policy", "no-referrer");
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Set-Cookie", session.cookie);
+    const response = new Response(isHead ? null : await assetResponse.arrayBuffer(), { status: 200, headers });
+    return response;
+  }
+
+  if (!methodAllowed(request.method)) {
+    return methodNotAllowed("GET, HEAD");
+  }
   const finish = (response) => (isHead ? new Response(null, { status: response.status, headers: response.headers }) : response);
 
   if (pathname === "/healthz") {
@@ -114,6 +177,30 @@ export async function handleRequest(request, env = {}) {
   if (pathname === "/v1/snapshot.json") {
     const snapshot = await loadSnapshot(env);
     return finish(jsonResponse(snapshot));
+  }
+
+  if (pathname === "/v1/crates.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildCratesPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no data for Rust crates"));
+  }
+
+  if (pathname === "/v1/social.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildSocialPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no social data"));
+  }
+
+  if (pathname === "/v1/cloudflare.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildCloudflarePayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no Cloudflare analytics"));
+  }
+
+  if (pathname === "/v1/funding.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildFundingPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no funding sources"));
   }
 
   if (pathname.startsWith("/v1/")) {

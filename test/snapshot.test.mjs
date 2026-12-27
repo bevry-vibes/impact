@@ -188,6 +188,75 @@ test("sponsor source registry records defaults, availability, and caveats", () =
   }
 });
 
+test("Rust crates metrics and series agree", () => {
+  const data = snapshot.crates;
+  assert.ok(data, "crates section is present");
+  assert.equal(data.metrics.crates, data.packages.length);
+  assert.equal(data.metrics.allTimeDownloads, data.packages.reduce((sum, pkg) => sum + pkg.downloads, 0));
+  assert.equal(data.metrics.recentDownloads, data.packages.reduce((sum, pkg) => sum + pkg.recentDownloads, 0));
+  assert.equal(data.metrics.recentDownloadsPeriod, "last 90 days");
+  assert.equal(data.series.packages.at(-1).count, data.metrics.crates);
+  assert.equal(data.series.allTimeDownloads.at(-1).downloads, data.metrics.allTimeDownloads);
+  for (let index = 1; index < data.series.allTimeDownloads.length; index += 1) {
+    assert.ok(data.series.allTimeDownloads[index].downloads >= data.series.allTimeDownloads[index - 1].downloads);
+  }
+});
+
+test("social data records YouTube, Twitch, Medium, and profiles without invented history", () => {
+  const social = snapshot.social;
+  assert.ok(social, "social section is present");
+  assert.equal(social.youtube.channels.length, 4);
+  assert.equal(social.youtube.totals.channels, 4);
+  assert.equal(
+    social.youtube.totals.subscribers,
+    social.youtube.channels.reduce((sum, channel) => sum + (channel.subscribers || 0), 0),
+  );
+  assert.equal(
+    social.youtube.totals.views,
+    social.youtube.channels.reduce((sum, channel) => sum + (channel.views || 0), 0),
+  );
+  assert.equal(social.youtube.channels[0].url, "https://www.youtube.com/user/balupton");
+  assert.equal(social.youtube.channels[1].url, "https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg");
+  assert.equal(social.youtube.channels[2].url, "https://www.youtube.com/@bevry-study-group");
+  assert.equal(social.youtube.channels[3].url, "https://www.youtube.com/@bevry-readings");
+  assert.ok(social.twitch.followers > 0);
+  assert.equal(social.twitch.url, "https://www.twitch.tv/balupton");
+  assert.equal(social.medium.recentArticleCount, social.medium.recentArticles.length);
+  assert.equal(social.medium.followers, null);
+  assert.ok(social.medium.note.includes("latest 10"));
+  assert.ok(social.profiles.some((profile) => profile.url === "https://x.com/balupton"));
+  assert.ok(social.profiles.some((profile) => profile.url === "https://x.com/bevryme"));
+});
+
+test("Cloudflare analytics metrics and series agree", () => {
+  const data = snapshot.cloudflare;
+  assert.ok(data, "cloudflare section is present");
+  assert.equal(data.metrics.zones, data.source.zones.length);
+  assert.equal(data.series.daily.length, data.period.days);
+  assert.equal(data.metrics.requests, data.series.daily.reduce((sum, day) => sum + day.requests, 0));
+  assert.equal(data.metrics.pageViews, data.series.daily.reduce((sum, day) => sum + day.pageViews, 0));
+  assert.equal(data.metrics.averageDailyUniqueVisitors, Math.round(data.metrics.uniqueVisitorDays / data.period.days));
+  assert.ok(data.metrics.requests > 0);
+  assert.ok(data.zones.every((zone) => typeof zone.name === "string"));
+});
+
+test("funding registry mirrors bevry.me/fund and records auth limits", () => {
+  const sources = snapshot.sponsorSources;
+  for (const id of ["wise", "venmo", "kofi", "stackaid", "tidelift", "ringerhq", "gitcoin", "bountysource", "fundrequest", "bounties"]) {
+    assert.ok(sources[id], id);
+    assert.ok(sources[id].url, id);
+  }
+  assert.equal(sources.tidelift.status, "requires-auth");
+  assert.equal(sources.tidelift.url, "https://tidelift.com/lifter/income");
+  assert.equal(sources.tidelift.receiptsUrl, "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml");
+  assert.equal(sources.opencollective.dashboardUrl, "https://opencollective.com/dashboard/bevry");
+  assert.ok(snapshot.sources.some((source) => source.id === "crates.io"));
+  assert.ok(snapshot.sources.some((source) => source.id === "youtube.com"));
+  assert.ok(snapshot.sources.some((source) => source.id === "cloudflare.com"));
+  assert.ok(snapshot.sources.some((source) => source.id === "medium.com"));
+  assert.ok(snapshot.sources.some((source) => source.id === "tidelift.com"));
+});
+
 test("Discourse public metrics and series agree", () => {
   const data = snapshot.discourse;
   assert.ok(data.metrics.topics > 0);

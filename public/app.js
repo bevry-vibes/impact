@@ -1,4 +1,6 @@
-// Landing page interactions: live metrics, interactive inline SVG graphs, theme switching, and copy buttons.
+// Landing page and owner preview interactions for impact.
+// Public page: live metrics, funding options, sponsor lists, social reach, and interactive inline SVG banners.
+// Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
 const state = { theme: "auto" };
@@ -6,6 +8,20 @@ const jsonCache = new Map();
 
 function formatNumber(value) {
   return String(Math.round(Number(value) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function formatCompact(value) {
+  const number = Number(value) || 0;
+  const abs = Math.abs(number);
+  if (abs >= 1_000_000_000_000) return `${trimZero((number / 1_000_000_000_000).toFixed(1))}T`;
+  if (abs >= 1_000_000_000) return `${trimZero((number / 1_000_000_000).toFixed(1))}B`;
+  if (abs >= 1_000_000) return `${trimZero((number / 1_000_000).toFixed(1))}M`;
+  if (abs >= 1_000) return `${trimZero((number / 1_000).toFixed(1))}K`;
+  return String(Math.round(number));
+}
+
+function trimZero(value) {
+  return value.endsWith(".0") ? value.slice(0, -2) : value;
 }
 
 function formatCurrencyCents(cents) {
@@ -16,8 +32,26 @@ function formatCurrencyCents(cents) {
   return remainder === 0 ? `${sign}$${formatNumber(dollars)}` : `${sign}$${formatNumber(dollars)}.${String(remainder).padStart(2, "0")}`;
 }
 
+function formatCurrencyAmount(amount, currency = "USD") {
+  const value = Number(amount) || 0;
+  const symbol = currency === "USD" ? "$" : `${currency} `;
+  return Number.isInteger(value) ? `${symbol}${formatNumber(value)}` : `${symbol}${value.toFixed(2)}`;
+}
+
 function formatPanelValue(value, type) {
   return type === "currency" ? formatCurrencyCents(value) : formatNumber(value);
+}
+
+function formatDateLabel(value, options = {}) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value ?? "");
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC", ...options });
+}
+
+function formatMonthYear(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 function escapeHtml(value) {
@@ -25,12 +59,18 @@ function escapeHtml(value) {
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 function setText(id, value) {
   const node = document.getElementById(id);
   if (node) node.textContent = value;
+}
+
+function setHtml(id, html) {
+  const node = document.getElementById(id);
+  if (node) node.innerHTML = html;
 }
 
 const PANEL_SERIES = {
@@ -61,74 +101,6 @@ const PANEL_SERIES = {
 function panelConfig(scope, panelId) {
   const kind = scope.startsWith("npm/") ? "npm" : scope.startsWith("repos/") ? "repo" : scope.startsWith("sponsors") ? "sponsors" : "discourse";
   return PANEL_SERIES[kind]?.[panelId] || null;
-}
-
-async function loadSummary() {
-  try {
-    const response = await fetch("/v1/index.json");
-    if (!response.ok) throw new Error(String(response.status));
-    const data = await response.json();
-    const bevry = data.metrics.npm.bevryme;
-    const balupton = data.metrics.npm.balupton;
-    const creations = data.metrics.repos["bevry-creations"];
-    const contributions = data.metrics.repos["balupton-contributions"];
-    const sponsors = data.metrics.sponsors;
-    const opencollective = data.metrics.sponsorsBySource?.opencollective;
-    const discourse = data.metrics.discourse;
-    setText("summary-bevryme-packages", formatNumber(bevry.packageCount));
-    setText("summary-bevryme-monthly", formatNumber(bevry.monthlyDownloads));
-    setText("summary-bevryme-alltime", formatNumber(bevry.allTimeDownloads));
-    setText("summary-balupton-packages", formatNumber(balupton.packageCount));
-    setText("summary-balupton-monthly", formatNumber(balupton.monthlyDownloads));
-    setText("summary-balupton-alltime", formatNumber(balupton.allTimeDownloads));
-    setText("summary-bevry-creations-repos", formatNumber(creations.repositories));
-    setText("summary-bevry-creations-stars", formatNumber(creations.stars));
-    setText("summary-bevry-creations-contributors", formatNumber(creations.contributors));
-    setText("summary-balupton-contributions-repos", formatNumber(contributions.repositories));
-    setText("summary-balupton-contributions-commits", formatNumber(contributions.commitsByBalupton));
-    setText("summary-balupton-contributions-issues", formatNumber(contributions.issuesByBalupton));
-    if (sponsors) {
-      setText("summary-sponsors-monthly", formatCurrencyCents(sponsors.monthlySponsorshipCents));
-      setText("summary-sponsors-active", formatNumber(sponsors.activeSponsors));
-      setText("summary-sponsors-total", formatCurrencyCents(sponsors.totalSponsorshipCents));
-    }
-    if (opencollective) {
-      setText("summary-opencollective-total", formatCurrencyCents(opencollective.totalSponsorshipCents));
-      setText("summary-opencollective-active", formatNumber(opencollective.activeSponsors));
-      setText("summary-opencollective-monthly", formatCurrencyCents(opencollective.monthlySponsorshipCents));
-    }
-    if (discourse) {
-      setText("summary-discourse-topics", formatNumber(discourse.topics));
-      setText("summary-discourse-posts", formatNumber(discourse.posts));
-      setText("summary-discourse-views", formatNumber(discourse.views));
-    }
-    const sourceList = document.getElementById("sponsor-sources-list");
-    if (sourceList && data.metrics.sponsorSources) {
-      sourceList.innerHTML = Object.entries(data.metrics.sponsorSources)
-        .map(([, source]) => {
-          const status = source.status === "available" ? "available" : source.status === "unavailable" ? "unavailable" : "no revenue history API";
-          const detail = source.note || source.error || "";
-          const extras = [];
-          if (source.patrons != null) extras.push(`${source.patrons} patrons`);
-          if (source.windows?.last30Days) extras.push(`${formatCurrencyCents(source.windows.last30Days.totalCents)} last 30d`);
-          if (source.windows?.last365Days) extras.push(`${formatCurrencyCents(source.windows.last365Days.totalCents)} last 365d`);
-          if (source.error) extras.push(source.error);
-          const extra = extras.length ? ` · ${extras.join(" · ")}` : "";
-          return `<li><strong>${escapeHtml(source.label)}</strong> (${escapeHtml(source.account || "link")}) — ${escapeHtml(status)}${escapeHtml(extra)}. ${escapeHtml(detail)}</li>`;
-        })
-        .join("");
-    }
-    const updated = new Date(data.generatedAt);
-    const dateLabel = Number.isNaN(updated.getTime())
-      ? data.generatedAt
-      : updated.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-    const through = bevry.downloadsThrough
-      ? new Date(`${bevry.downloadsThrough}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
-      : "latest complete month";
-    setText("data-updated", `Data updated ${dateLabel} · downloads through ${through}`);
-  } catch (error) {
-    setText("data-updated", "Summary unavailable. Open /v1/index.json for raw data.");
-  }
 }
 
 async function loadJson(path) {
@@ -196,7 +168,7 @@ function attachChartInteraction(container, chart, scope, data) {
   chart.appendChild(hoverGroup);
 
   let currentIndex = n - 1;
-  let maxValue = Math.max(...values, 1);
+  const maxValue = Math.max(...values, 1);
   function show(index) {
     currentIndex = Math.max(0, Math.min(n - 1, index));
     const fraction = n <= 1 ? 0.5 : currentIndex / (n - 1);
@@ -265,10 +237,12 @@ function attachChartInteractions(container, scope, data) {
 }
 
 async function loadPreview(container) {
-  const { scope, design, json } = container.dataset;
+  const { scope, json } = container.dataset;
+  const design = container.dataset.design || "aurora";
   const sequence = String(Number(container.dataset.sequence || 0) + 1);
   container.dataset.sequence = sequence;
-  const parameters = new URLSearchParams({ design, theme: state.theme });
+  const theme = document.body.dataset.page === "preview" ? state.theme : "auto";
+  const parameters = new URLSearchParams({ design, theme });
   const url = `/v1/${scope}.svg?${parameters.toString()}`;
   try {
     const [svgResponse, data] = await Promise.all([fetch(url), loadJson(json)]);
@@ -294,19 +268,335 @@ function updatePreviews() {
   }
 }
 
+function buildSnippet(scope, design, theme) {
+  const origin = document.body.dataset.page === "preview" ? SITE_ORIGIN : SITE_ORIGIN;
+  if (theme === "auto") {
+    return `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${origin}/v1/${scope}.svg?design=${design}&theme=dark">\n  <img alt="Impact statistics" src="${origin}/v1/${scope}.svg?design=${design}&theme=light">\n</picture>`;
+  }
+  return `<img alt="Impact statistics" src="${origin}/v1/${scope}.svg?design=${design}&theme=${theme}">`;
+}
+
 function updateSnippets() {
   for (const card of document.querySelectorAll(".banner-card")) {
     const code = card.querySelector(".snippet code");
     const preview = card.querySelector(".preview[data-scope]");
     if (!code || !preview) continue;
-    const { scope, design } = preview.dataset;
-    const theme = state.theme;
-    if (theme === "auto") {
-      code.textContent = `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${SITE_ORIGIN}/v1/${scope}.svg?design=${design}&theme=dark">\n  <img alt="Impact statistics" src="${SITE_ORIGIN}/v1/${scope}.svg?design=${design}&theme=light">\n</picture>`;
-    } else {
-      code.textContent = `<img alt="Impact statistics" src="${SITE_ORIGIN}/v1/${scope}.svg?design=${design}&theme=${theme}">`;
-    }
+    code.textContent = buildSnippet(preview.dataset.scope, preview.dataset.design, state.theme);
   }
+}
+
+function renderFundingSources(sources) {
+  const groups = [
+    ["recommended", "Recommended"],
+    ["alternative", "Alternative donations"],
+    ["indirect", "Indirect donations"],
+    ["crypto", "Crypto"],
+    ["support", "Paid support"],
+    ["bounty", "Bounties"],
+  ];
+  const entries = Object.entries(sources || {}).map(([id, source]) => ({ id, ...source }));
+  const statusLabel = (status) => {
+    if (status === "available") return "Live metrics";
+    if (status === "requires-auth") return "Sign-in required";
+    if (status === "unavailable") return "Unavailable";
+    if (status === "partial") return "Partial public data";
+    return "Link only";
+  };
+  const html = groups
+    .map(([key, title]) => {
+      const items = entries.filter((source) => (source.category || "alternative") === key);
+      if (!items.length) return "";
+      return `<section class="funding-group"><h4>${escapeHtml(title)}</h4>${items
+        .map((source) => {
+          const label = escapeHtml(source.label || source.id);
+          const url = source.url || "#";
+          const status = source.status || "not-supported";
+          const extras = [];
+          if (source.account) extras.push(`@${source.account}`);
+          if (source.patrons != null) extras.push(`${formatNumber(source.patrons)} patrons`);
+          if (source.windows?.last30Days) extras.push(`${formatCurrencyCents(source.windows.last30Days.totalCents)} last 30d`);
+          if (source.windows?.last365Days) extras.push(`${formatCurrencyCents(source.windows.last365Days.totalCents)} last 365d`);
+          return `<article class="funding-item">
+            <div class="funding-item-head"><strong><a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${label}</a></strong><span class="tag status-${escapeHtml(status)}">${escapeHtml(statusLabel(status))}</span></div>
+            <p class="muted small">${escapeHtml(source.note || "")}${extras.length ? ` <span class="funding-extra">${escapeHtml(extras.join(" · "))}</span>` : ""}</p>
+          </article>`;
+        })
+        .join("")}</section>`;
+    })
+    .join("");
+  setHtml("funding-list", html || '<p class="muted">No funding sources in the snapshot.</p>');
+}
+
+async function loadSponsors() {
+  try {
+    const [github, opencollective] = await Promise.all([loadJson("/v1/sponsors.json"), loadJson("/v1/sponsors/opencollective.json")]);
+    const ghSponsors = [...(github.sponsors || [])].sort((a, b) => Number(Boolean(b.active)) - Number(Boolean(a.active)) || (b.totalCents || 0) - (a.totalCents || 0));
+    const ocSponsors = [...(opencollective.sponsors || [])].sort((a, b) => Number(Boolean(b.active)) - Number(Boolean(a.active)) || (b.totalCents || 0) - (a.totalCents || 0));
+    const renderSponsor = (sponsor, platform) => {
+      const name = sponsor.name || sponsor.login || "Sponsor";
+      const url = platform === "github" ? `https://github.com/${encodeURIComponent(sponsor.login || "")}` : `https://opencollective.com/${encodeURIComponent(sponsor.login || "")}`;
+      const detail = sponsor.active ? `active · ${formatCurrencyCents(sponsor.monthlyCents || 0)}/mo` : `${formatCurrencyCents(sponsor.totalCents || 0)} total`;
+      return `<li><a href="${url}" target="_blank" rel="noreferrer">${escapeHtml(name)}</a><span>${escapeHtml(detail)}</span></li>`;
+    };
+    const ghActive = ghSponsors.filter((sponsor) => sponsor.active);
+    const ghPast = ghSponsors.filter((sponsor) => !sponsor.active);
+    const sections = [];
+    if (ghActive.length) sections.push(`<div><h4>GitHub Sponsors · active</h4><ul class="sponsor-list">${ghActive.map((sponsor) => renderSponsor(sponsor, "github")).join("")}</ul></div>`);
+    if (ghPast.length) sections.push(`<details><summary>GitHub Sponsors · past public sponsors (${ghPast.length})</summary><ul class="sponsor-list">${ghPast.map((sponsor) => renderSponsor(sponsor, "github")).join("")}</ul></details>`);
+    if (ocSponsors.length) sections.push(`<details><summary>Open Collective · public contributors (${ocSponsors.length})</summary><ul class="sponsor-list">${ocSponsors.map((sponsor) => renderSponsor(sponsor, "opencollective")).join("")}</ul></details>`);
+    setHtml("sponsor-lists", sections.join("") || '<p class="muted">No public sponsors recorded yet.</p>');
+    if (github.metrics) {
+      setText(
+        "sponsor-total-note",
+        `GitHub Sponsors reports ${formatNumber(github.metrics.publicSponsors || 0)} public of ${formatNumber(github.metrics.totalSponsors || 0)} sponsors with payments; ${formatNumber(github.metrics.privateSponsorsCount || 0)} private and ${formatNumber(github.metrics.unknownPrivacySponsorsCount || 0)} unknown-privacy sponsors stay in totals only.`,
+      );
+    }
+  } catch (error) {
+    setHtml("sponsor-lists", '<p class="muted">Public sponsor list unavailable. Open /v1/sponsors.json for raw data.</p>');
+  }
+}
+
+async function loadCrates() {
+  try {
+    const crates = await loadJson("/v1/crates.json");
+    const packages = crates.packages || [];
+    setText("crates-count", formatNumber(crates.metrics?.crates ?? packages.length));
+    setText("crates-alltime", formatNumber(crates.metrics?.allTimeDownloads ?? 0));
+    setText("crates-recent", formatNumber(crates.metrics?.recentDownloads ?? 0));
+    setHtml(
+      "crates-list",
+      packages
+        .map((pkg) => `<li><a href="${escapeHtml(pkg.url)}" target="_blank" rel="noreferrer">${escapeHtml(pkg.name)}</a> · ${formatNumber(pkg.downloads)} downloads <span class="muted">(${formatNumber(pkg.recentDownloads)} in 90d)</span></li>`)
+        .join("") || '<li class="muted">No crates recorded yet.</li>',
+    );
+  } catch {
+    // Static fallback list stays in the page.
+  }
+}
+
+function renderRankList(id, items, valueKey, formatValue, suffix = "") {
+  setHtml(
+    id,
+    items
+      .map((item) => `<li><span>${escapeHtml(item.name)}</span><strong>${escapeHtml(formatValue(item[valueKey]))}${suffix}</strong></li>`)
+      .join(""),
+  );
+}
+
+async function loadSummary() {
+  try {
+    const data = await loadJson("/v1/index.json");
+    const bevry = data.metrics.npm.bevryme;
+    const balupton = data.metrics.npm.balupton;
+    const creations = data.metrics.repos["bevry-creations"];
+    const contributions = data.metrics.repos["balupton-contributions"];
+    const sponsors = data.metrics.sponsors;
+    const opencollective = data.metrics.sponsorsBySource?.opencollective;
+    const discourse = data.metrics.discourse;
+    const crates = data.metrics.crates;
+    const social = data.metrics.social;
+    const cloudflare = data.metrics.cloudflare;
+
+    setText("hero-alltime-downloads", formatCompact(bevry.allTimeDownloads + balupton.allTimeDownloads));
+    setText("hero-monthly-downloads", formatCompact(bevry.monthlyDownloads + balupton.monthlyDownloads));
+    setText("hero-packages", formatNumber(bevry.packageCount + balupton.packageCount));
+    setText("hero-repos", formatNumber(creations.repositories));
+    setText("hero-stars", formatNumber(creations.stars));
+    setText("hero-contributors", formatNumber(creations.contributors));
+    setText("hero-views", formatCompact(discourse.views));
+    setText("hero-topics", formatNumber(discourse.topics));
+    setText("hero-posts", formatNumber(discourse.posts));
+
+    const highlights = data.metrics.highlights || {};
+    const topPackages = highlights.topPackages || [];
+    renderRankList("top-bevry-packages", topPackages.filter((pkg) => pkg.scope === "bevryme").slice(0, 4), "downloads", formatCompact);
+    renderRankList("top-balupton-packages", topPackages.filter((pkg) => pkg.scope === "balupton").slice(0, 4), "downloads", formatCompact);
+    renderRankList("top-repositories", (highlights.topRepositories || []).slice(0, 4), "stars", formatNumber, " ★");
+
+    if (sponsors) {
+      setText("funding-gh-monthly", formatCurrencyCents(sponsors.monthlySponsorshipCents));
+      setText("funding-gh-active", formatNumber(sponsors.activeSponsors));
+      setText("funding-gh-total", formatCurrencyCents(sponsors.totalSponsorshipCents));
+      const targetDollars = Number(sponsors.goal?.targetValue) || 500;
+      const percent = Math.max(1, Math.min(100, (sponsors.monthlySponsorshipCents / (targetDollars * 100)) * 100));
+      const fill = document.getElementById("funding-goal-fill");
+      if (fill) fill.style.width = `${percent.toFixed(1)}%`;
+      setText("funding-goal-text", `${formatCurrencyCents(sponsors.monthlySponsorshipCents)} of $${formatNumber(targetDollars)} monthly goal (${percent.toFixed(1)}%)`);
+    }
+    if (opencollective) {
+      setText("funding-oc-monthly", formatCurrencyCents(opencollective.monthlySponsorshipCents));
+      setText("funding-oc-active", formatNumber(opencollective.activeSponsors));
+      setText("funding-oc-total", formatCurrencyCents(opencollective.totalSponsorshipCents));
+    }
+    const sources = data.metrics.sponsorSources || {};
+    if (sources.thanksdev) {
+      setText("funding-td-30", formatCurrencyCents(sources.thanksdev.monthlySponsorshipCents || 0));
+      setText("funding-td-365", formatCurrencyCents(sources.thanksdev.annualSponsorshipCents || 0));
+      setText("funding-td-donors", formatNumber(sources.thanksdev.windows?.last365Days?.donorCount || 0));
+    }
+    if (sources.liberapay) {
+      setText("funding-lp-receiving", formatCurrencyAmount(sources.liberapay.receiving?.amount ?? 0, sources.liberapay.receiving?.currency || "USD"));
+      setText("funding-lp-patrons", formatNumber(sources.liberapay.patrons || 0));
+    }
+    renderFundingSources(sources);
+
+    if (discourse) {
+      setText("reach-discourse-topics", formatNumber(discourse.topics));
+      setText("reach-discourse-posts", formatNumber(discourse.posts));
+      setText("reach-discourse-views", formatCompact(discourse.views));
+      setText("reach-discourse-users", formatNumber(discourse.users));
+    }
+    if (crates) {
+      setText("crates-count", formatNumber(crates.crates));
+      setText("crates-alltime", formatNumber(crates.allTimeDownloads));
+      setText("crates-recent", formatNumber(crates.recentDownloads));
+    }
+    if (social?.youtube) {
+      const yt = social.youtube;
+      setText("yt-subscribers", formatNumber(yt.totals?.subscribers || 0));
+      setText("yt-videos", formatNumber(yt.totals?.videos || 0));
+      setText("yt-views", formatNumber(yt.totals?.views || 0));
+      setHtml(
+        "youtube-channels",
+        (yt.channels || [])
+          .map((channel) =>
+            channel.status === "available"
+              ? `<a href="${escapeHtml(channel.url)}" target="_blank" rel="noreferrer">${escapeHtml(channel.name)} <span>${formatNumber(channel.subscribers)} subscribers · ${formatNumber(channel.videos)} videos</span></a>`
+              : `<a href="${escapeHtml(channel.url)}" target="_blank" rel="noreferrer">${escapeHtml(channel.name)} <span>metrics unavailable</span></a>`,
+          )
+          .join(""),
+      );
+    }
+    if (social?.twitch) {
+      setText("twitch-followers", social.twitch.followers != null ? formatNumber(social.twitch.followers) : "—");
+      setText("twitch-created", social.twitch.createdAt ? formatMonthYear(social.twitch.createdAt) : "—");
+    }
+    if (social?.medium) {
+      setText("medium-recent-count", formatNumber(social.medium.recentArticleCount || 0));
+      setText("medium-latest", social.medium.latestPublishedAt ? formatMonthYear(social.medium.latestPublishedAt) : "—");
+      const articles = (social.medium.recentArticles || []).slice(0, 4);
+      if (articles.length) {
+        setHtml(
+          "medium-articles",
+          articles
+            .map((article) => `<li><a href="${escapeHtml(article.url)}" target="_blank" rel="noreferrer">${escapeHtml(article.title || "Article")}</a> <span class="muted">${article.publishedAt ? formatDateLabel(article.publishedAt, { day: undefined }) : ""}</span></li>`)
+            .join(""),
+        );
+      }
+    }
+    if (cloudflare?.metrics) {
+      setText("cf-requests", formatCompact(cloudflare.metrics.requests));
+      setText("cf-pageviews", formatCompact(cloudflare.metrics.pageViews));
+      setText("cf-uniques", formatNumber(cloudflare.metrics.averageDailyUniqueVisitors));
+      const period = cloudflare.period || {};
+      setText(
+        "cf-meta",
+        `${period.days || 28}-day aggregate${period.from && period.to ? ` (${period.from} to ${period.to})` : ""} across ${formatNumber(cloudflare.metrics.zones || 0)} active Bevry domains.`,
+      );
+    }
+    if (social?.profiles) {
+      setHtml(
+        "social-links",
+        social.profiles
+          .map((profile) => `<a href="${escapeHtml(profile.url)}" target="_blank" rel="noreferrer">${escapeHtml(profile.platform)} · ${escapeHtml(profile.label)}</a>`)
+          .join(""),
+      );
+    }
+
+    const updated = new Date(data.generatedAt);
+    const dateLabel = Number.isNaN(updated.getTime())
+      ? data.generatedAt
+      : updated.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const through = bevry.downloadsThrough
+      ? new Date(`${bevry.downloadsThrough}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+      : "latest complete month";
+    setText("data-updated", `Data updated ${dateLabel} · downloads through ${through}`);
+  } catch (error) {
+    setText("data-updated", "Summary unavailable. Open /v1/index.json for raw data.");
+  }
+}
+
+const PREVIEW_SCOPES = [
+  { scope: "npm/bevryme", title: "Bevry · npm", alt: "Bevry npm ecosystem statistics", json: "/v1/npm/bevryme.json" },
+  { scope: "npm/balupton", title: "Benjamin Lupton · npm", alt: "Benjamin Lupton npm ecosystem statistics", json: "/v1/npm/balupton.json" },
+  { scope: "repos/bevry-creations", title: "Bevry creations · GitHub", alt: "Bevry creations GitHub statistics", json: "/v1/repos/bevry-creations.json" },
+  { scope: "repos/balupton-contributions", title: "balupton contributions · GitHub", alt: "balupton contributions GitHub statistics", json: "/v1/repos/balupton-contributions.json" },
+  { scope: "repos/owned", title: "Owned repositories · GitHub", alt: "Owned GitHub ecosystem statistics", json: "/v1/repos/owned.json" },
+  { scope: "sponsors", title: "GitHub Sponsors revenue", alt: "GitHub Sponsors revenue statistics", json: "/v1/sponsors.json" },
+  { scope: "sponsors/opencollective", title: "Open Collective revenue", alt: "Open Collective revenue statistics", json: "/v1/sponsors/opencollective.json" },
+  { scope: "discourse", title: "Discourse community", alt: "Discourse community statistics", json: "/v1/discourse.json" },
+];
+
+const PREVIEW_DESIGNS = [
+  { id: "aurora", name: "Aurora", height: 320, tagline: "Gradient glass cards with one accent colour, a left 100%/50% legend, and interactive hover totals. 1200 × 320 px. Public default." },
+  { id: "ledger", name: "Ledger", height: 320, tagline: "Editorial annual-report layout with serif figures, hairline rules, and three ledger columns. 1200 × 320 px." },
+  { id: "compact", name: "Compact", height: 188, tagline: "One short strip of three metrics with compact charts for tighter embeds. 1200 × 188 px." },
+];
+
+function renderPreviewGallery() {
+  const gallery = document.getElementById("preview-gallery");
+  if (!gallery) return;
+  gallery.innerHTML = PREVIEW_DESIGNS.map(
+    (design, index) => `<section class="design" id="design-${design.id}" data-design="${design.id}">
+      <div class="design-heading">
+        <div><p class="design-number">${String(index + 1).padStart(2, "0")}</p><h2>${escapeHtml(design.name)}</h2></div>
+        <p class="design-tagline">${escapeHtml(design.tagline)}</p>
+      </div>
+      <div class="banner-grid">
+        ${PREVIEW_SCOPES.map(
+          (item) => `<article class="banner-card">
+            <div class="banner-meta">
+              <h3>${escapeHtml(item.title)}</h3>
+              <div class="banner-links"><a href="/v1/${item.scope}.svg?design=${design.id}" target="_blank" rel="noreferrer">SVG</a><a href="${item.json}" target="_blank" rel="noreferrer">JSON</a></div>
+            </div>
+            <div class="preview" data-scope="${item.scope}" data-design="${design.id}" data-json="${item.json}" tabindex="-1"><img src="/v1/${item.scope}.svg?design=${design.id}&amp;theme=auto" width="1200" height="${design.height}" alt="${escapeHtml(item.alt)} (${design.name} design)"></div>
+            <div class="snippet"><code></code><button type="button" class="copy-button" data-copy>Copy</button></div>
+          </article>`,
+        ).join("")}
+      </div>
+    </section>`,
+  ).join("");
+  updateSnippets();
+  updatePreviews();
+}
+
+async function initPreview() {
+  document.body.dataset.page = "preview";
+  renderPreviewGallery();
+  loadSummary();
+  try {
+    const response = await fetch("/api/auth/session");
+    const session = await response.json();
+    if (!session.authenticated) {
+      window.location.assign("/preview");
+      return;
+    }
+    setText("owner-name", session.account?.name || "Owner");
+    const logout = document.getElementById("logout-button");
+    logout?.addEventListener("click", async () => {
+      logout.disabled = true;
+      try {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: session.logoutFormToken || "" }),
+        });
+      } finally {
+        window.location.assign("/");
+      }
+    });
+  } catch {
+    setText("owner-name", "Owner");
+  }
+}
+
+function initHome() {
+  document.body.dataset.page = "home";
+  state.theme = "auto";
+  loadSummary();
+  loadSponsors();
+  loadCrates();
+  updatePreviews();
 }
 
 document.addEventListener("click", async (event) => {
@@ -333,6 +623,8 @@ document.addEventListener("click", async (event) => {
   }
 });
 
-updateSnippets();
-loadSummary();
-updatePreviews();
+if (document.body.dataset.page === "preview") {
+  initPreview();
+} else {
+  initHome();
+}

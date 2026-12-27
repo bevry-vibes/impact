@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T16:50:28.275Z",
+  "generatedAt": "2026-12-27T17:07:33.402Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -62,6 +62,42 @@
       "id": "discourse.bevry.me",
       "url": "https://discourse.bevry.me",
       "note": "Discourse public about, directory, user, and latest topic JSON endpoints"
+    },
+    {
+      "id": "crates.io",
+      "url": "https://crates.io",
+      "note": "Rust crates owned by balupton and version download history from the crates.io API"
+    },
+    {
+      "id": "youtube.com",
+      "url": "https://www.youtube.com",
+      "note": "Public YouTube channel about pages for @balupton, Bevry Backstage, Bevry Study Group, and Bevry Readings"
+    },
+    {
+      "id": "twitch.tv",
+      "url": "https://www.twitch.tv/balupton",
+      "note": "Twitch public channel follower total for balupton"
+    },
+    {
+      "id": "medium.com",
+      "url": "https://medium.com/@balupton",
+      "note": "Medium public RSS feed exposing the latest 10 stories and publish dates"
+    },
+    {
+      "id": "cloudflare.com",
+      "url": "https://www.cloudflare.com",
+      "note": "Cloudflare zone HTTP analytics across active Bevry domains and impact Worker invocations over the latest 28 days"
+    },
+    {
+      "id": "bevry.me/fund",
+      "url": "https://bevry.me/fund",
+      "note": "Bevry funding services registry: recommended, alternative, indirect, crypto, support, and bounty funding options"
+    },
+    {
+      "id": "tidelift.com",
+      "url": "https://tidelift.com/lifter/income",
+      "note": "Tidelift lifter income page and Hyperwallet payout receipts recorded as funding sources; both require Tidelift/Hyperwallet authentication and the Hyperwallet receipt list has a limited date range",
+      "receiptsUrl": "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml"
     }
   ],
   "fallbacks": {
@@ -12935,6 +12971,8 @@
       "account": "balupton",
       "url": "https://github.com/sponsors/balupton",
       "defaultKey": "badges.config.githubSponsorsUsername",
+      "category": "recommended",
+      "kind": "donation",
       "status": "available",
       "history": true,
       "note": "GitHub Sponsors GraphQL sponsorships and activities."
@@ -12943,10 +12981,13 @@
       "label": "Open Collective",
       "account": "bevry",
       "url": "https://opencollective.com/bevry",
+      "dashboardUrl": "https://opencollective.com/dashboard/bevry",
       "defaultKey": "badges.config.opencollectiveUsername",
+      "category": "alternative",
+      "kind": "donation",
       "status": "available",
       "history": true,
-      "note": "Open Collective public GraphQL orders and contributions for the bevry collective."
+      "note": "Open Collective public GraphQL orders and contributions for the bevry collective. The private dashboard is at opencollective.com/dashboard/bevry."
     },
     "thanksdev": {
       "label": "ThanksDev",
@@ -12954,6 +12995,8 @@
       "platform": "gh",
       "url": "https://thanks.dev/d/gh/bevry",
       "defaultKey": "badges.config.thanksdevGithubUsername",
+      "category": "indirect",
+      "kind": "indirect",
       "status": "available",
       "history": false,
       "thresholdCents": 100,
@@ -13058,6 +13101,8 @@
       "account": "bevry",
       "url": "https://liberapay.com/bevry",
       "defaultKey": "badges.config.liberapayUsername",
+      "category": "alternative",
+      "kind": "donation",
       "status": "available",
       "history": false,
       "patrons": 0,
@@ -13072,6 +13117,8 @@
       "account": "bevry",
       "url": "https://www.patreon.com/bevry",
       "defaultKey": "badges.config.patreonUsername",
+      "category": "alternative",
+      "kind": "donation",
       "status": "not-supported",
       "history": false,
       "note": "@bevry/github-api has a Patreon fetcher TODO and Patreon exposes no public revenue ledger."
@@ -13081,6 +13128,8 @@
       "account": "balupton",
       "url": "https://buymeacoffee.com/balupton",
       "defaultKey": "badges.config.buymeacoffeeUsername",
+      "category": "alternative",
+      "kind": "donation",
       "status": "not-supported",
       "history": false,
       "note": "Configured badge username only; github-backers has no Buy Me A Coffee fetcher and no public revenue history API."
@@ -13088,8 +13137,10 @@
     "flattr": {
       "label": "Flattr",
       "account": "balupton",
-      "url": "https://flattr.com/@balupton",
+      "url": "https://bevry.me/flattr",
       "defaultKey": "badges.config.flattrUsername",
+      "category": "alternative",
+      "kind": "donation",
       "status": "not-supported",
       "history": false,
       "note": "Configured badge username only; github-backers has no Flattr fetcher."
@@ -13099,6 +13150,8 @@
       "account": null,
       "url": "https://bevry.me/crypto",
       "defaultKey": "badges.config.cryptoURL",
+      "category": "crypto",
+      "kind": "crypto",
       "status": "not-supported",
       "history": false,
       "note": "Static donation URL; no public ledger API."
@@ -13108,9 +13161,122 @@
       "account": null,
       "url": "https://bevry.me/paypal",
       "defaultKey": "badges.config.paypalURL",
+      "category": "alternative",
+      "kind": "donation",
       "status": "not-supported",
       "history": false,
       "note": "Static donation URL; no public ledger API."
+    },
+    "wise": {
+      "label": "Wise",
+      "account": null,
+      "url": "https://wise.com/pay/me/benjaminl52",
+      "defaultKey": null,
+      "category": "recommended",
+      "kind": "donation",
+      "status": "not-supported",
+      "history": false,
+      "note": "Recommended one-time donation link from bevry.me/fund; no public ledger API."
+    },
+    "venmo": {
+      "label": "Venmo",
+      "account": null,
+      "url": "https://www.venmo.com/u/balupton",
+      "defaultKey": null,
+      "category": "alternative",
+      "kind": "donation",
+      "status": "not-supported",
+      "history": false,
+      "note": "One-time donation link from bevry.me/fund; no public ledger API."
+    },
+    "kofi": {
+      "label": "Ko-fi",
+      "account": "balupton",
+      "url": "https://ko-fi.com/balupton",
+      "defaultKey": null,
+      "category": "alternative",
+      "kind": "donation",
+      "status": "not-supported",
+      "history": false,
+      "note": "Ko-fi page linked from bevry.me/fund; no public revenue ledger."
+    },
+    "stackaid": {
+      "label": "StackAid",
+      "account": null,
+      "url": "https://www.stackaid.us/invite?code=XPjRcdJeDz",
+      "defaultKey": null,
+      "category": "indirect",
+      "kind": "indirect",
+      "status": "not-supported",
+      "history": false,
+      "note": "Indirect donation service listed on bevry.me/fund; no public ledger API."
+    },
+    "tidelift": {
+      "label": "TideLift",
+      "account": null,
+      "url": "https://tidelift.com/lifter/income",
+      "receiptsUrl": "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
+      "defaultKey": null,
+      "category": "indirect",
+      "kind": "indirect",
+      "status": "requires-auth",
+      "history": false,
+      "note": "Tidelift lifter income requires a signed-in Tidelift account or API key; payout receipts live in Hyperwallet, whose receipt list has a limited date range."
+    },
+    "ringerhq": {
+      "label": "RingerHQ",
+      "account": "balupton",
+      "url": "https://www.ringerhq.com/experts/balupton",
+      "defaultKey": null,
+      "category": "support",
+      "kind": "support",
+      "status": "not-supported",
+      "history": false,
+      "note": "Paid support service from bevry.me/fund; not sponsorship revenue."
+    },
+    "gitcoin": {
+      "label": "Gitcoin",
+      "account": null,
+      "url": "https://gitcoin.co",
+      "defaultKey": null,
+      "category": "bounty",
+      "kind": "bounty",
+      "status": "not-supported",
+      "history": false,
+      "note": "Bounty service listed on bevry.me/fund; no public ledger connected."
+    },
+    "bountysource": {
+      "label": "Bountysource",
+      "account": null,
+      "url": "https://www.bountysource.com",
+      "defaultKey": null,
+      "category": "bounty",
+      "kind": "bounty",
+      "status": "not-supported",
+      "history": false,
+      "note": "Bounty service listed on bevry.me/fund; no public ledger connected."
+    },
+    "fundrequest": {
+      "label": "FundRequest",
+      "account": null,
+      "url": "https://fundrequest.io",
+      "defaultKey": null,
+      "category": "bounty",
+      "kind": "bounty",
+      "status": "not-supported",
+      "history": false,
+      "note": "Bounty service listed on bevry.me/fund; no public ledger connected."
+    },
+    "bounties": {
+      "label": "Bevry bounties",
+      "account": null,
+      "url": "https://bevry.me/bounties",
+      "defaultKey": null,
+      "category": "bounty",
+      "kind": "bounty",
+      "status": "not-supported",
+      "history": false,
+      "note": "Bevry bounty guidance page linked from bevry.me/fund."
     }
   },
   "discourse": {
@@ -13387,6 +13553,636 @@
           "added": 0
         }
       ]
+    }
+  },
+  "social": {
+    "generatedAt": "2026-12-27T17:07:33.402Z",
+    "youtube": {
+      "status": "available",
+      "channels": [
+        {
+          "id": "balupton",
+          "channelId": "UCDh-MCltU7QCrFvXMt3p8jw",
+          "name": "Benjamin Lupton",
+          "handle": "@balupton",
+          "description": "Founder of Bevry",
+          "url": "https://www.youtube.com/user/balupton",
+          "canonicalUrl": "https://www.youtube.com/@balupton",
+          "subscribers": 421,
+          "videos": 41,
+          "views": 142123,
+          "joinedAt": "2006-04-16",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page"
+        },
+        {
+          "id": "bevry-backstage",
+          "channelId": "UC0HLq-UQ49GA43aHbxJlXNg",
+          "name": "Bevry Backstage",
+          "handle": "@bevry-backstage",
+          "description": "Archived backstage channel of Bevry",
+          "url": "https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg",
+          "canonicalUrl": "https://www.youtube.com/@bevry-backstage",
+          "subscribers": 5,
+          "videos": 30,
+          "views": 263,
+          "joinedAt": "2014-05-05",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page"
+        },
+        {
+          "id": "bevry-study-group",
+          "channelId": "UCPkobzBsAIjpItonUT7AU9Q",
+          "name": "Bevry Study Group",
+          "handle": "@bevry-study-group",
+          "description": "Podcast channel of Bevry",
+          "url": "https://www.youtube.com/@bevry-study-group",
+          "canonicalUrl": "https://www.youtube.com/@bevry-study-group",
+          "subscribers": 398,
+          "videos": 127,
+          "views": 34720,
+          "joinedAt": "2017-11-25",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page"
+        },
+        {
+          "id": "bevry-readings",
+          "channelId": "UChocfRaSZusT5B_n8NpbeqQ",
+          "name": "Bevry Readings",
+          "handle": "@bevry-readings",
+          "description": "Archived readings channel of Bevry",
+          "url": "https://www.youtube.com/@bevry-readings",
+          "canonicalUrl": "https://www.youtube.com/@bevry-readings",
+          "subscribers": 24,
+          "videos": 6,
+          "views": 800,
+          "joinedAt": "2020-07-08",
+          "country": "Australia",
+          "status": "available",
+          "source": "youtube.com public channel about page"
+        }
+      ],
+      "totals": {
+        "channels": 4,
+        "subscribers": 848,
+        "videos": 204,
+        "views": 177906
+      },
+      "note": "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. YouTube exposes current totals only; no historical series is public."
+    },
+    "twitch": {
+      "status": "available",
+      "id": "99208733",
+      "login": "balupton",
+      "name": "balupton",
+      "description": "Accelerating collaborative wisdom at Bevry. 500 million installs a month. Hitchhiked Australia. International and equally human. Empire or Sovereignty?",
+      "url": "https://www.twitch.tv/balupton",
+      "followers": 63,
+      "createdAt": "2015-08-14T13:07:18.378337Z",
+      "note": "Current follower count from Twitch's public channel GraphQL response. Twitch exposes no historical follower series publicly."
+    },
+    "medium": {
+      "status": "partial",
+      "label": "Medium",
+      "handle": "balupton",
+      "url": "https://medium.com/@balupton",
+      "feedUrl": "https://medium.com/feed/@balupton",
+      "recentArticleCount": 10,
+      "recentArticles": [
+        {
+          "title": "Reforming God",
+          "url": "https://medium.com/ephemeral-living/reforming-god-f61340a9d216?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2024-12-09T03:38:24.000Z"
+        },
+        {
+          "title": "Israel’s Pager Attack",
+          "url": "https://medium.com/ephemeral-living/israels-pager-attack-70ab7f7fc975?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2024-09-18T17:24:51.000Z"
+        },
+        {
+          "title": "Mortal AI & Godhead",
+          "url": "https://medium.com/ephemeral-living/mortal-ai-godhead-f7d3e47bf7f1?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2023-05-20T16:35:21.000Z"
+        },
+        {
+          "title": "Nourish, not finish.",
+          "url": "https://medium.com/ephemeral-living/nourish-not-finish-a3ad928d81f4?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2023-05-18T00:17:33.000Z"
+        },
+        {
+          "title": "Microsoft’s Future of Work is an Uncanny Valley",
+          "url": "https://medium.com/ephemeral-living/microsofts-future-of-work-is-an-uncanny-valley-db76b6887d3c?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2023-03-16T18:28:53.000Z"
+        },
+        {
+          "title": "Indie Open-Source Sustainability",
+          "url": "https://medium.com/bevry/indie-open-source-sustainability-53a5d31e4a6d?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2023-01-04T09:17:57.000Z"
+        },
+        {
+          "title": "Jungian analysis of Martha is Dead",
+          "url": "https://medium.com/ephemeral-living/jungian-analysis-of-martha-is-dead-9d74cdd57a5e?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2022-11-24T18:57:57.000Z"
+        },
+        {
+          "title": "Compiling resources that changes minds from what changed you",
+          "url": "https://medium.com/ephemeral-living/compiling-resources-that-changes-minds-from-what-changed-you-31d192bdffdc?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2020-03-26T19:49:02.000Z"
+        },
+        {
+          "title": "Expounding on supremacy, bias, fairness, and meritocracy",
+          "url": "https://medium.com/ephemeral-living/expounding-on-supremacy-and-bias-19a1ccd85c2a?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2020-03-26T18:18:32.000Z"
+        },
+        {
+          "title": "Politics or personal development",
+          "url": "https://medium.com/ephemeral-living/politics-or-personal-development-66bd80fce1ed?source=rss-9dc28cbf4a76------2",
+          "publishedAt": "2020-03-16T03:33:11.000Z"
+        }
+      ],
+      "latestPublishedAt": "2024-12-09T03:38:24.000Z",
+      "followers": null,
+      "note": "Medium's public RSS feed exposes the latest 10 stories and publish dates. Follower and total-story counts need a Medium API token and are not estimated."
+    },
+    "profiles": [
+      {
+        "id": "github-balupton",
+        "platform": "GitHub",
+        "label": "Benjamin Lupton on GitHub",
+        "url": "https://github.com/balupton",
+        "metric": "commits"
+      },
+      {
+        "id": "github-bevry",
+        "platform": "GitHub",
+        "label": "Bevry on GitHub",
+        "url": "https://github.com/bevry",
+        "metric": "repositories"
+      },
+      {
+        "id": "x-balupton",
+        "platform": "X",
+        "label": "Benjamin Lupton on X",
+        "url": "https://x.com/balupton",
+        "metric": null
+      },
+      {
+        "id": "x-bevry",
+        "platform": "X",
+        "label": "Bevry on X",
+        "url": "https://x.com/bevryme",
+        "metric": null
+      },
+      {
+        "id": "twitch-balupton",
+        "platform": "Twitch",
+        "label": "balupton on Twitch",
+        "url": "https://www.twitch.tv/balupton",
+        "metric": "followers"
+      },
+      {
+        "id": "medium-balupton",
+        "platform": "Medium",
+        "label": "Benjamin Lupton on Medium",
+        "url": "https://medium.com/@balupton",
+        "metric": null
+      },
+      {
+        "id": "discourse-bevry",
+        "platform": "Discourse",
+        "label": "Bevry Discourse forum",
+        "url": "https://discourse.bevry.me",
+        "metric": "views"
+      },
+      {
+        "id": "youtube-balupton",
+        "platform": "YouTube",
+        "label": "Benjamin Lupton",
+        "url": "https://www.youtube.com/user/balupton",
+        "metric": "subscribers"
+      },
+      {
+        "id": "youtube-bevry-backstage",
+        "platform": "YouTube",
+        "label": "Bevry Backstage",
+        "url": "https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg",
+        "metric": "subscribers"
+      },
+      {
+        "id": "youtube-bevry-study-group",
+        "platform": "YouTube",
+        "label": "Bevry Study Group",
+        "url": "https://www.youtube.com/@bevry-study-group",
+        "metric": "subscribers"
+      },
+      {
+        "id": "youtube-bevry-readings",
+        "platform": "YouTube",
+        "label": "Bevry Readings",
+        "url": "https://www.youtube.com/@bevry-readings",
+        "metric": "subscribers"
+      }
+    ]
+  },
+  "crates": {
+    "label": "Rust crates",
+    "title": "Bevry and Benjamin Lupton Rust crates",
+    "generatedAt": "2026-12-27T17:07:33.402Z",
+    "source": {
+      "url": "https://crates.io/users/437022",
+      "apiUrl": "https://crates.io/api/v1/crates?user_id=437022",
+      "user": {
+        "id": 437022,
+        "login": "balupton",
+        "name": "Benjamin Lupton"
+      }
+    },
+    "metrics": {
+      "crates": 3,
+      "allTimeDownloads": 168,
+      "recentDownloads": 32,
+      "recentDownloadsPeriod": "last 90 days",
+      "versions": 15,
+      "downloadsThrough": "2026-12-22"
+    },
+    "series": {
+      "packages": [
+        {
+          "year": "2026",
+          "count": 3,
+          "added": 3
+        }
+      ],
+      "allTimeDownloads": [
+        {
+          "year": "2026",
+          "downloads": 168,
+          "added": 168
+        }
+      ]
+    },
+    "packages": [
+      {
+        "id": "aural",
+        "name": "aural",
+        "description": "System-wide melodic keyboard sounds: piano for letters, drums for everything else (a port of aural-coding to the OS)",
+        "url": "https://crates.io/crates/aural",
+        "repository": "https://github.com/bevry-vibes/aural-keyboard",
+        "createdAt": "2026-08-04T07:18:53.846462Z",
+        "updatedAt": "2026-12-19T13:49:07.239097Z",
+        "versions": 9,
+        "downloads": 126,
+        "recentDownloads": 15
+      },
+      {
+        "id": "plex-media-location-rename",
+        "name": "plex-media-location-rename",
+        "description": "Rewrite moved media paths inside a Plex library database, without losing added dates.",
+        "url": "https://crates.io/crates/plex-media-location-rename",
+        "repository": "https://github.com/bevry-vibes/plex-media-location-rename",
+        "createdAt": "2026-09-12T00:11:43.846538Z",
+        "updatedAt": "2026-09-12T00:13:41.575933Z",
+        "versions": 2,
+        "downloads": 27,
+        "recentDownloads": 2
+      },
+      {
+        "id": "macos-tcc",
+        "name": "macos-tcc",
+        "description": "Preflight and request macOS TCC permissions.",
+        "url": "https://crates.io/crates/macos-tcc",
+        "repository": "https://github.com/bevry-vibes/macos-tcc",
+        "createdAt": "2026-12-11T09:14:04.456665Z",
+        "updatedAt": "2026-12-19T14:02:32.786808Z",
+        "versions": 4,
+        "downloads": 15,
+        "recentDownloads": 15
+      }
+    ],
+    "methodology": {
+      "crates": "Crates owned by the crates.io user balupton (id 437022).",
+      "recentDownloads": "Sum of crates.io recent_downloads (rolling 90-day window).",
+      "allTimeDownloads": "Sum of crates.io crate downloads; yearly series aggregates crates.io version_downloads by date.",
+      "historicalSeries": "crates.io exposes download history only from crate publication (2026), so the series starts at the first crate year."
+    }
+  },
+  "cloudflare": {
+    "generatedAt": "2026-12-27T17:07:33.402Z",
+    "source": {
+      "url": "https://dash.cloudflare.com",
+      "apiUrl": "https://api.cloudflare.com/client/v4/graphql",
+      "accountId": "24b06b96f9ca1534f18b69c07c4e6c29",
+      "zones": [
+        {
+          "id": "6ddaf51c441303ae6ccb455511937364",
+          "name": "balupton.com"
+        },
+        {
+          "id": "8a6e01a9455691130eed34862761d816",
+          "name": "bevry.dev"
+        },
+        {
+          "id": "1cb9a944b4c5203c86e50fc1e9d5aba2",
+          "name": "bevry.me"
+        },
+        {
+          "id": "830a0e21addd5655811a1653e56816c4",
+          "name": "bevry.stream"
+        },
+        {
+          "id": "887068381b7753f1482cb724d9eebc0d",
+          "name": "lupton.cc"
+        },
+        {
+          "id": "425a3a38231e986267d29c81e3a0a8c6",
+          "name": "peaceplacepati.org"
+        },
+        {
+          "id": "96334a15392c5e7aa7493d25a2700f74",
+          "name": "peacerevolution.news"
+        }
+      ]
+    },
+    "period": {
+      "from": "2026-11-29",
+      "to": "2026-12-26",
+      "days": 28
+    },
+    "metrics": {
+      "zones": 7,
+      "requests": 1367947,
+      "pageViews": 168812,
+      "bytes": 24037780088,
+      "uniqueVisitorDays": 145822,
+      "averageDailyUniqueVisitors": 5208,
+      "workerRequests": 3300,
+      "workerErrors": 0
+    },
+    "series": {
+      "daily": [
+        {
+          "date": "2026-11-29",
+          "requests": 53333,
+          "pageViews": 3828,
+          "bytes": 592065341,
+          "uniqueVisitorDays": 4465
+        },
+        {
+          "date": "2026-11-30",
+          "requests": 53421,
+          "pageViews": 3969,
+          "bytes": 515929501,
+          "uniqueVisitorDays": 4957
+        },
+        {
+          "date": "2026-12-01",
+          "requests": 42706,
+          "pageViews": 3916,
+          "bytes": 415222166,
+          "uniqueVisitorDays": 5456
+        },
+        {
+          "date": "2026-12-02",
+          "requests": 51375,
+          "pageViews": 3543,
+          "bytes": 887909149,
+          "uniqueVisitorDays": 5132
+        },
+        {
+          "date": "2026-12-03",
+          "requests": 50298,
+          "pageViews": 3701,
+          "bytes": 873145534,
+          "uniqueVisitorDays": 5910
+        },
+        {
+          "date": "2026-12-04",
+          "requests": 46682,
+          "pageViews": 4446,
+          "bytes": 761663982,
+          "uniqueVisitorDays": 5630
+        },
+        {
+          "date": "2026-12-05",
+          "requests": 43659,
+          "pageViews": 3657,
+          "bytes": 540148331,
+          "uniqueVisitorDays": 4175
+        },
+        {
+          "date": "2026-12-06",
+          "requests": 48237,
+          "pageViews": 3595,
+          "bytes": 510914482,
+          "uniqueVisitorDays": 4593
+        },
+        {
+          "date": "2026-12-07",
+          "requests": 39777,
+          "pageViews": 4560,
+          "bytes": 454532504,
+          "uniqueVisitorDays": 4399
+        },
+        {
+          "date": "2026-12-08",
+          "requests": 43785,
+          "pageViews": 3473,
+          "bytes": 476515186,
+          "uniqueVisitorDays": 5165
+        },
+        {
+          "date": "2026-12-09",
+          "requests": 39295,
+          "pageViews": 4294,
+          "bytes": 533211945,
+          "uniqueVisitorDays": 4789
+        },
+        {
+          "date": "2026-12-10",
+          "requests": 35876,
+          "pageViews": 5765,
+          "bytes": 443554247,
+          "uniqueVisitorDays": 4664
+        },
+        {
+          "date": "2026-12-11",
+          "requests": 42049,
+          "pageViews": 5055,
+          "bytes": 540157326,
+          "uniqueVisitorDays": 5273
+        },
+        {
+          "date": "2026-12-12",
+          "requests": 31238,
+          "pageViews": 4478,
+          "bytes": 634430623,
+          "uniqueVisitorDays": 4791
+        },
+        {
+          "date": "2026-12-13",
+          "requests": 35226,
+          "pageViews": 4661,
+          "bytes": 500794093,
+          "uniqueVisitorDays": 4499
+        },
+        {
+          "date": "2026-12-14",
+          "requests": 38395,
+          "pageViews": 5561,
+          "bytes": 740966661,
+          "uniqueVisitorDays": 4826
+        },
+        {
+          "date": "2026-12-15",
+          "requests": 48396,
+          "pageViews": 9200,
+          "bytes": 735158002,
+          "uniqueVisitorDays": 5181
+        },
+        {
+          "date": "2026-12-16",
+          "requests": 48987,
+          "pageViews": 7735,
+          "bytes": 1177420056,
+          "uniqueVisitorDays": 4831
+        },
+        {
+          "date": "2026-12-17",
+          "requests": 43407,
+          "pageViews": 5337,
+          "bytes": 774567150,
+          "uniqueVisitorDays": 5245
+        },
+        {
+          "date": "2026-12-18",
+          "requests": 63989,
+          "pageViews": 8620,
+          "bytes": 1474543761,
+          "uniqueVisitorDays": 7955
+        },
+        {
+          "date": "2026-12-19",
+          "requests": 48239,
+          "pageViews": 7647,
+          "bytes": 958698758,
+          "uniqueVisitorDays": 4799
+        },
+        {
+          "date": "2026-12-20",
+          "requests": 50685,
+          "pageViews": 7865,
+          "bytes": 1621908345,
+          "uniqueVisitorDays": 5260
+        },
+        {
+          "date": "2026-12-21",
+          "requests": 72192,
+          "pageViews": 9450,
+          "bytes": 1649394993,
+          "uniqueVisitorDays": 5768
+        },
+        {
+          "date": "2026-12-22",
+          "requests": 67255,
+          "pageViews": 11418,
+          "bytes": 1368319639,
+          "uniqueVisitorDays": 5226
+        },
+        {
+          "date": "2026-12-23",
+          "requests": 64784,
+          "pageViews": 11344,
+          "bytes": 1511021346,
+          "uniqueVisitorDays": 6811
+        },
+        {
+          "date": "2026-12-24",
+          "requests": 59464,
+          "pageViews": 7667,
+          "bytes": 1299559994,
+          "uniqueVisitorDays": 5962
+        },
+        {
+          "date": "2026-12-25",
+          "requests": 57642,
+          "pageViews": 7298,
+          "bytes": 1173433636,
+          "uniqueVisitorDays": 4753
+        },
+        {
+          "date": "2026-12-26",
+          "requests": 47555,
+          "pageViews": 6729,
+          "bytes": 872593337,
+          "uniqueVisitorDays": 5307
+        }
+      ]
+    },
+    "zones": [
+      {
+        "name": "bevry.me",
+        "requests": 924386,
+        "pageViews": 141032,
+        "bytes": 16259873201,
+        "uniqueVisitorDays": 97539
+      },
+      {
+        "name": "peaceplacepati.org",
+        "requests": 255008,
+        "pageViews": 26182,
+        "bytes": 6702861486,
+        "uniqueVisitorDays": 26657
+      },
+      {
+        "name": "balupton.com",
+        "requests": 105085,
+        "pageViews": 1353,
+        "bytes": 706430289,
+        "uniqueVisitorDays": 16079
+      },
+      {
+        "name": "bevry.stream",
+        "requests": 37364,
+        "pageViews": 28,
+        "bytes": 108434515,
+        "uniqueVisitorDays": 1808
+      },
+      {
+        "name": "lupton.cc",
+        "requests": 27719,
+        "pageViews": 0,
+        "bytes": 67404102,
+        "uniqueVisitorDays": 2438
+      },
+      {
+        "name": "bevry.dev",
+        "requests": 12557,
+        "pageViews": 0,
+        "bytes": 24657019,
+        "uniqueVisitorDays": 1070
+      },
+      {
+        "name": "peacerevolution.news",
+        "requests": 5828,
+        "pageViews": 217,
+        "bytes": 168119476,
+        "uniqueVisitorDays": 231
+      }
+    ],
+    "worker": {
+      "scriptName": "impact",
+      "requests": 3300,
+      "errors": 0,
+      "subrequests": 2370
+    },
+    "methodology": {
+      "requests": "Sum of Cloudflare zone HTTP requests across active zones for the 28-day window.",
+      "pageViews": "Sum of Cloudflare zone page views across active zones for the 28-day window.",
+      "uniques": "Cloudflare reports one uniq count per zone per day. uniqueVisitorDays sums those daily counts across zones; averageDailyUniqueVisitors divides by the 28 days.",
+      "worker": "Workers analytics for the impact script across the same 28-day window, when the token can read account analytics."
     }
   }
 }
