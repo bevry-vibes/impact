@@ -102,12 +102,28 @@ h3 { font-size:22px; font-weight:600; }
 .income-average-card .avg-scope { display:block; color:var(--muted); font-size:11px; font-weight:700; margin-top:3px; }
 .income-average-card .avg-note { border:1px solid #b9d6c3; background:var(--income-soft); color:var(--income); border-radius:999px; padding:4px 8px; font-size:9.5px; font-weight:850; text-transform:uppercase; letter-spacing:.07em; white-space:nowrap; }
 .income-average-card > p { margin:8px 0 12px; color:var(--muted); font-size:11.5px; max-width:900px; }
-.income-average-card .avg-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.income-average-card .avg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; align-items:stretch; }
+.income-average-card .avg-col { background:rgba(255,253,248,.72); border:1px solid #c9ddcf; border-radius:13px; padding:10px 11px; min-width:0; display:flex; flex-direction:column; }
 .income-average-card .avg-group { color:var(--income); font-size:9.5px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding-bottom:5px; border-bottom:1px solid #c9ddcf; margin-bottom:5px; }
+.income-average-card .avg-col-total { border-bottom:1px solid #e2ece4; padding-bottom:7px; margin-bottom:6px; }
+.income-average-card .avg-col-total span { display:block; color:var(--muted); font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
+.income-average-card .avg-col-total strong { display:block; font:600 18px/1.1 Georgia, serif; letter-spacing:-.02em; margin-top:3px; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-col-total small { display:block; color:var(--muted); font-size:9.5px; line-height:1.35; margin-top:3px; }
 .income-average-card ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
 .income-average-card li { display:flex; justify-content:space-between; gap:8px; font-size:10.5px; line-height:1.35; }
 .income-average-card li span { color:var(--muted); }
 .income-average-card li strong { font-weight:750; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-grand { margin-top:14px; padding-top:14px; border-top:2px solid var(--ink); display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.income-average-card .avg-grand-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.income-average-card .avg-grand-head .tf-kicker { font-size:10px; }
+.income-average-card .avg-grand-values { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:baseline; }
+.income-average-card .avg-grand-values div { display:flex; align-items:baseline; gap:6px; }
+.income-average-card .avg-grand-values span { color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+.income-average-card .avg-grand-values strong { font:600 clamp(22px,2.6vw,32px)/1 Georgia, serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-grand-sub { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; color:var(--muted); font-size:10.5px; }
+.income-average-card .avg-grand-sub span { font-weight:800; text-transform:uppercase; letter-spacing:.07em; font-size:9px; }
+.income-average-card .avg-grand-sub strong { color:var(--ink); font-weight:750; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-grand small { display:block; color:var(--muted); font-size:10px; line-height:1.4; }
 .timeframe-switch { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--paper); box-shadow:0 8px 24px rgba(50,42,24,.04); margin-bottom:10px; }
 .timeframe-switch.two-up { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 .timeframe-card { border:0; border-left:1px solid var(--line); background:transparent; text-align:left; padding:15px 17px; cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:background .15s ease; }
@@ -119,9 +135,6 @@ h3 { font-size:22px; font-weight:600; }
 .timeframe-card .tf-scope { color:var(--muted); font-size:11px; font-weight:700; }
 .timeframe-card p { margin:4px 0 0; color:var(--muted); font-size:11.5px; line-height:1.4; }
 .timeframe-card:focus-visible { outline:2px solid var(--income); outline-offset:-3px; }
-.timeframe-rule { margin:0 0 14px; font-size:11.5px; font-weight:700; }
-.timeframe-rule.ok { color:var(--green); }
-.timeframe-rule.violation { color:var(--rose); background:var(--rose-soft); border:1px solid #e6a9c2; border-radius:10px; padding:8px 10px; }
 .node.is-violation { background:var(--rose-soft); border:2px solid var(--rose); color:var(--rose); }
 .tf-card-note { margin-top:10px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
 .drawer-tf-title { margin-top:16px; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
@@ -240,7 +253,6 @@ body.drawer-open .drawer { transform:none; }
       <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Average per career year is reference data in its own card above; the joined switch below filters every card in this pane between Active and Lifespan only.</p></div>
       <div class="income-average-card" id="income-average-card" aria-label="Average per career year reference"></div>
       <div class="timeframe-switch two-up" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
-      <p class="timeframe-rule" id="income-timeframe-rule" role="status"></p>
       <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
       <p class="footer" style="padding-bottom:0">Income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
     </section>
@@ -304,6 +316,9 @@ body.drawer-open .drawer { transform:none; }
     if (Math.abs(v) >= 1e3) return (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
     return String(Math.round(v));
   };
+  const fmtAmount = (amount) => Number(amount).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(Number(amount)) ? 0 : 2, maximumFractionDigits: 2 });
+  const fmtCurrency = (item) => `${item.currency} ${fmtAmount(item.amount)}`;
+  const fmtCurrencyList = (items) => (items || []).map(fmtCurrency).join(" · ");
   function cardHtml(eco) {
     if (eco.category === "income") {
       const timeframe = (M.incomeTimeframes || []).find((item) => item.id === state.incomeTimeframe) || (M.incomeTimeframes || [])[1];
@@ -344,16 +359,9 @@ body.drawer-open .drawer { transform:none; }
     const expected = state.incomeTimeframe;
     const cards = [...document.querySelectorAll("#income-columns .income-card")];
     const violations = cards.filter((card) => card.dataset.timeframe !== expected);
-    const ruleEl = $("income-timeframe-rule");
-    const timeframe = (M.incomeTimeframes || []).find((item) => item.id === expected) || { kicker: expected, scope: "", title: expected };
-    if (!cards.length || violations.length) {
-      const msg = `Timeframe rule violation: ${violations.length} of ${cards.length} income cards do not use “${timeframe.title}” (${timeframe.scope}).`;
-      ruleEl.textContent = msg;
-      ruleEl.className = "timeframe-rule violation";
-      console.error(msg, violations.map((card) => card.dataset.eco));
-    } else {
-      ruleEl.textContent = `Timeframe rule satisfied: ${cards.length}/${cards.length} income cards use ${timeframe.kicker} — ${timeframe.scope}. Average per career year is shown above as reference only.`;
-      ruleEl.className = "timeframe-rule ok";
+    if (violations.length) {
+      const timeframe = (M.incomeTimeframes || []).find((item) => item.id === expected) || { title: expected, scope: "" };
+      console.error(`Timeframe rule violation: ${violations.length} of ${cards.length} income cards do not use “${timeframe.title}” (${timeframe.scope}).`, violations.map((card) => card.dataset.eco));
     }
   }
   function renderDetails(view) {
@@ -434,13 +442,23 @@ body.drawer-open .drawer { transform:none; }
     const avgTimeframe = allTimeframes.find((timeframe) => timeframe.id === "yearly") || { kicker: "Yearly · 2007–2026 avg", title: "Average per career year", scope: "20-year career average · 2007–2026", summary: "One shared timespan for every record: recorded total across 2007–2026 divided by 20 career years (zero-filled)." };
     const incomeGroups = all.incomeGroups || [];
     const allIncomeItems = view.ecosystems.filter((eco) => eco.category === "income");
+    const totals = (state.site === "bevry" ? M.incomeTotalsBevry : M.incomeTotals) || { columns: [], allColumnsAverage: [], allTime: [], note: "" };
+    const visibleGroups = incomeGroups.filter((group) => allIncomeItems.some((eco) => eco.incomeGroup === group.id));
     $("income-average-card").innerHTML = `
       <div class="avg-header"><div><span class="tf-kicker">${esc(avgTimeframe.kicker)}</span><strong class="avg-title">${esc(avgTimeframe.title)}</strong><span class="avg-scope">${esc(avgTimeframe.scope)}</span></div><span class="avg-note">Reference only · does not filter</span></div>
-      <p>${esc(avgTimeframe.summary)} Every record contributes its recorded total divided by the same 20 career years; unavailable annual ledgers stay labelled “Not recorded”.</p>
-      <div class="avg-grid">${incomeGroups.map((group) => {
+      <p>${esc(avgTimeframe.summary)} Every record contributes its recorded total divided by the same 20 career years; unavailable annual ledgers stay labelled “Not recorded”. Column totals show the combined average per career year for each income column.</p>
+      <div class="avg-grid">${visibleGroups.map((group) => {
         const items = sortFor(allIncomeItems.filter((eco) => eco.incomeGroup === group.id), ranking.income || []);
-        return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div><ul>${items.map((eco) => `<li><span>${esc(eco.name)}</span><strong>${esc(eco.timeframes?.yearly?.value || "Not recorded")}</strong></li>`).join("")}</ul></div>`;
-      }).join("")}</div>`;
+        const colTotals = (totals.columns || []).find((col) => col.id === group.id);
+        const colTotal = colTotals?.average || [];
+        return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div>${colTotal.length ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(fmtCurrency(colTotal[0]))}</strong>${colTotal.length > 1 ? `<small>+ ${esc(fmtCurrencyList(colTotal.slice(1)))}</small>` : ""}</div>` : ""}<ul>${items.map((eco) => `<li><span>${esc(eco.name)}</span><strong>${esc(eco.timeframes?.yearly?.value || "Not recorded")}</strong></li>`).join("")}</ul></div>`;
+      }).join("")}</div>
+      <div class="avg-grand">
+        <div class="avg-grand-head"><span class="tf-kicker">All-time total across everything · ${esc(totals.span || "2007–2026")}</span><span class="avg-note">Per currency · never converted or summed</span></div>
+        <div class="avg-grand-values">${(totals.allTime || []).map((item) => `<div><span>${esc(item.currency)}</span><strong>${esc(fmtAmount(item.amount))}</strong></div>`).join("")}</div>
+        <div class="avg-grand-sub"><span>All columns average total / yr</span><strong>${esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
+        <small>${esc(totals.note || "")}</small>
+      </div>`;
     const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "lifespan");
     $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
       <span class="tf-kicker">${esc(timeframe.kicker)}</span>

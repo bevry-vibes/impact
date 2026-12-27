@@ -6926,5 +6926,265 @@ window.IMPACT_MOCKUP = {
       "scope": "Full record · 2007–2026",
       "summary": "One shared timespan for every card: full recorded total across the 20-year career span (2007–2026, zero-filled). No current rates or single-year snapshots are mixed in."
     }
-  ]
+  ],
+  "incomeTotals": {
+    "careerYears": 20,
+    "span": "2007–2026",
+    "columns": [
+      {
+        "id": "projects",
+        "label": "Projects",
+        "average": [
+          {
+            "currency": "AUD",
+            "amount": 11079.5
+          },
+          {
+            "currency": "USD",
+            "amount": 4872.95
+          },
+          {
+            "currency": "EUR",
+            "amount": 302.5
+          },
+          {
+            "currency": "GBP",
+            "amount": 9
+          },
+          {
+            "currency": "CAD",
+            "amount": 53.3
+          }
+        ],
+        "lifespan": [
+          {
+            "currency": "AUD",
+            "amount": 221590.03
+          },
+          {
+            "currency": "USD",
+            "amount": 97459
+          },
+          {
+            "currency": "EUR",
+            "amount": 6050
+          },
+          {
+            "currency": "GBP",
+            "amount": 180
+          },
+          {
+            "currency": "CAD",
+            "amount": 1065.93
+          }
+        ],
+        "note": "Uses All project invoices; Bevry project invoices is a subset and is not added again. Coda Packs has no full-history ledger."
+      },
+      {
+        "id": "consulting",
+        "label": "Consulting",
+        "average": [
+          {
+            "currency": "AUD",
+            "amount": 10982.5
+          },
+          {
+            "currency": "EUR",
+            "amount": 302.5
+          },
+          {
+            "currency": "USD",
+            "amount": 4838.85
+          },
+          {
+            "currency": "GBP",
+            "amount": 9
+          }
+        ],
+        "lifespan": [
+          {
+            "currency": "AUD",
+            "amount": 219650.03
+          },
+          {
+            "currency": "EUR",
+            "amount": 6050
+          },
+          {
+            "currency": "USD",
+            "amount": 96777
+          },
+          {
+            "currency": "GBP",
+            "amount": 180
+          }
+        ],
+        "note": "Sum of the five billing service-category cards; multi-service invoices can overlap categories."
+      },
+      {
+        "id": "employee",
+        "label": "Employee",
+        "average": [
+          {
+            "currency": "AUD",
+            "amount": 2780.84
+          }
+        ],
+        "lifespan": [
+          {
+            "currency": "AUD",
+            "amount": 55616.73
+          }
+        ],
+        "note": "Recorded gross PAYG income from Platform Interactive and News Corp / CXC."
+      },
+      {
+        "id": "sponsor",
+        "label": "Sponsor",
+        "average": [
+          {
+            "currency": "USD",
+            "amount": 613.7
+          }
+        ],
+        "lifespan": [
+          {
+            "currency": "USD",
+            "amount": 12274
+          }
+        ],
+        "note": "Recorded lifespan accounts only: GitHub Sponsors + Open Collective. ThanksDev and Liberapay have no lifespan ledger."
+      }
+    ],
+    "allColumnsAverage": [
+      {
+        "currency": "AUD",
+        "amount": 24842.84
+      },
+      {
+        "currency": "USD",
+        "amount": 10325.5
+      },
+      {
+        "currency": "EUR",
+        "amount": 605
+      },
+      {
+        "currency": "GBP",
+        "amount": 18
+      },
+      {
+        "currency": "CAD",
+        "amount": 53.3
+      }
+    ],
+    "allTime": [
+      {
+        "currency": "AUD",
+        "amount": 496856.79
+      },
+      {
+        "currency": "USD",
+        "amount": 206510
+      },
+      {
+        "currency": "EUR",
+        "amount": 12100
+      },
+      {
+        "currency": "GBP",
+        "amount": 360
+      },
+      {
+        "currency": "CAD",
+        "amount": 1065.93
+      }
+    ],
+    "note": "Per-currency totals only: currencies are never converted or summed. Recorded ledgers only — Coda Packs, ThanksDev, and Liberapay have no full-history ledger; consulting service categories can overlap multi-service invoices."
+  },
+  "incomeTotalsBevry": {
+    "careerYears": 20,
+    "span": "2007–2026",
+    "columns": [
+      {
+        "id": "projects",
+        "label": "Projects",
+        "average": [
+          {
+            "currency": "USD",
+            "amount": 3260
+          },
+          {
+            "currency": "AUD",
+            "amount": 195
+          },
+          {
+            "currency": "CAD",
+            "amount": 53.3
+          }
+        ],
+        "lifespan": [
+          {
+            "currency": "USD",
+            "amount": 65200
+          },
+          {
+            "currency": "AUD",
+            "amount": 3900
+          },
+          {
+            "currency": "CAD",
+            "amount": 1065.93
+          }
+        ],
+        "note": "Bevry-only view: Bevry project invoices plus TideLift; Coda Packs has no full-history ledger."
+      },
+      {
+        "id": "sponsor",
+        "label": "Sponsor",
+        "average": [
+          {
+            "currency": "USD",
+            "amount": 613.7
+          }
+        ],
+        "lifespan": [
+          {
+            "currency": "USD",
+            "amount": 12274
+          }
+        ],
+        "note": "Recorded lifespan accounts only: GitHub Sponsors + Open Collective. ThanksDev and Liberapay have no lifespan ledger."
+      }
+    ],
+    "allColumnsAverage": [
+      {
+        "currency": "USD",
+        "amount": 3873.7
+      },
+      {
+        "currency": "AUD",
+        "amount": 195
+      },
+      {
+        "currency": "CAD",
+        "amount": 53.3
+      }
+    ],
+    "allTime": [
+      {
+        "currency": "USD",
+        "amount": 77474
+      },
+      {
+        "currency": "AUD",
+        "amount": 3900
+      },
+      {
+        "currency": "CAD",
+        "amount": 1065.93
+      }
+    ],
+    "note": "Bevry-only view: excludes consulting, employee, and all-project invoice cards. Per-currency totals only — currencies are never converted or summed. Recorded ledgers only; Coda Packs, ThanksDev, and Liberapay have no full-history ledger."
+  }
 };
