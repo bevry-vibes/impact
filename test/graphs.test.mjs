@@ -33,6 +33,9 @@ test("both public sites use the redesigned A+ impact overview", () => {
     assert.ok(html.includes('history[mode === "replace" ? "replaceState" : "pushState"]'), name);
     assert.ok(html.includes("window.addEventListener(\"popstate\", applyFiltersFromUrl)"), name);
     assert.ok(html.includes("readFilterStateFromUrl"), name);
+    assert.ok(html.includes("data-drawer-timeframe"), name);
+    assert.ok(html.includes("data-drawer-currency"), name);
+    assert.ok(html.includes("Card timeframe · this sidebar only"), name);
     assert.ok(!html.includes("/record.html"), name);
   }
   assert.ok(indexHtml.includes("Bevry impact"));

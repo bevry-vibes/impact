@@ -188,10 +188,15 @@ h3 { font-size:22px; font-weight:600; }
 .tf-card-note { margin-top:10px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
 .drawer-tf-title { margin-top:16px; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
 .drawer-tf-list { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; }
-.drawer-tf-list li { display:flex; justify-content:space-between; gap:10px; padding:7px 9px; border:1px solid var(--line); border-radius:9px; font-size:11.5px; }
+.drawer-tf-list li { border:1px solid var(--line); border-radius:9px; font-size:11.5px; }
 .drawer-tf-list li.active { border-color:var(--income); background:var(--income-soft); }
+.drawer-tf-btn { width:100%; display:flex; justify-content:space-between; gap:10px; padding:7px 9px; border:0; background:transparent; color:inherit; text-align:left; cursor:pointer; font:inherit; }
+.drawer-tf-btn:hover { border-radius:9px; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--income) 35%, transparent); }
 .drawer-tf-list strong { text-align:right; }
 .drawer-tf-list small { display:block; color:var(--muted); font-weight:500; }
+.drawer-currency-seg { display:flex; gap:5px; margin-top:8px; flex-wrap:wrap; }
+.drawer-currency-seg button { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:5px 10px; font-size:11px; font-weight:750; color:var(--muted); cursor:pointer; }
+.drawer-currency-seg button.active { background:var(--income-soft); border-color:var(--income); color:var(--income); }
 .lane { border-radius:20px; padding:12px; border:1px solid var(--line); background:rgba(255,253,248,.62); }
 .lane-title { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding:4px 5px 12px; }
 .lane-title i { width:9px; height:9px; border-radius:50%; display:inline-block; }
@@ -452,7 +457,7 @@ body.drawer-open .drawer { transform:none; }
   }
   const syntheticFilterState = readFilterStateFromUrl();
   const OWNER_EMAILS = ["b@lupton.cc", "b@bevry.me"];
-  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, incomeTimeframe: syntheticFilterState.incomeTimeframe, currency: syntheticFilterState.currency, owner: null };
+  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, drawerTimeframe: null, drawerCurrency: null, incomeTimeframe: syntheticFilterState.incomeTimeframe, currency: syntheticFilterState.currency, owner: null };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -533,9 +538,9 @@ body.drawer-open .drawer { transform:none; }
   function isBillingIncomeEco(eco) {
     return Boolean(eco && eco.category === "income" && (eco.id.startsWith("billing-") || eco.id.startsWith("consulting-")));
   }
-  function detailUrlFor(eco) {
+  function detailUrlFor(eco, tfKey = state.drawerTimeframe || state.incomeTimeframe) {
     if (!eco) return "/record";
-    if (eco.category === "income") return `/record?kind=income&id=${encodeURIComponent(eco.id)}&timeframe=${encodeURIComponent(state.incomeTimeframe)}`;
+    if (eco.category === "income") return `/record?kind=income&id=${encodeURIComponent(eco.id)}&timeframe=${encodeURIComponent(tfKey)}`;
     if (eco.id === "slides-decks") return "/record?kind=education&id=slides";
     if (eco.id.startsWith("education-")) return `/record?kind=education&id=${encodeURIComponent(eco.id)}`;
     return `/record?kind=ecosystem&id=${encodeURIComponent(eco.id)}`;
@@ -555,13 +560,13 @@ body.drawer-open .drawer { transform:none; }
     renderAll();
     if (state.activeEco) openEco(state.activeEco);
   }
-  function displayCurrencyFor(eco, tf) {
-    if (state.currency !== "original") return state.currency;
+  function displayCurrencyFor(eco, tf, currencyOverride = state.currency) {
+    if (currencyOverride !== "original") return currencyOverride;
     if (isBillingIncomeEco(eco)) return tf?.amounts?.[0]?.currency || "USD";
     return null;
   }
-  function convertedCardValue(eco, tfKey, tf) {
-    const target = displayCurrencyFor(eco, tf);
+  function convertedCardValue(eco, tfKey, tf, currencyOverride = state.currency) {
+    const target = displayCurrencyFor(eco, tf, currencyOverride);
     if (!target) return tf?.value || "";
     const converted = sumConvertedAmounts(tf?.amounts, target, rateRangeFor(eco, tfKey));
     return converted == null ? (tf?.value || "Not recorded") : formatMoney(converted, target);
@@ -570,9 +575,9 @@ body.drawer-open .drawer { transform:none; }
     const amounts = tf?.amounts || [];
     return amounts.length > 1 ? amounts.map((item) => `${item.currency} ${fmtAmount(item.amount)}`).join(" · ") : "";
   }
-  function convertCardText(text, eco, tfKey) {
-    if (state.currency === "original") return text;
-    return convertMoneyText(text, state.currency, rateRangeFor(eco, tfKey));
+  function convertCardText(text, eco, tfKey, currencyOverride = state.currency) {
+    if (currencyOverride === "original") return text;
+    return convertMoneyText(text, currencyOverride, rateRangeFor(eco, tfKey));
   }
   function renderOwnerButton() {
     const button = $("owner-access-button");
@@ -948,16 +953,22 @@ body.drawer-open .drawer { transform:none; }
     const view = siteData(state.site);
     const eco = view.ecosystems.find((item) => item.id === id);
     if (!eco) return;
+    if (state.activeEco !== id) {
+      state.drawerTimeframe = null;
+      state.drawerCurrency = null;
+    }
     state.activeEco = id;
     const isIncome = eco.category === "income";
     const isMoney = isIncome && !eco.id.startsWith("billing-");
     const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
-    const tf = isIncome ? eco.timeframes?.[state.incomeTimeframe] : null;
-    const range = isIncome ? rateRangeFor(eco, state.incomeTimeframe) : (eco.id === "coda-packs" ? "2025-2025" : "2026-2026");
-    const displayValue = tf ? convertedCardValue(eco, state.incomeTimeframe, tf) : convertMoneyText(eco.value, state.currency, range);
+    const drawerTimeframe = state.drawerTimeframe || state.incomeTimeframe;
+    const drawerCurrency = state.drawerCurrency || state.currency;
+    const tf = isIncome ? eco.timeframes?.[drawerTimeframe] : null;
+    const range = isIncome ? rateRangeFor(eco, drawerTimeframe) : (eco.id === "coda-packs" ? "2025-2025" : "2026-2026");
+    const displayValue = tf ? convertedCardValue(eco, drawerTimeframe, tf, drawerCurrency) : convertMoneyText(eco.value, drawerCurrency, range);
     const displayMetric = tf?.metric || eco.metric;
     const drawerSubRaw = isIncome && isBillingIncomeEco(eco) ? (tf?.sub || eco.sub).replace(/\s*·\s*also\b.*$/i, "") : (tf?.sub || eco.sub);
-    const displaySub = convertMoneyText(drawerSubRaw, state.currency, range);
+    const displaySub = convertMoneyText(drawerSubRaw, drawerCurrency, range);
     const categoryColors = { software: "#1d5fd0", education: "#6929c4", community: "#006d6f", income: "#157347" };
     const chartColor = categoryColors[eco.category] || "#1d5fd0";
     const chart = isIncome
@@ -965,19 +976,21 @@ body.drawer-open .drawer { transform:none; }
       : hasSeries ? (eco.id.startsWith("education") || eco.category === "community" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";
     const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
     const breakdown = isIncome && isBillingIncomeEco(eco) ? cardAmountsBreakdown(tf) : "";
-    const timeframeList = isIncome ? `<div class="drawer-tf-title">Same timeframe rule · all cards</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
+    const timeframeList = isIncome ? `<div class="drawer-tf-title">Card timeframe · this sidebar only</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
       const itemTf = eco.timeframes?.[item.id] || { value: "Not recorded", metric: "Missing" };
-      const displayed = convertedCardValue(eco, item.id, itemTf);
-      return `<li class="${item.id === state.incomeTimeframe ? "active" : ""}"><span>${esc(item.label)}</span><strong>${esc(displayed)}<small>${esc(itemTf.metric)}</small></strong></li>`;
+      const displayed = convertedCardValue(eco, item.id, itemTf, drawerCurrency);
+      return `<li class="${item.id === drawerTimeframe ? "active" : ""}"><button type="button" class="drawer-tf-btn" data-drawer-timeframe="${esc(item.id)}" aria-pressed="${item.id === drawerTimeframe}"><span>${esc(item.label)}</span><strong>${esc(displayed)}<small>${esc(itemTf.metric)}</small></strong></button></li>`;
     }).join("")}</ul>` : "";
+    const showCurrencyFilter = isIncome || eco.id === "coda-packs";
+    const currencyFilter = showCurrencyFilter ? `<div class="drawer-tf-title">Card currency · this sidebar only</div><div class="drawer-currency-seg" role="group" aria-label="Sidebar currency">${["original", "USD", "AUD"].map((code) => `<button type="button" class="${drawerCurrency === code ? "active" : ""}" data-drawer-currency="${code}" aria-pressed="${drawerCurrency === code}">${code === "original" ? "Original" : code}</button>`).join("")}</div>` : "";
     const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
-    const displayDetail = convertMoneyText(eco.detail, state.currency, detailRange);
-    $("drawer").innerHTML = `<div class="drawer-actions"><a class="more-details" href="${esc(detailUrlFor(eco))}">More details ↗</a><button class="close" type="button" id="drawer-close" aria-label="Close">×</button></div><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    const displayDetail = convertMoneyText(eco.detail, drawerCurrency, detailRange);
+    $("drawer").innerHTML = `<div class="drawer-actions"><a class="more-details" href="${esc(detailUrlFor(eco, drawerTimeframe))}">More details ↗</a><button class="close" type="button" id="drawer-close" aria-label="Close">×</button></div><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}${currencyFilter}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
     scheduleCurrencyEmphasis();
   }
-  function closeDrawer() { document.body.classList.remove("drawer-open"); state.activeEco = null; scheduleCurrencyEmphasis(); }
+  function closeDrawer() { document.body.classList.remove("drawer-open"); state.activeEco = null; state.drawerTimeframe = null; state.drawerCurrency = null; scheduleCurrencyEmphasis(); }
   function elementInViewport(el) {
     if (!el) return false;
     const rect = el.getBoundingClientRect();
@@ -1000,6 +1013,10 @@ body.drawer-open .drawer { transform:none; }
   window.addEventListener("resize", scheduleCurrencyEmphasis);
   window.addEventListener("popstate", applyFiltersFromUrl);
   document.addEventListener("click", (event) => {
+    const drawerTfBtn = event.target.closest("[data-drawer-timeframe]");
+    if (drawerTfBtn && state.activeEco) { state.drawerTimeframe = drawerTfBtn.dataset.drawerTimeframe; openEco(state.activeEco); return; }
+    const drawerCurrencyBtn = event.target.closest("[data-drawer-currency]");
+    if (drawerCurrencyBtn && state.activeEco) { state.drawerCurrency = drawerCurrencyBtn.dataset.drawerCurrency; openEco(state.activeEco); return; }
     if (event.target.closest("[data-owner-open]")) { openOwnerModal(); return; }
     if (event.target.closest("[data-owner-logout]")) { signOutOwner(); return; }
     if (event.target.id === "owner-modal-close" || event.target.id === "owner-modal-back") { closeOwnerModal(); return; }
