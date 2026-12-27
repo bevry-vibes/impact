@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impact redesign — concept gallery</title>
+<title>Impact redesign — active mockups</title>
 <style>
-:root { --bg:#f4f1ea; --paper:#fffdf8; --ink:#20231f; --muted:#6a6e66; --line:#d9d2c4; --accent:#1f6b4f; }
+:root { --bg:#f4f1ea; --paper:#fffdf8; --ink:#20231f; --muted:#6a6e66; --line:#d9d2c4; --accent:#1f6b4f; --violet:#6741b5; --violet-soft:#eee7fb; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
 header { padding:44px 0 22px; border-bottom:1px solid var(--line); }
 .eyebrow { margin:0 0 8px; color:var(--accent); text-transform:uppercase; letter-spacing:.13em; font-size:11px; font-weight:800; }
 h1 { margin:0; font:500 clamp(34px,5vw,56px)/1.05 Georgia, "Times New Roman", serif; letter-spacing:-.03em; }
-.lede { max-width:720px; color:var(--muted); margin:14px 0 0; }
+.lede { max-width:760px; color:var(--muted); margin:14px 0 0; }
 .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:26px 0 30px; }
 .card { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:0 10px 30px rgba(50,42,24,.06); display:flex; flex-direction:column; gap:12px; }
 .card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
@@ -26,19 +26,12 @@ h1 { margin:0; font:500 clamp(34px,5vw,56px)/1.05 Georgia, "Times New Roman", se
 .preview .p-block { height:12px; border-radius:4px; background:#d8d2c4; flex:1; }
 .preview .p-block.big { height:30px; background:#c8d9ce; }
 .preview .p-block.accent { background:#1f6b4f; }
-.preview.dark { background:#0d131a; border-color:#223041; }
-.preview.dark .p-block { background:#243446; } .preview.dark .p-block.big { background:#9be27f; } .preview.dark .p-block.accent { background:#68d6ef; }
-.preview.atlas .p-block { background:#c7dcf4; } .preview.atlas .p-block.big { background:#1d5fd0; } .preview.atlas .p-block.accent { background:#0f8a62; }
-.preview.ledger .p-block { background:#e2dccf; } .preview.ledger .p-block.big { background:#a8431f; } .preview.ledger .p-block.accent { background:#1c6b4d; }
-.meta { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:2px; }
-.meta div { border-top:1px solid var(--line); padding-top:9px; }
-.meta span { display:block; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; font-size:10px; font-weight:800; }
-.meta strong { display:block; margin-top:3px; font-weight:650; font-size:12.5px; }
+.preview .p-block.violet { background:#6741b5; }
+.preview .p-block.violet-soft { background:#d9c9f5; }
 .open { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:var(--ink); color:#fff; text-decoration:none; border-radius:999px; padding:9px 15px; font-size:12px; font-weight:750; margin-top:auto; }
-.recommend { margin:0 0 34px; border:1px solid var(--line); background:var(--paper); border-radius:20px; padding:20px; }
-.recommend h2 { font:500 24px/1.1 Georgia, serif; margin:0 0 8px; }
-.recommend p { margin:0; color:#4e534b; }
-.recommend b { color:var(--ink); }
+.rule { margin:0 0 34px; border:1px solid #c9b9e8; background:var(--violet-soft); border-radius:20px; padding:20px; }
+.rule h2 { font:500 24px/1.1 Georgia, serif; margin:0 0 8px; }
+.rule p { margin:0; color:#4e534b; }
 footer { padding:24px 0 46px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
 @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
 </style>
@@ -46,81 +39,31 @@ footer { padding:24px 0 46px; border-top:1px solid var(--line); color:var(--mute
 <body>
 <div class="wrap">
   <header>
-    <p class="eyebrow">Impact redesign · concept gallery</p>
-    <h1>Four ways to reimagine the impact site.</h1>
-    <p class="lede">Expanded direction first: <b>Concept A+</b> keeps the guided narrative of A, adds the four territory columns from C (software, education, community &amp; reach, income last), splits education into conferences/meetups/trainings, moves Cloudflare into community, folds sponsors/TideLift into income, removes the website archive and misc column, and puts sponsorship calls after income. The other four concepts remain below for comparison.</p>
+    <p class="eyebrow">Impact redesign · active mockups</p>
+    <h1>Two active mockups: A+ and Detail A.</h1>
+    <p class="lede">Only the mockups we are running with are kept here: <b>Concept A+</b> for the narrative overview and <b>Detail A</b> for the drill-down record page. All other exploratory mockups have been removed.</p>
   </header>
   <div class="grid">
-    <article class="card" style="grid-column:1/-1;border-color:#1f6b4f">
-      <div class="card-head"><div><span class="tag" style="background:#dfeee5;color:#1f6b4f;border-color:#a8cdb8">Concept A+ · Expanded direction</span><h2>Guided narrative × four territory columns</h2></div></div>
-      <div class="preview"><div class="p-row"><div class="p-block big accent"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div></div>
-      <p><b>Idea:</b> keep A's editorial story, add current snapshot details (top npm packages, top repositories, channels/forum, web reach and API links), then a pane for Software / Education / Community &amp; Reach, a separate Income pane with four aligned columns (Projects, Consulting, Employee, Sponsor), and a separate Sponsor pane.</p>
-      <ul><li>Education now includes Slides.com decks: 10 public decks = 5 delivered talks/workshops, 4 proposals never given, 1 demo/resource; proposals are kept separate and never counted as delivered talks. Total delivered education records: 28 (18 talks, 6 workshops, 4 trainings).</li><li>Consulting split by billing service category (Development/consulting &amp; advisory, Education &amp; workshops, Dialect coaching, Reimbursement, Affiliate); Employee has separate employer cards (News Corp / CXC, Platform Interactive).</li><li>Inactive is very subtle (slightly desaturated, no strikethrough); defunct (TideLift) is grey disabled with dashed border and strikethrough name. Open Collective and Liberapay are active at $0.</li><li>Coda Packs and TideLift sit under Projects.</li></ul>
-      <a class="open" href="concept-5-a-expanded.html">Open Concept A+ ↗</a>
+    <article class="card" style="border-color:#1f6b4f">
+      <div class="card-head"><div><span class="tag" style="background:#dfeee5;color:#1f6b4f;border-color:#a8cdb8">A+ · Overview</span><h2>Guided narrative × four territory columns</h2></div></div>
+      <div class="preview"><div class="p-row"><div class="p-block big accent"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block violet-soft"></div><div class="p-block violet-soft"></div><div class="p-block violet-soft"></div></div></div>
+      <p><b>Idea:</b> keep the editorial story, add current snapshot details, then Software / Education / Community &amp; reach, an Income pane with four aligned columns (Projects, Consulting, Employee, Sponsor), and a Sponsor pane after income.</p>
+      <ul><li><b>Income timeframe rule:</b> three joined cards above the columns switch every card together between Active · now, Yearly · 20-year career average, and Lifespan · 2007–2026. A visible check reports a violation if any card in the pane uses the wrong timespan.</li><li>Education includes Slides.com decks: 10 public decks = 5 delivered talks/workshops, 4 proposals never given, 1 demo/resource; 28 delivered education records total.</li><li>Consulting is split by billing service category; Employee has separate employer cards; inactive is very subtle and defunct TideLift is grey with dashed border and strikethrough.</li></ul>
+      <a class="open" href="concept-5-a-expanded.html">Open A+ overview ↗</a>
     </article>
-    <article class="card">
-      <div class="card-head"><div><span class="tag">Concept A · original</span><h2>Guided narrative</h2></div></div>
-      <div class="preview"><div class="p-row"><div class="p-block big accent"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div></div></div>
-      <p><b>Idea:</b> lead with plain-language chapters — At a glance, Journey, Ecosystems, Money, Reach, Method — and keep technical detail one click away in a drawer.</p>
-      <ul><li>Strongest for first-time visitors, sponsors, grant reviewers, and press.</li><li>Editorial serif headlines + calm ivory palette signal “public record, not dashboard”.</li><li>Risk: less dense for analysts who want to compare many series at once.</li></ul>
-      <div class="meta"><div><span>Best for</span><strong>Story & comprehension</strong></div><div><span>Interaction</span><strong>Section anchors + detail drawer</strong></div></div>
-      <a class="open" href="concept-1-narrative.html">Open Concept A ↗</a>
-    </article>
-    <article class="card">
-      <div class="card-head"><div><span class="tag">Concept B · Workbench</span><h2>Data workbench</h2></div></div>
-      <div class="preview dark"><div class="p-row"><div class="p-block accent"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div></div>
-      <p><b>Idea:</b> a fast three-pane workbench: searchable ecosystem list, central chart/table, right inspector, plus dedicated Income and Sources views.</p>
-      <ul><li>Best for power users, verification, comparisons, and drill-down analysis.</li><li>Site switch, search, keyboard “/” focus, tabs, and inspector make every metric feel inspectable.</li><li>Risk: can feel technical to a casual visitor on first load.</li></ul>
-      <div class="meta"><div><span>Best for</span><strong>Analysis & verification</strong></div><div><span>Interaction</span><strong>Search + select + inspector</strong></div></div>
-      <a class="open" href="concept-2-workbench.html">Open Concept B ↗</a>
-    </article>
-    <article class="card">
-      <div class="card-head"><div><span class="tag">Concept C · Atlas</span><h2>Impact atlas</h2></div></div>
-      <div class="preview atlas"><div class="p-row"><div class="p-block big"></div><div class="p-block big accent"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div></div></div>
-      <p><b>Idea:</b> show the breadth of work as a map of five territories — Software, Education, Community, Consulting & income, Misc — with a year lens and node inspector.</p>
-      <ul><li>Best for communicating scope and relationships at a glance; feels exploratory and warm.</li><li>Year lens connects milestones (2008 Platform Interactive, 2017 News Corp, 2021 Dorothy, 2025 Coda sales).</li><li>Risk: five lanes can get busy on small screens; should stack cleanly.</li></ul>
-      <div class="meta"><div><span>Best for</span><strong>Breadth & exploration</strong></div><div><span>Interaction</span><strong>Map lanes + year slider</strong></div></div>
-      <a class="open" href="concept-3-atlas.html">Open Concept C ↗</a>
-    </article>
-    <article class="card">
-      <div class="card-head"><div><span class="tag">Concept D · Ledger</span><h2>Public ledger</h2></div></div>
-      <div class="preview ledger"><div class="p-row"><div class="p-block big"></div><div class="p-block big accent"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div></div></div>
-      <p><b>Idea:</b> an accountability ledger with three tabs — Overview, Income ledger, Evidence & status — verification badges, expandable rows, and explicit exclusions.</p>
-      <ul><li>Best for trust, funding applications, financial clarity, and audit-style reading.</li><li>Makes “invoices ≠ wages ≠ pack sales” impossible to miss and shows what stays private.</li><li>Risk: more austere; less playful exploration than Atlas or Workbench.</li></ul>
-      <div class="meta"><div><span>Best for</span><strong>Trust & income clarity</strong></div><div><span>Interaction</span><strong>Tabs + expandable ledger rows</strong></div></div>
-      <a class="open" href="concept-4-ledger.html">Open Concept D ↗</a>
+    <article class="card" style="border-color:#1f6b4f">
+      <div class="card-head"><div><span class="tag" style="background:#dfeee5;color:#1f6b4f;border-color:#a8cdb8">Detail A · Drill-down</span><h2>Full record dossier</h2></div></div>
+      <div class="preview"><div class="p-row"><div class="p-block big"></div><div class="p-block big accent"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div></div></div>
+      <p><b>Idea:</b> one shareable record page template across packages, repositories, ecosystems &amp; platforms, Coda Packs, education groups/events, Slides.com decks, YouTube channels, and income/funding records.</p>
+      <ul><li>Sidebar scrolls independently from the record pane and includes All packages / repositories / ecosystems / Coda Packs / education / channels / income views.</li><li>Every record has identity, KPI strip, time series across its data points, tables, timeline, source links, and related records.</li><li>Income records show Active, Yearly, and Lifespan values with the shared timeframe rule callout.</li></ul>
+      <a class="open" href="detail-a-record-page.html">Open Detail A ↗</a>
     </article>
   </div>
-  <section style="padding:8px 0 26px">
-    <p class="eyebrow" style="margin-bottom:8px">Detail drill-down mockups</p>
-    <h2 style="margin:0 0 8px;font:500 30px/1.1 Georgia, serif;letter-spacing:-.02em">How every package, repository, and ecosystem opens into its own data over time.</h2>
-    <p style="color:#4e534b;margin:0 0 18px;max-width:760px">Three patterns for the finer detail layer. Each example uses the same underlying data: yearly npm downloads 2015–2026, version/release counts, dependents, repository stars/forks/contributors/commits, created dates, and source links.</p>
-    <div class="grid" style="padding:0">
-      <article class="card">
-        <div class="card-head"><div><span class="tag">Detail A · Record page</span><h2>Full record dossier</h2></div></div>
-        <p><b>Idea:</b> one shareable record page template across every card type: packages, repositories, ecosystems &amp; platforms, Coda Packs, education groups/events, Slides.com decks, YouTube channels, and income/funding records. Each has identity, KPI strip, time series across data points, tables, event timeline, record fields, source links, and related records.</p>
-        <ul><li>Best for direct links, evidence, SEO, and deep reading.</li><li>Sidebar scrolls independently from the record pane and includes All packages / repositories / ecosystems / Coda Packs / education / channels / income views.</li><li>Slides.com record lists every deck with creation date, status (delivered vs proposal not given vs demo), views, and linked education records.</li><li>Examples cover domain-browser yearly downloads, docpad/docpad repository data, Bevry npm ecosystem, CoinGecko pack releases, CampJS education history, Benjamin Lupton YouTube Studio, and billing/employee/TideLift income.</li></ul>
-        <a class="open" href="detail-a-record-page.html">Open Detail A ↗</a>
-      </article>
-      <article class="card">
-        <div class="card-head"><div><span class="tag">Detail B · Inspector</span><h2>Split-pane context inspector</h2></div></div>
-        <p><b>Idea:</b> a searchable record list stays on the left while the selected package/repository opens in the main pane and a compact inspector on the right.</p>
-        <ul><li>Best for fast comparison and browsing every package/repository without losing your place.</li><li>Metric tabs switch the center chart; related records jump selection in place.</li><li>Tradeoff: narrower chart area and dense on tablet/mobile.</li></ul>
-        <a class="open" href="detail-b-inspector.html">Open Detail B ↗</a>
-      </article>
-      <article class="card">
-        <div class="card-head"><div><span class="tag">Detail C · Expand + compare</span><h2>Expandable grid &amp; overlay compare</h2></div></div>
-        <p><b>Idea:</b> cards expand inline to reveal KPI strips, charts, data tables, timelines, and related links; compare mode overlays up to three package series on one chart.</p>
-        <ul><li>Best for scanning a grid, mobile browsing, and comparing packages over time.</li><li>Repository cards open their data points or related package download series in place.</li><li>Tradeoff: expanded cards can make long pages; compare works for packages with shared series.</li></ul>
-        <a class="open" href="detail-c-compare-grid.html">Open Detail C ↗</a>
-      </article>
-    </div>
+  <section class="rule">
+    <h2>Income timeframe hard rule</h2>
+    <p>All cards in the Income pane must show the same timespan. The three joined cards above the columns are both the explanation and the filter: <b>Active</b> shows current active amounts only, <b>Yearly</b> shows average per career year across 2007–2026 divided by 20 career years (zero-filled), and <b>Lifespan</b> shows full 2007–2026 totals only. Single-year snapshots and rolling windows are marked <b>Not recorded</b> instead of being mixed into another timespan.</p>
   </section>
-  <section class="recommend">
-    <h2>How to choose</h2>
-    <p><b>If the site is mainly for strangers, sponsors, and grant reviewers:</b> Concept A gives the clearest first read. <b>If it is mainly for analysts and power users:</b> Concept B is the strongest working tool. <b>If breadth and exploration matter most:</b> Concept C communicates the ecosystem map best. <b>If financial transparency and evidence are the headline:</b> Concept D makes the accounting boundaries explicit. My recommendation is to pick one primary direction and optionally borrow one or two interaction ideas from the others (for example: the ledger’s income table inside the narrative concept, or the workbench inspector inside the atlas).</p>
-  </section>
-  <footer>Mockups use actual snapshot data from 28 Dec 2026. Shared mockup data lives in mockup-data.js; each concept is self-contained and works offline from this folder.</footer>
+  <footer>Mockups use actual snapshot data from 28 Dec 2026. Shared mockup data lives in mockup-data.js; both mockups are self-contained and work offline from this folder.</footer>
 </div>
 </body>
 </html>

@@ -94,6 +94,28 @@ h3 { font-size:22px; font-weight:600; }
 .territories-wrap { overflow-x:auto; padding-bottom:4px; }
 .territories { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; min-width:860px; align-items:start; }
 .income-columns { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; align-items:start; min-width:1080px; }
+/* Shared income timeframe selector: three joined summary cards */
+.timeframe-switch { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--paper); box-shadow:0 8px 24px rgba(50,42,24,.04); margin-bottom:10px; }
+.timeframe-card { border:0; border-left:1px solid var(--line); background:transparent; text-align:left; padding:15px 17px; cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:background .15s ease; }
+.timeframe-card:first-child { border-left:0; }
+.timeframe-card:hover { background:#faf5ea; }
+.timeframe-card.active { background:var(--violet-soft); box-shadow:inset 0 -3px 0 var(--violet); }
+.timeframe-card .tf-kicker { color:var(--violet); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.timeframe-card .tf-title { font:600 20px/1.1 Georgia, serif; letter-spacing:-.02em; }
+.timeframe-card .tf-scope { color:var(--muted); font-size:11px; font-weight:700; }
+.timeframe-card p { margin:4px 0 0; color:var(--muted); font-size:11.5px; line-height:1.4; }
+.timeframe-card:focus-visible { outline:2px solid var(--violet); outline-offset:-3px; }
+.timeframe-rule { margin:0 0 14px; font-size:11.5px; font-weight:700; }
+.timeframe-rule.ok { color:var(--green); }
+.timeframe-rule.violation { color:var(--rose); background:var(--rose-soft); border:1px solid #e6a9c2; border-radius:10px; padding:8px 10px; }
+.node.is-violation { background:var(--rose-soft); border:2px solid var(--rose); color:var(--rose); }
+.tf-card-note { margin-top:10px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+.drawer-tf-title { margin-top:16px; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.drawer-tf-list { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; }
+.drawer-tf-list li { display:flex; justify-content:space-between; gap:10px; padding:7px 9px; border:1px solid var(--line); border-radius:9px; font-size:11.5px; }
+.drawer-tf-list li.active { border-color:var(--violet); background:var(--violet-soft); }
+.drawer-tf-list strong { text-align:right; }
+.drawer-tf-list small { display:block; color:var(--muted); font-weight:500; }
 .lane { border-radius:20px; padding:12px; border:1px solid var(--line); background:rgba(255,253,248,.62); }
 .lane-title { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding:4px 5px 12px; }
 .lane-title i { width:9px; height:9px; border-radius:50%; display:inline-block; }
@@ -149,6 +171,7 @@ body.drawer-open .drawer { transform:none; }
 .drawer .chart { margin:16px 0; color:var(--green); }
 .footer { padding:30px 0 52px; color:var(--muted); font-size:12px; }
 @media (max-width:900px) { .hero,.support-grid,.details-grid { grid-template-columns:1fr; } .stats,.insights { grid-template-columns:1fr 1fr; } .topnav { display:none; } }
+@media (max-width:700px) { .timeframe-switch { grid-template-columns:1fr; } .timeframe-card { border-left:0; border-top:1px solid var(--line); } .timeframe-card:first-child { border-top:0; } }
 @media (max-width:600px) { .stats,.insights { grid-template-columns:1fr; } .tl-item { grid-template-columns:1fr; gap:4px; } }
 </style>
 </head>
@@ -199,7 +222,9 @@ body.drawer-open .drawer { transform:none; }
     </section>
 
     <section class="section" id="income">
-      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Active sources first, then historical, defunct, or dormant; timelines cover 2007–present where a yearly series exists.</p></div>
+      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Every card in this pane uses the same selected timeframe; active sources first, then historical, defunct, or dormant.</p></div>
+      <div class="timeframe-switch" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
+      <p class="timeframe-rule" id="income-timeframe-rule" role="status"></p>
       <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
       <p class="footer" style="padding-bottom:0">Income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
     </section>
@@ -236,7 +261,8 @@ body.drawer-open .drawer { transform:none; }
 <script>
 (function () {
   const { esc, num, money, siteData, sparkline, barChart, lineChart } = window.MockupCommon;
-  const state = { site: "balupton", activeEco: null };
+  const M = window.IMPACT_MOCKUP;
+  const state = { site: "balupton", activeEco: null, incomeTimeframe: "yearly" };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -263,24 +289,56 @@ body.drawer-open .drawer { transform:none; }
     return String(Math.round(v));
   };
   function cardHtml(eco) {
-    const isIncome = eco.category === "income";
-    const isMoney = isIncome && !eco.id.startsWith("billing-");
-    const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
-    const chartHtml = isIncome
-      ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : `<div class="timeline-note">No public yearly series</div>`
-      : `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
-    const status = isIncome && eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
-    const disabledClass = isIncome && (eco.status === "defunct" || eco.status === "inactive") ? `is-${eco.status}` : "";
-    return `<button type="button" class="node ${eco.category} ${isIncome ? "income-card" : ""} ${disabledClass}" data-eco="${esc(eco.id)}">
+    if (eco.category === "income") {
+      const timeframe = (M.incomeTimeframes || []).find((item) => item.id === state.incomeTimeframe) || (M.incomeTimeframes || [])[1];
+      const tf = eco.timeframes?.[state.incomeTimeframe];
+      if (!tf) {
+        return `<button type="button" class="node income income-card is-violation" data-eco="${esc(eco.id)}" data-timeframe="violation">
+          <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">Timeframe violation</span></div>
+          <div class="n-value">Missing</div>
+          <div class="n-sub">This card has no “${esc(timeframe?.label || state.incomeTimeframe)}” value; refusing to mix timespans.</div>
+        </button>`;
+      }
+      const isMoney = !eco.id.startsWith("billing-");
+      const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
+      const chartHtml = state.incomeTimeframe === "lifespan"
+        ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : `<div class="timeline-note">No public yearly series</div>`
+        : `<div class="tf-card-note">${esc(timeframe?.scope || "")}</div>`;
+      const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
+      const disabledClass = eco.status === "defunct" || eco.status === "inactive" ? `is-${eco.status}` : "";
+      return `<button type="button" class="node income income-card ${disabledClass}" data-eco="${esc(eco.id)}" data-timeframe="${esc(state.incomeTimeframe)}">
+        <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(tf.metric)}</span></div>
+        <div class="n-value">${esc(tf.value)}</div>
+        <div class="n-sub">${esc(tf.sub)}</div>
+        ${status}
+        ${chartHtml}
+        ${state.incomeTimeframe === "lifespan" && hasSeries ? `<div class="timeline-note">Lifespan series · 2007–2026 · zero-filled</div>` : ""}
+      </button>`;
+    }
+    const chartHtml = `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
+    return `<button type="button" class="node ${eco.category}" data-eco="${esc(eco.id)}">
       <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
       <div class="n-value">${esc(eco.value)}</div>
       <div class="n-sub">${esc(eco.sub)}</div>
-      ${status}
       ${chartHtml}
-      ${isIncome && hasSeries ? `<div class="timeline-note">2007–present · zero-filled</div>` : ""}
-      ${eco.seriesNote && !isIncome ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
-      ${isIncome && eco.seriesNote && !hasSeries ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
+      ${eco.seriesNote ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
     </button>`;
+  }
+  function auditIncomeTimeframes() {
+    const expected = state.incomeTimeframe;
+    const cards = [...document.querySelectorAll("#income-columns .income-card")];
+    const violations = cards.filter((card) => card.dataset.timeframe !== expected);
+    const ruleEl = $("income-timeframe-rule");
+    const timeframe = (M.incomeTimeframes || []).find((item) => item.id === expected) || { kicker: expected, scope: "", title: expected };
+    if (!cards.length || violations.length) {
+      const msg = `Timeframe rule violation: ${violations.length} of ${cards.length} income cards do not use “${timeframe.title}” (${timeframe.scope}).`;
+      ruleEl.textContent = msg;
+      ruleEl.className = "timeframe-rule violation";
+      console.error(msg, violations.map((card) => card.dataset.eco));
+    } else {
+      ruleEl.textContent = `Timeframe rule satisfied: ${cards.length}/${cards.length} income cards use ${timeframe.kicker} — ${timeframe.scope}.`;
+      ruleEl.className = "timeframe-rule ok";
+    }
   }
   function renderDetails(view) {
     const d = view.all.siteDetails[state.site];
@@ -356,6 +414,13 @@ body.drawer-open .drawer { transform:none; }
       </section>`;
     }).join("");
     $("territories-grid").innerHTML = territoryHtml;
+    const timeframes = all.incomeTimeframes || [];
+    $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
+      <span class="tf-kicker">${esc(timeframe.kicker)}</span>
+      <strong class="tf-title">${esc(timeframe.title)}</strong>
+      <span class="tf-scope">${esc(timeframe.scope)}</span>
+      <p>${esc(timeframe.summary)}</p>
+    </button>`).join("");
     const incomeItems = sortFor(view.ecosystems.filter((eco) => eco.category === "income"), ranking.income || []);
     const incomeGroups = all.incomeGroups || [];
     $("income-columns").innerHTML = incomeGroups.map((group) => {
@@ -367,6 +432,7 @@ body.drawer-open .drawer { transform:none; }
         <div class="lane-list">${items.map((eco) => cardHtml(eco)).join("")}</div>
       </section>`;
     }).join("");
+    auditIncomeTimeframes();
   }
   function openEco(id) {
     const view = siteData(state.site);
@@ -375,11 +441,19 @@ body.drawer-open .drawer { transform:none; }
     const isIncome = eco.category === "income";
     const isMoney = isIncome && !eco.id.startsWith("billing-");
     const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
+    const tf = isIncome ? eco.timeframes?.[state.incomeTimeframe] : null;
+    const displayValue = tf?.value || eco.value;
+    const displayMetric = tf?.metric || eco.metric;
+    const displaySub = tf?.sub || eco.sub;
     const chart = isIncome
       ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : ""
       : hasSeries ? (eco.id.startsWith("education") ? barChart(eco.series, { width: 400, height: 180, color: "#a65f08", label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" })) : "";
     const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
-    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(eco.value)}</div><p>${esc(eco.metric)} · ${esc(eco.sub)}</p>${status}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(eco.detail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    const timeframeList = isIncome ? `<div class="drawer-tf-title">Same timeframe rule · all cards</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
+      const itemTf = eco.timeframes?.[item.id] || { value: "Not recorded", metric: "Missing" };
+      return `<li class="${item.id === state.incomeTimeframe ? "active" : ""}"><span>${esc(item.label)}</span><strong>${esc(itemTf.value)}<small>${esc(itemTf.metric)}</small></strong></li>`;
+    }).join("")}</ul>` : "";
+    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div><p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(eco.detail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
   }
@@ -387,6 +461,8 @@ body.drawer-open .drawer { transform:none; }
   document.addEventListener("click", (event) => {
     const siteBtn = event.target.closest("[data-site]");
     if (siteBtn) { state.site = siteBtn.dataset.site; document.querySelectorAll("[data-site]").forEach((b) => b.classList.toggle("active", b === siteBtn)); renderAll(); return; }
+    const timeframeBtn = event.target.closest("[data-income-timeframe]");
+    if (timeframeBtn) { state.incomeTimeframe = timeframeBtn.dataset.incomeTimeframe; renderAll(); return; }
     const ecoBtn = event.target.closest("[data-eco]");
     if (ecoBtn) { openEco(ecoBtn.dataset.eco); return; }
     if (event.target.id === "drawer-back") closeDrawer();

@@ -967,7 +967,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "USD 2,600",
-      "sub": "20 invoices · 4 clients · invoices in 2013–2014 · 20 career years (2007–2026)",
+      "sub": "1 invoice/career year · 20-year career average · also AUD 195/yr · CAD 53.30/yr",
       "series": [
         {
           "label": "2007",
@@ -1055,7 +1055,24 @@ window.IMPACT_MOCKUP = {
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
       "status": "inactive",
       "statusLabel": "Inactive · 2013–2014",
-      "incomeGroup": "projects"
+      "incomeGroup": "projects",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · invoices only in 2013–2014"
+        },
+        "yearly": {
+          "value": "USD 2,600",
+          "metric": "Avg per career year",
+          "sub": "1 invoice/career year · 20-year career average · also AUD 195/yr · CAD 53.30/yr"
+        },
+        "lifespan": {
+          "value": "USD 52,000",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "20 invoices · 4 clients · also AUD 3,900 · CAD 1,065.93"
+        }
+      }
     },
     {
       "id": "billing-balupton",
@@ -1066,7 +1083,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "AUD 11,079.50",
-      "sub": "110 invoices · 29 clients · invoices in 14 of 20 career years (2007–2026)",
+      "sub": "5.5 invoices/career year · also USD 4,212.95/yr · EUR 302.50/yr · GBP 9/yr · CAD 53.30/yr",
       "series": [
         {
           "label": "2007",
@@ -1154,7 +1171,24 @@ window.IMPACT_MOCKUP = {
       "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
-      "incomeGroup": "projects"
+      "incomeGroup": "projects",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · no active contracts"
+        },
+        "yearly": {
+          "value": "AUD 11,079.50",
+          "metric": "Avg per career year",
+          "sub": "5.5 invoices/career year · also USD 4,212.95/yr · EUR 302.50/yr · GBP 9/yr · CAD 53.30/yr"
+        },
+        "lifespan": {
+          "value": "AUD 221,590.03",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "110 invoices · 29 clients · also USD 84,259 · EUR 6,050 · GBP 180 · CAD 1,065.93"
+        }
+      }
     },
     {
       "id": "coda-packs-income",
@@ -1164,9 +1198,9 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Gross MRR observed",
-      "value": "$304",
-      "sub": "29 paid subscriptions observed · $212.80 net after Coda 30% fee",
+      "metric": "Avg per career year",
+      "value": "Not recorded",
+      "sub": "No annual revenue ledger; only one MRR snapshot (2025-04-23)",
       "series": [
         {
           "label": "2007",
@@ -1254,7 +1288,24 @@ window.IMPACT_MOCKUP = {
       "url": "https://coda.io/@balupton/packs",
       "status": "active",
       "statusLabel": "Active · published packs",
-      "incomeGroup": "projects"
+      "incomeGroup": "projects",
+      "timeframes": {
+        "active": {
+          "value": "USD 304",
+          "metric": "Active gross MRR observed",
+          "sub": "29 paid subs · USD 212.80 net after Coda 30% fee · observed 2025-04-23"
+        },
+        "yearly": {
+          "value": "Not recorded",
+          "metric": "Avg per career year",
+          "sub": "No annual revenue ledger; only one MRR snapshot (2025-04-23)"
+        },
+        "lifespan": {
+          "value": "Not recorded",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "No payout ledger; observed MRR is a point-in-time snapshot"
+        }
+      }
     },
     {
       "id": "sponsors-github",
@@ -1264,9 +1315,9 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Monthly sponsorship",
-      "value": "$9",
-      "sub": "3 active sponsors · $12,114 all-time",
+      "metric": "Avg per career year",
+      "value": "USD 605.70",
+      "sub": "20-year career average (2007–2026, zero-filled) · recurring + one-time",
       "series": [
         {
           "label": "2007",
@@ -1354,7 +1405,24 @@ window.IMPACT_MOCKUP = {
       "seriesNote": "Monthly recurring GitHub sponsorship at each year end (USD), zero-filled 2007–2026; no public series before 2019.",
       "status": "active",
       "statusLabel": "Active · current monthly",
-      "incomeGroup": "sponsor"
+      "incomeGroup": "sponsor",
+      "timeframes": {
+        "active": {
+          "value": "USD 9",
+          "metric": "Active monthly",
+          "sub": "3 active sponsors · current monthly recurring"
+        },
+        "yearly": {
+          "value": "USD 605.70",
+          "metric": "Avg per career year",
+          "sub": "20-year career average (2007–2026, zero-filled) · recurring + one-time"
+        },
+        "lifespan": {
+          "value": "USD 12,114",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "30 sponsors with payments · USD 10,531 recurring + USD 1,583 one-time"
+        }
+      }
     },
     {
       "id": "sponsors-opencollective",
@@ -1364,9 +1432,9 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Monthly sponsorship",
-      "value": "$0",
-      "sub": "0 active sponsors · $160 all-time across 3 public contributors",
+      "metric": "Avg per career year",
+      "value": "USD 8",
+      "sub": "20-year career average (2007–2026, zero-filled) · public sponsors",
       "series": [
         {
           "label": "2007",
@@ -1454,7 +1522,24 @@ window.IMPACT_MOCKUP = {
       "url": "https://opencollective.com/bevry",
       "status": "active",
       "statusLabel": "Active · $0 monthly",
-      "incomeGroup": "sponsor"
+      "incomeGroup": "sponsor",
+      "timeframes": {
+        "active": {
+          "value": "USD 0",
+          "metric": "Active monthly",
+          "sub": "0 active sponsors · account active"
+        },
+        "yearly": {
+          "value": "USD 8",
+          "metric": "Avg per career year",
+          "sub": "20-year career average (2007–2026, zero-filled) · public sponsors"
+        },
+        "lifespan": {
+          "value": "USD 160",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "3 public contributors · public sponsors only"
+        }
+      }
     },
     {
       "id": "tidelift",
@@ -1464,9 +1549,9 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Historical payments",
-      "value": "$13,200",
-      "sub": "50 payments Dec 2022–Dec 2026 · defunct Dec 2026",
+      "metric": "Avg per career year",
+      "value": "USD 660",
+      "sub": "20-year career average (2007–2026, zero-filled)",
       "series": [
         {
           "label": "2007",
@@ -1554,7 +1639,24 @@ window.IMPACT_MOCKUP = {
       "seriesNote": "TideLift payments received per year (USD), 2007–2026 zero-filled; 50 payments Dec 2022–Dec 2026, program defunct Dec 2026.",
       "status": "defunct",
       "statusLabel": "Defunct · Dec 2026",
-      "incomeGroup": "projects"
+      "incomeGroup": "projects",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Defunct · lifter program ended Dec 2026"
+        },
+        "yearly": {
+          "value": "USD 660",
+          "metric": "Avg per career year",
+          "sub": "20-year career average (2007–2026, zero-filled)"
+        },
+        "lifespan": {
+          "value": "USD 13,200",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "50 payments Dec 2022–Dec 2026 · 6 funded packages"
+        }
+      }
     },
     {
       "id": "sponsors-thanksdev",
@@ -1564,16 +1666,33 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Donations · 30 / 365 days",
-      "value": "$10.07 / 30d",
-      "sub": "$219.74 last 365 days · 11 donors last year · rolling windows only",
+      "metric": "Avg per career year",
+      "value": "Not recorded",
+      "sub": "Rolling 365-day window only; no 20-year yearly series",
       "series": [],
       "seriesNote": "No public yearly series; ThanksDev exposes rolling 30-day and 365-day windows only.",
       "detail": "ThanksDev public dependee API for gh/bevry: $10.07 from 1 donor in the last 30 days; $219.74 from 11 donors in the last 365 days (4 qualifying at the 100-cent threshold). No per-year history.",
       "url": "https://thanks.dev/d/gh/bevry",
       "status": "active",
       "statusLabel": "Active · rolling window",
-      "incomeGroup": "sponsor"
+      "incomeGroup": "sponsor",
+      "timeframes": {
+        "active": {
+          "value": "USD 10.07",
+          "metric": "Active · last 30 days",
+          "sub": "1 donor · current rolling 30-day window"
+        },
+        "yearly": {
+          "value": "Not recorded",
+          "metric": "Avg per career year",
+          "sub": "Rolling 365-day window only; no 20-year yearly series"
+        },
+        "lifespan": {
+          "value": "Not recorded",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "No public per-year history; rolling windows only"
+        }
+      }
     },
     {
       "id": "sponsors-liberapay",
@@ -1583,16 +1702,33 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "Weekly receiving",
-      "value": "$0 / week",
-      "sub": "0 patrons · no public historical series",
+      "metric": "Avg per career year",
+      "value": "Not recorded",
+      "sub": "No historical ledger; public current receiving only",
       "series": [],
       "seriesNote": "No public historical series; Liberapay public.json reports current patron count and receiving only.",
       "detail": "Liberapay for bevry is an active account currently receiving $0/week from 0 patrons; no historical ledger is available.",
       "url": "https://liberapay.com/bevry",
       "status": "active",
       "statusLabel": "Active · $0 weekly",
-      "incomeGroup": "sponsor"
+      "incomeGroup": "sponsor",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active weekly",
+          "sub": "0 patrons · account active"
+        },
+        "yearly": {
+          "value": "Not recorded",
+          "metric": "Avg per career year",
+          "sub": "No historical ledger; public current receiving only"
+        },
+        "lifespan": {
+          "value": "Not recorded",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "No public historical series"
+        }
+      }
     },
     {
       "id": "employee-platform-interactive",
@@ -1602,9 +1738,9 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Recorded gross",
-      "value": "$15,507.73",
-      "sub": "5 retained payslips Nov 2008–Mar 2009 · 8 bank credits $17,448.37 · Nov 2008–Jul 2009",
+      "metric": "Avg per career year",
+      "value": "AUD 775.39",
+      "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
       "series": [
         {
           "label": "2007",
@@ -1691,7 +1827,24 @@ window.IMPACT_MOCKUP = {
       "detail": "Full-time employee at Platform Interactive (Nov 2008–Jul 2009): 5 retained payslips Nov 2008–Mar 2009 gross $15,507.73, tax $2,371, net $13,126.73, employer super $1,395.69; 8 bank wage credits $17,448.37; offer $40,000 salary + 9% super + $5,000 shares forfeited; reported $1,788 super deposit. PAYG employee income, separate from invoices.",
       "url": "/v1/employee-income.json",
       "status": "inactive",
-      "statusLabel": "Inactive · 2008–2009"
+      "statusLabel": "Inactive · 2008–2009",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · last employment Jul 2009"
+        },
+        "yearly": {
+          "value": "AUD 775.39",
+          "metric": "Avg per career year",
+          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross"
+        },
+        "lifespan": {
+          "value": "AUD 15,507.73",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "5 retained payslips Nov 2008–Mar 2009 · gross recorded · tax AUD 2,371 · net AUD 13,126.73"
+        }
+      }
     },
     {
       "id": "employee-news-corp-cxc",
@@ -1701,9 +1854,9 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Recorded gross",
-      "value": "$40,109",
-      "sub": "2 PAYG payment summaries May–Jul 2017 · tax $14,336 · net $25,773",
+      "metric": "Avg per career year",
+      "value": "AUD 2,005.45",
+      "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
       "series": [
         {
           "label": "2007",
@@ -1790,7 +1943,24 @@ window.IMPACT_MOCKUP = {
       "detail": "PAYG-employed via CXC Corporate Services for News Corp's TCOG Node.js template rendering service (May–Jul 2017): FY2016-17 gross $28,931 / tax $10,380; FY2017-18 gross $11,178 / tax $3,956; total gross $40,109, tax $14,336, net $25,773. PAYG employee income, separate from invoices.",
       "url": "/v1/employee-income.json",
       "status": "inactive",
-      "statusLabel": "Inactive · 2017"
+      "statusLabel": "Inactive · 2017",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · last PAYG employment Jul 2017"
+        },
+        "yearly": {
+          "value": "AUD 2,005.45",
+          "metric": "Avg per career year",
+          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross"
+        },
+        "lifespan": {
+          "value": "AUD 40,109",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "2 PAYG summaries May–Jul 2017 · tax AUD 14,336 · net AUD 25,773"
+        }
+      }
     },
     {
       "id": "consulting-development",
@@ -1800,15 +1970,32 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Invoice mentions",
-      "value": "93 invoices",
-      "sub": "AUD 217,938 · EUR 4,450 · $96,777 · Development, Consulting, Advisory, Security Analysis",
+      "metric": "Avg per career year",
+      "value": "AUD 10,896.90",
+      "sub": "4.65 invoice mentions/career year · also EUR 222.50/yr · USD 4,838.85/yr",
       "series": [],
       "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
       "detail": "Development, consulting & advisory: services Development, Consulting, Advisory, Security Analysis; 93 invoice mentions totalling AUD 217,938 · EUR 4,450 · $96,777 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
-      "statusLabel": "Inactive · no active contracts"
+      "statusLabel": "Inactive · no active contracts",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · no active contracts"
+        },
+        "yearly": {
+          "value": "AUD 10,896.90",
+          "metric": "Avg per career year",
+          "sub": "4.65 invoice mentions/career year · also EUR 222.50/yr · USD 4,838.85/yr"
+        },
+        "lifespan": {
+          "value": "AUD 217,938",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "93 invoice mentions · also EUR 4,450 · USD 96,777"
+        }
+      }
     },
     {
       "id": "consulting-education",
@@ -1818,15 +2005,32 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Invoice mentions",
-      "value": "3 invoices",
-      "sub": "AUD 832.8 · Education",
+      "metric": "Avg per career year",
+      "value": "AUD 41.64",
+      "sub": "0.15 invoice mentions/career year · 20-year career average",
       "series": [],
       "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
       "detail": "Education & workshops: services Education; 3 invoice mentions totalling AUD 832.8 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
-      "statusLabel": "Inactive · no active contracts"
+      "statusLabel": "Inactive · no active contracts",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · no active contracts"
+        },
+        "yearly": {
+          "value": "AUD 41.64",
+          "metric": "Avg per career year",
+          "sub": "0.15 invoice mentions/career year · 20-year career average"
+        },
+        "lifespan": {
+          "value": "AUD 832.80",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "3 invoice mentions · Education"
+        }
+      }
     },
     {
       "id": "consulting-coaching",
@@ -1836,15 +2040,32 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Invoice mentions",
-      "value": "3 invoices",
-      "sub": "EUR 1,600 · Dialect Coach",
+      "metric": "Avg per career year",
+      "value": "EUR 80",
+      "sub": "0.15 invoice mentions/career year · 20-year career average",
       "series": [],
       "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
       "detail": "Dialect coaching: services Dialect Coach; 3 invoice mentions totalling EUR 1,600 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
-      "statusLabel": "Inactive · no active contracts"
+      "statusLabel": "Inactive · no active contracts",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · no active contracts"
+        },
+        "yearly": {
+          "value": "EUR 80",
+          "metric": "Avg per career year",
+          "sub": "0.15 invoice mentions/career year · 20-year career average"
+        },
+        "lifespan": {
+          "value": "EUR 1,600",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "3 invoice mentions · Dialect Coach"
+        }
+      }
     },
     {
       "id": "consulting-reimbursement",
@@ -1854,15 +2075,32 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Invoice mentions",
-      "value": "1 invoice",
-      "sub": "AUD 879.23 · Reimbursement",
+      "metric": "Avg per career year",
+      "value": "AUD 43.96",
+      "sub": "0.05 invoice mentions/career year · 20-year career average",
       "series": [],
       "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
       "detail": "Reimbursement: services Reimbursement; 1 invoice mentions totalling AUD 879.23 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
-      "statusLabel": "Inactive · no active contracts"
+      "statusLabel": "Inactive · no active contracts",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · no active contracts"
+        },
+        "yearly": {
+          "value": "AUD 43.96",
+          "metric": "Avg per career year",
+          "sub": "0.05 invoice mentions/career year · 20-year career average"
+        },
+        "lifespan": {
+          "value": "AUD 879.23",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "1 invoice mention · Reimbursement"
+        }
+      }
     },
     {
       "id": "consulting-affiliate",
@@ -1872,15 +2110,32 @@ window.IMPACT_MOCKUP = {
       "sites": [
         "balupton"
       ],
-      "metric": "Invoice mentions",
-      "value": "1 invoice",
-      "sub": "GBP 180 · Affiliate",
+      "metric": "Avg per career year",
+      "value": "GBP 9",
+      "sub": "0.05 invoice mentions/career year · 20-year career average",
       "series": [],
       "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
       "detail": "Affiliate: services Affiliate; 1 invoice mentions totalling GBP 180 (amounts stay in recorded currencies; multi-service invoices can overlap categories). Consulting is inactive: no active contracts.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
-      "statusLabel": "Inactive · no active contracts"
+      "statusLabel": "Inactive · no active contracts",
+      "timeframes": {
+        "active": {
+          "value": "$0",
+          "metric": "Active now",
+          "sub": "Inactive · no active contracts"
+        },
+        "yearly": {
+          "value": "GBP 9",
+          "metric": "Avg per career year",
+          "sub": "0.05 invoice mentions/career year · 20-year career average"
+        },
+        "lifespan": {
+          "value": "GBP 180",
+          "metric": "Lifespan total · 2007–2026",
+          "sub": "1 invoice mention · Affiliate"
+        }
+      }
     },
     {
       "id": "slides-decks",
@@ -6644,6 +6899,32 @@ window.IMPACT_MOCKUP = {
       "id": "sponsor",
       "label": "Sponsor",
       "note": "Active sponsorship and donation accounts."
+    }
+  ],
+  "incomeTimeframes": [
+    {
+      "id": "active",
+      "label": "Active",
+      "kicker": "Active · now",
+      "title": "Current active amounts",
+      "scope": "Current rate/status · 2026 snapshot",
+      "summary": "What each source is receiving or earning now in the 2026 snapshot. Recurring accounts show their published cadence; inactive and defunct sources show $0 active. No historical or lifetime totals are mixed in."
+    },
+    {
+      "id": "yearly",
+      "label": "Yearly",
+      "kicker": "Yearly · 2007–2026 avg",
+      "title": "Average per career year",
+      "scope": "20-year career average · 2007–2026",
+      "summary": "One shared timespan for every card: recorded total across 2007–2026 divided by 20 career years (zero-filled). No current rates, single-year snapshots, or lifetime totals are mixed in."
+    },
+    {
+      "id": "lifespan",
+      "label": "Lifespan",
+      "kicker": "Lifespan · 2007–2026",
+      "title": "Lifespan totals",
+      "scope": "Full record · 2007–2026",
+      "summary": "One shared timespan for every card: full recorded total across the 20-year career span (2007–2026, zero-filled). No current rates or single-year snapshots are mixed in."
     }
   ]
 };
