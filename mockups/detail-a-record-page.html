@@ -125,7 +125,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     { label: "Repositories", kind: "repository", allId: "repositories", allLabel: "All repositories", items: D.repositories.map((r) => ({ id: r.id, name: r.name, meta: num(r.stars) + "★" })) },
     { label: "Ecosystems & platforms", kind: "ecosystem", allId: "ecosystems", allLabel: "All ecosystems", items: ecoIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "" }; }).filter((x) => x.name) },
     { label: "Coda Packs", kind: "codaPack", allId: "codaPacks", allLabel: "All Coda Packs", items: D.codaPacks.map((p) => ({ id: p.id, name: p.name, meta: "v" + p.packVersion + " · " + p.releasesCount + " releases" })) },
-    { label: "Education", kind: "education", allId: "education", allLabel: "All education", items: [...D.educationGroups, ...D.educationEvents].map((e) => ({ id: e.id, name: e.name, meta: e.count + " records" })) },
+    { label: "Education", kind: "education", allId: "education", allLabel: "All education", items: [...D.educationGroups.map((e) => ({ id: e.id, name: e.name, meta: e.count + " records" })), { id: "slides", name: "Slides.com decks", meta: ((D.slidesDecks || []).length) + " decks" }, ...D.educationEvents.map((e) => ({ id: e.id, name: e.name, meta: e.count + " records" }))] },
     { label: "YouTube channels", kind: "channel", allId: "channels", allLabel: "All channels", items: D.channels.map((c) => ({ id: c.id, name: c.name, meta: num(c.subscribers) + " subs" })) },
     { label: "Income & funding", kind: "income", allId: "income", allLabel: "All income", items: incomeIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "", status: e?.status }; }).filter((x) => x.name) },
   ];
@@ -146,7 +146,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     if (state.kind === "repository") return D.repositories.find((r) => r.id === state.id);
     if (state.kind === "ecosystem" || state.kind === "income") return M.ecosystems.find((e) => e.id === state.id);
     if (state.kind === "codaPack") return D.codaPacks.find((p) => p.id === state.id);
-    if (state.kind === "education") return D.educationGroups.find((e) => e.id === state.id) || D.educationEvents.find((e) => e.id === state.id);
+    if (state.kind === "education") return state.id === "slides" ? { id: "slides" } : (D.educationGroups.find((e) => e.id === state.id) || D.educationEvents.find((e) => e.id === state.id));
     if (state.kind === "channel") return D.channels.find((c) => c.id === state.id);
     return null;
   }
@@ -174,7 +174,12 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       for (const p of D.codaPacks.filter((p) => p.id !== rec.id).slice(0, 3)) add("codaPack", p.id, p.name, "v" + p.packVersion + " · " + p.releasesCount + " releases");
       add("ecosystem", "coda-packs", M.ecosystems.find((e) => e.id === "coda-packs")?.name, "Coda Packs card");
     } else if (kind === "education") {
-      for (const e of [...D.educationGroups, ...D.educationEvents].filter((e) => e.id !== rec.id).slice(0, 3)) add("education", e.id, e.name, e.count + " records");
+      const eduChoices = [
+        ...D.educationGroups.map((e) => ({ id: e.id, name: e.name, meta: e.count + " records" })),
+        { id: "slides", name: "Slides.com decks", meta: ((D.slidesDecks || []).length) + " decks" },
+        ...D.educationEvents.map((e) => ({ id: e.id, name: e.name, meta: e.count + " records" })),
+      ];
+      for (const e of eduChoices.filter((e) => e.id !== rec.id).slice(0, 3)) add("education", e.id, e.name, e.meta);
     } else if (kind === "channel") {
       for (const c of D.channels.filter((c) => c.id !== rec.id).slice(0, 3)) add("channel", c.id, c.name, num(c.subscribers) + " subs");
       add("ecosystem", "youtube", "YouTube", "Ecosystem card");
@@ -246,6 +251,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       ${relatedHtml(relatedFor("codaPack", pack))}`;
   }
   function renderEducation(rec) {
+    if (rec.id === "slides") return renderSlidesDecks();
     const kinds = rec.kinds || rec.records.reduce((acc, r) => { acc[r.kind] = (acc[r.kind] || 0) + 1; return acc; }, {});
     const activeYears = rec.yearly.filter((r) => r.value > 0).length;
     $("crumbs").innerHTML = `<a href="concept-5-a-expanded.html">Overview</a><span>/</span><span>Education</span><span>/</span><strong>${esc(rec.name)}</strong>`;
@@ -255,6 +261,27 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${esc(rec.name)} over time</h2><p class="sub">Delivered records per year, zero-filled over the 2007–2026 career timeline.</p></div></div><div class="chart amber">${barChart(rec.yearly, { width: 720, height: 220, color: "#a65f08", label: rec.name + " yearly records" })}</div><div class="chart-foot"><span>2007–2026</span><span>${num(activeYears)} active years · ${num(rec.count)} delivered</span></div><table class="data-table"><thead><tr><th>Year</th><th>Kind</th><th>Title</th><th>Host</th></tr></thead><tbody>${rec.records.map((r) => `<tr><td>${esc(String(r.date || r.year || ""))}</td><td>${esc(r.kind)}</td><td>${esc(r.title)}</td><td>${esc(r.host || "—")}</td></tr>`).join("")}</tbody></table></div>
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Type</span><strong>${esc(rec.kindLabel)}</strong></li><li><span>Records</span><strong>${num(rec.count)}</strong></li><li><span>Hosts</span><strong>${esc(rec.hosts.join(", "))}</strong></li><li><span>Years</span><strong>${num(activeYears)} active</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline">${rec.records.slice(0, 5).map((r) => `<li><span class="t-date">${esc(String(r.date || r.year || ""))}</span><span class="t-title">${esc(r.title)}</span><span class="t-note">${esc(r.kind)} · ${esc(r.host || "")}</span></li>`).join("")}</ul></aside></div>
       ${relatedHtml(relatedFor("education", rec))}`;
+  }
+  function renderSlidesDecks() {
+    const decks = D.slidesDecks || [];
+    const delivered = decks.filter((d) => d.status === "delivered" || d.status === "workshop");
+    const proposals = decks.filter((d) => d.status === "proposal");
+    const resources = decks.filter((d) => d.status === "resource");
+    const totalViews = decks.reduce((a, d) => a + d.views, 0);
+    const viewsByYear = {};
+    for (const d of decks) { const y = String(d.createdAt || "").slice(0, 4); if (y) viewsByYear[y] = (viewsByYear[y] || 0) + d.views; }
+    const series = Object.entries(viewsByYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+    const statusOrder = { delivered: 0, workshop: 0, proposal: 1, resource: 2 };
+    const sorted = decks.slice().sort((a, b) => (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9) || b.views - a.views);
+    const linkedTitles = new Map();
+    for (const g of [...D.educationGroups, ...D.educationEvents]) for (const r of g.records || []) linkedTitles.set(r.id, r.title);
+    $("crumbs").innerHTML = `<a href="concept-5-a-expanded.html">Overview</a><span>/</span><span>Education</span><span>/</span><strong>Slides.com decks</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Education · Slide decks</p><h1>Slides.com decks</h1><p class="desc">Public Slides.com profile with delivered talk and workshop slides, plus proposals that never became talks and one demo/resource deck. Proposals are counted separately and are never treated as delivered talks.</p><div class="badges"><span class="badge green">${num(delivered.length)} delivered</span><span class="badge inactive">${num(proposals.length)} proposals not given</span><span class="badge">${num(resources.length)} demo/resource</span><span class="badge">${num(decks.length)} total decks</span></div></div><div class="hero-actions"><a class="btn primary" href="https://slides.com/balupton" target="_blank" rel="noreferrer">Slides.com profile ↗</a><a class="btn" href="https://impact.balupton.com/v1/education.json" target="_blank" rel="noreferrer">Education JSON ↗</a></div></div>
+      <div class="kpis"><div class="kpi"><span>Decks</span><strong>${num(decks.length)}</strong><small>public Slides.com profile</small></div><div class="kpi"><span>Delivered</span><strong>${num(delivered.length)}</strong><small>talks / workshops</small></div><div class="kpi"><span>Proposals not given</span><strong>${num(proposals.length)}</strong><small>never counted as delivered</small></div><div class="kpi"><span>Demo / resource</span><strong>${num(resources.length)}</strong><small>not a talk</small></div><div class="kpi"><span>Current views</span><strong>${num(totalViews)}</strong><small>public profile count</small></div></div>
+      <div class="grid"><div class="panel"><div class="panel-head"><div><h2>Views by deck creation year</h2><p class="sub">Current public view counts grouped by when each deck was created; Slides.com does not expose historical view snapshots.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "Slides.com views by deck year" })}</div><div class="chart-foot"><span>2013–2022 deck creation</span><span>${num(totalViews)} current views · ${num(decks.reduce((a, d) => a + d.kudos, 0))} kudos</span></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Kind</th><th>Views</th><th>Linked education records</th></tr></thead><tbody>${sorted.map((d) => `<tr><td>${esc(d.createdAt)}</td><td><a href="${esc(d.url)}" target="_blank" rel="noreferrer">${esc(d.title)}</a></td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${esc(d.kind)}</td><td>${num(d.views)}</td><td>${esc((d.linkedEducationIds || []).map((id) => linkedTitles.get(id) || id).join(" · ") || "—")}</td></tr>`).join("")}</tbody></table></div>
+      <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Source</span><strong><a href="https://slides.com/balupton" target="_blank" rel="noreferrer">slides.com/balupton</a></strong></li><li><span>Decks</span><strong>${num(decks.length)}</strong></li><li><span>Delivered slides</span><strong>${num(delivered.length)}</strong></li><li><span>Proposals not given</span><strong>${num(proposals.length)}</strong></li><li><span>Demo / resource</span><strong>${num(resources.length)}</strong></li><li><span>First deck</span><strong>${esc((decks.map((d) => d.createdAt).sort()[0]) || "—")}</strong></li><li><span>Latest deck</span><strong>${esc((decks.map((d) => d.createdAt).sort().slice(-1)[0]) || "—")}</strong></li></ul><h3 style="margin-top:18px">Notes</h3><p class="note">Each deck is classified from its public Slides.com page and linked education record. Proposal and demo decks stay out of delivered counts.</p><h3 style="margin-top:18px">Deck notes</h3><ul class="timeline">${sorted.slice(0, 5).map((d) => `<li><span class="t-date">${esc(d.createdAt)}</span><span class="t-title">${esc(d.title)}</span><span class="t-note">${esc(d.status)} · ${num(d.views)} views</span></li>`).join("")}</ul></aside></div>
+      ${relatedHtml(relatedFor("education", { id: "slides" }))}`;
   }
   function renderChannel(channel) {
     const studio = channel.studio;
@@ -297,9 +324,11 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     }
     if (group === "education") {
       const items = [...D.educationGroups, ...D.educationEvents];
+      const decks = D.slidesDecks || [];
       const totals = {}; for (const g of D.educationGroups) for (const y of g.yearly) totals[y.label] = (totals[y.label] || 0) + y.value;
       const series = Object.entries(totals).map(([label, value]) => ({ label, value }));
-      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All education</p><h1>${items.length} education groups and events</h1><p class="desc">Delivered talks, workshops, and trainings across conferences, meetups, and training programs.</p></div></div><div class="panel"><div class="panel-head"><div><h2>Delivered records by year</h2><p class="sub">All education groups combined, 2007–2026.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "Education" })}</div><table class="data-table"><thead><tr><th>Name</th><th>Type</th><th>Delivered</th><th>Hosts</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("education", e.id, e.name)}</td><td>${esc(e.kindLabel)}</td><td>${num(e.count)}</td><td>${e.hosts.length}</td></tr>`).join("")}</tbody></table></div>`;
+      const totalDelivered = D.educationGroups.reduce((a, g) => a + g.count, 0);
+      $("main").innerHTML = `<div class="hero"><div><p class="kicker">All education</p><h1>${items.length} education groups and events + Slides.com decks</h1><p class="desc">${num(totalDelivered)} delivered talks, workshops, and trainings across conferences, meetups, and training programs, plus ${num(decks.length)} Slides.com decks (5 delivered, 4 proposals not given, 1 demo/resource).</p></div></div><div class="panel"><div class="panel-head"><div><h2>Delivered records by year</h2><p class="sub">All education groups combined, 2007–2026.</p></div></div><div class="chart amber">${barChart(series, { width: 720, height: 220, color: "#a65f08", label: "Education" })}</div><table class="data-table"><thead><tr><th>Name</th><th>Type</th><th>Delivered</th><th>Hosts</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("education", e.id, e.name)}</td><td>${esc(e.kindLabel)}</td><td>${num(e.count)}</td><td>${e.hosts.length}</td></tr>`).join("")}<tr><td>${rowButton("education", "slides", "Slides.com decks")}</td><td>Slide decks</td><td>${num(decks.filter((d) => d.status === "delivered" || d.status === "workshop").length)}</td><td>—</td></tr></tbody></table></div><div class="panel" style="margin-top:16px"><div class="panel-head"><div><h2>Slides.com decks</h2><p class="sub">Delivered talk slides are linked to education records; proposals never given are kept separate.</p></div></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Views</th></tr></thead><tbody>${decks.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((d) => `<tr><td>${esc(d.createdAt)}</td><td><a href="${esc(d.url)}" target="_blank" rel="noreferrer">${esc(d.title)}</a></td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${num(d.views)}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
     if (group === "channels") {

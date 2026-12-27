@@ -182,6 +182,7 @@ export function buildEducationPayload(snapshot) {
     metrics: data.metrics,
     series: data.series,
     items: data.items || [],
+    slides: data.slides || null,
     billingActivities: data.billingActivities || snapshot?.billing?.activities || null,
     methodology: data.methodology,
   };

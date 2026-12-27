@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T21:01:01.732Z",
+  "generatedAt": "2026-12-27T21:30:03.232Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -171,6 +171,11 @@
       "id": "employee-income",
       "url": null,
       "note": "Owner-verified employee/PAYG income records (Platform Interactive 2008–2009 payslips/bank credits/offer/super; News Corp via CXC 2017 PAYG payment summaries). Not invoices in billing; identifiers and private details excluded."
+    },
+    {
+      "id": "slides.com/balupton",
+      "url": "https://slides.com/balupton",
+      "note": "Public Slides.com profile: 10 decks (5 delivered talks/workshops, 4 proposals/not given, 1 demo/resource), current views/kudos, dates, and descriptions."
     }
   ],
   "fallbacks": {
@@ -96139,7 +96144,7 @@
     "note": "All public gists for balupton. Star/fork totals are current public profile counts attributed to each gist's creation year, not historical snapshots. Some listed gists are talk/training notes and resources."
   },
   "education": {
-    "generatedAt": "2026-12-27T20:49:42.919Z",
+    "generatedAt": "2026-12-27T21:30:03.232Z",
     "sources": [
       {
         "id": "gists",
@@ -96159,17 +96164,22 @@
         "id": "billing",
         "url": "https://github.com/bevry/billing",
         "note": "Anonymised Education/workshop service aggregates only; no client or project names."
+      },
+      {
+        "id": "slides",
+        "url": "https://slides.com/balupton",
+        "note": "Public Slides.com profile: 10 decks; delivered talk slides linked to education records; proposal/undelivered decks marked; demo/resource marked; view counts are current public profile counts."
       }
     ],
     "metrics": {
-      "items": 38,
-      "delivered": 26,
-      "talks": 16,
+      "items": 45,
+      "delivered": 28,
+      "talks": 18,
       "workshops": 6,
       "trainings": 4,
-      "proposals": 7,
-      "resources": 4,
-      "hosts": 28,
+      "proposals": 11,
+      "resources": 5,
+      "hosts": 32,
       "activeYears": 9,
       "firstYear": "2011",
       "latestYear": "2026",
@@ -96178,7 +96188,12 @@
         "AUD": 832.8
       },
       "campjsItems": 6,
-      "plugItems": 2
+      "plugItems": 2,
+      "slidesDecks": 10,
+      "slidesDelivered": 5,
+      "slidesProposals": 4,
+      "slidesResources": 1,
+      "slidesViews": 34211
     },
     "series": {
       "byYear": [
@@ -96201,18 +96216,18 @@
         {
           "year": "2013",
           "delivered": 9,
-          "proposals": 2,
-          "resources": 1,
-          "total": 13,
+          "proposals": 4,
+          "resources": 2,
+          "total": 15,
           "cumulativeDelivered": 11
         },
         {
           "year": "2014",
-          "delivered": 7,
-          "proposals": 4,
+          "delivered": 8,
+          "proposals": 5,
           "resources": 1,
-          "total": 12,
-          "cumulativeDelivered": 18
+          "total": 14,
+          "cumulativeDelivered": 19
         },
         {
           "year": "2015",
@@ -96220,15 +96235,31 @@
           "proposals": 0,
           "resources": 0,
           "total": 2,
-          "cumulativeDelivered": 20
+          "cumulativeDelivered": 21
         },
         {
           "year": "2016",
-          "delivered": 2,
+          "delivered": 3,
           "proposals": 1,
           "resources": 2,
-          "total": 5,
-          "cumulativeDelivered": 22
+          "total": 6,
+          "cumulativeDelivered": 24
+        },
+        {
+          "year": "2018",
+          "delivered": 0,
+          "proposals": 1,
+          "resources": 0,
+          "total": 1,
+          "cumulativeDelivered": 24
+        },
+        {
+          "year": "2021",
+          "delivered": 0,
+          "proposals": 1,
+          "resources": 0,
+          "total": 1,
+          "cumulativeDelivered": 24
         },
         {
           "year": "2022",
@@ -96236,7 +96267,7 @@
           "proposals": 0,
           "resources": 0,
           "total": 1,
-          "cumulativeDelivered": 23
+          "cumulativeDelivered": 25
         },
         {
           "year": "2023",
@@ -96244,7 +96275,7 @@
           "proposals": 0,
           "resources": 0,
           "total": 2,
-          "cumulativeDelivered": 25
+          "cumulativeDelivered": 27
         },
         {
           "year": "2026",
@@ -96252,7 +96283,7 @@
           "proposals": 0,
           "resources": 0,
           "total": 1,
-          "cumulativeDelivered": 26
+          "cumulativeDelivered": 28
         }
       ]
     },
@@ -96492,6 +96523,10 @@
           {
             "label": "Video",
             "url": "https://www.youtube.com/watch?v=5PxNY9w7Cj0"
+          },
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/docpad-ecosystem"
           }
         ],
         "sources": [
@@ -96500,6 +96535,9 @@
           },
           {
             "label": "YouTube"
+          },
+          {
+            "label": "Slides.com"
           }
         ],
         "bevryRelated": true
@@ -96795,6 +96833,10 @@
           {
             "label": "Talk + workshop gist",
             "url": "https://gist.github.com/balupton/9066221"
+          },
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/web-rtc-web-components"
           }
         ],
         "sources": [
@@ -96803,6 +96845,9 @@
           },
           {
             "label": "GitHub Gist"
+          },
+          {
+            "label": "Slides.com"
           }
         ],
         "bevryRelated": true
@@ -96831,6 +96876,10 @@
           {
             "label": "Workshop proposal draft",
             "url": "https://gist.github.com/balupton/8817654"
+          },
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/web-rtc-web-components"
           }
         ],
         "sources": [
@@ -96839,6 +96888,9 @@
           },
           {
             "label": "GitHub Gist"
+          },
+          {
+            "label": "Slides.com"
           }
         ],
         "bevryRelated": true
@@ -97222,6 +97274,10 @@
           {
             "label": "Dorothy",
             "url": "https://dorothy.bevry.me"
+          },
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/dorothy"
           }
         ],
         "sources": [
@@ -97230,6 +97286,9 @@
           },
           {
             "label": "YouTube"
+          },
+          {
+            "label": "Slides.com"
           }
         ],
         "bevryRelated": true
@@ -97249,10 +97308,18 @@
           "dotfiles",
           "devops"
         ],
-        "links": [],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/dorothy"
+          }
+        ],
         "sources": [
           {
             "label": "Owner email archive (Thunderbird, mailbox.org; scanned read-only)"
+          },
+          {
+            "label": "Slides.com"
           }
         ],
         "bevryRelated": true
@@ -97316,6 +97383,228 @@
           },
           {
             "label": "YouTube"
+          }
+        ],
+        "bevryRelated": true
+      },
+      {
+        "id": "port80-perth-2016-javascript-can-do-what",
+        "title": "JavaScript can do WHAT?!",
+        "kind": "talk",
+        "status": "delivered",
+        "date": "2016-02",
+        "year": "2016",
+        "host": "Port80 Perth",
+        "location": "Perth, Australia",
+        "description": "Port80 Perth meetup talk on JavaScript's evolution and capabilities; slides published on Slides.com and the video on YouTube.",
+        "topics": [
+          "JavaScript",
+          "ECMAScript",
+          "web development"
+        ],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/what"
+          },
+          {
+            "label": "Video",
+            "url": "https://youtu.be/ACz5SH8Q43k"
+          },
+          {
+            "label": "Notes repository",
+            "url": "https://github.com/balupton-archive/javascript-can-do-what"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Slides.com"
+          },
+          {
+            "label": "YouTube"
+          },
+          {
+            "label": "GitHub"
+          }
+        ],
+        "bevryRelated": true
+      },
+      {
+        "id": "open-source-life-2014",
+        "title": "A road to open source",
+        "kind": "talk",
+        "status": "delivered",
+        "date": "2014-06-30",
+        "year": "2014",
+        "host": "Recorded talk (YouTube)",
+        "location": "—",
+        "description": "Recorded talk on the road to open-source life; slides on Slides.com and video published 1 Jul 2014.",
+        "topics": [
+          "open source",
+          "career",
+          "life"
+        ],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/open-source-life"
+          },
+          {
+            "label": "Video",
+            "url": "https://youtu.be/UuoFBgx9gmM"
+          },
+          {
+            "label": "Talk gist",
+            "url": "https://gist.github.com/balupton/2ff2f0477990962c2482"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Slides.com"
+          },
+          {
+            "label": "YouTube"
+          },
+          {
+            "label": "GitHub Gist"
+          }
+        ],
+        "bevryRelated": true
+      },
+      {
+        "id": "slides-proposal-bevry-chapters",
+        "title": "Bevry Chapters",
+        "kind": "proposal",
+        "status": "proposal",
+        "date": "2021-07-23",
+        "year": "2021",
+        "host": "Slides.com proposal deck",
+        "location": "—",
+        "description": "Slides.com placeholder/proposal deck ('VGW Talk @balupton'); no matching delivered talk record found.",
+        "topics": [
+          "Bevry",
+          "chapters",
+          "community"
+        ],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/bevry-chapters"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Slides.com"
+          }
+        ],
+        "bevryRelated": true
+      },
+      {
+        "id": "slides-proposal-revivifying-gutenberg-revolution",
+        "title": "Revivifying the Gutenberg Revolution",
+        "kind": "proposal",
+        "status": "proposal",
+        "date": "2018-12-21",
+        "year": "2018",
+        "host": "Slides.com proposal deck",
+        "location": "—",
+        "description": "Deck on censorship and knowledge silos (slug /balupton/deck); no matching delivered talk record found.",
+        "topics": [
+          "censorship",
+          "knowledge",
+          "open web"
+        ],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/deck"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Slides.com"
+          }
+        ],
+        "bevryRelated": false
+      },
+      {
+        "id": "slides-proposal-how-to-be-a-vegan",
+        "title": "How to be a vegan",
+        "kind": "proposal",
+        "status": "proposal",
+        "date": "2014-11-24",
+        "year": "2014",
+        "host": "Slides.com proposal deck",
+        "location": "—",
+        "description": "Deck on a personal vegan journey; no matching delivered talk record found.",
+        "topics": [
+          "vegan",
+          "lifestyle"
+        ],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/how-to-be-a-vegan"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Slides.com"
+          }
+        ],
+        "bevryRelated": false
+      },
+      {
+        "id": "slides-proposal-docpad-2-5-years-in",
+        "title": "DocPad 2.5 Years In",
+        "kind": "proposal",
+        "status": "proposal",
+        "date": "2013-09-23",
+        "year": "2013",
+        "host": "Slides.com proposal deck",
+        "location": "—",
+        "description": "DocPad 2.5-year retrospective deck; no matching delivered talk record found.",
+        "topics": [
+          "DocPad",
+          "Node.js"
+        ],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/docpad-2-5-years-in"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Slides.com"
+          }
+        ],
+        "bevryRelated": true
+      },
+      {
+        "id": "slides-resource-docpad-gui-prototype",
+        "title": "DocPad GUI Prototype",
+        "kind": "resource",
+        "status": "resource",
+        "date": "2013-07-19",
+        "year": "2013",
+        "host": "Slides.com deck",
+        "location": "—",
+        "description": "Prototype screenshot walkthrough for the DocPad GUI; not a talk.",
+        "topics": [
+          "DocPad",
+          "GUI",
+          "prototype"
+        ],
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://slides.com/balupton/docpadgui"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Slides.com"
           }
         ],
         "bevryRelated": true
@@ -97399,7 +97688,188 @@
         }
       ]
     },
-    "methodology": "Curated from public event/talk records, public gists, recorded videos, owner email archive, and anonymised Education billing aggregates. Delivered counts include confirmed talks, workshops, and training/mentoring residencies; proposals, submissions, offerings, and resources are listed separately. Dates use year/month when the exact day is not recorded. No email contents, addresses, client names, project names, or invoice IDs are published. External links are limited to owned/persistent sources (GitHub, Gists, YouTube, Medium, official project domains); unstable third-party event/company links are omitted and the archived website/gist/email evidence labels are retained instead."
+    "methodology": "Curated from public event/talk records, public gists, recorded videos, owner email archive, and anonymised Education billing aggregates. Delivered counts include confirmed talks, workshops, and training/mentoring residencies; proposals, submissions, offerings, and resources are listed separately. Dates use year/month when the exact day is not recorded. No email contents, addresses, client names, project names, or invoice IDs are published. External links are limited to owned/persistent sources (GitHub, Gists, YouTube, Medium, official project domains); unstable third-party event/company links are omitted and the archived website/gist/email evidence labels are retained instead.",
+    "slides": {
+      "source": {
+        "label": "Slides.com profile",
+        "url": "https://slides.com/balupton",
+        "note": "Public Slides.com profile: 10 decks with view counts, dates, and descriptions. Decks are classified delivered/proposal/resource; proposals are not counted as delivered talks."
+      },
+      "metrics": {
+        "decks": 10,
+        "delivered": 5,
+        "proposals": 4,
+        "resources": 1,
+        "totalViews": 34211,
+        "totalKudos": 1,
+        "firstCreated": "2013-07-19",
+        "latestCreated": "2022-04-11"
+      },
+      "decks": [
+        {
+          "id": "slides-dorothy",
+          "slug": "dorothy",
+          "title": "Dorothy",
+          "description": "a dotfile ecosystem: https://github.com/bevry/dorothy",
+          "url": "https://slides.com/balupton/dorothy",
+          "createdAt": "2022-04-11",
+          "views": 1508,
+          "kudos": 0,
+          "status": "delivered",
+          "kind": "talk",
+          "linkedEducationIds": [
+            "plug-dorothy-2022",
+            "campjs-xi-2023-dorothy"
+          ],
+          "note": "Dorothy talk slides; matches PLUG 2022 and CampJS XI 2023 Dorothy talks."
+        },
+        {
+          "id": "slides-bevry-chapters",
+          "slug": "bevry-chapters",
+          "title": "Bevry Chapters",
+          "description": "",
+          "url": "https://slides.com/balupton/bevry-chapters",
+          "createdAt": "2021-07-23",
+          "views": 1403,
+          "kudos": 0,
+          "status": "proposal",
+          "kind": "proposal",
+          "linkedEducationIds": [
+            "slides-proposal-bevry-chapters"
+          ],
+          "note": "Placeholder/proposal deck ('VGW Talk @balupton'); no matching delivered talk record found."
+        },
+        {
+          "id": "slides-deck",
+          "slug": "deck",
+          "title": "Revivifying the Gutenberg Revolution",
+          "description": "Solving the issues of censorship and knowledge silos.",
+          "url": "https://slides.com/balupton/deck",
+          "createdAt": "2018-12-21",
+          "views": 2004,
+          "kudos": 0,
+          "status": "proposal",
+          "kind": "proposal",
+          "linkedEducationIds": [
+            "slides-proposal-revivifying-gutenberg-revolution"
+          ],
+          "note": "Deck slug is /balupton/deck; no matching delivered talk record found."
+        },
+        {
+          "id": "slides-what",
+          "slug": "what",
+          "title": "JavaScript can do WHAT?!",
+          "description": "",
+          "url": "https://slides.com/balupton/what",
+          "createdAt": "2016-02-03",
+          "views": 6716,
+          "kudos": 0,
+          "status": "delivered",
+          "kind": "talk",
+          "linkedEducationIds": [
+            "port80-perth-2016-javascript-can-do-what"
+          ],
+          "note": "Port80 Perth talk; slides page links the YouTube recording."
+        },
+        {
+          "id": "slides-how-to-be-a-vegan",
+          "slug": "how-to-be-a-vegan",
+          "title": "How to be a vegan",
+          "description": "Some tips and tricks I've learnt on my journey before, during, and post-vegan.",
+          "url": "https://slides.com/balupton/how-to-be-a-vegan",
+          "createdAt": "2014-11-24",
+          "views": 3202,
+          "kudos": 0,
+          "status": "proposal",
+          "kind": "proposal",
+          "linkedEducationIds": [
+            "slides-proposal-how-to-be-a-vegan"
+          ],
+          "note": "No matching delivered talk record found."
+        },
+        {
+          "id": "slides-open-source-life",
+          "slug": "open-source-life",
+          "title": "Open-Source Life",
+          "description": "This is the road Benjamin took, it may not be the best, but it has valuable learnings.",
+          "url": "https://slides.com/balupton/open-source-life",
+          "createdAt": "2014-06-30",
+          "views": 3539,
+          "kudos": 1,
+          "status": "delivered",
+          "kind": "talk",
+          "linkedEducationIds": [
+            "open-source-life-2014"
+          ],
+          "note": "Recorded talk 'A road to open source' (YouTube UuoFBgx9gmM) links these slides."
+        },
+        {
+          "id": "slides-web-rtc-web-components",
+          "slug": "web-rtc-web-components",
+          "title": "Web RTC & Web Components",
+          "description": "WebRTC & Web Components, a match made in heaven – Workshop / Benjamin Lupton & Damon Oehlman",
+          "url": "https://slides.com/balupton/web-rtc-web-components",
+          "createdAt": "2014-05-24",
+          "views": 3887,
+          "kudos": 0,
+          "status": "workshop",
+          "kind": "workshop",
+          "linkedEducationIds": [
+            "campjs-2014-webrtc-talk",
+            "campjs-2014-webrtc-workshop"
+          ],
+          "note": "CampJS III 2014 talk and workshop slides, with Damon Oehlman."
+        },
+        {
+          "id": "slides-docpad-ecosystem",
+          "slug": "docpad-ecosystem",
+          "title": "DocPad's Ecosystem",
+          "description": "",
+          "url": "https://slides.com/balupton/docpad-ecosystem",
+          "createdAt": "2013-09-25",
+          "views": 4666,
+          "kudos": 0,
+          "status": "delivered",
+          "kind": "talk",
+          "linkedEducationIds": [
+            "sydjs-docpad-ecosystem-2013"
+          ],
+          "note": "Matches the SydJS DocPad's Ecosystem talk and video."
+        },
+        {
+          "id": "slides-docpad-2-5-years-in",
+          "slug": "docpad-2-5-years-in",
+          "title": "DocPad 2.5 Years In",
+          "description": "",
+          "url": "https://slides.com/balupton/docpad-2-5-years-in",
+          "createdAt": "2013-09-23",
+          "views": 4186,
+          "kudos": 0,
+          "status": "proposal",
+          "kind": "proposal",
+          "linkedEducationIds": [
+            "slides-proposal-docpad-2-5-years-in"
+          ],
+          "note": "DocPad retrospective deck; no matching delivered talk record found."
+        },
+        {
+          "id": "slides-docpadgui",
+          "slug": "docpadgui",
+          "title": "DocPad GUI Prototype",
+          "description": "Prototyping the DocPad GUI",
+          "url": "https://slides.com/balupton/docpadgui",
+          "createdAt": "2013-07-19",
+          "views": 3100,
+          "kudos": 0,
+          "status": "resource",
+          "kind": "resource",
+          "linkedEducationIds": [
+            "slides-resource-docpad-gui-prototype"
+          ],
+          "note": "GUI prototype deck; not a talk."
+        }
+      ]
+    }
   },
   "stackexchange": {
     "generatedAt": "2026-12-27T19:24:31.869Z",

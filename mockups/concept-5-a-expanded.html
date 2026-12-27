@@ -332,7 +332,7 @@ body.drawer-open .drawer { transform:none; }
     $("hero-stats").innerHTML = view.hero.map((item) => `<article class="stat"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></article>`).join("");
     $("insights").innerHTML = state.site === "bevry"
       ? `<div class="insight"><b>8.07B npm downloads</b>All-time across 258 @bevryme packages, with 176.1M in the last 30 days.</div><div class="insight"><b>22,931 stars</b>364 public Bevry repositories and 649 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>6 Coda Packs published</b>75 releases; 29 paid subscriptions observed and $304 gross MRR before Coda's 30% fee.</div>`
-      : `<div class="insight"><b>41.3B npm downloads</b>All-time across 322 packages, with 625.4M in the last 30 days.</div><div class="insight"><b>23,121 stars</b>397 owned repositories, 655 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>26 delivered education records</b>11 conferences, 8 meetups, and 7 trainings across 9 active years.</div>`;
+      : `<div class="insight"><b>41.3B npm downloads</b>All-time across 322 packages, with 625.4M in the last 30 days.</div><div class="insight"><b>23,121 stars</b>397 owned repositories, 655 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>28 delivered education records</b>12 conferences, 9 meetups, and 7 trainings across 9 active years. Slides.com adds 10 decks: 5 delivered, 4 proposals not given, and 1 demo/resource.</div>`;
     renderDetails(view);
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
     const cats = all.categories;
@@ -345,7 +345,7 @@ body.drawer-open .drawer { transform:none; }
       const items = sortFor(view.ecosystems.filter((eco) => eco.category === cat.id), ranking[cat.id] || []);
       if (!items.length) return "";
       const note = cat.id === "education"
-        ? "11 conferences · 8 meetups · 7 trainings."
+        ? "12 conferences · 9 meetups · 7 trainings · 10 Slides.com decks (5 delivered, 4 proposals not given, 1 demo)."
         : cat.id === "software"
           ? "Ranked by reach: npm downloads, stars, then gists, packs, and crates."
           : "Ranked by reach: web traffic, forum, reputation, and audiences.";

@@ -747,6 +747,11 @@ async function loadSummary() {
       setText("edu-host-years", `${formatNumber(education.hosts || 0)} hosts across ${formatNumber(education.activeYears || 0)} active years (${education.firstYear || "—"}–${education.latestYear || "—"})`);
       setText("edu-campjs", formatNumber(education.campjsItems || 0));
       setText("edu-plug", formatNumber(education.plugItems || 0));
+      setText("edu-slides", formatNumber(education.slidesDecks || 0));
+      setText("edu-slides-delivered", formatNumber(education.slidesDelivered || 0));
+      setText("edu-slides-proposals", formatNumber(education.slidesProposals || 0));
+      setText("edu-slides-resources", formatNumber(education.slidesResources || 0));
+      setText("edu-slides-views", formatNumber(education.slidesViews || 0));
       const eduBilling = education.educationBillingByCurrency?.AUD != null ? ` · ${formatCurrencyAmount(education.educationBillingByCurrency.AUD, "AUD")}` : "";
       setText("edu-billing", `Education billing: ${formatNumber(education.educationInvoices || 0)} invoice mentions${eduBilling}`);
     }
@@ -1436,7 +1441,7 @@ function buildDatasetDefs(site) {
         audience: `${formatNumber(edMetrics.delivered || 0)} delivered records · ${formatNumber(edMetrics.hosts || 0)} hosts`,
         content: `${formatNumber(edMetrics.talks || 0)} talks · ${formatNumber(edMetrics.workshops || 0)} workshops · ${formatNumber(edMetrics.trainings || 0)} trainings · ${formatNumber(edMetrics.proposals || 0)} proposals`,
         reach: `${edMetrics.activeYears || 0} active years (${edMetrics.firstYear || "—"}–${edMetrics.latestYear || "—"}) · ${formatNumber(edMetrics.campjsItems || 0)} CampJS · ${formatNumber(edMetrics.plugItems || 0)} PLUG`,
-        details: `Education billing: ${formatNumber(edActivity?.invoices || edMetrics.educationInvoices || 0)} invoice mentions${edActivity?.byCurrency?.AUD ? ` · ${formatCurrencyAmount(edActivity.byCurrency.AUD, "AUD")}` : ""}; public event/talk records, gists, email archive, and videos`,
+        details: `Education billing: ${formatNumber(edActivity?.invoices || edMetrics.educationInvoices || 0)} invoice mentions${edActivity?.byCurrency?.AUD ? ` · ${formatCurrencyAmount(edActivity.byCurrency.AUD, "AUD")}` : ""}; Slides.com: ${formatNumber(edMetrics.slidesDecks || 0)} decks (${formatNumber(edMetrics.slidesDelivered || 0)} delivered, ${formatNumber(edMetrics.slidesProposals || 0)} proposals not given, ${formatNumber(edMetrics.slidesResources || 0)} resource), ${formatNumber(edMetrics.slidesViews || 0)} views; public event/talk records, gists, email archive, and videos`,
         url: "https://impact.balupton.com/v1/education.json",
       });
       if (!isBevry && gists) {
@@ -1573,14 +1578,14 @@ function buildDatasetDefs(site) {
   defs.push({
     id: "education",
     label: "Talks, training & workshops",
-    description: "Recorded talks, workshops, trainings, proposals, and talk resources from public event/talk records, gists, email archive, videos, and anonymised billing.",
+    description: "Recorded talks, workshops, trainings, proposals, talk resources, and Slides.com decks from public event/talk records, Slides.com, gists, email archive, videos, and anonymised billing.",
     load: async () => {
       const data = await loadJson("/v1/education.json");
       const rows = (data.items || []).filter((item) => !isBevry || item.bevryRelated !== false);
       const delivered = rows.filter((item) => item.status === "delivered");
       return {
         rows,
-        note: `${formatNumber(rows.length)} education records: ${formatNumber(delivered.length)} delivered (talks, workshops, trainings, mentoring), ${formatNumber(rows.filter((item) => item.kind === "proposal").length)} proposals, plus resources. Billing activity categories: ${(data.billingActivities?.categories || []).map((category) => `${category.label} ${formatNumber(category.invoices)} invoice mentions`).join("; ")}. Multi-service invoices can overlap categories. Owner-verified from public event/talk records, gists, email archive, videos, and anonymised billing; no private email contents or client/project names are published.`,
+        note: `${formatNumber(rows.length)} education records: ${formatNumber(delivered.length)} delivered (talks, workshops, trainings, mentoring), ${formatNumber(rows.filter((item) => item.kind === "proposal").length)} proposals, plus resources. Slides.com profile: ${formatNumber(data.metrics?.slidesDecks || 0)} decks (${formatNumber(data.metrics?.slidesDelivered || 0)} delivered talks/workshops, ${formatNumber(data.metrics?.slidesProposals || 0)} proposals/not given, ${formatNumber(data.metrics?.slidesResources || 0)} demo/resource). Billing activity categories: ${(data.billingActivities?.categories || []).map((category) => `${category.label} ${formatNumber(category.invoices)} invoice mentions`).join("; ")}. Multi-service invoices can overlap categories. Owner-verified from public event/talk records, Slides.com, gists, email archive, videos, and anonymised billing; no private email contents or client/project names are published.`,
       };
     },
     columns: [
@@ -1625,6 +1630,34 @@ function buildDatasetDefs(site) {
       { label: "Description", accessor: (row) => row.shortDescription, wrap: true },
     ],
   });
+
+  if (!isBevry) {
+    defs.push({
+      id: "slides",
+      label: "Talk slides (Slides.com)",
+      description: "Slides.com decks: delivered talk slides linked to education records, plus proposals never given and demo/resource decks.",
+      load: async () => {
+        const data = await loadJson("/v1/education.json");
+        const items = data.items || [];
+        const itemTitles = new Map(items.map((item) => [item.id, item.title]));
+        return {
+          rows: data.slides?.decks || [],
+          note: `Slides.com profile: ${formatNumber(data.slides?.metrics?.decks || 0)} decks · ${formatNumber(data.slides?.metrics?.delivered || 0)} delivered talks/workshops · ${formatNumber(data.slides?.metrics?.proposals || 0)} proposals/not given · ${formatNumber(data.slides?.metrics?.resources || 0)} demo/resource · ${formatNumber(data.slides?.metrics?.totalViews || 0)} current views. Proposal decks are not counted as delivered talks. View counts are current public Slides.com counts.`,
+        };
+      },
+      columns: [
+        { label: "Created", accessor: (row) => row.createdAt, format: (value) => String(value || "") },
+        { label: "Deck", accessor: (row) => row.title, link: (row) => row.url, wrap: true },
+        { label: "Status", accessor: (row) => row.status, format: (value) => String(value || "") },
+        { label: "Kind", accessor: (row) => row.kind, format: (value) => String(value || "") },
+        { label: "Views", accessor: (row) => row.views, format: formatNumber },
+        { label: "Kudos", accessor: (row) => row.kudos, format: formatNumber },
+        { label: "Linked education records", accessor: (row) => (row.linkedEducationIds || []).map((id) => itemTitles.get(id) || id).join(" · "), wrap: true },
+        { label: "Note", accessor: (row) => row.note, wrap: true },
+        { label: "Description", accessor: (row) => row.description, wrap: true },
+      ],
+    });
+  }
 
   defs.push({
     id: "tidelift-payments",

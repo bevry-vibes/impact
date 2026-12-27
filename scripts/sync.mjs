@@ -3563,6 +3563,11 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         url: null,
         note: "Owner-verified employee/PAYG income records (Platform Interactive 2008–2009 payslips/bank credits/offer/super; News Corp via CXC 2017 PAYG payment summaries). Not invoices in billing; identifiers and private details excluded.",
       },
+      {
+        id: "slides.com/balupton",
+        url: "https://slides.com/balupton",
+        note: "Public Slides.com profile: 10 decks (5 delivered talks/workshops, 4 proposals/not given, 1 demo/resource), current views/kudos, dates, and descriptions.",
+      },
     ],
     fallbacks: {
       github: {

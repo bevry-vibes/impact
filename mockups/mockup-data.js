@@ -1,5 +1,5 @@
 window.IMPACT_MOCKUP = {
-  "generatedAt": "2026-12-27T20:19:58.093Z",
+  "generatedAt": "2026-12-27T21:30:03.232Z",
   "dateLabel": "28 Dec 2026",
   "sites": {
     "balupton": {
@@ -34,8 +34,8 @@ window.IMPACT_MOCKUP = {
       },
       {
         "label": "Education delivered",
-        "value": "26",
-        "sub": "16 talks · 6 workshops · 4 trainings"
+        "value": "28",
+        "sub": "18 talks · 6 workshops · 4 trainings"
       }
     ],
     "bevry": [
@@ -525,8 +525,8 @@ window.IMPACT_MOCKUP = {
         "bevry"
       ],
       "metric": "Delivered records",
-      "value": "11",
-      "sub": "9 hosts · 8 talks · 3 workshops · 0 trainings",
+      "value": "12",
+      "sub": "10 hosts · 9 talks · 3 workshops · 0 trainings",
       "series": [
         {
           "label": "2007",
@@ -558,7 +558,7 @@ window.IMPACT_MOCKUP = {
         },
         {
           "label": "2014",
-          "value": 2
+          "value": 3
         },
         {
           "label": "2015",
@@ -610,7 +610,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "11 delivered conference talks/workshops across 8 hosts, including CampJS (5 records), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf, Node.js Interactive Europe.",
+      "detail": "12 delivered conference/recorded talks and workshops across 10 hosts, including CampJS (5 records), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf, Node.js Interactive Europe, and a recorded talk on the road to open source.",
       "url": "/v1/education.json"
     },
     {
@@ -622,8 +622,8 @@ window.IMPACT_MOCKUP = {
         "bevry"
       ],
       "metric": "Delivered records",
-      "value": "8",
-      "sub": "6 hosts · 8 talks · 0 workshops · 0 trainings",
+      "value": "9",
+      "sub": "7 hosts · 9 talks · 0 workshops · 0 trainings",
       "series": [
         {
           "label": "2007",
@@ -663,7 +663,7 @@ window.IMPACT_MOCKUP = {
         },
         {
           "label": "2016",
-          "value": 0
+          "value": 1
         },
         {
           "label": "2017",
@@ -707,7 +707,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "8 delivered meetup talks across 5 hosts: PLUG (2), SydJS (2), Myplanet Digital (2), Node.js Meetup (1), BrisJS (1).",
+      "detail": "9 delivered meetup talks across 7 host records (6 organisations): PLUG (2), SydJS (2), Myplanet Digital (2 incl. Toronto meetup), Port80 Perth (1), Node.js Meetup (1), BrisJS (1).",
       "url": "/v1/education.json"
     },
     {
@@ -804,7 +804,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "7 delivered trainings/workshops across 4 hosts: General Assembly Sydney (2), Hacker Retreat Berlin (3 incl. NodeSchools), NodeSchool Berlin, Codemaster Institute.",
+      "detail": "7 delivered trainings/workshops across 5 host records: General Assembly Sydney (2), Hacker Retreat Berlin (3 incl. NodeSchools), NodeSchool Berlin, Codemaster Institute.",
       "url": "/v1/education.json"
     },
     {
@@ -1881,6 +1881,46 @@ window.IMPACT_MOCKUP = {
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts"
+    },
+    {
+      "id": "slides-decks",
+      "name": "Slides.com decks",
+      "category": "education",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "Current views",
+      "value": "34,211",
+      "sub": "10 decks · 5 delivered · 4 proposals not given · 1 demo/resource",
+      "series": [
+        {
+          "label": "2013",
+          "value": 11952
+        },
+        {
+          "label": "2014",
+          "value": 10628
+        },
+        {
+          "label": "2016",
+          "value": 6716
+        },
+        {
+          "label": "2018",
+          "value": 2004
+        },
+        {
+          "label": "2021",
+          "value": 1403
+        },
+        {
+          "label": "2022",
+          "value": 1508
+        }
+      ],
+      "seriesNote": "Current Slides.com views grouped by deck creation year (not historical view counts).",
+      "detail": "Public Slides.com profile with 10 decks: 5 delivered talks/workshops, 4 proposals that were never given, and 1 demo/resource deck. Proposal decks are not counted as delivered talks. Linked talk records carry their Slides.com source link.",
+      "url": "https://slides.com/balupton"
     }
   ],
   "billing": [
@@ -2819,7 +2859,7 @@ window.IMPACT_MOCKUP = {
     {
       "id": "education",
       "label": "Education",
-      "blurb": "Conferences, meetups, and trainings."
+      "blurb": "Conferences, meetups, trainings, and talk slides."
     },
     {
       "id": "community",
@@ -2834,7 +2874,7 @@ window.IMPACT_MOCKUP = {
   ],
   "educationGroups": {
     "conferences": {
-      "count": 11,
+      "count": 12,
       "hosts": [
         "Aloha Editor / IKS",
         "CampJS Feb 2013",
@@ -2842,19 +2882,21 @@ window.IMPACT_MOCKUP = {
         "Meta Refresh 2013 · HasGeek",
         "HasGeek · Meta Refresh 2013",
         "CampJS III",
+        "Recorded talk (YouTube)",
         "JS Remote Conf",
         "Node.js Interactive Europe 2016",
         "CampJS XI"
       ]
     },
     "meetups": {
-      "count": 8,
+      "count": 9,
       "hosts": [
         "Myplanet Digital · DocPad Toronto meetup",
         "SydJS",
         "Myplanet Digital",
         "Node.js Meetup",
         "BrisJS",
+        "Port80 Perth",
         "Perth Linux Users Group (PLUG)"
       ]
     },
@@ -2866,6 +2908,12 @@ window.IMPACT_MOCKUP = {
         "NodeSchool Berlin · Hacker Retreat",
         "Hacker Retreat Berlin",
         "Codemaster Institute"
+      ]
+    },
+    "slides": {
+      "count": 10,
+      "hosts": [
+        "slides.com/balupton"
       ]
     }
   },
@@ -3562,7 +3610,8 @@ window.IMPACT_MOCKUP = {
       "education": [
         "education-conferences",
         "education-meetups",
-        "education-trainings"
+        "education-trainings",
+        "slides-decks"
       ],
       "community": [
         "cloudflare",
@@ -4671,7 +4720,7 @@ window.IMPACT_MOCKUP = {
         "id": "education-conferences",
         "name": "Conferences",
         "kindLabel": "Education group",
-        "count": 11,
+        "count": 12,
         "hosts": [
           "Aloha Editor / IKS",
           "CampJS Feb 2013",
@@ -4679,12 +4728,13 @@ window.IMPACT_MOCKUP = {
           "Meta Refresh 2013 · HasGeek",
           "HasGeek · Meta Refresh 2013",
           "CampJS III",
+          "Recorded talk (YouTube)",
           "JS Remote Conf",
           "Node.js Interactive Europe 2016",
           "CampJS XI"
         ],
         "kinds": {
-          "talk": 8,
+          "talk": 9,
           "workshop": 3,
           "training": 0
         },
@@ -4719,7 +4769,7 @@ window.IMPACT_MOCKUP = {
           },
           {
             "label": "2014",
-            "value": 2
+            "value": 3
           },
           {
             "label": "2015",
@@ -4885,6 +4935,10 @@ window.IMPACT_MOCKUP = {
               {
                 "label": "Talk + workshop gist",
                 "url": "https://gist.github.com/balupton/9066221"
+              },
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/web-rtc-web-components"
               }
             ]
           },
@@ -4911,6 +4965,39 @@ window.IMPACT_MOCKUP = {
               {
                 "label": "Workshop proposal draft",
                 "url": "https://gist.github.com/balupton/8817654"
+              },
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/web-rtc-web-components"
+              }
+            ]
+          },
+          {
+            "id": "open-source-life-2014",
+            "title": "A road to open source",
+            "year": "2014",
+            "date": "2014-06-30",
+            "kind": "talk",
+            "host": "Recorded talk (YouTube)",
+            "location": "—",
+            "topics": [
+              "open source",
+              "career",
+              "life"
+            ],
+            "description": "Recorded talk on the road to open-source life; slides on Slides.com and video published 1 Jul 2014.",
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/open-source-life"
+              },
+              {
+                "label": "Video",
+                "url": "https://youtu.be/UuoFBgx9gmM"
+              },
+              {
+                "label": "Talk gist",
+                "url": "https://gist.github.com/balupton/2ff2f0477990962c2482"
               }
             ]
           },
@@ -4966,7 +5053,12 @@ window.IMPACT_MOCKUP = {
               "devops"
             ],
             "description": "Accepted CampJS XI talk (CampJS XI ran 3–6 November 2023).",
-            "links": []
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/dorothy"
+              }
+            ]
           },
           {
             "id": "campjs-xi-2023-autopublish",
@@ -4986,23 +5078,24 @@ window.IMPACT_MOCKUP = {
             "links": []
           }
         ],
-        "description": "11 delivered records across 9 hosts."
+        "description": "12 delivered conference/recorded talks and workshops across 10 hosts, including CampJS (5 records), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf, Node.js Interactive Europe, and a recorded talk on the road to open source."
       },
       {
         "id": "education-meetups",
         "name": "Meetups",
         "kindLabel": "Education group",
-        "count": 8,
+        "count": 9,
         "hosts": [
           "Myplanet Digital · DocPad Toronto meetup",
           "SydJS",
           "Myplanet Digital",
           "Node.js Meetup",
           "BrisJS",
+          "Port80 Perth",
           "Perth Linux Users Group (PLUG)"
         ],
         "kinds": {
-          "talk": 8,
+          "talk": 9,
           "workshop": 0,
           "training": 0
         },
@@ -5045,7 +5138,7 @@ window.IMPACT_MOCKUP = {
           },
           {
             "label": "2016",
-            "value": 0
+            "value": 1
           },
           {
             "label": "2017",
@@ -5123,6 +5216,10 @@ window.IMPACT_MOCKUP = {
               {
                 "label": "Video",
                 "url": "https://www.youtube.com/watch?v=5PxNY9w7Cj0"
+              },
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/docpad-ecosystem"
               }
             ]
           },
@@ -5215,6 +5312,35 @@ window.IMPACT_MOCKUP = {
             ]
           },
           {
+            "id": "port80-perth-2016-javascript-can-do-what",
+            "title": "JavaScript can do WHAT?!",
+            "year": "2016",
+            "date": "2016-02",
+            "kind": "talk",
+            "host": "Port80 Perth",
+            "location": "Perth, Australia",
+            "topics": [
+              "JavaScript",
+              "ECMAScript",
+              "web development"
+            ],
+            "description": "Port80 Perth meetup talk on JavaScript's evolution and capabilities; slides published on Slides.com and the video on YouTube.",
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/what"
+              },
+              {
+                "label": "Video",
+                "url": "https://youtu.be/ACz5SH8Q43k"
+              },
+              {
+                "label": "Notes repository",
+                "url": "https://github.com/balupton-archive/javascript-can-do-what"
+              }
+            ]
+          },
+          {
             "id": "plug-dorothy-2022",
             "title": "Dorothy: A Dotfile Ecosystem",
             "year": "2022",
@@ -5237,6 +5363,10 @@ window.IMPACT_MOCKUP = {
               {
                 "label": "Dorothy",
                 "url": "https://dorothy.bevry.me"
+              },
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/dorothy"
               }
             ]
           },
@@ -5267,7 +5397,7 @@ window.IMPACT_MOCKUP = {
             ]
           }
         ],
-        "description": "8 delivered records across 6 hosts."
+        "description": "9 delivered meetup talks across 7 host records (6 organisations): PLUG (2), SydJS (2), Myplanet Digital (2 incl. Toronto meetup), Port80 Perth (1), Node.js Meetup (1), BrisJS (1)."
       },
       {
         "id": "education-trainings",
@@ -5486,7 +5616,7 @@ window.IMPACT_MOCKUP = {
             "links": []
           }
         ],
-        "description": "7 delivered records across 5 hosts."
+        "description": "7 delivered trainings/workshops across 5 host records: General Assembly Sydney (2), Hacker Retreat Berlin (3 incl. NodeSchools), NodeSchool Berlin, Codemaster Institute."
       }
     ],
     "educationEvents": [
@@ -5618,6 +5748,10 @@ window.IMPACT_MOCKUP = {
               {
                 "label": "Talk + workshop gist",
                 "url": "https://gist.github.com/balupton/9066221"
+              },
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/web-rtc-web-components"
               }
             ]
           },
@@ -5644,6 +5778,10 @@ window.IMPACT_MOCKUP = {
               {
                 "label": "Workshop proposal draft",
                 "url": "https://gist.github.com/balupton/8817654"
+              },
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/web-rtc-web-components"
               }
             ]
           },
@@ -5661,7 +5799,12 @@ window.IMPACT_MOCKUP = {
               "devops"
             ],
             "description": "Accepted CampJS XI talk (CampJS XI ran 3–6 November 2023).",
-            "links": []
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/dorothy"
+              }
+            ]
           },
           {
             "id": "campjs-xi-2023-autopublish",
@@ -5798,6 +5941,10 @@ window.IMPACT_MOCKUP = {
               {
                 "label": "Dorothy",
                 "url": "https://dorothy.bevry.me"
+              },
+              {
+                "label": "Slides",
+                "url": "https://slides.com/balupton/dorothy"
               }
             ]
           },
@@ -6310,6 +6457,170 @@ window.IMPACT_MOCKUP = {
           ],
           "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
         }
+      }
+    ],
+    "slidesDecks": [
+      {
+        "id": "slides-dorothy",
+        "slug": "dorothy",
+        "title": "Dorothy",
+        "description": "a dotfile ecosystem: https://github.com/bevry/dorothy",
+        "url": "https://slides.com/balupton/dorothy",
+        "createdAt": "2022-04-11",
+        "views": 1508,
+        "kudos": 0,
+        "status": "delivered",
+        "kind": "talk",
+        "linkedEducationIds": [
+          "plug-dorothy-2022",
+          "campjs-xi-2023-dorothy"
+        ],
+        "note": "Dorothy talk slides; matches PLUG 2022 and CampJS XI 2023 Dorothy talks."
+      },
+      {
+        "id": "slides-bevry-chapters",
+        "slug": "bevry-chapters",
+        "title": "Bevry Chapters",
+        "description": "",
+        "url": "https://slides.com/balupton/bevry-chapters",
+        "createdAt": "2021-07-23",
+        "views": 1403,
+        "kudos": 0,
+        "status": "proposal",
+        "kind": "proposal",
+        "linkedEducationIds": [
+          "slides-proposal-bevry-chapters"
+        ],
+        "note": "Placeholder/proposal deck ('VGW Talk @balupton'); no matching delivered talk record found."
+      },
+      {
+        "id": "slides-deck",
+        "slug": "deck",
+        "title": "Revivifying the Gutenberg Revolution",
+        "description": "Solving the issues of censorship and knowledge silos.",
+        "url": "https://slides.com/balupton/deck",
+        "createdAt": "2018-12-21",
+        "views": 2004,
+        "kudos": 0,
+        "status": "proposal",
+        "kind": "proposal",
+        "linkedEducationIds": [
+          "slides-proposal-revivifying-gutenberg-revolution"
+        ],
+        "note": "Deck slug is /balupton/deck; no matching delivered talk record found."
+      },
+      {
+        "id": "slides-what",
+        "slug": "what",
+        "title": "JavaScript can do WHAT?!",
+        "description": "",
+        "url": "https://slides.com/balupton/what",
+        "createdAt": "2016-02-03",
+        "views": 6716,
+        "kudos": 0,
+        "status": "delivered",
+        "kind": "talk",
+        "linkedEducationIds": [
+          "port80-perth-2016-javascript-can-do-what"
+        ],
+        "note": "Port80 Perth talk; slides page links the YouTube recording."
+      },
+      {
+        "id": "slides-how-to-be-a-vegan",
+        "slug": "how-to-be-a-vegan",
+        "title": "How to be a vegan",
+        "description": "Some tips and tricks I've learnt on my journey before, during, and post-vegan.",
+        "url": "https://slides.com/balupton/how-to-be-a-vegan",
+        "createdAt": "2014-11-24",
+        "views": 3202,
+        "kudos": 0,
+        "status": "proposal",
+        "kind": "proposal",
+        "linkedEducationIds": [
+          "slides-proposal-how-to-be-a-vegan"
+        ],
+        "note": "No matching delivered talk record found."
+      },
+      {
+        "id": "slides-open-source-life",
+        "slug": "open-source-life",
+        "title": "Open-Source Life",
+        "description": "This is the road Benjamin took, it may not be the best, but it has valuable learnings.",
+        "url": "https://slides.com/balupton/open-source-life",
+        "createdAt": "2014-06-30",
+        "views": 3539,
+        "kudos": 1,
+        "status": "delivered",
+        "kind": "talk",
+        "linkedEducationIds": [
+          "open-source-life-2014"
+        ],
+        "note": "Recorded talk 'A road to open source' (YouTube UuoFBgx9gmM) links these slides."
+      },
+      {
+        "id": "slides-web-rtc-web-components",
+        "slug": "web-rtc-web-components",
+        "title": "Web RTC & Web Components",
+        "description": "WebRTC & Web Components, a match made in heaven – Workshop / Benjamin Lupton & Damon Oehlman",
+        "url": "https://slides.com/balupton/web-rtc-web-components",
+        "createdAt": "2014-05-24",
+        "views": 3887,
+        "kudos": 0,
+        "status": "workshop",
+        "kind": "workshop",
+        "linkedEducationIds": [
+          "campjs-2014-webrtc-talk",
+          "campjs-2014-webrtc-workshop"
+        ],
+        "note": "CampJS III 2014 talk and workshop slides, with Damon Oehlman."
+      },
+      {
+        "id": "slides-docpad-ecosystem",
+        "slug": "docpad-ecosystem",
+        "title": "DocPad's Ecosystem",
+        "description": "",
+        "url": "https://slides.com/balupton/docpad-ecosystem",
+        "createdAt": "2013-09-25",
+        "views": 4666,
+        "kudos": 0,
+        "status": "delivered",
+        "kind": "talk",
+        "linkedEducationIds": [
+          "sydjs-docpad-ecosystem-2013"
+        ],
+        "note": "Matches the SydJS DocPad's Ecosystem talk and video."
+      },
+      {
+        "id": "slides-docpad-2-5-years-in",
+        "slug": "docpad-2-5-years-in",
+        "title": "DocPad 2.5 Years In",
+        "description": "",
+        "url": "https://slides.com/balupton/docpad-2-5-years-in",
+        "createdAt": "2013-09-23",
+        "views": 4186,
+        "kudos": 0,
+        "status": "proposal",
+        "kind": "proposal",
+        "linkedEducationIds": [
+          "slides-proposal-docpad-2-5-years-in"
+        ],
+        "note": "DocPad retrospective deck; no matching delivered talk record found."
+      },
+      {
+        "id": "slides-docpadgui",
+        "slug": "docpadgui",
+        "title": "DocPad GUI Prototype",
+        "description": "Prototyping the DocPad GUI",
+        "url": "https://slides.com/balupton/docpadgui",
+        "createdAt": "2013-07-19",
+        "views": 3100,
+        "kudos": 0,
+        "status": "resource",
+        "kind": "resource",
+        "linkedEducationIds": [
+          "slides-resource-docpad-gui-prototype"
+        ],
+        "note": "GUI prototype deck; not a talk."
       }
     ]
   },
