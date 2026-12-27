@@ -2669,13 +2669,30 @@ function billingYear(issued) {
 
 export function summarizeBillingData({ entities, invoices, services }) {
   const rows = Object.values(invoices || {});
+  // Group by project relation, not billing entity: some Bevry Pty Ltd invoices were non-Bevry
+  // client consulting, and sole-trader invoices include plenty of non-Bevry work.
+  // Bevry projects = recorded Sponsorship invoices for DocPad/Bevry; everything else is non-Bevry.
+  const isBevryProjectInvoice = (invoice) => {
+    if (String(invoice.provider || "") !== "bevry") return false;
+    const labels = (invoice.services || []).map((key) => services?.[key] || String(key));
+    return labels.includes("Sponsorship");
+  };
   const groups = {
-    bevry: { label: "Bevry", providerIds: ["bevry"] },
-    balupton: { label: "Benjamin Lupton", providerIds: ["balupton", "balupton-my"] },
+    bevry: {
+      label: "Bevry projects",
+      projectScope: "bevry",
+      match: isBevryProjectInvoice,
+    },
+    balupton: {
+      label: "Benjamin Lupton · non-Bevry projects",
+      projectScope: "non-bevry",
+      match: (invoice) => !isBevryProjectInvoice(invoice),
+    },
   };
   const providers = {};
   for (const [id, group] of Object.entries(groups)) {
-    const list = rows.filter((invoice) => group.providerIds.includes(invoice.provider));
+    const list = rows.filter(group.match);
+    const sourceProviderIds = [...new Set(list.map((invoice) => invoice.provider).filter(Boolean))].sort();
     const byCurrency = {};
     const byYear = new Map();
     const byService = {};
@@ -2713,10 +2730,15 @@ export function summarizeBillingData({ entities, invoices, services }) {
       }
     }
     const years = [...byYear.values()].sort((a, b) => a.year.localeCompare(b.year));
-    const activeYears = years.length;
+    const yearsWithInvoices = years.length;
     const firstYearNumber = years.length ? Number(years[0].year) : null;
     const lastYearNumber = years.length ? Number(years[years.length - 1].year) : null;
+    // Every calendar year from the first invoice through the last invoice year counts in that entity's
+    // career averages, including years with no invoice (zero-income years are still active career years).
+    // Bevry Pty Ltd only covers the Pty Ltd entity (2011-2014); ongoing work is under the sole trader.
     const spanYears = firstYearNumber != null && lastYearNumber != null ? lastYearNumber - firstYearNumber + 1 : 0;
+    const careerYears = spanYears;
+    const activeYears = careerYears;
     const yearRange = [];
     if (firstYearNumber != null && lastYearNumber != null) {
       for (let year = firstYearNumber; year <= lastYearNumber; year += 1) {
@@ -2746,8 +2768,9 @@ export function summarizeBillingData({ entities, invoices, services }) {
           paidTotal: roundMoney(row.paidTotal),
           unpaidTotal: roundMoney(row.unpaidTotal),
           unpaidInvoices: row.unpaidInvoices,
-          averagePerActiveYear: activeYears ? roundMoney(row.total / activeYears) : 0,
-          averagePerSpanYear: spanYears ? roundMoney(row.total / spanYears) : 0,
+          averagePerActiveYear: careerYears ? roundMoney(row.total / careerYears) : 0,
+          averagePerSpanYear: careerYears ? roundMoney(row.total / careerYears) : 0,
+          averagePerCareerYear: careerYears ? roundMoney(row.total / careerYears) : 0,
           averagePerInvoice: row.invoices ? roundMoney(row.total / row.invoices) : 0,
         },
       ]),
@@ -2771,16 +2794,20 @@ export function summarizeBillingData({ entities, invoices, services }) {
       amount: primaryCurrency ? roundMoney(row.byCurrency[primaryCurrency] || 0) : 0,
     }));
     const unpaidInvoices = Object.values(byCurrency).reduce((sum, row) => sum + row.unpaidInvoices, 0);
-    const averageInvoicesPerActiveYear = activeYears ? Math.round((list.length / activeYears) * 100) / 100 : 0;
-    const averageInvoicesPerSpanYear = spanYears ? Math.round((list.length / spanYears) * 100) / 100 : 0;
-    const averageNewClientsPerActiveYear = activeYears ? Math.round((clients.size / activeYears) * 100) / 100 : 0;
-    const averagePrimaryCurrencyPerActiveYear = primaryCurrency && activeYears ? roundMoney(byCurrency[primaryCurrency].total / activeYears) : 0;
-    const averagePrimaryCurrencyPerSpanYear = primaryCurrency && spanYears ? roundMoney(byCurrency[primaryCurrency].total / spanYears) : 0;
-    const averageNewClientsPerSpanYear = spanYears ? Math.round((clients.size / spanYears) * 100) / 100 : 0;
+    const averageInvoicesPerActiveYear = careerYears ? Math.round((list.length / careerYears) * 100) / 100 : 0;
+    const averageInvoicesPerSpanYear = averageInvoicesPerActiveYear;
+    const averageInvoicesPerCareerYear = averageInvoicesPerActiveYear;
+    const averageNewClientsPerActiveYear = careerYears ? Math.round((clients.size / careerYears) * 100) / 100 : 0;
+    const averageNewClientsPerSpanYear = averageNewClientsPerActiveYear;
+    const averageNewClientsPerCareerYear = averageNewClientsPerActiveYear;
+    const averagePrimaryCurrencyPerActiveYear = primaryCurrency && careerYears ? roundMoney(byCurrency[primaryCurrency].total / careerYears) : 0;
+    const averagePrimaryCurrencyPerSpanYear = averagePrimaryCurrencyPerActiveYear;
+    const averagePrimaryCurrencyPerCareerYear = averagePrimaryCurrencyPerActiveYear;
     providers[id] = {
       label: group.label,
-      entityNames: [...new Set(group.providerIds.map((providerId) => entities?.[providerId]?.name).filter(Boolean))],
-      providerIds: group.providerIds,
+      projectScope: group.projectScope,
+      entityNames: [...new Set(sourceProviderIds.map((providerId) => entities?.[providerId]?.name).filter(Boolean))],
+      providerIds: sourceProviderIds,
       metrics: {
         invoices: list.length,
         paidInvoices: list.length - unpaidInvoices,
@@ -2789,16 +2816,21 @@ export function summarizeBillingData({ entities, invoices, services }) {
         currencies: Object.keys(currencies).length,
         services: Object.keys(serviceSeries).length,
         firstYear: yearSeries.length ? yearSeries[0].year : null,
-        lastYear: yearSeries.length ? yearSeries[yearSeries.length - 1].year : null,
+        lastYear: lastYearNumber != null ? String(lastYearNumber) : null,
         activeYears,
         spanYears,
+        careerYears,
+        yearsWithInvoices,
         primaryCurrency,
         averageInvoicesPerActiveYear,
         averageInvoicesPerSpanYear,
+        averageInvoicesPerCareerYear,
         averageNewClientsPerActiveYear,
         averageNewClientsPerSpanYear,
+        averageNewClientsPerCareerYear,
         averagePrimaryCurrencyPerActiveYear,
         averagePrimaryCurrencyPerSpanYear,
+        averagePrimaryCurrencyPerCareerYear,
       },
       byCurrency: currencies,
       services: serviceSeries,
@@ -2810,17 +2842,27 @@ export function summarizeBillingData({ entities, invoices, services }) {
       annualAverages: {
         activeYears,
         spanYears,
+        careerYears,
+        yearsWithInvoices,
         invoicesPerActiveYear: averageInvoicesPerActiveYear,
         invoicesPerSpanYear: averageInvoicesPerSpanYear,
+        invoicesPerCareerYear: averageInvoicesPerCareerYear,
         newClientsPerActiveYear: averageNewClientsPerActiveYear,
         newClientsPerSpanYear: averageNewClientsPerSpanYear,
+        newClientsPerCareerYear: averageNewClientsPerCareerYear,
         primaryCurrency,
         primaryCurrencyPerActiveYear: averagePrimaryCurrencyPerActiveYear,
         primaryCurrencyPerSpanYear: averagePrimaryCurrencyPerSpanYear,
+        primaryCurrencyPerCareerYear: averagePrimaryCurrencyPerCareerYear,
         byCurrency: Object.fromEntries(
           Object.entries(currencies).map(([currency, row]) => [
             currency,
-            { perActiveYear: row.averagePerActiveYear, perSpanYear: row.averagePerSpanYear, perInvoice: row.averagePerInvoice },
+            {
+              perActiveYear: row.averagePerActiveYear,
+              perSpanYear: row.averagePerSpanYear,
+              perCareerYear: row.averagePerCareerYear,
+              perInvoice: row.averagePerInvoice,
+            },
           ]),
         ),
       },
@@ -2867,16 +2909,18 @@ export async function syncBilling(now = new Date(), previous = null) {
           "Only aggregate counts and amounts by provider, currency, year, and service are published. Client names, contacts, project names, and invoice IDs are never exported.",
         providers,
         methodology: {
-          invoices: "Invoice records from the bevry/billing source data, grouped by provider entity id.",
+          invoices: "Invoice records from the bevry/billing source data, grouped by project relation: Bevry projects vs non-Bevry projects.",
           providers:
-            "Bevry uses provider id bevry. Benjamin Lupton combines provider ids balupton and balupton-my.",
+            "Grouping is by project relation, not billing entity. 'Bevry projects' includes only invoices for Bevry projects (recorded Sponsorship invoices for DocPad and Bevry). 'Benjamin Lupton · non-Bevry projects' includes all other invoices: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd.",
+          classification:
+            "Bevry-related billing is determined by project relation, not by legal entity. Consulting on non-Bevry projects belongs to Benjamin Lupton even when invoiced under Bevry Pty Ltd. Sole-trader invoices are also not all Bevry work; they include non-Bevry client and personal projects. Bevry Pty Ltd shut down on 23 June 2015 (https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb); ongoing Bevry and Benjamin Lupton work continues under Benjamin Lupton's sole trader (provider ids balupton and balupton-my).",
           currencies:
             "Amounts stay in their recorded invoice currency and are never converted or summed across currencies.",
           clients: "Count of distinct client entity ids per provider; client identities are not published.",
           services: "An invoice can name more than one service, so service invoice counts may overlap.",
           unpaid: "Unpaid invoices are included in total invoice amounts and reported separately.",
           averages:
-            "Active-year averages divide by the number of distinct years with invoices; span-year averages divide by inclusive first-to-last year span. Yearly averages are the meaningful income measure because all-time totals span many years. Per-currency averages stay in their recorded currency.",
+            "Yearly averages divide by every calendar year from the first invoice through the last invoice year for that group (career years), including years with zero income; every year in that span is active. yearsWithInvoices counts only years that had invoices. Yearly averages are the meaningful income measure because all-time totals span many years. Per-currency averages stay in their recorded currency.",
           series:
             "Year series include every year from the first to last invoice year, with zero-filled gaps for chart timelines. primaryCurrency is the currency with the most invoices (tie-break by total).",
         },

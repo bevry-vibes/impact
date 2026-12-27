@@ -356,7 +356,7 @@ export function buildBillingModel(snapshot, providerId = "bevry") {
       id: "invoices",
       label: "INVOICES",
       value: formatNumber(metrics.invoices),
-      caption: `per year · avg ${metrics.averageInvoicesPerActiveYear ?? 0} across ${metrics.activeYears ?? 0} active years`,
+      caption: `per career year · avg ${metrics.averageInvoicesPerCareerYear ?? metrics.averageInvoicesPerSpanYear ?? 0} across ${metrics.careerYears ?? metrics.spanYears ?? 0} career years`,
       points: invoicePoints,
       chart: "area",
       accent: "a",
@@ -366,7 +366,7 @@ export function buildBillingModel(snapshot, providerId = "bevry") {
       id: "clients",
       label: "ANONYMISED CLIENTS",
       value: formatNumber(metrics.clients),
-      caption: `cumulative · avg ${metrics.averageNewClientsPerActiveYear ?? 0} new per active year`,
+      caption: `cumulative · avg ${metrics.averageNewClientsPerCareerYear ?? metrics.averageNewClientsPerSpanYear ?? 0} new per career year`,
       points: clientPoints,
       chart: "area",
       accent: "b",
@@ -375,30 +375,32 @@ export function buildBillingModel(snapshot, providerId = "bevry") {
     {
       id: "annualBilling",
       label: `AVG ${currency} / YEAR`,
-      value: formatBillingAmount(metrics.averagePrimaryCurrencyPerActiveYear, currency),
-      caption: `${currency} · active-year avg · span avg ${formatBillingAmount(metrics.averagePrimaryCurrencyPerSpanYear, currency)}/yr`,
+      value: formatBillingAmount(metrics.averagePrimaryCurrencyPerCareerYear ?? metrics.averagePrimaryCurrencyPerSpanYear, currency),
+      caption: `${currency} · ${provider.label || "entity"} career avg ${metrics.firstYear ?? ""}–${metrics.lastYear ?? ""} (${metrics.careerYears ?? metrics.spanYears ?? 0} yrs, ${metrics.yearsWithInvoices ?? 0} with invoices)`,
       points: billingPoints,
       chart: "area",
       accent: "c",
       seriesLabel: `${currency} billed per year`,
     },
   ];
-  const subtitle = `Anonymised consulting invoice aggregates for provider id${(provider.providerIds || []).length > 1 ? "s" : ""} ${(provider.providerIds || [providerId]).join(", ")}.`;
+  const subtitle = provider.projectScope === "bevry"
+    ? `Anonymised billing for Bevry projects: recorded Sponsorship invoices for DocPad and Bevry. Consulting on non-Bevry projects is counted under Benjamin Lupton even when issued under Bevry Pty Ltd.`
+    : `Anonymised billing for Benjamin Lupton's non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are Bevry work.`;
   return {
     kind: "billing",
     scope: providerId,
-    name: `${providerLabel} consulting`,
+    name: providerLabel,
     kicker: "CONSULTING & BILLING",
     subtitle,
     descriptionLines: wrapWords(subtitle, 33),
     avatar: providerId === "balupton" ? AVATARS.balupton : null,
     monogram: providerId === "balupton" ? null : (providerLabel[0] || "B"),
     updatedLabel,
-    compactSubtitle: `${providerLabel} · consulting`,
+    compactSubtitle: providerLabel,
     metaRight: [`Updated ${updatedLabel}`, "bevry/billing"],
     panels,
-    ariaTitle: `${providerLabel} consulting and billing statistics`,
-    ariaDescription: `${formatNumber(metrics.invoices)} anonymised consulting invoices for ${providerLabel}, ${formatNumber(metrics.clients)} anonymised clients, and an average of ${formatBillingAmount(metrics.averagePrimaryCurrencyPerActiveYear, currency)} per active year in ${currency}.`,
+    ariaTitle: `${providerLabel} billing statistics`,
+    ariaDescription: `${formatNumber(metrics.invoices)} anonymised invoices for ${providerLabel}, ${formatNumber(metrics.clients)} anonymised clients, and an average of ${formatBillingAmount(metrics.averagePrimaryCurrencyPerCareerYear ?? metrics.averagePrimaryCurrencyPerSpanYear, currency)} per career year in ${currency}.`,
     ledgerMeta: [`Updated ${updatedLabel}`, "Source: bevry/billing (anonymised)"],
   };
 }

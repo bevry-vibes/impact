@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228h";
+const ASSET_VERSION = "20261228m";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -394,6 +394,12 @@ async function loadCrates() {
   }
 }
 
+function formatAverageNumber(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "—";
+  return Number.isInteger(number) ? formatNumber(number) : String(Math.round(number * 100) / 100);
+}
+
 function renderBillingProviders(providers, isBevry) {
   const entries = isBevry
     ? [providers?.bevry].filter(Boolean)
@@ -405,28 +411,37 @@ function renderBillingProviders(providers, isBevry) {
   const html = entries
     .map((provider) => {
       const metrics = provider.metrics || {};
-      const currency = metrics.primaryCurrency;
-      const avgActive = formatCurrencyAmount(metrics.averagePrimaryCurrencyPerActiveYear ?? 0, currency);
-      const avgSpan = formatCurrencyAmount(metrics.averagePrimaryCurrencyPerSpanYear ?? 0, currency);
+      const currency = metrics.primaryCurrency || "AUD";
+      const careerYears = Number(metrics.careerYears ?? metrics.spanYears) || 0;
+      const lastYear = metrics.lastYear || "—";
+      const yearsWithInvoices = Number(metrics.yearsWithInvoices) || 0;
+      const providerIds = provider.providerIds || [];
+      const isBevryProjects = provider.projectScope === "bevry";
+      const entityScope = isBevryProjects
+        ? `Bevry projects only: recorded Sponsorship invoices for DocPad and Bevry (${metrics.firstYear || "—"}–${lastYear}). Consulting on non-Bevry projects is counted under Benjamin Lupton even when a Bevry Pty Ltd invoice was issued. Bevry Pty Ltd shut down on 23 June 2015 (<a href="https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb" target="_blank" rel="noreferrer">Changes to Bevry</a>); ongoing Bevry and Benjamin Lupton work continues under his sole trader.`
+        : `Non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are related to Bevry work; Bevry project billing is shown separately as Bevry projects.`;
+      const avgCareer = formatCurrencyAmount(metrics.averagePrimaryCurrencyPerCareerYear ?? metrics.averagePrimaryCurrencyPerSpanYear ?? 0, currency);
       const currencies = Object.entries(provider.byCurrency || {})
         .map(([currencyCode, row]) => {
           const unpaid = row.unpaidTotal ? ` · ${formatCurrencyAmount(row.unpaidTotal, currencyCode)} unpaid` : "";
-          return `<li><span>${escapeHtml(currencyCode)}</span><strong>${escapeHtml(formatCurrencyAmount(row.averagePerActiveYear, currencyCode))} / active yr</strong><em>${escapeHtml(formatCurrencyAmount(row.averagePerSpanYear, currencyCode))} / span yr · ${escapeHtml(formatCurrencyAmount(row.total, currencyCode))} all-time across ${formatNumber(row.invoices)} invoice${row.invoices === 1 ? "" : "s"}${escapeHtml(unpaid)}</em></li>`;
+          const average = row.averagePerCareerYear ?? row.averagePerSpanYear ?? row.averagePerActiveYear ?? 0;
+          return `<li><span>${escapeHtml(currencyCode)}</span><strong>${escapeHtml(formatCurrencyAmount(average, currencyCode))} / career yr</strong><em>${escapeHtml(formatCurrencyAmount(row.total, currencyCode))} all-time across ${formatNumber(row.invoices)} invoice${row.invoices === 1 ? "" : "s"}${escapeHtml(unpaid)}</em></li>`;
         })
         .join("");
       const services = Object.keys(provider.services || {});
       return `<article class="billing-card">
-        <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· provider id ${escapeHtml((provider.providerIds || []).join(", "))}</span></h4>
+        <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· source invoice provider ids ${escapeHtml(providerIds.join(", "))}</span></h4>
+        <p class="muted small">${entityScope}</p>
         <div class="stat-row">
-          <div><strong>${escapeHtml(avgActive)}</strong><span>avg ${escapeHtml(currency)} / active year</span></div>
-          <div><strong>${escapeHtml(avgSpan)}</strong><span>avg ${escapeHtml(currency)} / calendar year (${formatNumber(metrics.spanYears || 0)}-yr span)</span></div>
-          <div><strong>${Number.isInteger(Number(metrics.averageInvoicesPerActiveYear)) ? formatNumber(metrics.averageInvoicesPerActiveYear || 0) : String(metrics.averageInvoicesPerActiveYear || 0)}</strong><span>avg invoices / active year</span></div>
+          <div><strong>${escapeHtml(avgCareer)}</strong><span>avg ${escapeHtml(currency)} / career year</span></div>
+          <div><strong>${escapeHtml(formatAverageNumber(metrics.averageInvoicesPerCareerYear ?? metrics.averageInvoicesPerSpanYear))}</strong><span>avg invoices / career year</span></div>
+          <div><strong>${escapeHtml(formatAverageNumber(metrics.averageNewClientsPerCareerYear ?? metrics.averageNewClientsPerSpanYear))}</strong><span>avg new clients / career year</span></div>
         </div>
-        <p class="muted small"><strong>Yearly averages are the meaningful income figure.</strong> All-time recorded totals cover ${escapeHtml(`${metrics.firstYear || "—"}–${metrics.lastYear || "—"}`)} (${formatNumber(metrics.activeYears || 0)} active years, ${formatNumber(metrics.spanYears || 0)}-year span) and are not annual income.</p>
+        <p class="muted small"><strong>Yearly averages divide by every year from the first invoice through the last invoice for this billing group (${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)}, ${formatNumber(careerYears)} career years), including years with no invoice; every year in that span is active.</strong> ${formatNumber(yearsWithInvoices)} of ${formatNumber(careerYears)} years had invoices. All-time recorded totals cover ${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)} and are not annual income.</p>
         <div class="stat-row">
           <div><strong>${formatNumber(metrics.invoices)}</strong><span>all-time invoices</span></div>
           <div><strong>${formatNumber(metrics.clients)}</strong><span>clients (anonymised)</span></div>
-          <div><strong>${escapeHtml(`${metrics.firstYear || "—"}–${metrics.lastYear || "—"}`)}</strong><span>${formatNumber(metrics.activeYears || 0)} active / ${formatNumber(metrics.spanYears || 0)} span years</span></div>
+          <div><strong>${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)}</strong><span>${formatNumber(careerYears)} career years · ${formatNumber(yearsWithInvoices)} with invoices</span></div>
         </div>
         <ul class="billing-currency">${currencies}</ul>
         <p class="muted small">Services: ${escapeHtml(services.join(", ") || "—")}. ${formatNumber(metrics.unpaidInvoices || 0)} unpaid invoice${metrics.unpaidInvoices === 1 ? "" : "s"}. Amounts stay in their recorded currencies and are never converted.</p>
@@ -436,14 +451,26 @@ function renderBillingProviders(providers, isBevry) {
   setHtml("billing-providers", html);
 }
 
-function renderRankList(id, items, valueKey, formatValue, suffix = "") {
+function renderRankList(id, items, valueKey, formatValue, suffix = "", options = {}) {
+  const node = document.getElementById(id);
+  if (!node) return;
   if (!Array.isArray(items) || items.length === 0) return;
-  setHtml(
-    id,
+  const totalRow = options.total
+    ? `<li class="rank-total"><span>${escapeHtml(options.total.label)}</span><strong>${escapeHtml(options.total.value)}</strong></li>`
+    : "";
+  node.innerHTML =
     items
       .map((item) => `<li><span>${escapeHtml(item.name)}</span><strong>${escapeHtml(formatValue(item[valueKey]))}${suffix}</strong></li>`)
-      .join(""),
-  );
+      .join("") + totalRow;
+  if (options.explore) {
+    const link = document.getElementById(options.explore.id);
+    if (link) {
+      link.textContent = options.explore.label;
+      if (options.explore.datasetId) link.dataset.datasetJump = options.explore.datasetId;
+      if (options.explore.filter) link.dataset.datasetFilter = options.explore.filter;
+      else delete link.dataset.datasetFilter;
+    }
+  }
 }
 
 async function loadSummary() {
@@ -481,12 +508,55 @@ async function loadSummary() {
 
     const highlights = data.metrics.highlights || {};
     const topPackages = highlights.topPackages || [];
-    renderRankList("top-bevry-packages", topPackages.filter((pkg) => pkg.scope === "bevryme").slice(0, 4), "downloads", formatCompact);
-    renderRankList("top-balupton-packages", topPackages.filter((pkg) => pkg.scope === "balupton").slice(0, 4), "downloads", formatCompact);
+    renderRankList("top-bevry-packages", topPackages.filter((pkg) => pkg.scope === "bevryme").slice(0, 4), "downloads", formatCompact, "", {
+      total: {
+        label: `Total · ${formatNumber(bevry.packageCount)} packages`,
+        value: formatCompact(bevry.monthlyDownloads),
+      },
+      explore: {
+        id: "explore-bevry-packages",
+        label: `Explore all ${formatNumber(bevry.packageCount)} @bevryme packages →`,
+        datasetId: "packages",
+        filter: isBevry ? "" : "@bevryme",
+      },
+    });
+    renderRankList("top-balupton-packages", topPackages.filter((pkg) => pkg.scope === "balupton").slice(0, 4), "downloads", formatCompact, "", {
+      total: {
+        label: `Total · ${formatNumber(balupton.packageCount)} packages`,
+        value: formatCompact(balupton.monthlyDownloads),
+      },
+      explore: {
+        id: "explore-balupton-packages",
+        label: `Explore all ${formatNumber(balupton.packageCount)} @balupton packages →`,
+        datasetId: "packages",
+        filter: "@balupton",
+      },
+    });
     const topRepositories = isBevry
       ? highlights.topRepositoriesByScope?.["bevry-creations"] || []
       : highlights.topRepositories || [];
-    renderRankList("top-repositories", topRepositories.slice(0, 4), "stars", formatNumber, " ★");
+    const repoCount = isBevry ? creations.repositories : owned.repositories;
+    const repoStars = isBevry ? creations.stars : owned.stars;
+    renderRankList("top-repositories", topRepositories.slice(0, 4), "stars", formatNumber, " ★", {
+      total: {
+        label: `Total · ${formatNumber(repoCount)} repositories`,
+        value: `${formatNumber(repoStars)} ★`,
+      },
+      explore: {
+        id: "explore-repositories",
+        label: `Explore all ${formatNumber(repoCount)} ${isBevry ? "" : "owned "}repositories →`,
+        datasetId: isBevry ? "repositories" : "repositories-owned",
+        filter: "",
+      },
+    });
+    const communityTotal = document.getElementById("community-total");
+    if (communityTotal && discourse) {
+      communityTotal.innerHTML = `<span>Total · ${formatNumber(discourse.topics)} topics</span><strong>${formatNumber(discourse.posts)} posts</strong>`;
+    }
+    const communityExplore = document.getElementById("explore-community");
+    if (communityExplore && discourse) {
+      communityExplore.textContent = `Explore all ${formatNumber(discourse.topics)} topics and ${formatNumber(discourse.posts)} posts →`;
+    }
 
     if (sponsors) {
       setText("funding-gh-monthly", formatCurrencyCents(sponsors.monthlySponsorshipCents));
@@ -1109,7 +1179,7 @@ function buildDatasetDefs(site) {
       }
       return {
         rows,
-        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Yearly averages matter: all-time totals span the full year range and are not annual income. ${selected.map(([, provider]) => provider ? `${provider.label}: ${provider.metrics.averageInvoicesPerActiveYear} invoices per active year / ${provider.metrics.averageInvoicesPerSpanYear} per calendar year over ${provider.metrics.spanYears} years; ${provider.metrics.primaryCurrency} ${provider.metrics.averagePrimaryCurrencyPerActiveYear} per active year / ${provider.metrics.averagePrimaryCurrencyPerSpanYear} per calendar year` : "").filter(Boolean).join("; ")}. Amounts stay in their recorded currencies.`,
+        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Grouped by project relation, not billing entity: Bevry projects are recorded Sponsorship invoices for DocPad/Bevry; consulting on non-Bevry projects belongs to Benjamin Lupton even when invoiced under Bevry Pty Ltd, and sole-trader invoices are not all Bevry work. Yearly averages divide by every year from first to last invoice for each group, including zero-income years. ${selected.map(([, provider]) => provider ? `${provider.label}: ${provider.metrics.averageInvoicesPerCareerYear ?? provider.metrics.averageInvoicesPerSpanYear} invoices per career year over ${provider.metrics.careerYears ?? provider.metrics.spanYears} years; ${provider.metrics.primaryCurrency} ${provider.metrics.averagePrimaryCurrencyPerCareerYear ?? provider.metrics.averagePrimaryCurrencyPerSpanYear} per career year (yearsWithInvoices: ${provider.metrics.yearsWithInvoices ?? "—"})` : "").filter(Boolean).join("; ")}. Amounts stay in their recorded currencies.`,
       };
     },
     columns: [
@@ -1139,21 +1209,18 @@ function buildDatasetDefs(site) {
           providerIds: (provider.providerIds || []).join(", "),
           invoices: provider.metrics.invoices,
           clients: provider.metrics.clients,
-          activeYears: provider.metrics.activeYears,
-          spanYears: provider.metrics.spanYears,
-          invoicesPerActiveYear: averages.invoicesPerActiveYear,
-          invoicesPerSpanYear: averages.invoicesPerSpanYear,
-          newClientsPerActiveYear: averages.newClientsPerActiveYear,
-          newClientsPerSpanYear: averages.newClientsPerSpanYear,
+          careerYears: provider.metrics.careerYears ?? provider.metrics.spanYears,
+          yearsWithInvoices: provider.metrics.yearsWithInvoices,
+          invoicesPerCareerYear: averages.invoicesPerCareerYear ?? averages.invoicesPerSpanYear,
+          newClientsPerCareerYear: averages.newClientsPerCareerYear ?? averages.newClientsPerSpanYear,
           primaryCurrency: averages.primaryCurrency,
-          primaryCurrencyPerActiveYear: averages.primaryCurrencyPerActiveYear,
-          primaryCurrencyPerSpanYear: averages.primaryCurrencyPerSpanYear,
+          primaryCurrencyPerCareerYear: averages.primaryCurrencyPerCareerYear ?? averages.primaryCurrencyPerSpanYear,
           byCurrency: provider.byCurrency,
         };
       });
       return {
         rows,
-        note: "Yearly averages (per active year and per calendar year across the full span) are the meaningful income figures; all-time totals are not annual income. Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
+        note: "Yearly averages divide by every year from the first invoice through the last invoice for each billing group, including years with zero income; all-time totals are not annual income. Grouping is by project relation: Bevry projects are recorded Sponsorship invoices for DocPad/Bevry; consulting on non-Bevry projects belongs to Benjamin Lupton even when invoiced under Bevry Pty Ltd, and sole-trader invoices include non-Bevry work. Bevry Pty Ltd shut down on 23 June 2015 (https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb); ongoing Bevry and Benjamin Lupton work continues under his sole trader. Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
       };
     },
     columns: [
@@ -1161,16 +1228,13 @@ function buildDatasetDefs(site) {
       { label: "Provider IDs", accessor: (row) => row.providerIds, format: (value) => String(value || "") },
       { label: "Invoices", accessor: (row) => row.invoices, format: formatNumber },
       { label: "Clients (anonymised)", accessor: (row) => row.clients, format: formatNumber },
-      { label: "Active years", accessor: (row) => row.activeYears, format: formatNumber },
-      { label: "Span years", accessor: (row) => row.spanYears, format: formatNumber },
-      { label: "Avg invoices / active year", accessor: (row) => row.invoicesPerActiveYear, format: (value) => String(value ?? "") },
-      { label: "Avg invoices / span year", accessor: (row) => row.invoicesPerSpanYear, format: (value) => String(value ?? "") },
-      { label: "Avg new clients / active year", accessor: (row) => row.newClientsPerActiveYear, format: (value) => String(value ?? "") },
-      { label: "Avg new clients / span year", accessor: (row) => row.newClientsPerSpanYear, format: (value) => String(value ?? "") },
+      { label: "Career years (first–last invoice)", accessor: (row) => row.careerYears, format: formatNumber },
+      { label: "Years with invoices", accessor: (row) => row.yearsWithInvoices, format: formatNumber },
+      { label: "Avg invoices / career year", accessor: (row) => row.invoicesPerCareerYear, format: (value) => String(value ?? "") },
+      { label: "Avg new clients / career year", accessor: (row) => row.newClientsPerCareerYear, format: (value) => String(value ?? "") },
       { label: "Primary currency", accessor: (row) => row.primaryCurrency, format: (value) => String(value || "") },
-      { label: "Avg primary currency / active year", accessor: (row) => row.primaryCurrencyPerActiveYear, format: (value, row) => formatCurrencyAmount(value, row.primaryCurrency) },
-      { label: "Avg primary currency / span year", accessor: (row) => row.primaryCurrencyPerSpanYear, format: (value, row) => formatCurrencyAmount(value, row.primaryCurrency) },
-      { label: "By currency", accessor: (row) => Object.entries(row.byCurrency || {}).map(([currency, data]) => `${currency}: ${formatCurrencyAmount(data.total, currency)} all-time / ${formatCurrencyAmount(data.averagePerActiveYear, currency)} avg per active year / ${formatCurrencyAmount(data.averagePerSpanYear, currency)} avg per span year`).join(" · "), wrap: true },
+      { label: "Avg primary currency / career year", accessor: (row) => row.primaryCurrencyPerCareerYear, format: (value, row) => formatCurrencyAmount(value, row.primaryCurrency) },
+      { label: "By currency", accessor: (row) => Object.entries(row.byCurrency || {}).map(([currency, data]) => `${currency}: ${formatCurrencyAmount(data.total, currency)} all-time / ${formatCurrencyAmount(data.averagePerCareerYear ?? data.averagePerSpanYear, currency)} avg per career year`).join(" · "), wrap: true },
     ],
   });
 
@@ -1393,6 +1457,19 @@ async function initDatasets() {
   tabsEl.addEventListener("click", (event) => {
     const button = event.target.closest("[data-dataset-tab]");
     if (button) selectDataset(button.dataset.datasetTab);
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-dataset-jump]");
+    if (!link) return;
+    const targetId = link.dataset.datasetJump;
+    if (!defs.some((def) => def.id === targetId)) return;
+    event.preventDefault();
+    const filter = link.dataset.datasetFilter || "";
+    state.filter = filter;
+    searchEl.value = filter;
+    selectDataset(targetId).then(() => {
+      document.getElementById("datasets")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
   tableEl.addEventListener("click", (event) => {
     const button = event.target.closest("[data-dataset-sort]");

@@ -143,7 +143,7 @@ export function buildSocialPayload(snapshot) {
     methodology: {
       youtube: "Current subscribers, videos, total views, and join date from each public YouTube channel about page. No historical series is public on YouTube.",
       twitch: "Current follower total from Twitch's public channel response.",
-      medium: "Medium's public RSS feed exposes the latest 10 stories and publish dates; total stories and followers require Medium API access and are not estimated.",
+      medium: "Owner-verified Medium creator Stats and Audience data (followers, email subscribers, story views and reads) plus the public RSS feed latest 10 stories and the 2026-12-27 Medium export summary.",
       bluesky: "Current follower, following, post, and account creation data from the public AT Protocol profile API; no historical series is public.",
       inaturalist: "Current observation, identification, species, and activity totals from the public iNaturalist users API; no historical series is public.",
     },
@@ -157,8 +157,8 @@ export function buildBillingProviderPayload(snapshot, providerId) {
   return {
     scope: "billing",
     id: providerId,
-    label: `${provider.label} consulting`,
-    title: `${provider.label} consulting and billing`,
+    label: provider.label,
+    title: `${provider.label} billing`,
     generatedAt: billing.generatedAt || snapshot.generatedAt,
     source: billing.source,
     anonymisation: billing.anonymisation,
