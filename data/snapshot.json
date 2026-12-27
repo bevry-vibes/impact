@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T19:33:36.566Z",
+  "generatedAt": "2026-12-27T19:48:39.006Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -161,6 +161,11 @@
       "id": "youtube.com/studio",
       "url": "https://studio.youtube.com/",
       "note": "Owner-signed-in YouTube Studio channel insights (28-day views, watch time, subscribers, monthly audience, top content, traffic sources)"
+    },
+    {
+      "id": "docs/CV-CLAIMS.md",
+      "url": "https://github.com/bevry-vibes/impact/blob/main/docs/CV-CLAIMS.md",
+      "note": "CV experience evidence policy: verified entries published; unverified/legacy claims kept in repo docs; references/recommendations confidential and excluded"
     }
   ],
   "fallbacks": {
@@ -98824,5 +98829,379 @@
     ],
     "note": "Historical highlight values are preserved as recorded by the website branches; current values are refreshed from public APIs where the old ranking feeds no longer exist.",
     "evidencePolicy": "Archived website values/claims are recorded only as historical website claims and are marked unverified unless they are compared with a current public API. Defunct or retired ranking sources are never presented as current evidence."
+  },
+  "career": {
+    "generatedAt": "2026-12-27T19:48:39.006Z",
+    "source": {
+      "label": "Owner CV (verified entries)",
+      "repoDoc": "https://github.com/bevry-vibes/impact/blob/main/docs/CV-CLAIMS.md",
+      "note": "Verified experience and backstory derived from the owner-provided CV source. Only public-evidence or neutral owner-CV entries are published; legacy/unverified CV claims and personal references/recommendations are intentionally excluded from this public snapshot."
+    },
+    "backstory": "Independent contractor and open-source maintainer since 2005, and founder of Bevry. Public work spans npm packages, GitHub repositories, Gists, Stack Exchange, talks and workshops, and community channels.",
+    "metrics": {
+      "entries": 11,
+      "publicEvidenceEntries": 8,
+      "ownerCvOnlyEntries": 3,
+      "educationEntries": 2,
+      "focusAreas": 18,
+      "firstYear": "2005",
+      "lastYear": "2023"
+    },
+    "experience": [
+      {
+        "id": "dorothy",
+        "period": "2021–2023",
+        "startYear": 2021,
+        "endYear": 2023,
+        "title": "Creator and lead · Dorothy",
+        "organisation": "Bevry",
+        "summary": "Created and led Dorothy, a dotfile ecosystem providing developer operations to indie developers.",
+        "topics": [
+          "dotfiles",
+          "developer operations",
+          "shell automation"
+        ],
+        "evidence": [
+          {
+            "label": "bevry/dorothy on GitHub",
+            "url": "https://github.com/bevry/dorothy"
+          },
+          {
+            "label": "dorothy.bevry.me",
+            "url": "https://dorothy.bevry.me"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "GitHub stars",
+            "value": 585
+          },
+          {
+            "label": "Forks",
+            "value": 37
+          },
+          {
+            "label": "Contributors",
+            "value": 12
+          }
+        ],
+        "verification": "owner-cv + public-repository"
+      },
+      {
+        "id": "bevry-cooperative",
+        "period": "2017–2021",
+        "startYear": 2017,
+        "endYear": 2021,
+        "title": "Founder and lead · Bevry philosophy cooperative",
+        "organisation": "Bevry",
+        "summary": "Created and led Bevry's philosophy cooperative, including a podcast, weekly study group, monthly reading group, discussion forum, and daily standups.",
+        "topics": [
+          "community",
+          "philosophy",
+          "podcast",
+          "study groups"
+        ],
+        "evidence": [
+          {
+            "label": "Bevry podcast",
+            "url": "https://bevry.me/podcast"
+          },
+          {
+            "label": "Bevry Study Group on YouTube",
+            "url": "https://www.youtube.com/@bevry-study-group"
+          },
+          {
+            "label": "Bevry Discourse forum",
+            "url": "https://discourse.bevry.me"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Study Group videos",
+            "value": 127
+          },
+          {
+            "label": "Study Group subscribers",
+            "value": 398
+          }
+        ],
+        "verification": "owner-cv + public-links + snapshot"
+      },
+      {
+        "id": "news-corp-tcog",
+        "period": "2017",
+        "startYear": 2017,
+        "title": "Consulting engineer · News Corp TCOG",
+        "organisation": "News Corp",
+        "summary": "Worked on News Corp's Node.js template rendering service (TCOG), improving efficiency and reliability and encouraging migration to serverless cloud functions.",
+        "topics": [
+          "Node.js",
+          "serverless",
+          "performance",
+          "reliability"
+        ],
+        "evidence": [],
+        "metrics": [],
+        "verification": "owner-cv"
+      },
+      {
+        "id": "bugherd",
+        "period": "2012",
+        "startYear": 2012,
+        "title": "Consulting engineer · BugHerd",
+        "organisation": "BugHerd",
+        "summary": "Transformed BugHerd's backend MVP into a realtime single-page web application and worked on cross-browser screenshot technology.",
+        "topics": [
+          "single-page app",
+          "JavaScript",
+          "realtime"
+        ],
+        "evidence": [
+          {
+            "label": "BugHerd",
+            "url": "https://bugherd.com/"
+          }
+        ],
+        "metrics": [],
+        "verification": "owner-cv + public-link"
+      },
+      {
+        "id": "docpad",
+        "period": "2011–2014",
+        "startYear": 2011,
+        "endYear": 2014,
+        "title": "Creator and lead · DocPad",
+        "organisation": "Bevry",
+        "summary": "Created and led DocPad, a static site generator for Node.js.",
+        "topics": [
+          "static site generator",
+          "Node.js",
+          "CoffeeScript"
+        ],
+        "evidence": [
+          {
+            "label": "docpad/docpad on GitHub",
+            "url": "https://github.com/docpad/docpad"
+          },
+          {
+            "label": "docpad.bevry.me",
+            "url": "https://docpad.bevry.me"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "GitHub stars",
+            "value": 3045
+          },
+          {
+            "label": "Forks",
+            "value": 235
+          },
+          {
+            "label": "Contributors",
+            "value": 48
+          }
+        ],
+        "verification": "owner-cv + public-repository"
+      },
+      {
+        "id": "history-js",
+        "period": "2011",
+        "startYear": 2011,
+        "title": "Creator · History.js",
+        "organisation": "Bevry",
+        "summary": "Created History.js, a JavaScript library supporting the HTML5 History/State APIs with fallbacks for older browsers.",
+        "topics": [
+          "HTML5",
+          "JavaScript",
+          "history API"
+        ],
+        "evidence": [
+          {
+            "label": "browserstate/history.js on GitHub",
+            "url": "https://github.com/browserstate/history.js"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "GitHub stars",
+            "value": 10635
+          },
+          {
+            "label": "Forks",
+            "value": 1294
+          },
+          {
+            "label": "Contributors",
+            "value": 26
+          }
+        ],
+        "verification": "owner-cv + public-repository"
+      },
+      {
+        "id": "startup-hostels",
+        "period": "2010–2013",
+        "startYear": 2010,
+        "endYear": 2013,
+        "title": "Founder · Startup Hostels",
+        "organisation": "Startup Hostels",
+        "summary": "Undertook market research and development for Startup Hostels, exploring work-life-travel hostels.",
+        "topics": [
+          "market research",
+          "hostels",
+          "digital nomad"
+        ],
+        "evidence": [
+          {
+            "label": "Archived Startup Hostels site",
+            "url": "https://web.archive.org/web/20141222000226/https://startuphostel.org/"
+          },
+          {
+            "label": "Archived OpenIDEO concept",
+            "url": "https://web.archive.org/web/20140222175226/http://www.openideo.com/challenge/youth-employment/concepting/youthhostel"
+          }
+        ],
+        "metrics": [],
+        "verification": "owner-cv + archived-links"
+      },
+      {
+        "id": "aloha-editor",
+        "period": "2010",
+        "startYear": 2010,
+        "title": "Team lead · Aloha Editor",
+        "organisation": "Aloha Editor",
+        "summary": "Led Aloha Editor's global open-source development team and streamlined its architecture.",
+        "topics": [
+          "content editing",
+          "JavaScript",
+          "open source"
+        ],
+        "evidence": [
+          {
+            "label": "alohaeditor/Aloha-Editor on GitHub",
+            "url": "https://github.com/alohaeditor/Aloha-Editor"
+          },
+          {
+            "label": "Aloha Editor",
+            "url": "https://www.alohaeditor.org/"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "GitHub stars",
+            "value": 2485
+          },
+          {
+            "label": "Forks",
+            "value": 521
+          },
+          {
+            "label": "Contributors",
+            "value": 91
+          }
+        ],
+        "verification": "owner-cv + public-repository"
+      },
+      {
+        "id": "platform-interactive",
+        "period": "2008",
+        "startYear": 2008,
+        "title": "Engineer · Platform Interactive",
+        "organisation": "Platform Interactive",
+        "summary": "Engineered a calendar and scheduling system for Platform Interactive's CRM.",
+        "topics": [
+          "CRM",
+          "calendar",
+          "JavaScript"
+        ],
+        "evidence": [],
+        "metrics": [],
+        "verification": "owner-cv"
+      },
+      {
+        "id": "education-research-solutions",
+        "period": "2007–2009",
+        "startYear": 2007,
+        "endYear": 2009,
+        "title": "Engineer · Education Research Solutions",
+        "organisation": "Education Research Solutions",
+        "summary": "Engineered ecommerce and software distribution for Education Research Solutions.",
+        "topics": [
+          "ecommerce",
+          "software distribution",
+          "licensing"
+        ],
+        "evidence": [],
+        "metrics": [],
+        "verification": "owner-cv"
+      },
+      {
+        "id": "b2evolution",
+        "period": "2005–2006",
+        "startYear": 2005,
+        "endYear": 2006,
+        "title": "Plugin developer · b2evolution",
+        "organisation": "b2evolution",
+        "summary": "Engineered plugin and permission systems for the open-source blogging platform b2evolution; created jQuery Lightbox.",
+        "topics": [
+          "PHP",
+          "plugins",
+          "open source",
+          "jQuery"
+        ],
+        "evidence": [
+          {
+            "label": "b2evolution",
+            "url": "https://b2evolution.net/"
+          },
+          {
+            "label": "bevry-archive/jquery-lightbox on GitHub",
+            "url": "https://github.com/bevry-archive/jquery-lightbox"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "GitHub stars",
+            "value": 88
+          }
+        ],
+        "verification": "owner-cv + public-links + public-repository"
+      }
+    ],
+    "education": [
+      {
+        "id": "curtin-university",
+        "institution": "Curtin University",
+        "credential": "Bachelor of Science (Information Technology)",
+        "verification": "owner-cv"
+      },
+      {
+        "id": "tafe",
+        "institution": "TAFE",
+        "credential": "Diploma of Information Technology, Website Development",
+        "verification": "owner-cv"
+      }
+    ],
+    "focus": [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Shell scripting",
+      "Automation",
+      "Terraform",
+      "Nomad",
+      "Docker",
+      "Serverless",
+      "WebRTC",
+      "UNIX",
+      "PHP",
+      "Git",
+      "CSS",
+      "HTML",
+      "Open source",
+      "Ecommerce"
+    ],
+    "focusNote": "Owner-reported technical focus from CV."
   }
 }

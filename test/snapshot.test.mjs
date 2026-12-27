@@ -524,3 +524,36 @@ test("gists, education, Stack Exchange, GitLab, ResearchGate, website, and YouTu
   assert.equal(snapshot.social.youtube.studios.totals.watchTimeHours28Days, 5.1);
   assert.equal(snapshot.social.youtube.studios.totals.monthlyAudience, 118);
 });
+
+test("career experience is verified and excludes confidential references and legacy claims", () => {
+  const career = snapshot.career;
+  assert.ok(career);
+  assert.equal(career.experience.length, 11);
+  assert.equal(career.education.length, 2);
+  assert.equal(career.metrics.entries, 11);
+  assert.equal(career.metrics.publicEvidenceEntries, 8);
+  assert.equal(career.metrics.ownerCvOnlyEntries, 3);
+  assert.equal(career.metrics.focusAreas, career.focus.length);
+  assert.ok(career.experience.some((item) => item.id === "dorothy" && item.metrics.some((metric) => metric.label === "GitHub stars" && metric.value === 585)));
+  assert.ok(career.experience.some((item) => item.id === "history-js" && item.metrics.some((metric) => metric.label === "GitHub stars" && metric.value === 10635)));
+  assert.ok(career.experience.some((item) => item.id === "docpad" && item.evidence.some((link) => link.url === "https://github.com/docpad/docpad")));
+  assert.ok(career.experience.every((item) => item.period && item.title && item.summary && item.verification));
+  const careerJson = JSON.stringify(career);
+  for (const forbidden of [
+    "sumit.Rai@icloud.com",
+    "rob@prismatik.com.au",
+    "Kasper Tidemann",
+    "Bethany Baillie",
+    "Yashar Rassoulli",
+    "Eden Full Goh",
+    "400 million installs",
+    "most active open-source developer in Australia",
+    "first inline WYSIWYG",
+    "top jQuery plugin",
+    "recruitment tests of Facebook",
+    "OpenIDEO prize",
+    "first dynamic Static Site Generator",
+  ]) {
+    assert.ok(!careerJson.includes(forbidden), `career payload must not include ${forbidden}`);
+  }
+});

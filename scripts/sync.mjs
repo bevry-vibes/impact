@@ -3399,6 +3399,7 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   const gitlab = options.previous?.gitlab || null;
   const researchgate = options.previous?.researchgate || null;
   const website = options.previous?.website || null;
+  const career = options.previous?.career || null;
   const previousTidelift = options.previous?.tidelift || null;
   const tidelift = previousTidelift
     ? {
@@ -3551,6 +3552,11 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         url: "https://campjs.com",
         note: "CampJS talks/workshops attendance and schedules (2013, 2014, 2023)",
       },
+      {
+        id: "docs/CV-CLAIMS.md",
+        url: "https://github.com/bevry-vibes/impact/blob/main/docs/CV-CLAIMS.md",
+        note: "CV experience evidence policy: verified entries published; unverified/legacy claims kept in repo docs; references/recommendations confidential and excluded",
+      },
     ],
     fallbacks: {
       github: {
@@ -3577,6 +3583,7 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     ...(gitlab ? { gitlab } : {}),
     ...(researchgate ? { researchgate } : {}),
     ...(website ? { website } : {}),
+    ...(career ? { career } : {}),
   };
 }
 

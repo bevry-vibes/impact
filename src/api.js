@@ -248,6 +248,24 @@ export function buildWebsitePayload(snapshot) {
   };
 }
 
+export function buildCareerPayload(snapshot) {
+  const data = snapshot?.career;
+  if (!data) return null;
+  return {
+    scope: "career",
+    label: "Experience and backstory",
+    title: "Benjamin Lupton experience and backstory",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    backstory: data.backstory,
+    metrics: data.metrics,
+    experience: data.experience || [],
+    education: data.education || [],
+    focus: data.focus || [],
+    focusNote: data.focusNote || null,
+  };
+}
+
 export function buildBillingProviderPayload(snapshot, providerId) {
   const billing = snapshot?.billing;
   const provider = billing?.providers?.[providerId];
@@ -422,6 +440,7 @@ export function buildIndexPayload(snapshot) {
   const websiteMetrics = snapshot.website
     ? { ...snapshot.website.metrics, branchesScanned: snapshot.website.source?.branchesScanned || [] }
     : null;
+  const careerMetrics = snapshot.career ? { ...snapshot.career.metrics } : null;
   const tideliftMetrics = snapshot.tidelift
     ? {
         status: snapshot.tidelift.status || "defunct",
@@ -490,6 +509,7 @@ export function buildIndexPayload(snapshot) {
       gitlabJson: "/v1/gitlab.json",
       researchgateJson: "/v1/researchgate.json",
       websiteJson: "/v1/website.json",
+      careerJson: "/v1/career.json",
       cloudflareJson: "/v1/cloudflare.json",
       fundingJson: "/v1/funding.json",
       billingJson: "/v1/billing.json",
@@ -531,6 +551,7 @@ export function buildIndexPayload(snapshot) {
       gitlab: gitlabMetrics,
       researchgate: researchgateMetrics,
       website: websiteMetrics,
+      career: careerMetrics,
       cloudflare: cloudflareMetrics,
       billing: billingMetrics,
       tidelift: tideliftMetrics,

@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228o";
+const ASSET_VERSION = "20261228p";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -417,10 +417,10 @@ function renderBillingProviders(providers, isBevry) {
       const yearsWithInvoices = Number(metrics.yearsWithInvoices) || 0;
       const scope = provider.projectScope || "all";
       const entityScope = scope === "bevry"
-        ? `Bevry: billing related to Bevry projects — recorded Sponsorship invoices for DocPad and Bevry. All career years since 2007 count, including years with no invoice. Consulting on non-Bevry projects belongs to the Consulting view even when invoiced under Bevry Pty Ltd. Bevry Pty Ltd shut down on 23 June 2015 (<a href="https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb" target="_blank" rel="noreferrer">Changes to Bevry</a>); ongoing Bevry and Benjamin Lupton work continues under his sole trader.`
+        ? "Billing related to Bevry projects across career years since 2007."
         : scope === "non-bevry"
-          ? `Consulting: billing related to non-Bevry projects — client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are related to Bevry work; Bevry project billing is shown separately as bevry.`
-          : `balupton: all billing across the career — Bevry projects and non-Bevry projects combined, across every career year since 2007.`;
+          ? "Billing related to non-Bevry projects across career years since 2007."
+          : "All billing (Bevry and non-Bevry projects) across career years since 2007.";
       const avgCareer = formatCurrencyAmount(metrics.averagePrimaryCurrencyPerCareerYear ?? metrics.averagePrimaryCurrencyPerSpanYear ?? 0, currency);
       const currencies = Object.entries(provider.byCurrency || {})
         .map(([currencyCode, row]) => {
@@ -438,7 +438,7 @@ function renderBillingProviders(providers, isBevry) {
           <div><strong>${escapeHtml(formatAverageNumber(metrics.averageInvoicesPerCareerYear ?? metrics.averageInvoicesPerSpanYear))}</strong><span>avg invoices / career year</span></div>
           <div><strong>${escapeHtml(formatAverageNumber(metrics.averageNewClientsPerCareerYear ?? metrics.averageNewClientsPerSpanYear))}</strong><span>avg new clients / career year</span></div>
         </div>
-        <p class="muted small"><strong>Yearly averages divide by every career year since 2007 (${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)}, ${formatNumber(careerYears)} career years), including years with no invoice; every year in the career is active.</strong> This view had invoices in ${formatNumber(yearsWithInvoices)} of ${formatNumber(careerYears)} years${metrics.firstInvoiceYear ? ` (first invoice ${escapeHtml(metrics.firstInvoiceYear)})` : ""}. All-time recorded totals are not annual income.</p>
+        <p class="muted small"><strong>Yearly averages divide by every career year since 2007 (${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)}, ${formatNumber(careerYears)} career years), including years with no invoice.</strong> This view had invoices in ${formatNumber(yearsWithInvoices)} of ${formatNumber(careerYears)} years${metrics.firstInvoiceYear ? ` (first invoice ${escapeHtml(metrics.firstInvoiceYear)})` : ""}. All-time recorded totals are not annual income.</p>
         <div class="stat-row">
           <div><strong>${formatNumber(metrics.invoices)}</strong><span>all-time invoices</span></div>
           <div><strong>${formatNumber(metrics.clients)}</strong><span>clients (anonymised)</span></div>
@@ -450,6 +450,58 @@ function renderBillingProviders(providers, isBevry) {
     })
     .join("");
   setHtml("billing-providers", html);
+}
+
+function renderCareer(data) {
+  const timeline = document.getElementById("career-timeline");
+  if (!timeline) return;
+  const experience = data.experience || [];
+  timeline.innerHTML =
+    experience
+      .map((item) => {
+        const evidence = (item.evidence || [])
+          .map((link) => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">${escapeHtml(link.label)}</a>`)
+          .join(" · ");
+        const metrics = (item.metrics || [])
+          .filter((metric) => metric.value != null)
+          .map((metric) => `<span>${escapeHtml(metric.label)}: <strong>${formatNumber(metric.value)}</strong></span>`)
+          .join(" · ");
+        return `<article class="career-item">
+          <p class="career-period">${escapeHtml(item.period || "")}</p>
+          <div class="career-body">
+            <h3>${escapeHtml(item.title || "")} <span class="muted">· ${escapeHtml(item.organisation || "")}</span></h3>
+            <p>${escapeHtml(item.summary || "")}</p>
+            ${metrics ? `<p class="muted small">${metrics}</p>` : ""}
+            <p class="muted small">${evidence ? `Evidence: ${evidence}` : "Owner CV record (no retained public source)."}</p>
+          </div>
+        </article>`;
+      })
+      .join("") || '<p class="muted small">No experience records in the snapshot.</p>';
+  const education = document.getElementById("career-education");
+  if (education && (data.education || []).length) {
+    education.innerHTML = data.education
+      .map((item) => `<li><strong>${escapeHtml(item.institution)}</strong> — ${escapeHtml(item.credential)} <span class="muted small">(owner CV)</span></li>`)
+      .join("");
+  }
+  const focus = document.getElementById("career-focus");
+  if (focus && (data.focus || []).length) {
+    focus.innerHTML = data.focus.map((item) => `<span class="tag">${escapeHtml(item)}</span>`).join("");
+  }
+  const meta = document.getElementById("career-meta");
+  if (meta) {
+    meta.textContent = `${formatNumber(data.metrics?.entries || experience.length)} experience entries · ${formatNumber(data.metrics?.publicEvidenceEntries || 0)} with public evidence links · ${formatNumber(data.metrics?.ownerCvOnlyEntries || 0)} owner-CV-only records`;
+  }
+}
+
+async function loadCareer() {
+  if (!document.getElementById("career-timeline")) return;
+  try {
+    const data = await loadJson("/v1/career.json");
+    renderCareer(data);
+  } catch {
+    const timeline = document.getElementById("career-timeline");
+    if (timeline) timeline.innerHTML = '<p class="muted small">Experience data unavailable.</p>';
+  }
 }
 
 function renderRankList(id, items, valueKey, formatValue, suffix = "", options = {}) {
@@ -1249,7 +1301,7 @@ function buildDatasetDefs(site) {
       }
       return {
         rows,
-        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Three views across every career year since 2007: bevry = related to Bevry projects; consulting = related to non-Bevry projects; balupton = all projects together (Bevry + non-Bevry). Yearly averages divide by every career year since 2007, including zero-income years. ${selected.map(([, provider]) => provider ? `${provider.label}: ${provider.metrics.averageInvoicesPerCareerYear ?? provider.metrics.averageInvoicesPerSpanYear} invoices per career year over ${provider.metrics.careerYears ?? provider.metrics.spanYears} years; ${provider.metrics.primaryCurrency} ${provider.metrics.averagePrimaryCurrencyPerCareerYear ?? provider.metrics.averagePrimaryCurrencyPerSpanYear} per career year (yearsWithInvoices: ${provider.metrics.yearsWithInvoices ?? "—"})` : "").filter(Boolean).join("; ")}. Amounts stay in their recorded currencies.`,
+        note: "Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Yearly averages divide by every career year since 2007, including years with no invoice. Amounts stay in their recorded currencies.",
       };
     },
     columns: [
@@ -1291,7 +1343,7 @@ function buildDatasetDefs(site) {
       });
       return {
         rows,
-        note: "Three comparable views across every career year since 2007: bevry = billing related to Bevry projects; consulting = billing related to non-Bevry projects (including Pty Ltd non-Bevry client work and sole-trader work — not all sole-trader invoices are Bevry work); balupton = all billing (Bevry + non-Bevry). Yearly averages divide by every career year since 2007, including years with zero income; all-time totals are not annual income. Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
+        note: "Anonymised aggregates: bevry (Bevry projects), consulting (non-Bevry projects), balupton (all projects). Yearly averages divide by every career year since 2007, including years with no invoice; all-time totals are not annual income. Amounts stay in recorded currencies and are never converted. Client identities, contacts, projects, and invoice IDs remain private.",
       };
     },
     columns: [
@@ -1612,7 +1664,7 @@ function buildDatasetDefs(site) {
         }));
         return {
           rows,
-          note: `${formatNumber(data.metrics?.accounts || 0)} network accounts · ${formatNumber(data.metrics?.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(data.metrics?.stackoverflowReputation || 0)} reputation, ${formatNumber(data.metrics?.stackoverflowAnswers || 0)} answers, ${formatNumber(data.metrics?.stackoverflowBadges || 0)} badges. Website 2012 highlight: ${data.metrics?.websiteClaim || "—"}.`,
+          note: `${formatNumber(data.metrics?.accounts || 0)} network accounts · ${formatNumber(data.metrics?.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(data.metrics?.stackoverflowReputation || 0)} reputation, ${formatNumber(data.metrics?.stackoverflowAnswers || 0)} answers, ${formatNumber(data.metrics?.stackoverflowBadges || 0)} badges (verified Stack Exchange API). Archived 2012 website claim (unverified, no retained ranking source): ${data.metrics?.websiteClaim || "—"}.`,
         };
       },
       columns: [
@@ -1714,6 +1766,29 @@ function buildDatasetDefs(site) {
         { label: "Current value", accessor: (row) => row.currentValue, format: (value) => value == null ? "—" : formatNumber(value) },
         { label: "Period", accessor: (row) => row.period, format: (value) => String(value || "") },
         { label: "Note", accessor: (row) => row.note, wrap: true },
+      ],
+    });
+
+    defs.push({
+      id: "experience",
+      label: "Experience & backstory",
+      description: "Verified experience and backstory from the owner CV, with public repository and link evidence where available.",
+      load: async () => {
+        const data = await loadJson("/v1/career.json");
+        return {
+          rows: data.experience || [],
+          note: `${formatNumber(data.metrics?.entries || 0)} experience entries · ${formatNumber(data.metrics?.publicEvidenceEntries || 0)} with public evidence links · ${formatNumber(data.metrics?.ownerCvOnlyEntries || 0)} owner-CV-only records. Education: ${(data.education || []).map((item) => `${item.institution} — ${item.credential}`).join("; ")}. Unverified/legacy CV claims and personal references are not published.`,
+        };
+      },
+      columns: [
+        { label: "Period", accessor: (row) => row.period, format: (value) => String(value || "") },
+        { label: "Title", accessor: (row) => row.title, format: (value) => String(value || ""), wrap: true },
+        { label: "Organisation", accessor: (row) => row.organisation, format: (value) => String(value || "") },
+        { label: "Summary", accessor: (row) => row.summary, format: (value) => String(value || ""), wrap: true },
+        { label: "Topics", accessor: (row) => (row.topics || []).join(", "), wrap: true },
+        { label: "Evidence", accessor: (row) => (row.evidence || []).map((link) => `${link.label}: ${link.url}`).join(" · ") || "Owner CV record", wrap: true },
+        { label: "Metrics", accessor: (row) => (row.metrics || []).map((metric) => `${metric.label}: ${metric.value}`).join(" · "), wrap: true },
+        { label: "Verification", accessor: (row) => row.verification, format: (value) => String(value || ""), wrap: true },
       ],
     });
   }
@@ -1861,6 +1936,7 @@ function initHome() {
   loadSummary();
   loadSponsors();
   loadCrates();
+  loadCareer();
   updatePreviews();
   initDatasets();
 }

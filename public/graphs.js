@@ -1376,12 +1376,12 @@
           seriesChart("currency-averages", "Yearly averages and total", [
             point("All-time total", row.total, { format: formatCode }),
             point("Avg per career year", row.averagePerCareerYear ?? row.averagePerSpanYear, { format: formatCode }),
-          ], { layout: "h-bars", note: "Yearly averages cover the entire career since the first invoice, including years with no invoice; all-time totals span multiple years." }),
+          ], { layout: "h-bars", note: "Yearly averages cover every career year since 2007, including years with no invoice; all-time totals are not annual income." }),
         ],
         details: [
           { label: "Currency", value: code },
           { label: "Invoices", value: formatNumber(row.invoices) },
-          { label: "Career-year avg (since first invoice)", value: formatCode(row.averagePerCareerYear ?? row.averagePerSpanYear) },
+          { label: "Career-year avg (since 2007)", value: formatCode(row.averagePerCareerYear ?? row.averagePerSpanYear) },
           { label: "Unpaid", value: formatCode(row.unpaidTotal || 0) },
         ],
         datasetId: "billing-providers",
@@ -1396,7 +1396,7 @@
         format: (value) => formatCurrencyAmount(value, currency),
         itemId: `year:${row.year}`,
         detail: `${formatCurrencyAmount(row.amount, currency)} in ${row.year} — click to open this year`,
-      })), { format: (value) => formatCurrencyAmount(value, currency), description: `Recorded billing in the primary currency (${currency}). Yearly averages divide by every year from the first invoice through the last invoice for this entity, including years with no invoice; all-time totals span multiple years.` }),
+      })), { format: (value) => formatCurrencyAmount(value, currency), description: `Recorded billing in the primary currency (${currency}). Yearly averages divide by every career year since 2007, including years with no invoice; all-time totals are not annual income.` }),
       seriesChart("clients-by-year", "New clients per year", (series.clientsByYear || []).map((row) => point(row.year, row.newClients, {
         itemId: `year:${row.year}`,
         detail: `${formatNumber(row.newClients)} new clients in ${row.year} (${formatNumber(row.count)} cumulative) — click to open this year`,
@@ -1417,10 +1417,10 @@
       label: `Billing · ${data.label}`,
       kicker: "Consulting & billing (anonymised)",
       description: data.projectScope === "bevry"
-        ? "Bevry: anonymised billing related to Bevry projects across every career year since 2007 (20 career years including zero-income years). Recorded Sponsorship invoices for DocPad and Bevry; consulting on non-Bevry projects is in the Consulting view even when issued under Bevry Pty Ltd. Bevry Pty Ltd shut down on 23 June 2015 (Changes to Bevry); ongoing Bevry and Benjamin Lupton work continues under his sole trader. Client names, contacts, projects, and invoice IDs stay private."
+        ? "Anonymised billing related to Bevry projects across every career year since 2007 (20 years, including years with no invoice). Client, project, and invoice details stay private."
         : data.projectScope === "non-bevry"
-          ? "Consulting: anonymised billing related to non-Bevry projects across every career year since 2007 (20 career years including zero-income years): client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are related to Bevry work. Client names, contacts, projects, and invoice IDs stay private."
-          : "balupton: all anonymised billing across every career year since 2007 (20 career years including zero-income years), combining Bevry projects and non-Bevry projects. Client names, contacts, projects, and invoice IDs stay private.",
+          ? "Anonymised billing related to non-Bevry projects across every career year since 2007 (20 years, including years with no invoice). Client, project, and invoice details stay private."
+          : "All anonymised billing (Bevry and non-Bevry projects) across every career year since 2007 (20 years, including years with no invoice). Client, project, and invoice details stay private.",
       sourceUrl: snapshot.billing?.source?.url || "https://github.com/bevry/billing",
       datasetId: "billing-years",
       itemNoun: "years, services, and currencies",

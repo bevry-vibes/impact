@@ -61,7 +61,8 @@ Non-goals:
 - `/v1/cloudflare.json` (28-day requests, page views, daily unique visitor average, zone summaries, impact Worker totals)
 - `/v1/funding.json` (active bevry.me/fund sources with statuses, sponsor metrics, public sponsors; defunct services omitted)
 - `/v1/billing.json` (anonymised consulting aggregates by provider id, currency, year, service, yearly series, and yearly averages)
-- `/v1/billing/bevry.svg|json`, `/v1/billing/balupton.svg|json` (consulting banners and provider payloads)
+- `/v1/billing/bevry.svg|json`, `/v1/billing/consulting.svg|json`, `/v1/billing/balupton.svg|json` (consulting banners and provider payloads)
+- `/v1/career.json` (verified CV experience, education, technical focus, and evidence links; legacy claims and confidential references excluded)
 - `/v1/tidelift.json` (historical owner-verified TideLift income, packages, receipts, maintainer impact; status `defunct` since December 2026)
 - `/v1/index.json`, `/v1/snapshot.json`, `/healthz`
 - Host routing: `impact.bevry.me` serves `public/index.html`; `impact.balupton.com` serves `public/balupton.html`; `balupton.com` and `www.balupton.com` return 302 to `impact.balupton.com` preserving path and query.
@@ -104,6 +105,7 @@ Non-goals:
 | researchgate | owner-signed-in ResearchGate profile: 20 followers, 25 following, 0 citations, h-index 0, 1 affiliation (Bevry, Founder since July 2011), 3 disciplines | Community category, dataset/card/graph |
 | youtube studio | owner-signed-in YouTube Studio 28-day insights (29 Nov–26 Dec 2026) for 4 channels: 243 views, 5.1 watch hours, -3 net subscribers, 118 monthly audience, top content, traffic sources | Community YouTube graph, dataset, card |
 | website highlights | balupton/website archived metrics/claims from pinned commits of all 9 branches: 13 records with verification status; unverified historical claims (Stack Overflow Top 10%, old GitHub rankings/fallbacks, SpeakerRate) are explicitly marked unverified, while 6 current values are verified from live APIs. Archived links use pinned GitHub commits; defunct/third-party sources are not relied on as current evidence | Misc category, website dataset/card/graph |
+| experience & backstory | owner CV source: 11 experience entries (8 with public repository/link evidence, 3 owner-CV-only) and 2 education records; public evidence includes repository stars/forks/contributors, YouTube Study Group metrics, and archived links. Unverified/legacy CV claims are recorded only in `docs/CV-CLAIMS.md`; references/recommendations are confidential and omitted | experience timeline on impact.balupton.com, `/v1/career.json`, dataset explorer |
 | tideLift full history | full Hyperwallet Transaction History (From 01/01/2022): 50 TideLift payments totalling $13,200 USD Dec 2022–Dec 2026 plus 50 matching bank transfers | TideLift graph/dataset/card |
 | complete public datasets | full lists behind every metric: all npm packages, repositories, crates, Discourse topics and posts, YouTube videos, Medium RSS articles, Bluesky posts, iNaturalist observations, Cloudflare zones, public sponsors, funding options, billing yearly/provider aggregates, and historical TideLift packages with source links | dataset explorer with search, sort, counts, and privacy note on both sites |
 | interactive graphs | every ecosystem/platform overview plus item-level drill-down across all packages, repositories, topics, posts, videos, Medium stories, Bluesky posts, iNaturalist observations, zones, crates, sponsors, funding options, billing years/services/currencies, and TideLift packages, each with hover/focus tooltips, clickable bars, item graphs, metrics, details, dataset jump, and source links | `public/graphs.js` graph explorer on both sites backed by `/v1/snapshot.json` |
@@ -187,6 +189,8 @@ Non-goals:
 | Interactive hover only in landing previews | Keeps embedded static SVG and JSON contracts unchanged while allowing year inspection. | Owner wants interactivity in an embeddable form. |
 | Public Discourse latest stream for banner series | About totals include non-public/deleted content; keep both and label methodology honestly. | Owner provides admin API access or wants about totals plotted. |
 | Sponsor sources without ledgers recorded as unavailable/not-supported | Avoids fabricating revenue history for Patreon/Liberapay/Buy Me A Coffee/others; ThanksDev's rolling windows are recorded without a fake yearly series. | Credentials or exports provide real historical data. |
+| Owner CV only publishes verified/neutral experience; legacy claims stay in repo docs | Owner instructed that stale/unverified claims belong in the repository, not the website; personal references/recommendations are confidential and must not be published. | A claim gains a public source or the owner asks to publish it. |
+| Billing classification details in repo docs, concise website labels | Owner requested less billing-methodology detail on the website; the full project-relation model, Pty Ltd shutdown context, zero-fill averaging, and privacy rules live in README/DESIGN. | Owner asks to expand website copy. |
 
 ## open items
 

@@ -15,7 +15,7 @@ test("both public sites include the interactive graph explorer", () => {
     assert.ok(html.includes('id="graph-explorer"'), name);
     assert.ok(html.includes('id="graph-breadcrumb"'), name);
     assert.ok(html.includes('id="graph-view"'), name);
-    assert.match(html, /<script src="\/graphs\.js\?v=20261228o"><\/script>/, name);
+    assert.match(html, /<script src="\/graphs\.js\?v=20261228p"><\/script>/, name);
     assert.match(html, /<a href="#graphs">Graphs<\/a>/, name);
   }
 });
@@ -37,6 +37,17 @@ test("feature cards include explore-all links and total rows", () => {
   assert.ok(baluptonHtml.includes("Total · 258 packages"));
   assert.ok(baluptonHtml.includes("Total · 64 packages"));
   assert.ok(baluptonHtml.includes("Total · 397 repositories"));
+  assert.ok(baluptonHtml.includes('id="experience"'));
+  assert.ok(baluptonHtml.includes('id="career-timeline"'));
+  assert.ok(baluptonHtml.includes('href="#experience"'));
+  assert.ok(baluptonHtml.includes("/v1/career.json"));
+  assert.ok(appJs.includes("renderCareer"));
+  assert.ok(appJs.includes("loadCareer"));
+  assert.ok(appJs.includes('id: "experience"'));
+  assert.ok(!baluptonHtml.includes("Pty Ltd"));
+  assert.ok(!indexHtml.includes("Pty Ltd"));
+  assert.ok(!appJs.includes("Pty Ltd"));
+  assert.ok(!graphsJs.includes("Pty Ltd"));
   assert.ok(appJs.includes("rank-total"));
   assert.ok(appJs.includes("options.total"));
   assert.ok(appJs.includes("data-dataset-jump"));
