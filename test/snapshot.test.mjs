@@ -101,6 +101,8 @@ test("repository scopes exist and agree with their series", () => {
   assert.equal(owned.metrics.owners, 14);
   const creations = snapshot.repos["bevry-creations"];
   assert.equal(creations.metrics.owners, 13);
+  assert.ok(creations.owners.some((owner) => owner.login === "bevry-vibes" && owner.repositories > 0));
+  assert.ok(creations.topRepositories.every((repo) => creations.owners.some((owner) => owner.login === repo.owner)));
   assert.equal(creations.metrics.publicRepositories, creations.metrics.repositories + creations.metrics.forksExcluded);
   assert.ok(creations.metrics.repositories < owned.metrics.repositories);
   const contributions = snapshot.repos["balupton-contributions"];

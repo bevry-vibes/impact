@@ -458,7 +458,10 @@ async function loadSummary() {
     const topPackages = highlights.topPackages || [];
     renderRankList("top-bevry-packages", topPackages.filter((pkg) => pkg.scope === "bevryme").slice(0, 4), "downloads", formatCompact);
     renderRankList("top-balupton-packages", topPackages.filter((pkg) => pkg.scope === "balupton").slice(0, 4), "downloads", formatCompact);
-    renderRankList("top-repositories", (highlights.topRepositories || []).slice(0, 4), "stars", formatNumber, " ★");
+    const topRepositories = isBevry
+      ? highlights.topRepositoriesByScope?.["bevry-creations"] || []
+      : highlights.topRepositories || [];
+    renderRankList("top-repositories", topRepositories.slice(0, 4), "stars", formatNumber, " ★");
 
     if (sponsors) {
       setText("funding-gh-monthly", formatCurrencyCents(sponsors.monthlySponsorshipCents));

@@ -313,6 +313,15 @@ export function buildIndexPayload(snapshot) {
     .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
     .slice(0, 12)
     .map((repo) => ({ name: repo.fullName || repo.name || repo.repository, stars: repo.stars, forks: repo.forks }));
+  const topRepositoriesByScope = Object.fromEntries(
+    Object.entries(snapshot.repos || {}).map(([id, data]) => [
+      id,
+      [...(data.topRepositories || [])]
+        .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
+        .slice(0, 12)
+        .map((repo) => ({ name: repo.fullName || repo.name || repo.repository, stars: repo.stars, forks: repo.forks })),
+    ]),
+  );
   return {
     name: "impact",
     description: "Measurable impact of Bevry and Benjamin Lupton across npm, GitHub, sponsors, and community",
@@ -376,7 +385,7 @@ export function buildIndexPayload(snapshot) {
       cloudflare: cloudflareMetrics,
       billing: billingMetrics,
       tidelift: tideliftMetrics,
-      highlights: { topPackages, topRepositories },
+      highlights: { topPackages, topRepositories, topRepositoriesByScope },
     },
   };
 }

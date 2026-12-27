@@ -217,6 +217,8 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.ok(index.metrics.social.youtube.channels.length > 0);
   assert.ok(index.metrics.cloudflare.metrics.requests >= 0);
   assert.ok(index.metrics.highlights.topPackages.length > 0);
+  assert.ok(index.metrics.highlights.topRepositoriesByScope["bevry-creations"].length > 0);
+  assert.ok(index.metrics.highlights.topRepositoriesByScope["bevry-creations"].every((repo) => !repo.name.startsWith("denoland/") && !repo.name.startsWith("socketio/")));
   assert.ok(!Object.keys(index.metrics.sponsorSources).includes("tidelift"));
   assert.ok(index.metrics.billing.providers.bevry.metrics.invoices > 0);
   assert.ok(index.metrics.tidelift.metrics.estimatedMonthlyIncomeCents > 0);
