@@ -8,7 +8,7 @@ Standalone HTML mockups for the from-scratch reimagination of impact.balupton.co
   - **Income timeframe hard rule:** three joined cards above the columns switch all cards together between **Active · now**, **Yearly · 20-year career average (2007–2026, zero-filled)**, and **Lifespan · 2007–2026**. Every income card has all three timeframe values; missing data is labelled `Not recorded` rather than mixing another timespan. A visible audit reports a violation if any card in the pane does not match the selected timeframe.
   - Education records 28 delivered items (12 conferences, 9 meetups, 7 trainings) plus 10 Slides.com decks: 5 delivered talk/workshop slides, 4 proposals never given, and 1 demo/resource (proposals are not counted as delivered).
   - Inactive is very subtle; defunct TideLift is grey disabled with dashed border and strikethrough. **Recommended current direction.**
-- [Detail A — Record page](./detail-a-record-page.html): dedicated dossier template across packages, repositories, ecosystems & platforms, Coda Packs, education groups/events, Slides.com decks, YouTube channels, and income/funding records. Independent sidebar scroll, All packages/repositories/ecosystems/Coda Packs/education/channels/income views, KPI strip, time series across data points, tables, timeline, source links, and related records. Every All view includes a view switcher that mirrors the individual record views: By package / Over time (with yearly/cumulative/monthly metrics), By repository / Over time (repos created/cumulative/current stars), By ecosystem / Over time small multiples, By pack / Releases over time, By group & event / Over time / Slides.com decks, By channel / Channel snapshot, and By income record / Timeframe view (shared Active/Yearly/Lifespan rule) / Over time. Income records include the shared Active / Yearly / Lifespan timeframe values.
+- [Detail A — Record page](./detail-a-record-page.html): dedicated dossier template across packages, repositories, ecosystems & platforms, Coda Packs, education groups/events, Slides.com decks, YouTube channels, and income/funding records. Independent sidebar scroll, All packages/repositories/ecosystems/Coda Packs/education/channels/income views, KPI strip, time series across data points, tables, timeline, source links, and related records. Every All view keeps the shared hero and initial KPI cards once, then shows both groupings stacked one below the other (no view tabs): All packages shows By package then Over time with yearly/cumulative/monthly metrics; All repositories shows By repository then Over time; All ecosystems shows By ecosystem then Over time small multiples; All Coda Packs shows By pack then Releases over time; All education shows By group & event, Over time, and Slides.com decks; All channels shows By channel then Channel snapshot; All income shows By income record, Timeframe view (shared Active/Yearly/Lifespan rule), and Over time. Income records include the shared Active / Yearly / Lifespan timeframe values.
 
 Shared files: `mockup-data.js` (snapshot-derived sample data and income timeframe values) and `mockup-common.js` (tiny SVG chart helpers).
 
@@ -21,3 +21,18 @@ Shared files: `mockup-data.js` (snapshot-derived sample data and income timefram
 | Lifespan · 2007–2026 | Full record · 2007–2026 | Full recorded total across the 20-year career span (zero-filled). Cards without a payout/earnings ledger show `Not recorded`. |
 
 Currencies always stay in their recorded currencies and are never converted or summed. Multi-currency cards show the primary recorded currency in the headline and the other currencies per selected timeframe in the detail line.
+
+## Colour system
+
+Category accents are semantic and shared across both mockups, using an accessible qualitative palette rather than decorative colours:
+
+| Category | Accent | Rationale |
+| --- | --- | --- |
+| Software | blue `#1d5fd0` | Computing, technology, and trust convention; primary software charts, packages, repositories, and Coda Packs. |
+| Education | purple `#6929c4` | Scholarship, learning, and academic convention; replaces orange/amber, which is not a canonical education colour. |
+| Community & reach | teal `#006d6f` | Community, connection, and communication; distinct from Software blue and Income green. |
+| Income | green `#157347` | Money, finance, and growth convention; distinct from brand/action green and status pills. |
+
+Orange/amber was removed from Education after reviewing international colour guidance: ISO 3864-2 reserves orange for warning/hazard labels, and the American Council on Education costume code lists Education as light blue (not orange/light-blue conflict avoided by using purple). The four category accents follow the qualitative, colour-blind-aware practice of Okabe & Ito Color Universal Design and IBM Carbon's data-visualization palettes, and each accent has at least 4.5:1 contrast on both the paper (`#fffdf8`) and canvas (`#f4eee2`), exceeding WCAG 2.2 SC 1.4.11 non-text contrast (3:1) and normal-text contrast (4.5:1).
+
+References: [ISO 3864-2:2016](https://www.iso.org/standard/66836.html), [Okabe & Ito Color Universal Design](https://jfly.uni-koeln.de/color/), [IBM Carbon data-visualization color palettes](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes), [W3C WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast), and [ACE academic costume code](https://www.valdosta.edu/administration/president/commencement/history/).

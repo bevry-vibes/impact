@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mockup A+ — Guided narrative with territories · impact redesign</title>
 <style>
-:root { --bg:#f4eee2; --paper:#fffdf8; --ink:#1e2a24; --muted:#667069; --green:#1f6b4f; --green-soft:#dfeee5; --line:#d9d0c0; --gold:#b07c32; --blue:#1d5fd0; --blue-soft:#e4edfb; --amber:#a65f08; --amber-soft:#fbe9d0; --violet:#6741b5; --violet-soft:#eee7fb; --rose:#ad2a5f; --rose-soft:#fae3ed; --shadow:0 18px 50px rgba(50,42,24,.08); }
+:root { --bg:#f4eee2; --paper:#fffdf8; --ink:#1e2a24; --muted:#667069; --green:#1f6b4f; --green-soft:#dfeee5; --line:#d9d0c0; --blue:#1d5fd0; --blue-soft:#e4edfb; --education:#6929c4; --education-soft:#efe7fb; --community:#006d6f; --community-soft:#e0f0ef; --income:#157347; --income-soft:#e2f2e8; --rose:#ad2a5f; --rose-soft:#fae3ed; --shadow:0 18px 50px rgba(50,42,24,.08); }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -60,7 +60,7 @@ h3 { font-size:22px; font-weight:600; }
 .detail-foot { margin-top:10px; color:var(--muted); font-size:11px; }
 .status-pill { display:inline-block; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.06em; padding:2px 6px; border-radius:999px; margin-top:6px; border:1px solid; }
 .status-pill.active { color:var(--green); background:var(--green-soft); border-color:#a8cdb8; }
-.status-pill.historical { color:var(--amber); background:var(--amber-soft); border-color:#e0c590; }
+.status-pill.historical { color:var(--muted); background:#efebe2; border-color:#d6cfc0; }
 .status-pill.inactive { color:#7b7d75; background:#f2eee5; border-color:#d6cfc0; }
 .status-pill.defunct { color:#5f615a; background:#e2dfd5; border:1px dashed #b8b1a2; }
 /* Defunct: clearly disabled — grey, muted, bespoke struck-through name */
@@ -99,12 +99,12 @@ h3 { font-size:22px; font-weight:600; }
 .timeframe-card { border:0; border-left:1px solid var(--line); background:transparent; text-align:left; padding:15px 17px; cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:background .15s ease; }
 .timeframe-card:first-child { border-left:0; }
 .timeframe-card:hover { background:#faf5ea; }
-.timeframe-card.active { background:var(--violet-soft); box-shadow:inset 0 -3px 0 var(--violet); }
-.timeframe-card .tf-kicker { color:var(--violet); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.timeframe-card.active { background:var(--income-soft); box-shadow:inset 0 -3px 0 var(--income); }
+.timeframe-card .tf-kicker { color:var(--income); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
 .timeframe-card .tf-title { font:600 20px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .timeframe-card .tf-scope { color:var(--muted); font-size:11px; font-weight:700; }
 .timeframe-card p { margin:4px 0 0; color:var(--muted); font-size:11.5px; line-height:1.4; }
-.timeframe-card:focus-visible { outline:2px solid var(--violet); outline-offset:-3px; }
+.timeframe-card:focus-visible { outline:2px solid var(--income); outline-offset:-3px; }
 .timeframe-rule { margin:0 0 14px; font-size:11.5px; font-weight:700; }
 .timeframe-rule.ok { color:var(--green); }
 .timeframe-rule.violation { color:var(--rose); background:var(--rose-soft); border:1px solid #e6a9c2; border-radius:10px; padding:8px 10px; }
@@ -113,7 +113,7 @@ h3 { font-size:22px; font-weight:600; }
 .drawer-tf-title { margin-top:16px; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
 .drawer-tf-list { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; }
 .drawer-tf-list li { display:flex; justify-content:space-between; gap:10px; padding:7px 9px; border:1px solid var(--line); border-radius:9px; font-size:11.5px; }
-.drawer-tf-list li.active { border-color:var(--violet); background:var(--violet-soft); }
+.drawer-tf-list li.active { border-color:var(--income); background:var(--income-soft); }
 .drawer-tf-list strong { text-align:right; }
 .drawer-tf-list small { display:block; color:var(--muted); font-weight:500; }
 .lane { border-radius:20px; padding:12px; border:1px solid var(--line); background:rgba(255,253,248,.62); }
@@ -121,9 +121,9 @@ h3 { font-size:22px; font-weight:600; }
 .lane-title i { width:9px; height:9px; border-radius:50%; display:inline-block; }
 .lane-title small { margin-left:auto; color:var(--muted); font-weight:700; letter-spacing:.04em; }
 .lane.software .lane-title { color:var(--blue); } .lane.software .lane-title i { background:var(--blue); }
-.lane.education .lane-title { color:var(--amber); } .lane.education .lane-title i { background:var(--amber); }
-.lane.community .lane-title { color:var(--green); } .lane.community .lane-title i { background:var(--green); }
-.lane.income .lane-title { color:var(--violet); } .lane.income .lane-title i { background:var(--violet); }
+.lane.education .lane-title { color:var(--education); } .lane.education .lane-title i { background:var(--education); }
+.lane.community .lane-title { color:var(--community); } .lane.community .lane-title i { background:var(--community); }
+.lane.income .lane-title { color:var(--income); } .lane.income .lane-title i { background:var(--income); }
 .lane-note { color:var(--muted); font-size:11px; margin:0 5px 12px; }
 .lane-list { display:grid; gap:10px; }
 .node { width:100%; text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px; cursor:pointer; box-shadow:0 6px 16px rgba(50,42,24,.04); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
@@ -134,22 +134,22 @@ h3 { font-size:22px; font-weight:600; }
 .node .n-metric { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
 .node .n-sub { color:var(--muted); font-size:11.5px; margin-top:4px; }
 .node .n-spark { margin-top:10px; height:38px; }
-.node.software .n-spark { color:var(--blue); } .node.education .n-spark { color:var(--amber); } .node.community .n-spark { color:var(--green); } .node.income .n-spark { color:var(--violet); }
+.node.software .n-spark { color:var(--blue); } .node.education .n-spark { color:var(--education); } .node.community .n-spark { color:var(--community); } .node.income .n-spark { color:var(--income); }
 .node .n-axis { display:flex; justify-content:space-between; color:var(--muted); font:10px ui-monospace, monospace; margin-top:3px; }
 .node .n-note { color:var(--muted); font-size:10.5px; margin-top:5px; }
 /* education sub-types */
 .edu-sub { display:grid; gap:10px; }
-.edu-sub .node { border-left:4px solid var(--amber); }
+.edu-sub .node { border-left:4px solid var(--education); }
 .edu-sub .node .n-value { font-size:30px; }
 /* income card timeline 2007-present */
 .income-card .n-value { font-size:26px; }
 .income-card .n-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:10.5px; margin-top:4px; gap:8px; }
 .income-card .n-note { margin-top:6px; }
-.income-card .timeline-note { color:var(--violet); font-size:10px; font-weight:700; margin-top:6px; text-transform:uppercase; letter-spacing:.05em; }
-.income-timeline { margin-top:10px; color:var(--violet); }
+.income-card .timeline-note { color:var(--income); font-size:10px; font-weight:700; margin-top:6px; text-transform:uppercase; letter-spacing:.05em; }
+.income-timeline { margin-top:10px; color:var(--income); }
 .income-timeline svg { display:block; width:100%; height:54px; }
-.income-timeline .zero { fill:var(--violet); fill-opacity:.18; }
-.income-timeline .bar { fill:var(--violet); }
+.income-timeline .zero { fill:var(--income); fill-opacity:.18; }
+.income-timeline .bar { fill:var(--income); }
 /* support callout after income */
 .support { padding:52px 0; border-top:2px solid var(--ink); background:linear-gradient(135deg,#e9f2ea 0%,#f6efe2 100%); }
 .support-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:30px; align-items:center; }
@@ -445,9 +445,11 @@ body.drawer-open .drawer { transform:none; }
     const displayValue = tf?.value || eco.value;
     const displayMetric = tf?.metric || eco.metric;
     const displaySub = tf?.sub || eco.sub;
+    const categoryColors = { software: "#1d5fd0", education: "#6929c4", community: "#006d6f", income: "#157347" };
+    const chartColor = categoryColors[eco.category] || "#1d5fd0";
     const chart = isIncome
       ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : ""
-      : hasSeries ? (eco.id.startsWith("education") ? barChart(eco.series, { width: 400, height: 180, color: "#a65f08", label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: "#1f6b4f", label: eco.name + " series" })) : "";
+      : hasSeries ? (eco.id.startsWith("education") || eco.category === "community" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";
     const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
     const timeframeList = isIncome ? `<div class="drawer-tf-title">Same timeframe rule · all cards</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
       const itemTf = eco.timeframes?.[item.id] || { value: "Not recorded", metric: "Missing" };
