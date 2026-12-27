@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup B — Data workbench · impact redesign</title>
+<style>
+:root { --bg:#0b0f14; --panel:#10161e; --panel-2:#131c26; --line:#223041; --line-soft:#1a2532; --text:#e7eef6; --muted:#8898aa; --accent:#9be27f; --accent-2:#68d6ef; --warning:#f4b860; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:13px/1.45 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button,input { font:inherit; }
+a { color:var(--accent-2); text-decoration:none; }
+.topbar { height:52px; display:flex; align-items:center; gap:14px; padding:0 16px; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+.brand { display:flex; align-items:center; gap:8px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; }
+.mark { width:22px; height:22px; border-radius:6px; background:var(--accent); color:#07120a; display:grid; place-items:center; font-weight:900; }
+.crumb { color:var(--muted); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; }
+.search { flex:1; max-width:420px; position:relative; }
+.search input { width:100%; background:var(--panel-2); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:7px 10px 7px 30px; outline:none; }
+.search input:focus { border-color:var(--accent-2); }
+.search::before { content:"⌕"; position:absolute; left:10px; top:6px; color:var(--muted); font-size:15px; }
+.kbd { position:absolute; right:8px; top:5px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font:10px ui-monospace, monospace; }
+.seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel-2); }
+.seg button { background:transparent; border:0; color:var(--muted); padding:6px 10px; cursor:pointer; font-size:12px; }
+.seg button.active { background:#1d2a39; color:var(--accent); }
+.navtabs { display:flex; gap:4px; margin-left:auto; }
+.navtabs button { background:transparent; border:1px solid transparent; color:var(--muted); padding:6px 9px; border-radius:7px; cursor:pointer; font-size:12px; }
+.navtabs button.active { color:var(--text); background:var(--panel-2); border-color:var(--line); }
+.main { display:grid; grid-template-columns:260px minmax(0,1fr) 300px; min-height:calc(100vh - 52px); }
+.sidebar { border-right:1px solid var(--line); background:#0d131a; padding:14px 10px; overflow:auto; }
+.side-title { color:var(--muted); text-transform:uppercase; letter-spacing:.12em; font-size:10px; font-weight:800; padding:0 8px; margin:4px 0 8px; }
+.cat-group { margin-bottom:14px; }
+.cat-label { display:flex; justify-content:space-between; padding:5px 8px; color:#aab8c8; font-size:11px; font-weight:700; }
+.side-item { width:100%; display:flex; justify-content:space-between; gap:8px; align-items:baseline; background:transparent; border:0; color:var(--muted); text-align:left; padding:6px 8px; border-radius:6px; cursor:pointer; font-size:12px; }
+.side-item:hover { background:#141e2a; color:var(--text); }
+.side-item.active { background:#1a2b20; color:var(--accent); }
+.side-item span { color:var(--muted); font-family:ui-monospace, monospace; font-size:10px; white-space:nowrap; }
+.center { padding:20px 22px; overflow:auto; }
+.rightbar { border-left:1px solid var(--line); background:#0d131a; padding:18px 16px; overflow:auto; }
+.view { display:none; }
+.view.active { display:block; }
+.top-stats { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; margin-bottom:18px; }
+.kpi { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 12px; }
+.kpi span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+.kpi strong { display:block; margin-top:4px; font-size:20px; font-weight:750; letter-spacing:-.02em; }
+.kpi small { color:var(--muted); font-size:10px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.head-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+.head-row .kicker { color:var(--accent-2); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; }
+.head-row h1 { margin:4px 0 3px; font-size:24px; letter-spacing:-.03em; }
+.head-row p { margin:0; color:var(--muted); max-width:620px; }
+.head-metric { text-align:right; }
+.head-metric strong { display:block; font-size:28px; color:var(--accent); letter-spacing:-.03em; }
+.head-metric span { color:var(--muted); font-size:11px; }
+.chart-wrap { color:var(--accent); background:#0c1219; border:1px solid var(--line-soft); border-radius:10px; padding:10px; }
+.chart-wrap svg { display:block; }
+.chart-caption { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:10px; }
+.grid-2 { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:14px; margin-top:14px; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th { text-align:left; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.08em; padding:7px 8px; border-bottom:1px solid var(--line); }
+td { padding:7px 8px; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+td strong { color:var(--text); }
+.mono { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; }
+.bar-row { display:grid; grid-template-columns:140px 1fr 80px; gap:10px; align-items:center; margin:9px 0; font-size:12px; }
+.bar-track { height:8px; border-radius:999px; background:#1a2635; overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px; background:var(--accent); }
+.inspector-title { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; font-weight:800; margin:0 0 8px; }
+.inspector h3 { margin:0 0 6px; font-size:17px; letter-spacing:-.02em; }
+.inspector p { color:var(--muted); margin:0 0 12px; }
+.detail-row { border-top:1px solid var(--line-soft); padding:9px 0; }
+.detail-row span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+.detail-row strong { font-weight:650; }
+.pill { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 7px; font-size:10px; color:var(--muted); }
+.subnav { display:flex; gap:6px; margin-top:12px; }
+.subnav button { background:var(--panel-2); border:1px solid var(--line); color:var(--muted); border-radius:6px; padding:5px 8px; cursor:pointer; font-size:11px; }
+.subnav button.active { color:var(--accent); border-color:#365844; }
+.income-layout { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.income-card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.income-card .k { color:var(--accent-2); font-size:10px; text-transform:uppercase; letter-spacing:.1em; font-weight:800; }
+.income-card .v { font-size:28px; font-weight:800; letter-spacing:-.03em; margin:6px 0; }
+.income-card p { color:var(--muted); margin:0; }
+.source-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.source-card { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:14px; }
+.source-card h3 { margin:0 0 6px; font-size:15px; }
+.source-card p { color:var(--muted); margin:0; }
+@media (max-width:1050px) { .main { grid-template-columns:220px 1fr; } .rightbar { display:none; } .top-stats { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:760px) { .main { display:block; } .sidebar { display:flex; gap:10px; overflow-x:auto; border-right:0; border-bottom:1px solid var(--line); padding:10px; } .cat-group { min-width:180px; } .topbar { flex-wrap:wrap; height:auto; padding:8px 12px; } .navtabs { margin-left:0; } .search { order:5; max-width:none; flex-basis:100%; } .grid-2,.income-layout,.source-grid { grid-template-columns:1fr; } .top-stats { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">i</span><span>impact</span><span class="crumb">/ workbench</span></div>
+  <div class="search"><input id="search" type="search" placeholder="Search ecosystems, metrics, sources…" autocomplete="off"><span class="kbd">/</span></div>
+  <div class="seg" role="group" aria-label="Site view"><button type="button" class="active" data-site="balupton">All</button><button type="button" data-site="bevry">Bevry</button></div>
+  <nav class="navtabs"><button type="button" class="active" data-view="explore">Explorer</button><button type="button" data-view="income">Income</button><button type="button" data-view="sources">Sources</button></nav>
+</header>
+<div class="main">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="center">
+    <section class="view active" id="view-explore">
+      <div class="top-stats" id="kpis"></div>
+      <div class="grid-2" style="margin-top:0">
+        <div class="panel">
+          <div class="head-row"><div><div class="kicker" id="eco-cat"></div><h1 id="eco-name"></h1><p id="eco-detail"></p></div><div class="head-metric"><strong id="eco-value"></strong><span id="eco-metric"></span></div></div>
+          <div class="chart-wrap" id="eco-chart"></div>
+          <div class="chart-caption"><span id="chart-note">Hover points for exact recorded values.</span><a id="eco-source" href="#" target="_blank" rel="noreferrer">Open source ↗</a></div>
+        </div>
+        <div class="panel">
+          <p class="inspector-title">Recorded series</p>
+          <div id="eco-series-table"></div>
+          <div class="subnav"><button type="button" class="active">Chart</button><button type="button">Table</button><button type="button">JSON</button></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="head-row" style="margin-bottom:8px"><div><div class="kicker">Top ecosystems in this view</div><h3 style="margin:5px 0 0;font-size:16px">Compare the largest recorded footprints</h3></div></div>
+        <div id="compare-bars"></div>
+      </div>
+    </section>
+    <section class="view" id="view-income">
+      <div class="income-layout" id="income-cards"></div>
+      <div class="panel">
+        <div class="head-row"><div><div class="kicker">Income ledger · separate by nature</div><h1>Invoices, wages, and pack sales</h1><p>Billing uses career-year averages over 20 years including zero-income years. Employee PAYG income and Coda pack sales stay separate. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices, not separate income.</p></div></div>
+        <table id="income-table"></table>
+      </div>
+      <div class="grid-2">
+        <div class="panel"><p class="inspector-title">Employee records</p><table id="employee-table"></table></div>
+        <div class="panel"><p class="inspector-title">Coda Packs observed</p><table id="coda-table"></table></div>
+      </div>
+    </section>
+    <section class="view" id="view-sources">
+      <div class="panel"><div class="head-row"><div><div class="kicker">Evidence policy</div><h1>Every number has a provenance.</h1><p>Public APIs first; owner-verified snapshots clearly labelled; private billing contacts, tax identifiers, and personal references never published.</p></div></div><div class="source-grid" id="source-grid"></div></div>
+    </section>
+  </main>
+  <aside class="rightbar inspector" id="inspector"></aside>
+</div>
+<script src="mockup-data.js"></script><script src="mockup-common.js"></script>
+<script>
+(function () {
+  const { esc, num, money, siteData, sparkline, barChart, lineChart } = window.MockupCommon;
+  const state = { site: "balupton", view: "explore", selected: "npm-bevryme", query: "" };
+  const $ = (id) => document.getElementById(id);
+  function renderSidebar() {
+    const view = siteData(state.site);
+    const q = state.query.trim().toLowerCase();
+    const cats = view.all.categories.map((cat) => ({ ...cat, items: view.ecosystems.filter((eco) => eco.category === cat.id && (!q || (eco.name + " " + eco.metric + " " + eco.detail + " " + eco.category).toLowerCase().includes(q))) })).filter((cat) => cat.items.length);
+    $("sidebar").innerHTML = `<div><div class="side-title">Ecosystems · ${view.ecosystems.length}</div>${cats.map((cat) => `<div class="cat-group"><div class="cat-label"><span>${esc(cat.label)}</span><span>${cat.items.length}</span></div>${cat.items.map((eco) => `<button type="button" class="side-item ${eco.id === state.selected ? "active" : ""}" data-select="${eco.id}"><span style="color:inherit;font:inherit">${esc(eco.name)}</span><span>${esc(eco.value)}</span></button>`).join("")}</div>`).join("")}</div>`;
+    if (!cats.some((cat) => cat.items.some((eco) => eco.id === state.selected))) {
+      const first = cats[0]?.items[0];
+      if (first) state.selected = first.id;
+    }
+  }
+  function renderKpis() {
+    const view = siteData(state.site);
+    $("kpis").innerHTML = view.hero.map((item) => `<div class="kpi"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong><small>${esc(item.sub)}</small></div>`).join("") + `<div class="kpi"><span>Snapshot</span><strong>28 Dec</strong><small>2026 · verified sources</small></div>`;
+  }
+  function renderExplorer() {
+    const view = siteData(state.site);
+    const eco = view.ecosystems.find((item) => item.id === state.selected) || view.ecosystems[0];
+    if (!eco) return;
+    $("eco-cat").textContent = eco.category + " · " + eco.metric;
+    $("eco-name").textContent = eco.name;
+    $("eco-detail").textContent = eco.detail;
+    $("eco-value").textContent = eco.value;
+    $("eco-metric").textContent = eco.sub;
+    $("eco-source").href = eco.url;
+    const chart = eco.series && eco.series.length
+      ? (eco.id === "education" || eco.id === "discourse" || eco.id.startsWith("repos") || eco.id.startsWith("npm") || eco.id === "gists" ? lineChart(eco.series, { width: 680, height: 240, color: "#9be27f", label: eco.name + " series" }) : barChart(eco.series, { width: 680, height: 240, color: "#68d6ef", money: true, label: eco.name + " series" }))
+      : `<div style="padding:32px 10px;text-align:center;color:#8898aa"><strong style="display:block;color:#e7eef6;font-size:18px">Recorded current value only</strong>This source exposes no public historical series; the recorded value is ${esc(eco.value)}.</div>`;
+    $("eco-chart").innerHTML = chart;
+    $("eco-series-table").innerHTML = eco.series && eco.series.length
+      ? `<table><thead><tr><th>Period</th><th>Value</th></tr></thead><tbody>${eco.series.slice(-8).reverse().map((row) => `<tr><td class="mono">${esc(row.label)}</td><td class="mono"><strong>${num(row.value)}</strong></td></tr>`).join("")}</tbody></table>`
+      : `<table><tr><td class="mono">Current</td><td class="mono"><strong>${esc(eco.value)}</strong></td></tr></table>`;
+    $("inspector").innerHTML = `<p class="inspector-title">Inspector</p><h3>${esc(eco.name)}</h3><p>${esc(eco.detail)}</p><div class="detail-row"><span>Category</span><strong>${esc(eco.category)}</strong></div><div class="detail-row"><span>Headline</span><strong>${esc(eco.value)} · ${esc(eco.metric)}</strong></div><div class="detail-row"><span>Detail</span><strong>${esc(eco.sub)}</strong></div><div class="detail-row"><span>Evidence type</span><strong>${eco.id.includes("billing") || eco.id === "employee-income" || eco.id === "coda-packs" || eco.id === "tidelift" ? "Owner-verified / anonymised aggregate" : "Public API / recorded snapshot"}</strong></div><div class="detail-row"><span>Drill-down</span><span class="pill">Dataset explorer</span> <span class="pill">JSON endpoint</span> <span class="pill">Source link</span></div><p style="margin-top:14px"><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    const top = [...view.ecosystems].filter((x) => x.series && x.series.length).slice(0, 8);
+    $("compare-bars").innerHTML = top.map((item) => `<div class="bar-row"><button type="button" class="side-item" data-select="${item.id}" style="padding:0;color:#cbd7e5">${esc(item.name)}</button><div class="bar-track"><div class="bar-fill" style="width:${Math.max(6, Math.min(100, (item.series.length * 9)))}%"></div></div><span class="mono" style="text-align:right">${esc(item.value)}</span></div>`).join("");
+  }
+  function renderIncome() {
+    const all = window.IMPACT_MOCKUP;
+    const b = all.billing;
+    $("income-cards").innerHTML = state.site === "bevry"
+      ? `<div class="income-card"><div class="k">Billing · Bevry</div><div class="v">$2,600</div><p>avg USD / career year · 20 invoices · 4 clients</p></div><div class="income-card"><div class="k">Career span</div><div class="v">20 yrs</div><p>2007–2026, zero-filled including years with no invoice</p></div><div class="income-card"><div class="k">Coda Packs</div><div class="v">$212.80</div><p>net observed MRR after Coda 30% fee · 29 paid subs observed</p></div>`
+      : `<div class="income-card"><div class="k">All billing</div><div class="v">AUD 11,079.50</div><p>avg / career year · 110 invoices · 29 anonymised clients</p></div><div class="income-card"><div class="k">Employee income</div><div class="v">${money(all.employee.metrics.recordedGrossCents)}</div><p>recorded gross · 2 employers · 7 PAYG/payslip records</p></div><div class="income-card"><div class="k">Coda Packs</div><div class="v">$212.80</div><p>net observed MRR after Coda 30% fee · 29 paid subs observed</p></div>`;
+    const rows = state.site === "bevry" ? [b[0]] : b;
+    $("income-table").innerHTML = `<thead><tr><th>View</th><th>Scope</th><th>Invoices</th><th>Clients</th><th>Career years</th><th>Avg invoices / yr</th><th>Avg primary currency / yr</th></tr></thead><tbody>${rows.map((p) => `<tr><td><strong>${esc(p.label)}</strong></td><td>${esc(p.scope === "bevry" ? "Bevry projects" : p.scope === "non-bevry" ? "Non-Bevry projects" : "All projects (superset)")}</td><td class="mono">${num(p.invoices)}</td><td class="mono">${num(p.clients)}</td><td class="mono">${p.careerYears}</td><td class="mono">${p.avgInvoices}</td><td class="mono"><strong>${p.currency} ${num(p.avgCareer)}</strong></td></tr>`).join("")}${state.site === "bevry" ? "" : `<tr><td><strong>Employee income</strong></td><td>PAYG wages (not invoices)</td><td class="mono">2 employers</td><td class="mono">7 records</td><td class="mono">2008–2017</td><td class="mono">—</td><td class="mono"><strong>${money(all.employee.metrics.recordedGrossCents)} gross</strong></td></tr><tr><td><strong>Coda Packs</strong></td><td>Observed paid subs (not invoices)</td><td class="mono">6 packs</td><td class="mono">29 subs</td><td class="mono">2025 snapshot</td><td class="mono">—</td><td class="mono"><strong>$304 gross MRR</strong></td></tr>`}</tbody>`;
+    $("employee-table").innerHTML = `<thead><tr><th>Record</th><th>Gross</th><th>Tax</th><th>Net</th></tr></thead><tbody>${all.employee.records.map((r) => `<tr><td>${esc(r.employer)} <span class="mono">· ${esc(r.period)}</span></td><td class="mono">${money(r.gross)}</td><td class="mono">${money(r.tax)}</td><td class="mono">${money(r.net)}</td></tr>`).join("")}</tbody>`;
+    $("coda-table").innerHTML = `<thead><tr><th>Pack</th><th>Paid subs</th><th>Gross MRR</th></tr></thead><tbody>${all.coda.packs.filter((p) => p.sales).map((p) => `<tr><td>${esc(p.name)}</td><td class="mono">${num(p.sales.paidSubscriptions)}</td><td class="mono">${money(p.sales.grossMrrCents)}</td></tr>`).join("")}</tbody>`;
+  }
+  function renderSources() {
+    const cards = [
+      ["Public APIs", "npm / ecosyste.ms, GitHub, GitLab, Stack Exchange, crates.io, Discourse, YouTube, Medium, Bluesky, iNaturalist, Cloudflare, GitHub Sponsors, Open Collective."],
+      ["Owner-verified snapshots", "TideLift + Hyperwallet history, YouTube Studio 28-day analytics, ResearchGate profile, Medium creator stats, employee PAYG/payslip records, Coda pack sale notifications."],
+      ["Anonymised billing", "Strongbox-decrypted bevry/billing checkout; project-relation views bevry, consulting, balupton; 20 career years since 2007 zero-filled; no client, project, contact, or invoice IDs."],
+      ["Explicit exclusion / honesty", "Archived website ranking claims marked unverified unless backed by a current API; CV legacy claims kept in repo only; personal references/recommendations confidential; no estimates."],
+    ];
+    $("source-grid").innerHTML = cards.map(([title, body]) => `<article class="source-card"><h3>${esc(title)}</h3><p>${esc(body)}</p></article>`).join("");
+  }
+  function renderAll() {
+    renderSidebar(); renderKpis(); renderExplorer(); renderIncome(); renderSources();
+    document.querySelectorAll("[data-view]").forEach((btn) => btn.classList.toggle("active", btn.dataset.view === state.view));
+    document.querySelectorAll(".view").forEach((view) => view.classList.toggle("active", view.id === "view-" + state.view));
+  }
+  document.addEventListener("click", (event) => {
+    const site = event.target.closest("[data-site]");
+    if (site) { state.site = site.dataset.site; document.querySelectorAll("[data-site]").forEach((b) => b.classList.toggle("active", b === site)); renderAll(); return; }
+    const view = event.target.closest("[data-view]");
+    if (view) { state.view = view.dataset.view; renderAll(); return; }
+    const select = event.target.closest("[data-select]");
+    if (select) { state.selected = select.dataset.select; renderSidebar(); renderExplorer(); return; }
+  });
+  $("search").addEventListener("input", (event) => { state.query = event.target.value; renderSidebar(); });
+  document.addEventListener("keydown", (event) => { if (event.key === "/" && document.activeElement !== $("search")) { event.preventDefault(); $("search").focus(); } });
+  renderAll();
+})();
+</script>
+</body>
+</html>

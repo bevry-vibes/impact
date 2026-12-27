@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact redesign — concept gallery</title>
+<style>
+:root { --bg:#f4f1ea; --paper:#fffdf8; --ink:#20231f; --muted:#6a6e66; --line:#d9d2c4; --accent:#1f6b4f; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+header { padding:44px 0 22px; border-bottom:1px solid var(--line); }
+.eyebrow { margin:0 0 8px; color:var(--accent); text-transform:uppercase; letter-spacing:.13em; font-size:11px; font-weight:800; }
+h1 { margin:0; font:500 clamp(34px,5vw,56px)/1.05 Georgia, "Times New Roman", serif; letter-spacing:-.03em; }
+.lede { max-width:720px; color:var(--muted); margin:14px 0 0; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:26px 0 30px; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:0 10px 30px rgba(50,42,24,.06); display:flex; flex-direction:column; gap:12px; }
+.card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.tag { font:700 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform:uppercase; letter-spacing:.09em; padding:4px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.card h2 { margin:4px 0 0; font:500 27px/1.08 Georgia, serif; letter-spacing:-.02em; }
+.card p { margin:0; color:#4e534b; font-size:13.5px; }
+.card ul { margin:0; padding-left:18px; color:#4e534b; font-size:13px; }
+.card li { margin:4px 0; }
+.preview { border:1px solid var(--line); border-radius:14px; padding:12px; background:#f7f4ed; min-height:118px; display:grid; gap:7px; align-content:start; }
+.preview .p-row { display:flex; gap:7px; }
+.preview .p-block { height:12px; border-radius:4px; background:#d8d2c4; flex:1; }
+.preview .p-block.big { height:30px; background:#c8d9ce; }
+.preview .p-block.accent { background:#1f6b4f; }
+.preview.dark { background:#0d131a; border-color:#223041; }
+.preview.dark .p-block { background:#243446; } .preview.dark .p-block.big { background:#9be27f; } .preview.dark .p-block.accent { background:#68d6ef; }
+.preview.atlas .p-block { background:#c7dcf4; } .preview.atlas .p-block.big { background:#1d5fd0; } .preview.atlas .p-block.accent { background:#0f8a62; }
+.preview.ledger .p-block { background:#e2dccf; } .preview.ledger .p-block.big { background:#a8431f; } .preview.ledger .p-block.accent { background:#1c6b4d; }
+.meta { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:2px; }
+.meta div { border-top:1px solid var(--line); padding-top:9px; }
+.meta span { display:block; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; font-size:10px; font-weight:800; }
+.meta strong { display:block; margin-top:3px; font-weight:650; font-size:12.5px; }
+.open { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:var(--ink); color:#fff; text-decoration:none; border-radius:999px; padding:9px 15px; font-size:12px; font-weight:750; margin-top:auto; }
+.recommend { margin:0 0 34px; border:1px solid var(--line); background:var(--paper); border-radius:20px; padding:20px; }
+.recommend h2 { font:500 24px/1.1 Georgia, serif; margin:0 0 8px; }
+.recommend p { margin:0; color:#4e534b; }
+.recommend b { color:var(--ink); }
+footer { padding:24px 0 46px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Impact redesign · concept gallery</p>
+    <h1>Four ways to reimagine the impact site.</h1>
+    <p class="lede">Each mockup uses the current snapshot numbers (including the new employee income records and Coda Packs) inside a distinct structure. They are standalone HTML previews — no production pages have been changed yet.</p>
+  </header>
+  <div class="grid">
+    <article class="card">
+      <div class="card-head"><div><span class="tag">Concept A · Story</span><h2>Guided narrative</h2></div></div>
+      <div class="preview"><div class="p-row"><div class="p-block big accent"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div></div></div>
+      <p><b>Idea:</b> lead with plain-language chapters — At a glance, Journey, Ecosystems, Money, Reach, Method — and keep technical detail one click away in a drawer.</p>
+      <ul><li>Strongest for first-time visitors, sponsors, grant reviewers, and press.</li><li>Editorial serif headlines + calm ivory palette signal “public record, not dashboard”.</li><li>Risk: less dense for analysts who want to compare many series at once.</li></ul>
+      <div class="meta"><div><span>Best for</span><strong>Story & comprehension</strong></div><div><span>Interaction</span><strong>Section anchors + detail drawer</strong></div></div>
+      <a class="open" href="concept-1-narrative.html">Open Concept A ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><span class="tag">Concept B · Workbench</span><h2>Data workbench</h2></div></div>
+      <div class="preview dark"><div class="p-row"><div class="p-block accent"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div></div>
+      <p><b>Idea:</b> a fast three-pane workbench: searchable ecosystem list, central chart/table, right inspector, plus dedicated Income and Sources views.</p>
+      <ul><li>Best for power users, verification, comparisons, and drill-down analysis.</li><li>Site switch, search, keyboard “/” focus, tabs, and inspector make every metric feel inspectable.</li><li>Risk: can feel technical to a casual visitor on first load.</li></ul>
+      <div class="meta"><div><span>Best for</span><strong>Analysis & verification</strong></div><div><span>Interaction</span><strong>Search + select + inspector</strong></div></div>
+      <a class="open" href="concept-2-workbench.html">Open Concept B ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><span class="tag">Concept C · Atlas</span><h2>Impact atlas</h2></div></div>
+      <div class="preview atlas"><div class="p-row"><div class="p-block big"></div><div class="p-block big accent"></div><div class="p-block big"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div><div class="p-block big"></div></div></div>
+      <p><b>Idea:</b> show the breadth of work as a map of five territories — Software, Education, Community, Consulting & income, Misc — with a year lens and node inspector.</p>
+      <ul><li>Best for communicating scope and relationships at a glance; feels exploratory and warm.</li><li>Year lens connects milestones (2008 Platform Interactive, 2017 News Corp, 2021 Dorothy, 2025 Coda sales).</li><li>Risk: five lanes can get busy on small screens; should stack cleanly.</li></ul>
+      <div class="meta"><div><span>Best for</span><strong>Breadth & exploration</strong></div><div><span>Interaction</span><strong>Map lanes + year slider</strong></div></div>
+      <a class="open" href="concept-3-atlas.html">Open Concept C ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><span class="tag">Concept D · Ledger</span><h2>Public ledger</h2></div></div>
+      <div class="preview ledger"><div class="p-row"><div class="p-block big"></div><div class="p-block big accent"></div></div><div class="p-row"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div><div class="p-row"><div class="p-block big"></div><div class="p-block big"></div></div></div>
+      <p><b>Idea:</b> an accountability ledger with three tabs — Overview, Income ledger, Evidence & status — verification badges, expandable rows, and explicit exclusions.</p>
+      <ul><li>Best for trust, funding applications, financial clarity, and audit-style reading.</li><li>Makes “invoices ≠ wages ≠ pack sales” impossible to miss and shows what stays private.</li><li>Risk: more austere; less playful exploration than Atlas or Workbench.</li></ul>
+      <div class="meta"><div><span>Best for</span><strong>Trust & income clarity</strong></div><div><span>Interaction</span><strong>Tabs + expandable ledger rows</strong></div></div>
+      <a class="open" href="concept-4-ledger.html">Open Concept D ↗</a>
+    </article>
+  </div>
+  <section class="recommend">
+    <h2>How to choose</h2>
+    <p><b>If the site is mainly for strangers, sponsors, and grant reviewers:</b> Concept A gives the clearest first read. <b>If it is mainly for analysts and power users:</b> Concept B is the strongest working tool. <b>If breadth and exploration matter most:</b> Concept C communicates the ecosystem map best. <b>If financial transparency and evidence are the headline:</b> Concept D makes the accounting boundaries explicit. My recommendation is to pick one primary direction and optionally borrow one or two interaction ideas from the others (for example: the ledger’s income table inside the narrative concept, or the workbench inspector inside the atlas).</p>
+  </section>
+  <footer>Mockups use actual snapshot data from 28 Dec 2026. Shared mockup data lives in mockup-data.js; each concept is self-contained and works offline from this folder.</footer>
+</div>
+</body>
+</html>
