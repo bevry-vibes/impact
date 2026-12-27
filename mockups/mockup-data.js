@@ -1,5 +1,5 @@
 window.IMPACT_MOCKUP = {
-  "generatedAt": "2026-12-27T21:30:03.232Z",
+  "generatedAt": "2026-12-27T22:05:22.255Z",
   "dateLabel": "28 Dec 2026",
   "sites": {
     "balupton": {
@@ -1209,8 +1209,8 @@ window.IMPACT_MOCKUP = {
         "bevry"
       ],
       "metric": "Avg per career year",
-      "value": "Not recorded",
-      "sub": "No annual revenue ledger; only one MRR snapshot (2025-04-23)",
+      "value": "AUD 471.96",
+      "sub": "20-year career average (2007–2026, zero-filled) · Stripe net receipts AUD 9,439.13 ÷ 20",
       "series": [
         {
           "label": "2007",
@@ -1274,27 +1274,27 @@ window.IMPACT_MOCKUP = {
         },
         {
           "label": "2022",
-          "value": 0
+          "value": 7159
         },
         {
           "label": "2023",
-          "value": 0
+          "value": 130872
         },
         {
           "label": "2024",
-          "value": 0
+          "value": 311480
         },
         {
           "label": "2025",
-          "value": 30400
+          "value": 356549
         },
         {
           "label": "2026",
-          "value": 0
+          "value": 137853
         }
       ],
-      "seriesNote": "Single owner-verified observation from 2025-04-23 sale notification emails; zero-filled 2007–2026. Not annual revenue or a payout ledger.",
-      "detail": "Observed paid Coda Pack subscriptions from owner-verified Coda sale notification emails (2025-04-23): CoinGecko 6 paid subs/$168 gross MRR, Zapier Hooks 20/$116, Formatting 3/$20; total 29 paid subscriptions/$304 gross MRR → $212.80 net after Coda's 30% fee. Customer/workspace names withheld; no Stripe Express payout export available.",
+      "seriesNote": "Stripe Express net receipts by year (AUD, after fees and refunds), 2007–2026 zero-filled; exports start 2022-12-07.",
+      "detail": "Coda Packs published by Benjamin Lupton / Bevry. Stripe Express exports (2022-12-07 to 2026-12-26): 1,520 payments, 86 refunds, 46 payouts; net receipts AUD 9,439.13 after AUD 336.01 refunds and AUD 13.73 fees; payouts AUD 8,627.18; remaining balance AUD 811.95. Customer/payer identifiers and bank details withheld. Sale notification snapshot (2025-04-23): 29 paid subscriptions, USD 304 gross MRR; customer names withheld.",
       "url": "https://coda.io/@balupton/packs",
       "status": "active",
       "statusLabel": "Active · published packs",
@@ -1306,19 +1306,19 @@ window.IMPACT_MOCKUP = {
           "sub": "29 paid subs · USD 212.80 net after Coda 30% fee · observed 2025-04-23"
         },
         "yearly": {
-          "value": "Not recorded",
+          "value": "AUD 471.96",
           "metric": "Avg per career year",
-          "sub": "No annual revenue ledger; only one MRR snapshot (2025-04-23)"
+          "sub": "20-year career average (2007–2026, zero-filled) · Stripe net receipts AUD 9,439.13 ÷ 20"
         },
         "lifespan": {
-          "value": "Not recorded",
+          "value": "AUD 9,439.13",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "No payout ledger; observed MRR is a point-in-time snapshot"
+          "sub": "Net Stripe receipts after AUD 336.01 refunds and AUD 13.73 fees · 46 payouts AUD 8,627.18 · balance AUD 811.95"
         },
         "rolling12": {
-          "value": "Not recorded",
+          "value": "AUD 1,409.59",
           "metric": "Rolling 12 months",
-          "sub": "No 12-month revenue ledger; only one MRR snapshot (2025-04-23)"
+          "sub": "Net Stripe receipts after fees/refunds · 2025-12-27 to 2026-12-26"
         }
       }
     },
@@ -1697,11 +1697,92 @@ window.IMPACT_MOCKUP = {
         "bevry"
       ],
       "metric": "Avg per career year",
-      "value": "Not recorded",
-      "sub": "Rolling 365-day window only; no 20-year yearly series",
-      "series": [],
-      "seriesNote": "No public yearly series; ThanksDev exposes rolling 30-day and 365-day windows only.",
-      "detail": "ThanksDev public dependee API for gh/bevry: $10.07 from 1 donor in the last 30 days; $219.74 from 11 donors in the last 365 days (4 qualifying at the 100-cent threshold). No per-year history.",
+      "value": "USD 36.40",
+      "sub": "20-year career average (2007–2026, zero-filled) · USD 727.92 ÷ 20",
+      "series": [
+        {
+          "label": "2007",
+          "value": 0
+        },
+        {
+          "label": "2008",
+          "value": 0
+        },
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 0
+        },
+        {
+          "label": "2012",
+          "value": 0
+        },
+        {
+          "label": "2013",
+          "value": 0
+        },
+        {
+          "label": "2014",
+          "value": 0
+        },
+        {
+          "label": "2015",
+          "value": 0
+        },
+        {
+          "label": "2016",
+          "value": 0
+        },
+        {
+          "label": "2017",
+          "value": 0
+        },
+        {
+          "label": "2018",
+          "value": 0
+        },
+        {
+          "label": "2019",
+          "value": 0
+        },
+        {
+          "label": "2020",
+          "value": 0
+        },
+        {
+          "label": "2021",
+          "value": 0
+        },
+        {
+          "label": "2022",
+          "value": 133
+        },
+        {
+          "label": "2023",
+          "value": 3306
+        },
+        {
+          "label": "2024",
+          "value": 12789
+        },
+        {
+          "label": "2025",
+          "value": 31606
+        },
+        {
+          "label": "2026",
+          "value": 24958
+        }
+      ],
+      "seriesNote": "ThanksDev owner-dashboard income by year (USD), 2007–2026 zero-filled; ledger starts 2022-12-26; non-owned accounts excluded.",
+      "detail": "ThanksDev owner-authenticated dashboard history for gh/bevry only: 344 distributions from 32 donors totalling USD 727.92 since 2022-12-26; 5 payouts totalling USD 414.00; current balance USD 315.00. Other dashboard accounts without owner access/withdrawal rights excluded. Public rolling windows: USD 10.07 last 30 days, USD 219.74 last 365 days.",
       "url": "https://thanks.dev/d/gh/bevry",
       "status": "active",
       "statusLabel": "Active · rolling window",
@@ -1713,19 +1794,19 @@ window.IMPACT_MOCKUP = {
           "sub": "1 donor · current rolling 30-day window"
         },
         "yearly": {
-          "value": "Not recorded",
+          "value": "USD 36.40",
           "metric": "Avg per career year",
-          "sub": "Rolling 365-day window only; no 20-year yearly series"
+          "sub": "20-year career average (2007–2026, zero-filled) · USD 727.92 ÷ 20"
         },
         "lifespan": {
-          "value": "Not recorded",
+          "value": "USD 727.92",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "No public per-year history; rolling windows only"
+          "sub": "344 distributions from 32 donors since 2022-12-26 · 5 payouts USD 414.00 · balance USD 315.00"
         },
         "rolling12": {
-          "value": "USD 219.74",
+          "value": "USD 249.58",
           "metric": "Rolling 12 months",
-          "sub": "11 donors · published last-365-day window"
+          "sub": "Owner dashboard last-365-day window · 2025-12-21 to 2026-12-21"
         }
       }
     },
@@ -7020,7 +7101,7 @@ window.IMPACT_MOCKUP = {
         "average": [
           {
             "currency": "AUD",
-            "amount": 11079.5
+            "amount": 11551.46
           },
           {
             "currency": "USD",
@@ -7042,7 +7123,7 @@ window.IMPACT_MOCKUP = {
         "lifespan": [
           {
             "currency": "AUD",
-            "amount": 221590.03
+            "amount": 231029.16
           },
           {
             "currency": "USD",
@@ -7061,7 +7142,7 @@ window.IMPACT_MOCKUP = {
             "amount": 1065.93
           }
         ],
-        "note": "Uses All project invoices; Bevry project invoices is a subset and is not added again. Coda Packs has no full-history ledger."
+        "note": "Uses All project invoices (Bevry project invoices is a subset and not added again) + TideLift + Coda Packs. Stripe net receipts net of refunds/fees."
       },
       {
         "id": "consulting",
@@ -7127,26 +7208,26 @@ window.IMPACT_MOCKUP = {
         "average": [
           {
             "currency": "USD",
-            "amount": 613.7
+            "amount": 650.1
           }
         ],
         "lifespan": [
           {
             "currency": "USD",
-            "amount": 12274
+            "amount": 13001.92
           }
         ],
-        "note": "Recorded lifespan accounts only: GitHub Sponsors + Open Collective. ThanksDev and Liberapay have no lifespan ledger."
+        "note": "Recorded lifespan accounts: GitHub Sponsors + Open Collective + ThanksDev owner dashboard history (gh/bevry only; non-owned accounts excluded). Liberapay has no ledger."
       }
     ],
     "allColumnsAverage": [
       {
         "currency": "AUD",
-        "amount": 24842.84
+        "amount": 25314.8
       },
       {
         "currency": "USD",
-        "amount": 10325.5
+        "amount": 10361.9
       },
       {
         "currency": "EUR",
@@ -7164,11 +7245,11 @@ window.IMPACT_MOCKUP = {
     "allTime": [
       {
         "currency": "AUD",
-        "amount": 496856.79
+        "amount": 506295.92
       },
       {
         "currency": "USD",
-        "amount": 206510
+        "amount": 207237.92
       },
       {
         "currency": "EUR",
@@ -7183,7 +7264,7 @@ window.IMPACT_MOCKUP = {
         "amount": 1065.93
       }
     ],
-    "note": "Per-currency totals only: currencies are never converted or summed. Recorded ledgers only — Coda Packs, ThanksDev, and Liberapay have no full-history ledger; consulting service categories can overlap multi-service invoices."
+    "note": "Per-currency totals only: currencies are never converted or summed. Recorded ledgers only — Liberapay has no full-history ledger; consulting service categories can overlap multi-service invoices. ThanksDev includes gh/bevry owner history only; non-owned dashboard accounts are excluded."
   },
   "incomeTotalsBevry": {
     "careerYears": 20,
@@ -7199,7 +7280,7 @@ window.IMPACT_MOCKUP = {
           },
           {
             "currency": "AUD",
-            "amount": 195
+            "amount": 666.96
           },
           {
             "currency": "CAD",
@@ -7213,14 +7294,14 @@ window.IMPACT_MOCKUP = {
           },
           {
             "currency": "AUD",
-            "amount": 3900
+            "amount": 13339.13
           },
           {
             "currency": "CAD",
             "amount": 1065.93
           }
         ],
-        "note": "Bevry-only view: Bevry project invoices plus TideLift; Coda Packs has no full-history ledger."
+        "note": "Bevry-only view: Bevry project invoices + TideLift + Coda Packs; Stripe net receipts net of refunds/fees."
       },
       {
         "id": "sponsor",
@@ -7228,26 +7309,26 @@ window.IMPACT_MOCKUP = {
         "average": [
           {
             "currency": "USD",
-            "amount": 613.7
+            "amount": 650.1
           }
         ],
         "lifespan": [
           {
             "currency": "USD",
-            "amount": 12274
+            "amount": 13001.92
           }
         ],
-        "note": "Recorded lifespan accounts only: GitHub Sponsors + Open Collective. ThanksDev and Liberapay have no lifespan ledger."
+        "note": "Recorded lifespan accounts: GitHub Sponsors + Open Collective + ThanksDev owner dashboard history (gh/bevry only; non-owned accounts excluded). Liberapay has no ledger."
       }
     ],
     "allColumnsAverage": [
       {
         "currency": "USD",
-        "amount": 3873.7
+        "amount": 3910.1
       },
       {
         "currency": "AUD",
-        "amount": 195
+        "amount": 666.96
       },
       {
         "currency": "CAD",
@@ -7257,17 +7338,17 @@ window.IMPACT_MOCKUP = {
     "allTime": [
       {
         "currency": "USD",
-        "amount": 77474
+        "amount": 78201.92
       },
       {
         "currency": "AUD",
-        "amount": 3900
+        "amount": 13339.13
       },
       {
         "currency": "CAD",
         "amount": 1065.93
       }
     ],
-    "note": "Bevry-only view: excludes consulting, employee, and all-project invoice cards. Per-currency totals only — currencies are never converted or summed. Recorded ledgers only; Coda Packs, ThanksDev, and Liberapay have no full-history ledger."
+    "note": "Per-currency totals only: currencies are never converted or summed. Recorded ledgers only — Liberapay has no full-history ledger; consulting service categories can overlap multi-service invoices. ThanksDev includes gh/bevry owner history only; non-owned dashboard accounts are excluded."
   }
 };

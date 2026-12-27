@@ -245,6 +245,7 @@ export function buildCodaPayload(snapshot) {
     repo: data.repo || null,
     metrics: data.metrics,
     packs: data.packs || [],
+    stripeExpress: data.stripeExpress || null,
   };
 }
 

@@ -631,6 +631,13 @@ async function loadSummary() {
       setText("funding-td-30", formatCurrencyCents(sources.thanksdev.monthlySponsorshipCents || 0));
       setText("funding-td-365", formatCurrencyCents(sources.thanksdev.annualSponsorshipCents || 0));
       setText("funding-td-donors", formatNumber(sources.thanksdev.windows?.last365Days?.donorCount || 0));
+      const tdHistory = sources.thanksdev.ownerHistory;
+      if (tdHistory) {
+        setText("funding-td-total", formatCurrencyCents(tdHistory.metrics?.totalReceivedUsdCents || 0));
+        setText("funding-td-payouts", formatCurrencyCents(tdHistory.metrics?.payoutTotalUsdCents || 0));
+        setText("funding-td-balance", formatCurrencyCents(tdHistory.metrics?.currentBalanceUsdCents || 0));
+        setText("funding-td-since", String(tdHistory.metrics?.firstTransactionAt || "").slice(0, 10) || "—");
+      }
     }
     if (sources.liberapay) {
       setText("funding-lp-receiving", formatCurrencyAmount(sources.liberapay.receiving?.amount ?? 0, sources.liberapay.receiving?.currency || "USD"));
@@ -804,6 +811,15 @@ async function loadSummary() {
       setText("coda-sale-notifications", formatNumber(coda.observedSaleNotifications || 0));
       setText("coda-draft-packs", formatNumber(coda.draftPacks || 0));
       setText("coda-repo-stars", formatNumber(coda.repoStars || 0));
+      setText("coda-stripe-net", formatCurrencyAmount((coda.stripeNetAudCents || 0) / 100, "AUD"));
+      setText("coda-stripe-payouts", formatCurrencyAmount((coda.stripePayoutAudCents || 0) / 100, "AUD"));
+      setText("coda-stripe-payout-count", formatNumber(coda.stripePayoutCount || 0));
+      setText("coda-stripe-balance", formatCurrencyAmount((coda.stripeBalanceAudCents || 0) / 100, "AUD"));
+      setText("coda-stripe-payments", formatNumber(coda.stripePaymentCount || 0));
+      setText("coda-stripe-refunds", formatNumber(coda.stripeRefundCount || 0));
+      setText("coda-stripe-trailing", formatCurrencyAmount((coda.stripeTrailing12NetAudCents || 0) / 100, "AUD"));
+      setText("coda-stripe-first", String(coda.stripeFirstAt || "").slice(0, 10) || "—");
+      setText("coda-stripe-last", String(coda.stripeLastAt || "").slice(0, 10) || "—");
     }
     const employeeIncome = data.metrics.employeeIncome;
     if (employeeIncome) {
@@ -1293,6 +1309,32 @@ function buildDatasetDefs(site) {
   });
 
   defs.push({
+    id: "thanksdev-history",
+    label: "ThanksDev history",
+    description: "Owner-authenticated ThanksDev dashboard history for the Bevry gh/bevry account only; other dashboard accounts without owner access/withdrawal rights are excluded.",
+    load: async () => {
+      const data = await loadJson("/v1/funding.json");
+      const td = (data.sources || []).find((source) => source.id === "thanksdev");
+      const history = td?.ownerHistory;
+      const rows = [
+        ...(history?.transactions || []).map((row) => ({ ...row, type: "Income", counterparty: row.donor, detail: "ThanksDev income distribution" })),
+        ...(history?.payouts || []).map((row) => ({ ...row, type: "Payout", counterparty: "ThanksDev payout", detail: `${row.status || ""} · ${row.method || ""}` })),
+      ].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      return {
+        rows,
+        note: history ? `ThanksDev owner-dashboard history for gh/bevry only: ${formatNumber(history.metrics?.transactions || 0)} income transactions from ${formatNumber(history.metrics?.donors || 0)} donors totalling ${formatCurrencyCents(history.metrics?.totalReceivedUsdCents || 0)} since ${String(history.metrics?.firstTransactionAt || "").slice(0, 10) || "—"}; ${formatNumber(history.metrics?.payouts || 0)} payouts totalling ${formatCurrencyCents(history.metrics?.payoutTotalUsdCents || 0)}; current balance ${formatCurrencyCents(history.metrics?.currentBalanceUsdCents || 0)}. Non-owned accounts visible in the dashboard are excluded.` : "No ThanksDev owner history recorded.",
+      };
+    },
+    columns: [
+      { label: "Date", accessor: (row) => row.date, format: (value) => String(value || "").slice(0, 16).replace("T", " "), wrap: true },
+      { label: "Type", accessor: (row) => row.type, format: (value) => String(value || "") },
+      { label: "Donor / source", accessor: (row) => row.counterparty, format: (value) => String(value || "") },
+      { label: "Amount (USD)", accessor: (row) => row.amountUsdCents, format: (value) => formatCurrencyCents(Number(value) || 0) },
+      { label: "Detail", accessor: (row) => row.detail, format: (value) => String(value || ""), wrap: true },
+    ],
+  });
+
+  defs.push({
     id: "billing-years",
     label: "Consulting by year (anonymised)",
     description: "Yearly consulting invoice breakdowns and averages. Only billing/sponsorship details that are not marked public are withheld.",
@@ -1473,7 +1515,7 @@ function buildDatasetDefs(site) {
           audience: `${formatNumber(cm.publishedPacks || 0)} published packs · ${formatNumber(cm.paidPacks || 0)} paid · ${formatNumber(cm.freePacks || 0)} free`,
           content: `${formatNumber(cm.totalReleases || 0)} releases · ${formatNumber(cm.repoStars || 0)} repo stars · ${formatNumber(cm.draftPacks || 0)} drafts`,
           reach: `${formatNumber(cm.observedPaidSubscriptions || 0)} paid subscriptions observed · ${formatCurrencyCents(cm.observedGrossMrrCents || 0)} gross MRR · ${formatCurrencyCents(cm.observedNetMrrAfterCodaFeeCents || 0)} net after 30% fee`,
-          details: `Owner-verified Coda sale notifications as of ${String(cm.lastSaleNotificationAt || "").slice(0, 10) || "—"} (${formatNumber(cm.observedSaleNotifications || 0)} notifications; customer names withheld)`,
+          details: `Sale notifications as of ${String(cm.lastSaleNotificationAt || "").slice(0, 10) || "—"} (${formatNumber(cm.observedSaleNotifications || 0)} notifications; customer names withheld). Stripe Express exports ${String(cm.stripeFirstAt || "").slice(0, 10) || "—"} to ${String(cm.stripeLastAt || "").slice(0, 10) || "—"}: ${formatNumber(cm.stripePaymentCount || 0)} payments, ${formatNumber(cm.stripeRefundCount || 0)} refunds, ${formatNumber(cm.stripePayoutCount || 0)} payouts; ${formatCurrencyAmount((cm.stripeNetAudCents || 0) / 100, "AUD")} net receipts, ${formatCurrencyAmount((cm.stripePayoutAudCents || 0) / 100, "AUD")} paid out, ${formatCurrencyAmount((cm.stripeBalanceAudCents || 0) / 100, "AUD")} remaining balance; trailing 12 months ${formatCurrencyAmount((cm.stripeTrailing12NetAudCents || 0) / 100, "AUD")} net`,
           url: "https://coda.io/@balupton/packs",
         });
       }
@@ -1605,12 +1647,12 @@ function buildDatasetDefs(site) {
   defs.push({
     id: "coda",
     label: "Coda Packs",
-    description: "Published Coda Packs, repository drafts, public pack metadata, releases, pricing, public docs, and owner-verified aggregate pack sales.",
+    description: "Published Coda Packs, repository drafts, public pack metadata, releases, pricing, public docs, owner-verified aggregate pack sales, and owner-exported Stripe Express payment and payout history.",
     load: async () => {
       const data = await loadJson("/v1/coda.json");
       return {
         rows: data.packs || [],
-        note: `${formatNumber(data.metrics?.publishedPacks || 0)} published packs and ${formatNumber(data.metrics?.draftPacks || 0)} repository drafts across ${formatNumber(data.metrics?.repoPacks || 0)} repo pack directories; ${formatNumber(data.metrics?.totalReleases || 0)} public releases. Owner-verified Coda sale notifications (2025-04-23): ${formatNumber(data.metrics?.observedSaleNotifications || 0)} notifications, ${formatNumber(data.metrics?.observedPaidSubscriptions || 0)} paid subscriptions observed, ${formatCurrencyCents(data.metrics?.observedGrossMrrCents || 0)} gross MRR before Coda's 30% fee, ${formatCurrencyCents(data.metrics?.observedNetMrrAfterCodaFeeCents || 0)} net after fee. Customer/workspace names are withheld. Coda pack payouts run through Coda via Stripe Express; no local payout export was available.`,
+        note: `${formatNumber(data.metrics?.publishedPacks || 0)} published packs and ${formatNumber(data.metrics?.draftPacks || 0)} repository drafts across ${formatNumber(data.metrics?.repoPacks || 0)} repo pack directories; ${formatNumber(data.metrics?.totalReleases || 0)} public releases. Owner-verified Coda sale notifications (2025-04-23): ${formatNumber(data.metrics?.observedSaleNotifications || 0)} notifications, ${formatNumber(data.metrics?.observedPaidSubscriptions || 0)} paid subscriptions observed, ${formatCurrencyCents(data.metrics?.observedGrossMrrCents || 0)} gross MRR before Coda's 30% fee, ${formatCurrencyCents(data.metrics?.observedNetMrrAfterCodaFeeCents || 0)} net after fee. Stripe Express owner exports (${String(data.metrics?.stripeFirstAt || "").slice(0, 10) || "—"} to ${String(data.metrics?.stripeLastAt || "").slice(0, 10) || "—"}): ${formatNumber(data.metrics?.stripePaymentCount || 0)} payments, ${formatNumber(data.metrics?.stripeRefundCount || 0)} refunds, ${formatNumber(data.metrics?.stripePayoutCount || 0)} payouts; ${formatCurrencyAmount((data.metrics?.stripeNetAudCents || 0) / 100, "AUD")} net receipts, ${formatCurrencyAmount((data.metrics?.stripePayoutAudCents || 0) / 100, "AUD")} paid out, ${formatCurrencyAmount((data.metrics?.stripeBalanceAudCents || 0) / 100, "AUD")} remaining balance. Customer/workspace names are withheld.`,
       };
     },
     columns: [
@@ -1628,6 +1670,51 @@ function buildDatasetDefs(site) {
       { label: "Last release", accessor: (row) => row.lastReleasedAt ? String(row.lastReleasedAt).slice(0, 10) : "", format: (value) => value || "—" },
       { label: "Repo path", accessor: (row) => row.repoPath, link: (row) => row.packUrl ? null : `https://github.com/bevry/coda-packs/tree/main/${row.repoPath}`, format: (value) => String(value || "") },
       { label: "Description", accessor: (row) => row.shortDescription, wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "coda-stripe",
+    label: "Coda Stripe balance history",
+    description: "Anonymised Stripe Express balance history for Coda Packs: payments, refunds, and payouts. Customer/payer identifiers, Stripe object IDs, bank details, and trace data are excluded.",
+    load: async () => {
+      const data = await loadJson("/v1/coda.json");
+      const stripe = data.stripeExpress || {};
+      return {
+        rows: stripe.transactions || [],
+        note: `Stripe Express owner-exported balance history for Coda Packs (${String(stripe.metrics?.firstTransactionAt || "").slice(0, 10) || "—"} to ${String(stripe.metrics?.lastTransactionAt || "").slice(0, 10) || "—"}): ${formatNumber(stripe.metrics?.paymentCount || 0)} payments, ${formatNumber(stripe.metrics?.refundCount || 0)} refunds, ${formatNumber(stripe.metrics?.payoutCount || 0)} payout entries. ${formatCurrencyAmount((stripe.metrics?.netAfterRefundsCents || 0) / 100, "AUD")} net receipts after fees/refunds; ${formatCurrencyAmount((stripe.metrics?.payoutTotalCents || 0) / 100, "AUD")} paid out; ${formatCurrencyAmount((stripe.metrics?.remainingBalanceCents || 0) / 100, "AUD")} remaining balance through 2026-12-26. Customer/payer identifiers and bank details withheld.`,
+      };
+    },
+    columns: [
+      { label: "Date", accessor: (row) => row.date, format: (value) => String(value || "").slice(0, 16).replace("T", " "), wrap: true },
+      { label: "Type", accessor: (row) => row.type, format: (value) => String(value || "") },
+      { label: "Amount (AUD)", accessor: (row) => row.amountCents, format: (value) => formatCurrencyAmount((Number(value) || 0) / 100, "AUD") },
+      { label: "Fee (AUD)", accessor: (row) => row.feeCents, format: (value) => formatCurrencyAmount((Number(value) || 0) / 100, "AUD") },
+      { label: "Net (AUD)", accessor: (row) => row.netCents, format: (value) => formatCurrencyAmount((Number(value) || 0) / 100, "AUD") },
+      { label: "Customer facing (USD)", accessor: (row) => row.customerFacingAmountCents, format: (value) => value == null ? "—" : formatCurrencyAmount(Number(value) / 100, "USD") },
+      { label: "Description", accessor: (row) => row.description, format: (value) => value || "—", wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "coda-payouts",
+    label: "Coda payouts (Stripe Express)",
+    description: "Anonymised Stripe Express payouts for Coda Packs. Bank destination details, Stripe IDs, statement descriptors, and trace data are excluded.",
+    load: async () => {
+      const data = await loadJson("/v1/coda.json");
+      return {
+        rows: data.stripeExpress?.payouts || [],
+        note: `${formatNumber(data.stripeExpress?.metrics?.payoutCount || 0)} paid Stripe Express payouts totalling ${formatCurrencyAmount((data.stripeExpress?.metrics?.payoutTotalCents || 0) / 100, "AUD")}; last payout ${String(data.stripeExpress?.metrics?.lastPayoutAt || "").slice(0, 10) || "—"}. Bank destination details withheld.`,
+      };
+    },
+    columns: [
+      { label: "Created", accessor: (row) => row.date, format: (value) => String(value || "").slice(0, 16).replace("T", " ") },
+      { label: "Arrival", accessor: (row) => row.arrivalDate, format: (value) => String(value || "").slice(0, 10) },
+      { label: "Amount (AUD)", accessor: (row) => row.amountCents, format: (value) => formatCurrencyAmount((Number(value) || 0) / 100, "AUD") },
+      { label: "Currency", accessor: (row) => row.currency, format: (value) => String(value || "") },
+      { label: "Status", accessor: (row) => row.status, format: (value) => String(value || "") },
+      { label: "Method", accessor: (row) => row.method, format: (value) => String(value || "") },
+      { label: "Description", accessor: (row) => row.description, format: (value) => value || "—", wrap: true },
     ],
   });
 

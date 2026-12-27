@@ -3173,6 +3173,11 @@ export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {},
       note: "ThanksDev API lookup failed for gh/bevry.",
     };
   }
+  if (previous?.sponsorSources?.thanksdev?.ownerHistory) {
+    sources.thanksdev.ownerHistory = previous.sponsorSources.thanksdev.ownerHistory;
+    sources.thanksdev.history = true;
+    sources.thanksdev.note = "ThanksDev public dependee API for gh/bevry provides rolling 30-day and 365-day windows; owner-authenticated thanks.dev dashboard history provides the complete gh/bevry ledger from 2022-12-26 (non-owned/withdrawable accounts excluded).";
+  }
   try {
     const { data } = await cachedFetch("https://liberapay.com/bevry/public.json", {
       cacheTtlMs: 12 * HOUR_MS,
@@ -3462,7 +3467,12 @@ export async function buildSnapshot(now = new Date(), options = {}) {
       {
         id: "thanks.dev",
         url: "https://api.thanks.dev/v1/vip/dependee/gh/bevry",
-        note: "ThanksDev public dependee donors for gh/bevry using the default account and platform code from @bevry/github-api (rolling 30-day and 365-day windows)",
+        note: "ThanksDev public dependee donors for gh/bevry using the default account and platform code from @bevry/github-api (rolling 30-day and 365-day windows), plus owner-authenticated dashboard history for gh/bevry only",
+      },
+      {
+        id: "thanks.dev/dashboard",
+        url: "https://thanks.dev/dashboard",
+        note: "Owner-authenticated thanks.dev dashboard/API history for gh/bevry only (income transactions, payouts, current balance); non-owned accounts visible in the dashboard are excluded",
       },
       {
         id: "liberapay.com",
@@ -3556,7 +3566,12 @@ export async function buildSnapshot(now = new Date(), options = {}) {
       {
         id: "coda.io/packs",
         url: "https://coda.io/@balupton/packs",
-        note: "Coda Packs public listing pages (6 live pack pages) and owner-verified aggregate sale notification emails (29 paid subscriptions, $304 gross MRR before Coda's 30% fee as of 2025-04-23; customer names withheld)",
+        note: "Coda Packs public listing pages (6 live pack pages), owner-verified aggregate sale notification emails (29 paid subscriptions, $304 gross MRR before Coda's 30% fee as of 2025-04-23; customer names withheld), and owner-exported Stripe Express balance history and payouts (2022-12-07 to 2026-12-26)",
+      },
+      {
+        id: "stripe-express/coda-packs",
+        url: null,
+        note: "Owner-exported Stripe Express balance history and payouts for Coda Packs (2022-12-07 to 2026-12-26; AUD ledger, USD customer-facing amounts). Customer/payer identifiers, Stripe object IDs, bank details, and trace data excluded.",
       },
       {
         id: "employee-income",

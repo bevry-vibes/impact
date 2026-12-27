@@ -179,7 +179,7 @@ test("sponsor source registry records defaults, availability, and caveats", () =
   assert.equal(sources.thanksdev.status, "available");
   assert.equal(sources.thanksdev.account, "bevry");
   assert.equal(sources.thanksdev.platform, "gh");
-  assert.equal(sources.thanksdev.history, false);
+  assert.equal(sources.thanksdev.history, true);
   assert.equal(sources.thanksdev.monthlySponsorshipCents, 1007);
   assert.equal(sources.thanksdev.annualSponsorshipCents, 21974);
   assert.equal(sources.thanksdev.windows.last30Days.donorCount, 1);
@@ -188,6 +188,17 @@ test("sponsor source registry records defaults, availability, and caveats", () =
   assert.equal(sources.thanksdev.windows.last365Days.donorCount, 11);
   assert.equal(sources.thanksdev.windows.last365Days.totalCents, 21974);
   assert.ok(sources.thanksdev.windows.last365Days.donors.every((donor) => donor.cents > 0));
+  assert.equal(sources.thanksdev.ownerHistory.account, "gh/bevry");
+  assert.equal(sources.thanksdev.ownerHistory.metrics.transactions, 344);
+  assert.equal(sources.thanksdev.ownerHistory.metrics.donors, 32);
+  assert.equal(sources.thanksdev.ownerHistory.metrics.totalReceivedUsdCents, 72792);
+  assert.equal(sources.thanksdev.ownerHistory.metrics.payouts, 5);
+  assert.equal(sources.thanksdev.ownerHistory.metrics.payoutTotalUsdCents, 41400);
+  assert.equal(sources.thanksdev.ownerHistory.metrics.currentBalanceUsdCents, 31500);
+  assert.equal(sources.thanksdev.ownerHistory.transactions.length, 344);
+  assert.equal(sources.thanksdev.ownerHistory.payouts.length, 5);
+  assert.ok(sources.thanksdev.ownerHistory.transactions.every((row) => !/browserify/i.test(row.donor)));
+  assert.equal(sources.thanksdev.ownerHistory.series.byYear.find((row) => row.year === "2026").amountUsdCents, 24958);
   assert.equal(sources.liberapay.status, "available");
   assert.equal(sources.liberapay.patrons, 0);
   for (const id of ["patreon", "buymeacoffee", "crypto", "paypal"]) {
@@ -625,8 +636,36 @@ test("Coda Packs metadata and owner-verified aggregate sales are recorded withou
   const middle = published.find((pack) => pack.id === "middle");
   assert.equal(middle.pricing.type, "Free");
   assert.equal(middle.sales, null);
+  assert.equal(coda.metrics.stripeTransactionCount, 1652);
+  assert.equal(coda.metrics.stripePaymentCount, 1520);
+  assert.equal(coda.metrics.stripeRefundCount, 86);
+  assert.equal(coda.metrics.stripePayoutCount, 46);
+  assert.equal(coda.metrics.stripeNetAudCents, 943913);
+  assert.equal(coda.metrics.stripePayoutAudCents, 862718);
+  assert.equal(coda.metrics.stripeBalanceAudCents, 81195);
+  assert.equal(coda.metrics.stripeCustomerFacingNetUsdCents, 629644);
+  assert.equal(coda.metrics.stripeTrailing12NetAudCents, 140959);
+  const stripe = coda.stripeExpress;
+  assert.ok(stripe);
+  assert.equal(stripe.metrics.transactions, 1652);
+  assert.equal(stripe.metrics.paymentCount, 1520);
+  assert.equal(stripe.metrics.refundCount, 86);
+  assert.equal(stripe.metrics.payoutCount, 46);
+  assert.equal(stripe.metrics.paymentAmountCents, 978887);
+  assert.equal(stripe.metrics.feeCents, 1373);
+  assert.equal(stripe.metrics.refundAmountCents, -33601);
+  assert.equal(stripe.metrics.netAfterRefundsCents, 943913);
+  assert.equal(stripe.metrics.payoutTotalCents, 862718);
+  assert.equal(stripe.metrics.remainingBalanceCents, 81195);
+  assert.equal(stripe.metrics.trailing12Months.from, "2025-12-27");
+  assert.equal(stripe.metrics.trailing12Months.to, "2026-12-26");
+  assert.equal(stripe.metrics.trailing12Months.netCents, 140959);
+  assert.equal(stripe.transactions.length, 1652);
+  assert.equal(stripe.payouts.length, 46);
+  assert.equal(stripe.series.byYear.length, 5);
+  assert.equal(stripe.series.byMonth.length, 49);
   const codaJson = JSON.stringify(coda);
-  for (const forbidden of ["solo.io", "ycombinator.com", "themany.com", "SafeStreets", "Hello Virtuoso"]) {
-    assert.ok(!codaJson.includes(forbidden), `Coda payload must not include customer name ${forbidden}`);
+  for (const forbidden of ["solo.io", "ycombinator.com", "themany.com", "SafeStreets", "Hello Virtuoso", "txn_", "po_", "py_", "ba_", "Destination Last 4", "Trace ID", "Statement Descriptor"]) {
+    assert.ok(!codaJson.includes(forbidden), `Coda payload must not include private/stripe identifier ${forbidden}`);
   }
 });

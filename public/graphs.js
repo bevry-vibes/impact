@@ -1244,6 +1244,24 @@
         const currency = source.receiving.currency || "USD";
         numericPoints.push(point(`Receiving (${currency})`, source.receiving.amount, { format: (value) => formatCurrencyAmount(value, currency) }));
       }
+      const ownerHistory = source.ownerHistory || null;
+      if (ownerHistory) {
+        numericPoints.push(
+          point("All-time received", ownerHistory.metrics?.totalReceivedUsdCents || 0, { format: "currencyCents" }),
+          point("Payouts", ownerHistory.metrics?.payoutTotalUsdCents || 0, { format: "currencyCents" }),
+          point("Current balance", ownerHistory.metrics?.currentBalanceUsdCents || 0, { format: "currencyCents" }),
+        );
+      }
+      const historyCharts = ownerHistory?.series?.byYear?.length ? [
+        seriesChart("thanksdev-income-by-year", "ThanksDev income by year (USD)", ownerHistory.series.byYear.map((row) => point(row.year, row.amountUsdCents, {
+          format: (value) => formatCurrencyCents(value),
+          detail: `${formatCurrencyCents(row.amountUsdCents)} from ${formatNumber(row.transactions)} transactions in ${row.year}`,
+        })), { format: (value) => formatCurrencyCents(value), description: "Owner-authenticated thanks.dev dashboard history for gh/bevry only; non-owned accounts excluded." }),
+        seriesChart("thanksdev-payouts-by-year", "ThanksDev payouts by year (USD)", ownerHistory.series.byYear.filter((row) => row.payouts > 0).map((row) => point(row.year, row.payoutUsdCents, {
+          format: (value) => formatCurrencyCents(value),
+          detail: `${formatCurrencyCents(row.payoutUsdCents)} across ${formatNumber(row.payouts)} payouts in ${row.year}`,
+        })), { format: (value) => formatCurrencyCents(value), description: "ThanksDev dashboard payout history for gh/bevry only." }),
+      ] : [];
       return {
         id,
         label: source.label || source.id,
@@ -1256,15 +1274,29 @@
           metric("Account", source.account || "—"),
           ...(source.monthlySponsorshipCents != null ? [metric("Monthly sponsorship", source.monthlySponsorshipCents, "currencyCents")] : []),
           ...(source.patrons != null ? [metric("Patrons", source.patrons)] : []),
+          ...(ownerHistory ? [
+            metric("All-time received", ownerHistory.metrics?.totalReceivedUsdCents || 0, "currencyCents"),
+            metric("Payouts", ownerHistory.metrics?.payoutTotalUsdCents || 0, "currencyCents"),
+            metric("Current balance", ownerHistory.metrics?.currentBalanceUsdCents || 0, "currencyCents"),
+          ] : []),
         ],
-        charts: numericPoints.length ? [seriesChart("funding-metrics", "Recorded funding metrics", numericPoints, { layout: "h-bars", note: "Recorded values from the public funding source." })] : [],
+        charts: [
+          ...(numericPoints.length ? [seriesChart("funding-metrics", "Recorded funding metrics", numericPoints, { layout: "h-bars", note: "Recorded values from the public funding source and owner-authenticated history." })] : []),
+          ...historyCharts,
+        ],
         details: [
           { label: "Category", value: source.category || "—" },
           { label: "Kind", value: source.kind || "—" },
-          { label: "History", value: source.history || "—" },
+          { label: "History", value: source.history ? "available" : "—" },
+          ...(ownerHistory ? [
+            { label: "History period", value: `${String(ownerHistory.metrics?.firstTransactionAt || "").slice(0, 10)} to ${String(ownerHistory.metrics?.lastTransactionAt || "").slice(0, 10)}` },
+            { label: "History transactions", value: `${formatNumber(ownerHistory.metrics?.transactions || 0)} from ${formatNumber(ownerHistory.metrics?.donors || 0)} donors` },
+            { label: "History payouts", value: `${formatNumber(ownerHistory.metrics?.payouts || 0)} totalling ${formatCurrencyCents(ownerHistory.metrics?.payoutTotalUsdCents || 0)}` },
+            { label: "Current balance", value: formatCurrencyCents(ownerHistory.metrics?.currentBalanceUsdCents || 0) },
+          ] : []),
           { label: "Note", value: source.note || "—" },
         ],
-        datasetId: "funding-options",
+        datasetId: ownerHistory ? "thanksdev-history" : "funding-options",
       };
     });
     return {
@@ -2195,6 +2227,25 @@
     const data = snapshot.coda;
     if (!data) return null;
     const packs = data.packs || [];
+    const stripe = data.stripeExpress || null;
+    const formatAud = (value) => formatCurrencyAmount(Number(value) / 100, "AUD");
+    const stripeCharts = stripe ? [
+      seriesChart("coda-stripe-net-by-year", "Stripe Express net receipts by year (AUD)", (stripe.series?.byYear || []).map((row) => point(row.year, row.netCents, {
+        itemId: "coda-stripe",
+        format: formatAud,
+        detail: `${formatAud(row.netCents)} net receipts in ${row.year} · ${formatNumber(row.payments)} payments · ${formatNumber(row.refunds)} refunds — click to open Stripe history`,
+      })), { format: formatAud, description: "Owner-exported Stripe Express balance history for Coda Packs; net of fees and refunds, before payouts. 2022 starts 7 Dec." }),
+      seriesChart("coda-stripe-payouts-by-year", "Stripe Express payouts by year (AUD)", (stripe.series?.byYear || []).filter((row) => row.payouts > 0).map((row) => point(row.year, row.payoutCents, {
+        itemId: "coda-stripe",
+        format: formatAud,
+        detail: `${formatAud(row.payoutCents)} paid out across ${formatNumber(row.payouts)} payouts in ${row.year} — click to open Stripe history`,
+      })), { format: formatAud, description: "Paid bank payouts from the owner-exported Stripe Express payouts.csv; no payouts exported after 2026-07-04." }),
+      seriesChart("coda-stripe-monthly-net", "Stripe Express net receipts by month (AUD)", (stripe.series?.byMonth || []).map((row) => point(row.month, row.netCents, {
+        itemId: "coda-stripe",
+        format: formatAud,
+        detail: `${row.month}: ${formatAud(row.netCents)} net receipts · ${formatNumber(row.payments)} payments · ${formatNumber(row.payouts)} payouts — click to open Stripe history`,
+      })), { layout: "line", format: formatAud, description: "Owner-exported Stripe Express balance history by month, net of fees and refunds, before payouts." }),
+    ] : [];
     const items = packs.map((pack) => {
       const releaseYears = new Map();
       for (const release of pack.releases || []) {
@@ -2260,6 +2311,37 @@
         datasetId: "coda",
       };
     });
+    if (stripe) {
+      items.push({
+        id: "coda-stripe",
+        label: "Stripe Express history",
+        sublabel: `${formatNumber(stripe.metrics?.paymentCount || 0)} payments · ${formatNumber(stripe.metrics?.refundCount || 0)} refunds · ${formatNumber(stripe.metrics?.payoutCount || 0)} payouts · ${formatAud(stripe.metrics?.netAfterRefundsCents || 0)} net receipts`,
+        kind: "Coda Stripe",
+        searchText: "Coda Stripe Express payments refunds payouts balance history",
+        url: data.source?.profileUrl || "https://coda.io/@balupton/packs",
+        metrics: [
+          metric("Payments", stripe.metrics?.paymentCount || 0),
+          metric("Refunds", stripe.metrics?.refundCount || 0),
+          metric("Payouts", stripe.metrics?.payoutCount || 0),
+          metric("Net receipts (AUD)", stripe.metrics?.netAfterRefundsCents || 0, formatAud),
+          metric("Paid out (AUD)", stripe.metrics?.payoutTotalCents || 0, formatAud),
+          metric("Remaining balance (AUD)", stripe.metrics?.remainingBalanceCents || 0, formatAud),
+        ],
+        charts: stripeCharts,
+        details: [
+          { label: "Period", value: `${String(stripe.metrics?.firstTransactionAt || "").slice(0, 10)} to ${String(stripe.metrics?.lastTransactionAt || "").slice(0, 10)}` },
+          { label: "Payments", value: `${formatNumber(stripe.metrics?.paymentCount || 0)} · ${formatAud(stripe.metrics?.paymentAmountCents || 0)} gross` },
+          { label: "Fees", value: formatAud(stripe.metrics?.feeCents || 0) },
+          { label: "Refunds", value: `${formatNumber(stripe.metrics?.refundCount || 0)} · ${formatAud(stripe.metrics?.refundAmountCents || 0)}` },
+          { label: "Net receipts", value: formatAud(stripe.metrics?.netAfterRefundsCents || 0) },
+          { label: "Payouts", value: `${formatNumber(stripe.metrics?.payoutCount || 0)} · ${formatAud(stripe.metrics?.payoutTotalCents || 0)}` },
+          { label: "Remaining balance", value: `${formatAud(stripe.metrics?.remainingBalanceCents || 0)} through 2026-12-26` },
+          { label: "Customer-facing (USD)", value: `${formatCurrencyAmount((stripe.metrics?.customerFacingNetUsdCents || 0) / 100, "USD")} net after refunds` },
+          { label: "Note", value: stripe.source?.note || "—" },
+        ],
+        datasetId: "coda-stripe",
+      });
+    }
     const published = packs.filter((pack) => pack.published);
     const salesPacks = packs.filter((pack) => pack.sales);
     const charts = [
@@ -2276,14 +2358,15 @@
         itemId: `coda-pack:${pack.id}`,
         detail: `${formatNumber((pack.publicDocs || []).length)} public doc${(pack.publicDocs || []).length === 1 ? "" : "s"} using ${pack.name} — click to open`,
       })), { layout: "h-bars", description: "Public docs returned on each Coda pack listing page." }),
+      ...stripeCharts,
     ];
     const m = data.metrics || {};
     return {
       id: "coda-packs",
       category: "software",
-      label: "Coda Packs · Published packs & sales",
+      label: "Coda Packs · Published packs, sales & Stripe history",
       kicker: "Coda Packs",
-      description: "Published Coda Packs by Benjamin Lupton / Bevry, with public pack page metadata, release history, pricing, public docs using each pack, and owner-verified aggregate Coda sale notification MRR (customer names withheld).",
+      description: "Published Coda Packs by Benjamin Lupton / Bevry, with public pack page metadata, release history, pricing, public docs using each pack, owner-verified aggregate Coda sale notification MRR, and owner-exported Stripe Express balance history and payouts (customer/payer names and bank details withheld).",
       sourceUrl: data.source?.profileUrl || "https://coda.io/@balupton/packs",
       datasetId: "coda",
       itemNoun: "Coda Packs",
@@ -2296,6 +2379,14 @@
         metric("Gross MRR observed", m.observedGrossMrrCents, formatCurrencyCents),
         metric("Net MRR after 30% fee", m.observedNetMrrAfterCodaFeeCents, formatCurrencyCents),
         metric("Repository stars", m.repoStars),
+        ...(stripe ? [
+          metric("Stripe payments", stripe.metrics?.paymentCount || 0),
+          metric("Stripe refunds", stripe.metrics?.refundCount || 0),
+          metric("Stripe payouts", stripe.metrics?.payoutCount || 0),
+          metric("Stripe net receipts", stripe.metrics?.netAfterRefundsCents || 0, formatAud),
+          metric("Stripe paid out", stripe.metrics?.payoutTotalCents || 0, formatAud),
+          metric("Stripe remaining balance", stripe.metrics?.remainingBalanceCents || 0, formatAud),
+        ] : []),
       ],
       charts,
       items,
