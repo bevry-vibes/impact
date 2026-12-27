@@ -1060,22 +1060,62 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · invoices only in 2013–2014"
+          "sub": "Inactive · invoices only in 2013–2014",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "USD 2,600",
           "metric": "Avg per career year",
-          "sub": "1 invoice/career year · 20-year career average · also AUD 195/yr · CAD 53.30/yr"
+          "sub": "1 invoice/career year · 20-year career average · also AUD 195/yr · CAD 53.30/yr",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 2600
+            },
+            {
+              "currency": "AUD",
+              "amount": 195
+            },
+            {
+              "currency": "CAD",
+              "amount": 53.3
+            }
+          ]
         },
         "lifespan": {
           "value": "USD 52,000",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "20 invoices · 4 clients · also AUD 3,900 · CAD 1,065.93"
+          "sub": "20 invoices · 4 clients · also AUD 3,900 · CAD 1,065.93",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 52000
+            },
+            {
+              "currency": "AUD",
+              "amount": 3900
+            },
+            {
+              "currency": "CAD",
+              "amount": 1065.93
+            }
+          ]
         },
         "rolling12": {
           "value": "$0",
           "metric": "Rolling 12 months",
-          "sub": "0 invoices recorded in 2026 · trailing 12 months"
+          "sub": "0 invoices recorded in 2026 · trailing 12 months",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         }
       }
     },
@@ -1182,22 +1222,46 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "USD 304",
           "metric": "Active gross MRR observed",
-          "sub": "29 paid subs · USD 212.80 net after Coda 30% fee · observed 2025-04-23"
+          "sub": "29 paid subs · USD 212.80 net after Coda 30% fee · observed 2025-04-23",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 304
+            }
+          ]
         },
         "yearly": {
           "value": "AUD 471.96",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · Stripe net receipts AUD 9,439.13 ÷ 20"
+          "sub": "20-year career average (2007–2026, zero-filled) · Stripe net receipts AUD 9,439.13 ÷ 20",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 471.96
+            }
+          ]
         },
         "lifespan": {
           "value": "AUD 9,439.13",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "Net Stripe receipts after AUD 336.01 refunds and AUD 13.73 fees · 46 payouts AUD 8,627.18 · balance AUD 811.95"
+          "sub": "Net Stripe receipts after AUD 336.01 refunds and AUD 13.73 fees · 46 payouts AUD 8,627.18 · balance AUD 811.95",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 9439.13
+            }
+          ]
         },
         "rolling12": {
           "value": "AUD 1,409.59",
           "metric": "Rolling 12 months",
-          "sub": "Net Stripe receipts after fees/refunds · 2025-12-27 to 2026-12-26"
+          "sub": "Net Stripe receipts after fees/refunds · 2025-12-27 to 2026-12-26",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 1409.59
+            }
+          ]
         }
       }
     },
@@ -1304,22 +1368,46 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "USD 9",
           "metric": "Active monthly",
-          "sub": "3 active sponsors · current monthly recurring"
+          "sub": "3 active sponsors · current monthly recurring",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 9
+            }
+          ]
         },
         "yearly": {
           "value": "USD 605.70",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · recurring + one-time"
+          "sub": "20-year career average (2007–2026, zero-filled) · recurring + one-time",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 605.7
+            }
+          ]
         },
         "lifespan": {
           "value": "USD 12,114",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "30 sponsors with payments · USD 10,531 recurring + USD 1,583 one-time"
+          "sub": "30 sponsors with payments · USD 10,531 recurring + USD 1,583 one-time",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 12114
+            }
+          ]
         },
         "rolling12": {
           "value": "USD 400",
           "metric": "Rolling 12 months",
-          "sub": "Sponsorship received in 2026 · trailing 12 months"
+          "sub": "Sponsorship received in 2026 · trailing 12 months",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 400
+            }
+          ]
         }
       }
     },
@@ -1426,22 +1514,46 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "USD 0",
           "metric": "Active monthly",
-          "sub": "0 active sponsors · account active"
+          "sub": "0 active sponsors · account active",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "USD 8",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · public sponsors"
+          "sub": "20-year career average (2007–2026, zero-filled) · public sponsors",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 8
+            }
+          ]
         },
         "lifespan": {
           "value": "USD 160",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "3 public contributors · public sponsors only"
+          "sub": "3 public contributors · public sponsors only",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 160
+            }
+          ]
         },
         "rolling12": {
           "value": "USD 0",
           "metric": "Rolling 12 months",
-          "sub": "Sponsorship received in 2026 · trailing 12 months"
+          "sub": "Sponsorship received in 2026 · trailing 12 months",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         }
       }
     },
@@ -1548,22 +1660,46 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Defunct · lifter program ended Dec 2026"
+          "sub": "Defunct · lifter program ended Dec 2026",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "USD 660",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled)"
+          "sub": "20-year career average (2007–2026, zero-filled)",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 660
+            }
+          ]
         },
         "lifespan": {
           "value": "USD 13,200",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "50 payments Dec 2022–Dec 2026 · 6 funded packages"
+          "sub": "50 payments Dec 2022–Dec 2026 · 6 funded packages",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 13200
+            }
+          ]
         },
         "rolling12": {
           "value": "USD 3,900",
           "metric": "Rolling 12 months",
-          "sub": "Payments recorded in 2026 · trailing 12 months"
+          "sub": "Payments recorded in 2026 · trailing 12 months",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 3900
+            }
+          ]
         }
       }
     },
@@ -1670,22 +1806,46 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "USD 10.07",
           "metric": "Active · last 30 days",
-          "sub": "1 donor · current rolling 30-day window"
+          "sub": "1 donor · current rolling 30-day window",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 10.07
+            }
+          ]
         },
         "yearly": {
           "value": "USD 36.40",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · USD 727.92 ÷ 20"
+          "sub": "20-year career average (2007–2026, zero-filled) · USD 727.92 ÷ 20",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 36.4
+            }
+          ]
         },
         "lifespan": {
           "value": "USD 727.92",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "344 distributions from 32 donors since 2022-12-26 · 5 payouts USD 414.00 · balance USD 315.00"
+          "sub": "344 distributions from 32 donors since 2022-12-26 · 5 payouts USD 414.00 · balance USD 315.00",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 727.92
+            }
+          ]
         },
         "rolling12": {
           "value": "USD 249.58",
           "metric": "Rolling 12 months",
-          "sub": "Owner dashboard last-365-day window · 2025-12-21 to 2026-12-21"
+          "sub": "Owner dashboard last-365-day window · 2025-12-21 to 2026-12-21",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 249.58
+            }
+          ]
         }
       }
     },
@@ -1711,22 +1871,31 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active weekly",
-          "sub": "0 patrons · account active"
+          "sub": "0 patrons · account active",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "Not recorded",
           "metric": "Avg per career year",
-          "sub": "No historical ledger; public current receiving only"
+          "sub": "No historical ledger; public current receiving only",
+          "amounts": []
         },
         "lifespan": {
           "value": "Not recorded",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "No public historical series"
+          "sub": "No public historical series",
+          "amounts": []
         },
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "No historical ledger; public current receiving only"
+          "sub": "No historical ledger; public current receiving only",
+          "amounts": []
         }
       }
     },
@@ -1832,22 +2001,46 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · last employment Jul 2009"
+          "sub": "Inactive · last employment Jul 2009",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "AUD 775.39",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross"
+          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 775.39
+            }
+          ]
         },
         "lifespan": {
           "value": "AUD 15,507.73",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "5 retained payslips Nov 2008–Mar 2009 · gross recorded · tax AUD 2,371 · net AUD 13,126.73"
+          "sub": "5 retained payslips Nov 2008–Mar 2009 · gross recorded · tax AUD 2,371 · net AUD 13,126.73",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 15507.73
+            }
+          ]
         },
         "rolling12": {
           "value": "AUD 0",
           "metric": "Rolling 12 months",
-          "sub": "No PAYG gross recorded in 2026 · trailing 12 months"
+          "sub": "No PAYG gross recorded in 2026 · trailing 12 months",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 0
+            }
+          ]
         }
       }
     },
@@ -1953,22 +2146,46 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · last PAYG employment Jul 2017"
+          "sub": "Inactive · last PAYG employment Jul 2017",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "AUD 2,005.45",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross"
+          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 2005.45
+            }
+          ]
         },
         "lifespan": {
           "value": "AUD 40,109",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "2 PAYG summaries May–Jul 2017 · tax AUD 14,336 · net AUD 25,773"
+          "sub": "2 PAYG summaries May–Jul 2017 · tax AUD 14,336 · net AUD 25,773",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 40109
+            }
+          ]
         },
         "rolling12": {
           "value": "AUD 0",
           "metric": "Rolling 12 months",
-          "sub": "No PAYG gross recorded in 2026 · trailing 12 months"
+          "sub": "No PAYG gross recorded in 2026 · trailing 12 months",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 0
+            }
+          ]
         }
       }
     },
@@ -1993,22 +2210,57 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · no active contracts"
+          "sub": "Inactive · no active contracts",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "AUD 10,884.50",
           "metric": "Avg per career year",
-          "sub": "4.1 invoices/career year · also EUR 302.50/yr · USD 1,612.95/yr"
+          "sub": "4.1 invoices/career year · also EUR 302.50/yr · USD 1,612.95/yr",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 10884.5
+            },
+            {
+              "currency": "EUR",
+              "amount": 302.5
+            },
+            {
+              "currency": "USD",
+              "amount": 1612.95
+            }
+          ]
         },
         "lifespan": {
           "value": "AUD 215,978",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "82 invoices · also EUR 4,450 · USD 32,259"
+          "sub": "82 invoices · also EUR 4,450 · USD 32,259",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 215978
+            },
+            {
+              "currency": "EUR",
+              "amount": 4450
+            },
+            {
+              "currency": "USD",
+              "amount": 32259
+            }
+          ]
         },
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot"
+          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "amounts": []
         }
       }
     },
@@ -2033,22 +2285,41 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · no active contracts"
+          "sub": "Inactive · no active contracts",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "AUD 41.64",
           "metric": "Avg per career year",
-          "sub": "0.15 invoices/career year · 20-year career average"
+          "sub": "0.15 invoices/career year · 20-year career average",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 41.64
+            }
+          ]
         },
         "lifespan": {
           "value": "AUD 832.80",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "3 invoices · Education"
+          "sub": "3 invoices · Education",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 832.8
+            }
+          ]
         },
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot"
+          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "amounts": []
         }
       }
     },
@@ -2073,22 +2344,41 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · no active contracts"
+          "sub": "Inactive · no active contracts",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "EUR 80",
           "metric": "Avg per career year",
-          "sub": "0.15 invoices/career year · 20-year career average"
+          "sub": "0.15 invoices/career year · 20-year career average",
+          "amounts": [
+            {
+              "currency": "EUR",
+              "amount": 80
+            }
+          ]
         },
         "lifespan": {
           "value": "EUR 1,600",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "3 invoices · Dialect Coach"
+          "sub": "3 invoices · Dialect Coach",
+          "amounts": [
+            {
+              "currency": "EUR",
+              "amount": 1600
+            }
+          ]
         },
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot"
+          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "amounts": []
         }
       }
     },
@@ -2113,22 +2403,41 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · no active contracts"
+          "sub": "Inactive · no active contracts",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "AUD 43.96",
           "metric": "Avg per career year",
-          "sub": "0.05 invoices/career year · 20-year career average"
+          "sub": "0.05 invoices/career year · 20-year career average",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 43.96
+            }
+          ]
         },
         "lifespan": {
           "value": "AUD 879.23",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "1 invoice · Reimbursement"
+          "sub": "1 invoice · Reimbursement",
+          "amounts": [
+            {
+              "currency": "AUD",
+              "amount": 879.23
+            }
+          ]
         },
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot"
+          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "amounts": []
         }
       }
     },
@@ -2153,22 +2462,41 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "$0",
           "metric": "Active now",
-          "sub": "Inactive · no active contracts"
+          "sub": "Inactive · no active contracts",
+          "amounts": [
+            {
+              "currency": "USD",
+              "amount": 0
+            }
+          ]
         },
         "yearly": {
           "value": "GBP 9",
           "metric": "Avg per career year",
-          "sub": "0.05 invoices/career year · 20-year career average"
+          "sub": "0.05 invoices/career year · 20-year career average",
+          "amounts": [
+            {
+              "currency": "GBP",
+              "amount": 9
+            }
+          ]
         },
         "lifespan": {
           "value": "GBP 180",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "1 invoice · Affiliate"
+          "sub": "1 invoice · Affiliate",
+          "amounts": [
+            {
+              "currency": "GBP",
+              "amount": 180
+            }
+          ]
         },
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot"
+          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "amounts": []
         }
       }
     },
@@ -7212,5 +7540,134 @@ window.IMPACT_MOCKUP = {
       }
     ],
     "note": "Bevry-only view: excludes consulting, employee, and all-project invoice roll-ups. Per-currency totals only — currencies are never converted or summed. Every card appears once; Coda Packs/ThanksDev ledgers included; non-owned ThanksDev accounts excluded; Liberapay has no ledger."
+  },
+  "exchangeRates": {
+    "source": "ECB euro foreign exchange reference rates via Frankfurter API",
+    "sourceUrl": "https://api.frankfurter.dev/",
+    "method": "Annual average of daily ECB reference rates for each calendar year; 2026 is year-to-date through 2026-12-24. Historical rates only — never current spot rates.",
+    "base": "USD",
+    "unitsPerUsd": true,
+    "byYear": {
+      "2007": {
+        "AUD": 1.195166,
+        "EUR": 0.730865,
+        "GBP": 0.499707,
+        "CAD": 1.073963
+      },
+      "2008": {
+        "AUD": 1.195976,
+        "EUR": 0.683483,
+        "GBP": 0.544885,
+        "CAD": 1.065518
+      },
+      "2009": {
+        "AUD": 1.279757,
+        "EUR": 0.718956,
+        "GBP": 0.640807,
+        "CAD": 1.140582
+      },
+      "2010": {
+        "AUD": 1.089592,
+        "EUR": 0.75563,
+        "GBP": 0.647668,
+        "CAD": 1.030034
+      },
+      "2011": {
+        "AUD": 0.969577,
+        "EUR": 0.71932,
+        "GBP": 0.623921,
+        "CAD": 0.989292
+      },
+      "2012": {
+        "AUD": 0.966015,
+        "EUR": 0.778825,
+        "GBP": 0.631329,
+        "CAD": 0.999822
+      },
+      "2013": {
+        "AUD": 1.036595,
+        "EUR": 0.753253,
+        "GBP": 0.639656,
+        "CAD": 1.030056
+      },
+      "2014": {
+        "AUD": 1.109277,
+        "EUR": 0.753828,
+        "GBP": 0.607347,
+        "CAD": 1.104103
+      },
+      "2015": {
+        "AUD": 1.33193,
+        "EUR": 0.901592,
+        "GBP": 0.654272,
+        "CAD": 1.278639
+      },
+      "2016": {
+        "AUD": 1.344964,
+        "EUR": 0.903947,
+        "GBP": 0.740648,
+        "CAD": 1.325055
+      },
+      "2017": {
+        "AUD": 1.305292,
+        "EUR": 0.88728,
+        "GBP": 0.777102,
+        "CAD": 1.298287
+      },
+      "2018": {
+        "AUD": 1.338782,
+        "EUR": 0.847528,
+        "GBP": 0.749907,
+        "CAD": 1.295547
+      },
+      "2019": {
+        "AUD": 1.439184,
+        "EUR": 0.89333,
+        "GBP": 0.784195,
+        "CAD": 1.327076
+      },
+      "2020": {
+        "AUD": 1.451827,
+        "EUR": 0.87688,
+        "GBP": 0.779553,
+        "CAD": 1.340517
+      },
+      "2021": {
+        "AUD": 1.332297,
+        "EUR": 0.845863,
+        "GBP": 0.727045,
+        "CAD": 1.253798
+      },
+      "2022": {
+        "AUD": 1.442557,
+        "EUR": 0.951507,
+        "GBP": 0.811855,
+        "CAD": 1.301713
+      },
+      "2023": {
+        "AUD": 1.506508,
+        "EUR": 0.925102,
+        "GBP": 0.804733,
+        "CAD": 1.349959
+      },
+      "2024": {
+        "AUD": 1.515134,
+        "EUR": 0.924053,
+        "GBP": 0.782349,
+        "CAD": 1.369396
+      },
+      "2025": {
+        "AUD": 1.551789,
+        "EUR": 0.887001,
+        "GBP": 0.759337,
+        "CAD": 1.398225
+      },
+      "2026": {
+        "AUD": 1.434817,
+        "EUR": 0.872353,
+        "GBP": 0.747622,
+        "CAD": 1.394197
+      }
+    }
   }
 };

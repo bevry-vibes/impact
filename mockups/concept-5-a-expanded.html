@@ -20,6 +20,9 @@ button { font:inherit; }
 .seg { display:flex; background:#e8e0d1; padding:3px; border-radius:999px; gap:2px; }
 .seg button { border:0; background:transparent; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
 .seg button.active { background:var(--ink); color:#fff; }
+.currency-seg { opacity:.38; filter:saturate(.55); transition:opacity .4s ease, filter .4s ease, box-shadow .4s ease; }
+.currency-seg.is-visible { opacity:1; filter:none; box-shadow:0 0 0 2px rgba(31,107,79,.14); }
+.currency-seg button:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
 .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
 .hero { padding:52px 0 28px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:40px; align-items:end; }
 .eyebrow { margin:0 0 10px; color:var(--green); text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:800; }
@@ -210,6 +213,11 @@ body.drawer-open .drawer { transform:none; }
 <header class="topbar"><div class="topbar-inner">
   <div class="brand"><span class="brand-mark">i</span><span>impact</span></div>
   <nav class="topnav"><a href="#glance">At a glance</a><a href="#details">Details</a><a href="#journey">Experience</a><a href="#bodies">Browse data</a><a href="#income">Income</a><a href="#support">Sponsor</a></nav>
+  <div class="seg currency-seg is-dim" id="currency-toggle" role="group" aria-label="Currency display" title="Historical ECB annual average rates — never modern spot rates">
+    <button type="button" data-currency="original">Original</button>
+    <button type="button" data-currency="USD">USD</button>
+    <button type="button" data-currency="AUD">AUD</button>
+  </div>
   <div class="seg" role="group" aria-label="Site view">
     <button type="button" class="active" data-site="balupton">All impact</button>
     <button type="button" data-site="bevry">Bevry</button>
@@ -257,7 +265,6 @@ body.drawer-open .drawer { transform:none; }
       <div class="income-average-card" id="income-average-card" aria-label="Average per career year reference"></div>
       <div class="timeframe-switch" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
       <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
-      <p class="footer" style="padding-bottom:0">Income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
     </section>
   </div>
 
@@ -293,7 +300,16 @@ body.drawer-open .drawer { transform:none; }
 (function () {
   const { esc, num, money, siteData, sparkline, barChart, lineChart } = window.MockupCommon;
   const M = window.IMPACT_MOCKUP;
-  const state = { site: "balupton", activeEco: null, incomeTimeframe: "active" };
+  function detectDefaultCurrency() {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    let region = "";
+    try { region = new Intl.Locale(navigator.language || "en").region || ""; } catch {}
+    if (!region && /[-_](AU|US)$/i.test(navigator.language || "")) region = (navigator.language || "").slice(-2).toUpperCase();
+    if (tz.startsWith("Australia/") || region === "AU") return "AUD";
+    if (tz.startsWith("America/") || region === "US") return "USD";
+    return "original";
+  }
+  const state = { site: "balupton", activeEco: null, incomeTimeframe: "active", currency: detectDefaultCurrency() };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -322,6 +338,65 @@ body.drawer-open .drawer { transform:none; }
   const fmtAmount = (amount) => Number(amount).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(Number(amount)) ? 0 : 2, maximumFractionDigits: 2 });
   const fmtCurrency = (item) => `${item.currency} ${fmtAmount(item.amount)}`;
   const fmtCurrencyList = (items) => (items || []).map(fmtCurrency).join(" · ");
+  const RATE_RANGES = {
+    "billing-bevry": "2013-2014",
+    "coda-packs-income": "2022-2026",
+    tidelift: "2022-2026",
+    "employee-platform-interactive": "2008-2009",
+    "employee-news-corp-cxc": "2017-2017",
+    "sponsors-github": "2019-2026",
+    "sponsors-opencollective": "2016-2026",
+    "sponsors-thanksdev": "2022-2026",
+    "sponsors-liberapay": "2022-2026",
+  };
+  const DEFAULT_RATE_RANGE = "2007-2026";
+  function rateRangeFor(eco, tfKey) {
+    if (!eco) return DEFAULT_RATE_RANGE;
+    if (tfKey === "active") return eco.id === "coda-packs-income" ? "2025-2025" : "2026-2026";
+    if (tfKey === "rolling12") return ["coda-packs-income", "sponsors-thanksdev"].includes(eco.id) ? "2025-2026" : "2026-2026";
+    return RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE;
+  }
+  function averageHistoricalRate(currency, range) {
+    if (currency === "USD") return 1;
+    const [start, end] = String(range || DEFAULT_RATE_RANGE).split("-").map(Number);
+    let total = 0, count = 0;
+    for (let year = start; year <= end; year += 1) {
+      const row = M.exchangeRates?.byYear?.[String(year)];
+      if (row && row[currency]) { total += row[currency]; count += 1; }
+    }
+    return count ? total / count : 1;
+  }
+  function convertAmount(amount, from, to, range) {
+    const value = Number(amount) || 0;
+    if (!to || to === "original" || from === to) return value;
+    return value * averageHistoricalRate(to, range) / averageHistoricalRate(from, range);
+  }
+  const MONEY_RE = /(AUD|USD|EUR|GBP|CAD)\s?([\d,]+(?:\.\d+)?)|\$([\d,]+(?:\.\d+)?)/g;
+  function formatMoney(amount, currency) {
+    return `${currency} ${(Number(amount) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+  function convertMoneyText(text, target, range) {
+    if (!text || !target || target === "original") return text;
+    return String(text).replace(MONEY_RE, (match, code, number, dollarNumber) => {
+      const from = code || "USD";
+      const value = Number(String(number || dollarNumber).replace(/,/g, ""));
+      return formatMoney(convertAmount(value, from, target, range), target);
+    });
+  }
+  function sumConvertedAmounts(amounts, target, range) {
+    if (!target || target === "original" || !amounts || !amounts.length) return null;
+    return amounts.reduce((sum, item) => sum + convertAmount(item.amount, item.currency, target, range), 0);
+  }
+  function convertedCardValue(eco, tfKey, tf) {
+    if (state.currency === "original") return tf?.value || "";
+    const range = rateRangeFor(eco, tfKey);
+    const converted = sumConvertedAmounts(tf?.amounts, state.currency, range);
+    return converted == null ? (tf?.value || "Not recorded") : formatMoney(converted, state.currency);
+  }
+  function convertCardText(text, eco, tfKey) {
+    if (state.currency === "original") return text;
+    return convertMoneyText(text, state.currency, rateRangeFor(eco, tfKey));
+  }
   function cardHtml(eco) {
     if (eco.category === "income") {
       const timeframe = (M.incomeTimeframes || []).find((item) => item.id === state.incomeTimeframe) || (M.incomeTimeframes || [])[1];
@@ -340,20 +415,25 @@ body.drawer-open .drawer { transform:none; }
         : `<div class="tf-card-note">${esc(timeframe?.scope || "")}</div>`;
       const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
       const disabledClass = eco.status === "defunct" || eco.status === "inactive" ? `is-${eco.status}` : "";
+      const displayValue = convertedCardValue(eco, state.incomeTimeframe, tf);
+      const displaySub = convertCardText(tf.sub, eco, state.incomeTimeframe);
       return `<button type="button" class="node income income-card ${disabledClass}" data-eco="${esc(eco.id)}" data-timeframe="${esc(state.incomeTimeframe)}">
         <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(tf.metric)}</span></div>
-        <div class="n-value">${esc(tf.value)}</div>
-        <div class="n-sub">${esc(tf.sub)}</div>
+        <div class="n-value">${esc(displayValue)}</div>
+        <div class="n-sub">${esc(displaySub)}</div>
         ${status}
         ${chartHtml}
         ${state.incomeTimeframe === "lifespan" && hasSeries ? `<div class="timeline-note">Lifespan series · 2007–2026 · zero-filled</div>` : ""}
       </button>`;
     }
+    const range = eco.id === "coda-packs" ? "2025-2025" : "2026-2026";
+    const displayValue = convertMoneyText(eco.value, state.currency, range);
+    const displaySub = convertMoneyText(eco.sub, state.currency, range);
     const chartHtml = `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
     return `<button type="button" class="node ${eco.category}" data-eco="${esc(eco.id)}">
       <div class="n-top"><span class="n-name">${esc(eco.name)}</span></div>
-      <div class="n-value-row"><span class="n-value">${esc(eco.value)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
-      <div class="n-sub">${esc(eco.sub)}</div>
+      <div class="n-value-row"><span class="n-value">${esc(displayValue)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
+      <div class="n-sub">${esc(displaySub)}</div>
       ${chartHtml}
       ${eco.seriesNote ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
     </button>`;
@@ -415,9 +495,10 @@ body.drawer-open .drawer { transform:none; }
     }
     $("hero-mini").innerHTML = view.hero.map((item) => `<div><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`).join("");
     $("hero-stats").innerHTML = view.hero.map((item) => `<article class="stat"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></article>`).join("");
-    $("insights").innerHTML = state.site === "bevry"
+    const insightsHtml = state.site === "bevry"
       ? `<div class="insight"><b>8.07B npm downloads</b>All-time across 258 @bevryme packages, with 176.1M in the last 30 days.</div><div class="insight"><b>22,931 stars</b>364 public Bevry repositories and 649 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>6 Coda Packs published</b>75 releases; 29 paid subscriptions observed and $304 gross MRR before Coda's 30% fee.</div>`
       : `<div class="insight"><b>41.3B npm downloads</b>All-time across 322 packages, with 625.4M in the last 30 days.</div><div class="insight"><b>23,121 stars</b>397 owned repositories, 655 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>28 delivered education records</b>12 conferences, 9 meetups, and 7 trainings across 9 active years. Slides.com adds 10 decks: 5 delivered, 4 proposals not given, and 1 demo/resource.</div>`;
+    $("insights").innerHTML = convertMoneyText(insightsHtml, state.currency, "2025-2025");
     renderDetails(view);
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
     const cats = all.categories;
@@ -447,6 +528,14 @@ body.drawer-open .drawer { transform:none; }
     const allIncomeItems = view.ecosystems.filter((eco) => eco.category === "income");
     const totals = (state.site === "bevry" ? M.incomeTotalsBevry : M.incomeTotals) || { columns: [], allColumnsAverage: [], allTime: [], note: "" };
     const visibleGroups = incomeGroups.filter((group) => allIncomeItems.some((eco) => eco.incomeGroup === group.id));
+    const isConverted = state.currency !== "original";
+    const convertedSum = (items, tfKey) => items.reduce((sum, eco) => {
+      const converted = sumConvertedAmounts(eco.timeframes?.[tfKey]?.amounts, state.currency, rateRangeFor(eco, tfKey));
+      return sum + (converted == null ? 0 : Math.round(converted * 100) / 100);
+    }, 0);
+    const convertedAllAverage = convertedSum(allIncomeItems, "yearly");
+    const convertedAllTime = convertedSum(allIncomeItems, "lifespan");
+    const conversionRateYear = M.exchangeRates?.method || "Historical ECB annual average rates";
     $("income-average-card").innerHTML = `
       <div class="avg-header"><div><span class="tf-kicker">${esc(avgTimeframe.kicker)}</span><strong class="avg-title">${esc(avgTimeframe.title)}</strong><span class="avg-scope">${esc(avgTimeframe.scope)}</span></div><span class="avg-note">Reference only · does not filter</span></div>
       <p>${esc(avgTimeframe.summary)} Every record contributes its recorded total divided by the same 20 career years; unavailable annual ledgers stay labelled “Not recorded”. Column totals show the combined average per career year for each income column.</p>
@@ -454,13 +543,21 @@ body.drawer-open .drawer { transform:none; }
         const items = sortFor(allIncomeItems.filter((eco) => eco.incomeGroup === group.id), ranking.income || []);
         const colTotals = (totals.columns || []).find((col) => col.id === group.id);
         const colTotal = colTotals?.average || [];
-        return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div>${colTotal.length ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(fmtCurrency(colTotal[0]))}</strong>${colTotal.length > 1 ? `<small>+ ${esc(fmtCurrencyList(colTotal.slice(1)))}</small>` : ""}</div>` : ""}<ul>${items.map((eco) => `<li><span>${esc(eco.name)}</span><strong>${esc(eco.timeframes?.yearly?.value || "Not recorded")}</strong></li>`).join("")}</ul></div>`;
+        const convertedCol = convertedSum(items, "yearly");
+        const totalHtml = isConverted
+          ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(formatMoney(convertedCol, state.currency))}</strong></div>`
+          : (colTotal.length ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(fmtCurrency(colTotal[0]))}</strong>${colTotal.length > 1 ? `<small>+ ${esc(fmtCurrencyList(colTotal.slice(1)))}</small>` : ""}</div>` : "");
+        return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div>${totalHtml}<ul>${items.map((eco) => {
+          const rawVal = eco.timeframes?.yearly?.value || "Not recorded";
+          const displayVal = isConverted ? convertedCardValue(eco, "yearly", eco.timeframes?.yearly) : rawVal;
+          return `<li><span>${esc(eco.name)}</span><strong>${esc(displayVal)}</strong></li>`;
+        }).join("")}</ul></div>`;
       }).join("")}</div>
       <div class="avg-grand">
-        <div class="avg-grand-head"><span class="tf-kicker">All-time total across everything · ${esc(totals.span || "2007–2026")}</span><span class="avg-note">Per currency · never converted or summed</span></div>
-        <div class="avg-grand-values">${(totals.allTime || []).map((item) => `<div><span>${esc(item.currency)}</span><strong>${esc(fmtAmount(item.amount))}</strong></div>`).join("")}</div>
-        <div class="avg-grand-sub"><span>All columns average total / yr</span><strong>${esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
-        <small>${esc(totals.note || "")}</small>
+        <div class="avg-grand-head"><span class="tf-kicker">All-time total across everything · ${esc(totals.span || "2007–2026")}</span><span class="avg-note">${isConverted ? `Converted to ${esc(state.currency)} · historical rates` : "Per currency · never converted or summed"}</span></div>
+        <div class="avg-grand-values">${isConverted ? `<div><span>${esc(state.currency)}</span><strong>${esc(convertedAllTime.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</strong></div>` : (totals.allTime || []).map((item) => `<div><span>${esc(item.currency)}</span><strong>${esc(fmtAmount(item.amount))}</strong></div>`).join("")}</div>
+        <div class="avg-grand-sub"><span>All columns average total / yr</span><strong>${isConverted ? esc(formatMoney(convertedAllAverage, state.currency)) : esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
+        <small>${esc(totals.note || "")}${isConverted ? ` ${esc(conversionRateYear)}` : ""}</small>
       </div>`;
     const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "rolling12" || timeframe.id === "lifespan");
     $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
@@ -480,18 +577,22 @@ body.drawer-open .drawer { transform:none; }
       </section>`;
     }).join("");
     auditIncomeTimeframes();
+    document.querySelectorAll("[data-currency]").forEach((button) => button.classList.toggle("active", button.dataset.currency === state.currency));
+    scheduleCurrencyEmphasis();
   }
   function openEco(id) {
     const view = siteData(state.site);
     const eco = view.ecosystems.find((item) => item.id === id);
     if (!eco) return;
+    state.activeEco = id;
     const isIncome = eco.category === "income";
     const isMoney = isIncome && !eco.id.startsWith("billing-");
     const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
     const tf = isIncome ? eco.timeframes?.[state.incomeTimeframe] : null;
-    const displayValue = tf?.value || eco.value;
+    const range = isIncome ? rateRangeFor(eco, state.incomeTimeframe) : (eco.id === "coda-packs" ? "2025-2025" : "2026-2026");
+    const displayValue = tf ? convertedCardValue(eco, state.incomeTimeframe, tf) : convertMoneyText(eco.value, state.currency, range);
     const displayMetric = tf?.metric || eco.metric;
-    const displaySub = tf?.sub || eco.sub;
+    const displaySub = convertMoneyText(tf?.sub || eco.sub, state.currency, range);
     const categoryColors = { software: "#1d5fd0", education: "#6929c4", community: "#006d6f", income: "#157347" };
     const chartColor = categoryColors[eco.category] || "#1d5fd0";
     const chart = isIncome
@@ -500,14 +601,40 @@ body.drawer-open .drawer { transform:none; }
     const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
     const timeframeList = isIncome ? `<div class="drawer-tf-title">Same timeframe rule · all cards</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
       const itemTf = eco.timeframes?.[item.id] || { value: "Not recorded", metric: "Missing" };
-      return `<li class="${item.id === state.incomeTimeframe ? "active" : ""}"><span>${esc(item.label)}</span><strong>${esc(itemTf.value)}<small>${esc(itemTf.metric)}</small></strong></li>`;
+      const displayed = convertedCardValue(eco, item.id, itemTf);
+      return `<li class="${item.id === state.incomeTimeframe ? "active" : ""}"><span>${esc(item.label)}</span><strong>${esc(displayed)}<small>${esc(itemTf.metric)}</small></strong></li>`;
     }).join("")}</ul>` : "";
-    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div><p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(eco.detail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
+    const displayDetail = convertMoneyText(eco.detail, state.currency, detailRange);
+    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div><p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p><p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
+    scheduleCurrencyEmphasis();
   }
-  function closeDrawer() { document.body.classList.remove("drawer-open"); state.activeEco = null; }
+  function closeDrawer() { document.body.classList.remove("drawer-open"); state.activeEco = null; scheduleCurrencyEmphasis(); }
+  function elementInViewport(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const topbarHeight = document.querySelector(".topbar")?.offsetHeight || 60;
+    return rect.bottom > topbarHeight && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+  }
+  function updateCurrencyToggleEmphasis() {
+    const toggle = $("currency-toggle");
+    if (!toggle) return;
+    const targets = [$("income-average-card"), ...document.querySelectorAll("#income-columns .income-card"), ...document.querySelectorAll('[data-eco="coda-packs"]')];
+    if (document.body.classList.contains("drawer-open")) targets.push($("drawer"));
+    const showingPrices = targets.some(elementInViewport);
+    toggle.classList.toggle("is-visible", showingPrices);
+    toggle.classList.toggle("is-dim", !showingPrices);
+  }
+  function scheduleCurrencyEmphasis() {
+    updateCurrencyToggleEmphasis();
+  }
+  window.addEventListener("scroll", scheduleCurrencyEmphasis, { passive: true });
+  window.addEventListener("resize", scheduleCurrencyEmphasis);
   document.addEventListener("click", (event) => {
+    const currencyBtn = event.target.closest("[data-currency]");
+    if (currencyBtn) { state.currency = currencyBtn.dataset.currency; renderAll(); if (state.activeEco) openEco(state.activeEco); return; }
     const siteBtn = event.target.closest("[data-site]");
     if (siteBtn) { state.site = siteBtn.dataset.site; document.querySelectorAll("[data-site]").forEach((b) => b.classList.toggle("active", b === siteBtn)); renderAll(); return; }
     const timeframeBtn = event.target.closest("[data-income-timeframe]");
