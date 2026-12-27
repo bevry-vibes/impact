@@ -285,6 +285,17 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
   function currencyAmounts(byCurrency) {
     return Object.entries(byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—";
   }
+  function convertedByCurrencyTotal(byCurrency, range) {
+    const entries = Object.entries(byCurrency || {});
+    if (!entries.length) return "—";
+    if (state.currency === "original") return entries.map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ");
+    const total = entries.reduce((sum, [code, amount]) => sum + convertAmount(amount, code, state.currency, range), 0);
+    return formatMoneyAmount(total, state.currency);
+  }
+  function convertedMoney(amount, code, range) {
+    if (state.currency === "original") return `${code} ${fmtAmount(amount)}`;
+    return formatMoneyAmount(convertAmount(amount, code, state.currency, range), state.currency);
+  }
   function cardAmountsBreakdown(tf) {
     const amounts = tf?.amounts || [];
     return amounts.length > 1 ? amounts.map((item) => `${item.currency} ${fmtAmount(item.amount)}`).join(" · ") : "";
@@ -471,10 +482,10 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     const selectedItem = filterItems.find((item) => item.id === selected) || filterItems[0];
     const selectedTf = eco.timeframes?.[selected] || { value: "Not recorded", metric: "Missing", sub: "Not recorded", amounts: [] };
     const selectedValue = selectedTf.amounts ? convertedCardValue(eco, selected, selectedTf) : (selectedTf.value || "Not recorded");
-    const selectedSub = selectedTf.sub || "";
-    const amounts = (selectedTf.amounts || []).map((row) => `${row.currency} ${fmtAmount(row.amount)}`).join(" · ") || "—";
+    const selectedSub = (selectedTf.sub || "").replace(/\s*·\s*also\b.*$/i, "");
+    const breakdown = cardAmountsBreakdown(selectedTf);
     const cards = filterItems.map((item) => `<button type="button" class="timeframe-card ${item.id === selected ? "active" : ""}" data-income-timeframe="${esc(item.id)}" aria-pressed="${item.id === selected}"><span class="tf-kicker">${esc(item.kicker)}</span><strong class="tf-title">${esc(item.title)}</strong><span class="tf-scope">${esc(item.scope)}</span><p>${esc(item.summary)}</p></button>`).join("");
-    return `<section class="related" id="timeframe-breakdown"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Timeframes</p><h2>Income by timeframe</h2></div></div><div class="timeframe-switch" role="group" aria-label="Income timeframe">${cards}</div><div class="panel" id="selected-timeframe-summary" style="margin-top:12px"><div class="kpis"><div class="kpi"><span>Selected value</span><strong>${esc(selectedValue || "Not recorded")}</strong><small>${esc(selectedSub || "")}</small></div><div class="kpi"><span>Recorded amounts</span><strong>${esc(amounts)}</strong></div></div></div></div></section>`;
+    return `<section class="related" id="timeframe-breakdown"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Timeframes</p><h2>Income by timeframe</h2></div></div><div class="timeframe-switch" role="group" aria-label="Income timeframe">${cards}</div><div class="panel" id="selected-timeframe-summary" style="margin-top:12px"><div class="kpis"><div class="kpi"><span>Selected value</span><strong>${esc(selectedValue || "Not recorded")}</strong>${breakdown ? `<small>${esc(breakdown)}</small>` : ""}<small>${esc(selectedSub)}</small></div></div></div></div></section>`;
   }
   function billingCompositionHtml(eco) {
     const def = M.billingDetails;
@@ -484,20 +495,23 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     if (!provider) return "";
     const service = provider.services?.[map.service];
     const metric = provider.metrics || {};
-    const currencyRows = Object.entries(provider.byCurrency || {}).map(([code, row]) => `<tr><td><strong>${esc(code)}</strong></td><td>${num(row.invoices)}</td><td>${esc(code)} ${fmtAmount(row.total)}</td><td>${esc(code)} ${fmtAmount(row.paidTotal ?? row.total)}</td><td>${row.unpaidTotal ? `${esc(code)} ${fmtAmount(row.unpaidTotal)} · ${num(row.unpaidInvoices)} invoices` : "—"}</td><td>${esc(code)} ${fmtAmount(row.averagePerCareerYear ?? 0)}</td><td>${esc(code)} ${fmtAmount(row.averagePerInvoice ?? 0)}</td></tr>`).join("");
-    const serviceRows = Object.entries(provider.services || {}).map(([name, row]) => `<tr class="${name === map.service ? "is-selected" : ""}"><td>${esc(name)}${name === map.service ? ' <span class="badge green">This card</span>' : ""}</td><td>${num(row.invoices)}</td><td>${esc(currencyAmounts(row.byCurrency))}</td></tr>`).join("");
-    const yearRows = (provider.series?.invoicesByYear || []).map((row) => `<tr><td>${esc(row.year)}</td><td>${num(row.invoices)}</td><td>${esc(currencyAmounts(row.byCurrency))}</td></tr>`).join("");
+    const billingRange = RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE;
+    const headerSuffix = state.currency === "original" ? "" : ` (${state.currency})`;
+    const currencyRows = Object.entries(provider.byCurrency || {}).map(([code, row]) => `<tr><td><strong>${esc(code)}</strong></td><td>${num(row.invoices)}</td><td>${esc(convertedMoney(row.total, code, billingRange))}</td><td>${esc(convertedMoney(row.paidTotal ?? row.total, code, billingRange))}</td><td>${row.unpaidTotal ? `${esc(convertedMoney(row.unpaidTotal, code, billingRange))} · ${num(row.unpaidInvoices)} invoices` : "—"}</td><td>${esc(convertedMoney(row.averagePerCareerYear ?? 0, code, billingRange))}</td><td>${esc(convertedMoney(row.averagePerInvoice ?? 0, code, billingRange))}</td></tr>`).join("");
+    const serviceRows = Object.entries(provider.services || {}).map(([name, row]) => `<tr class="${name === map.service ? "is-selected" : ""}"><td>${esc(name)}${name === map.service ? ' <span class="badge green">This card</span>' : ""}</td><td>${num(row.invoices)}</td><td>${esc(convertedByCurrencyTotal(row.byCurrency, billingRange))}</td></tr>`).join("");
+    const yearRows = (provider.series?.invoicesByYear || []).map((row) => `<tr><td>${esc(row.year)}</td><td>${num(row.invoices)}</td><td>${esc(convertedByCurrencyTotal(row.byCurrency, billingRange))}</td></tr>`).join("");
     const annual = provider.annualAverages || {};
     const ownerProvider = ownerBilling?.providers?.[map.provider];
     const ownerClients = ownerProvider?.clients || [];
     const clientRows = ownerClients.map((client) => {
-      const currencies = Object.entries(client.byCurrency || {}).map(([code, row]) => `${code} ${fmtAmount(row.total)}`).join(" · ");
+      const clientTotals = Object.fromEntries(Object.entries(client.byCurrency || {}).map(([code, row]) => [code, row.total]));
+      const currencies = convertedByCurrencyTotal(clientTotals, billingRange);
       const services = Object.keys(client.services || {}).join(", ");
       const years = client.firstYear === client.lastYear ? client.firstYear : `${client.firstYear}–${client.lastYear}`;
       return `<tr><td><strong>${esc(client.name)}</strong>${client.projects?.length ? `<div style="color:var(--muted);font-size:9.5px">${esc(client.projects.join(", "))}</div>` : ""}</td><td>${num(client.invoices)}</td><td>${esc(years || "—")}</td><td>${esc(currencies || "—")}</td><td>${esc(services || "—")}</td></tr>`;
     }).join("");
     const clientSection = ownerClients.length
-      ? `<div class="panel owner-only-panel" id="client-aggregates" style="margin-top:14px"><h3 style="margin:0 0 8px">Clients · ${esc(provider.label)} (${num(ownerClients.length)})<span class="owner-only-badge">Owner only</span></h3><table class="data-table"><thead><tr><th>Client</th><th>Invoices</th><th>Years</th><th>Recorded currencies</th><th>Services</th></tr></thead><tbody>${clientRows}</tbody></table><p class="note">Owner-only client aggregates · contacts and invoice IDs omitted.</p></div>`
+      ? `<div class="panel owner-only-panel" id="client-aggregates" style="margin-top:14px"><h3 style="margin:0 0 8px">Clients · ${esc(provider.label)} (${num(ownerClients.length)})<span class="owner-only-badge">Owner only</span></h3><table class="data-table"><thead><tr><th>Client</th><th>Invoices</th><th>Years</th><th>${state.currency === "original" ? "Recorded currencies" : `Amounts (${state.currency})`}</th><th>Services</th></tr></thead><tbody>${clientRows}</tbody></table><p class="note">Owner-only client aggregates · contacts and invoice IDs omitted.</p></div>`
       : "";
     return `<section class="related" id="billing-composition"><div class="panel">
       <div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Billing composition</p><h2>${ownerClients.length ? `${esc(provider.label)} billing by client` : `Anonymised ${esc(provider.label)} provider data`}</h2><p class="sub">Aggregate invoices from <a href="${esc(def.source.url)}" target="_blank" rel="noreferrer">${esc(def.source.label)}</a>${ownerClients.length ? " · owner-only client aggregates below." : "; client details are private."}</p></div></div>
@@ -509,11 +523,11 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         <div class="kpi"><span>Card service row</span><strong>${num(service?.invoices || 0)}</strong><small>${esc(map.serviceLabel || map.service)}</small></div>
       </div>
       <div class="billing-grid">
-        <div class="panel"><h3 style="margin:0 0 8px">Currency breakdown</h3><table class="data-table"><thead><tr><th>Currency</th><th>Invoices</th><th>Total</th><th>Paid</th><th>Unpaid</th><th>Avg / career year</th><th>Avg / invoice</th></tr></thead><tbody>${currencyRows || '<tr><td colspan="7">—</td></tr>'}</tbody></table></div>
-        <div class="panel"><h3 style="margin:0 0 8px">This card · ${esc(map.serviceLabel || map.service)}</h3><ul class="detail-list"><li><span>Service</span><strong>${esc(map.service)}</strong></li><li><span>Invoices</span><strong>${num(service?.invoices || 0)}</strong></li><li><span>Amounts</span><strong>${esc(currencyAmounts(service?.byCurrency))}</strong></li>${annual.invoicesPerCareerYear != null ? `<li><span>Invoices / career year</span><strong>${annual.invoicesPerCareerYear}</strong></li>` : ""}${annual.newClientsPerCareerYear != null ? `<li><span>New clients / career year</span><strong>${annual.newClientsPerCareerYear}</strong></li>` : ""}<li><span>Scope</span><strong>${esc(provider.projectScope === "bevry" ? "Bevry projects" : provider.projectScope === "non-bevry" ? "Non-Bevry projects" : provider.projectScope || "—")}</strong></li></ul></div>
+        <div class="panel"><h3 style="margin:0 0 8px">Currency breakdown</h3><table class="data-table"><thead><tr><th>Currency</th><th>Invoices</th><th>Total${headerSuffix}</th><th>Paid${headerSuffix}</th><th>Unpaid${headerSuffix}</th><th>Avg / career year${headerSuffix}</th><th>Avg / invoice${headerSuffix}</th></tr></thead><tbody>${currencyRows || '<tr><td colspan="7">—</td></tr>'}</tbody></table></div>
+        <div class="panel"><h3 style="margin:0 0 8px">This card · ${esc(map.serviceLabel || map.service)}</h3><ul class="detail-list"><li><span>Service</span><strong>${esc(map.service)}</strong></li><li><span>Invoices</span><strong>${num(service?.invoices || 0)}</strong></li><li><span>Amounts</span><strong>${esc(convertedByCurrencyTotal(service?.byCurrency, billingRange))}</strong></li>${annual.invoicesPerCareerYear != null ? `<li><span>Invoices / career year</span><strong>${annual.invoicesPerCareerYear}</strong></li>` : ""}${annual.newClientsPerCareerYear != null ? `<li><span>New clients / career year</span><strong>${annual.newClientsPerCareerYear}</strong></li>` : ""}<li><span>Scope</span><strong>${esc(provider.projectScope === "bevry" ? "Bevry projects" : provider.projectScope === "non-bevry" ? "Non-Bevry projects" : provider.projectScope || "—")}</strong></li></ul></div>
       </div>
-      <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">All services</h3><table class="data-table"><thead><tr><th>Service</th><th>Invoices</th><th>Currencies</th></tr></thead><tbody>${serviceRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table><p class="note">Some invoices span multiple services.</p></div>
-      <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">Invoices by year (${esc(metric.firstYear || "—")}–${esc(metric.lastYear || "—")})</h3><table class="data-table"><thead><tr><th>Year</th><th>Invoices</th><th>Amounts by currency</th></tr></thead><tbody>${yearRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div>
+      <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">All services</h3><table class="data-table"><thead><tr><th>Service</th><th>Invoices</th><th>Amounts${headerSuffix}</th></tr></thead><tbody>${serviceRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table><p class="note">Some invoices span multiple services.</p></div>
+      <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">Invoices by year (${esc(metric.firstYear || "—")}–${esc(metric.lastYear || "—")})</h3><table class="data-table"><thead><tr><th>Year</th><th>Invoices</th><th>Amounts${headerSuffix}</th></tr></thead><tbody>${yearRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div>
       ${clientSection}
     </div></section>`;
   }
@@ -531,6 +545,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     const hasTimeframes = Boolean(eco.timeframes);
     const displayValue = hasTimeframes ? incomeDisplayValue(eco, "yearly") : convertMoneyText(eco.value, state.currency, detailRange);
     const displaySub = hasTimeframes ? incomeDisplaySub(eco, "yearly") : (eco.sub || "");
+    const heroBreakdown = hasTimeframes ? cardAmountsBreakdown(eco.timeframes?.yearly) : "";
     const displayDetail = eco.detail || eco.sub || "";
     const displayPricing = eco.pricing ? convertMoneyText(eco.pricing, state.currency, rateRangeFor(eco, "lifespan")) : "";
     const rawSource = eco.url || "";
@@ -540,7 +555,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${isIncome ? '<a href="/record?kind=all&id=income">Income</a>' : "<span>Ecosystem</span>"}<span>/</span><strong>${esc(eco.name)}</strong>`;
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">${esc(categoryName)}</p><h1>${esc(eco.name)}</h1><p class="desc">${esc(displayDetail)}</p><div class="badges"><span class="badge ${isDefunct ? "defunct" : eco.status === "inactive" ? "inactive" : "green"}">${esc(isIncome ? (eco.statusLabel || "Income") : "Record")}</span><span class="badge">${esc(eco.metric)}</span>${displayPricing ? `<span class="badge">${esc(displayPricing)}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(sourceHref)}" target="_blank" rel="noreferrer">${sourceIsExternal ? "Open source ↗" : "View data ↗"}</a></div></div>
-      <div class="kpis"><div class="kpi"><span>${esc(eco.metric)}</span><strong>${esc(displayValue)}</strong><small>${esc(displaySub)}</small></div>${hasSeries ? `<div class="kpi"><span>Years recorded</span><strong>${num(series.length)}</strong><small>${esc(series[0]?.label || "")}–${esc(series.at(-1)?.label || "")}</small></div><div class="kpi"><span>Peak</span><strong>${esc(maxPoint?.label || "—")}</strong><small>${maxPoint ? (isMoneySeries ? seriesMoneyLabel(eco, maxPoint.value) : num(maxPoint.value)) : "—"}</small></div><div class="kpi"><span>Latest</span><strong>${esc(lastPoint?.label || "—")}</strong><small>${lastPoint ? (isMoneySeries ? seriesMoneyLabel(eco, lastPoint.value) : num(lastPoint.value)) : "—"}</small></div>` : `<div class="kpi"><span>Yearly series</span><strong>Not recorded</strong><small>no yearly history</small></div>`}</div>
+      <div class="kpis"><div class="kpi"><span>${esc(eco.metric)}</span><strong>${esc(displayValue)}</strong>${heroBreakdown ? `<small>${esc(heroBreakdown)}</small>` : `<small>${esc(displaySub)}</small>`}</div>${hasSeries ? `<div class="kpi"><span>Years recorded</span><strong>${num(series.length)}</strong><small>${esc(series[0]?.label || "")}–${esc(series.at(-1)?.label || "")}</small></div><div class="kpi"><span>Peak</span><strong>${esc(maxPoint?.label || "—")}</strong><small>${maxPoint ? (isMoneySeries ? seriesMoneyLabel(eco, maxPoint.value) : num(maxPoint.value)) : "—"}</small></div><div class="kpi"><span>Latest</span><strong>${esc(lastPoint?.label || "—")}</strong><small>${lastPoint ? (isMoneySeries ? seriesMoneyLabel(eco, lastPoint.value) : num(lastPoint.value)) : "—"}</small></div>` : `<div class="kpi"><span>Yearly series</span><strong>Not recorded</strong><small>no yearly history</small></div>`}</div>
       <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${esc(eco.name)} over time</h2><p class="sub">${esc(eco.seriesNote || "Yearly series.")}</p></div></div>${hasSeries ? `<div class="chart ${isIncome ? "income" : eco.category === "education" ? "education" : eco.category === "community" ? "community" : "software"}">${chart}</div><div class="chart-foot"><span>${series.length} data points</span></div>${seriesTable(series, isMoneySeries, "Value", isMoneySeries ? (value) => seriesMoneyLabel(eco, value) : null)}` : `<p class="note">${esc(eco.seriesNote || "No yearly series recorded.")}</p>`}</div>
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Category</span><strong>${esc(categoryName)}</strong></li><li><span>Headline</span><strong>${esc(displayValue)} · ${esc(eco.metric)}</strong></li>${eco.statusLabel ? `<li><span>Status</span><strong>${esc(eco.statusLabel)}</strong></li>` : ""}<li><span>Source</span><strong><a href="${esc(sourceHref)}" target="_blank" rel="noreferrer">${esc(sourceLabel)}</a></strong></li></ul></aside></div>
       ${codaStripeHtml(eco)}

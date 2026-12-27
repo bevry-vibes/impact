@@ -114,7 +114,7 @@ test("record page detail copy stays visitor-focused", () => {
     assert.ok(html.includes("owner-only-badge"));
     assert.ok(html.includes("const chartHtml = hasSeries ?"));
   }
-  for (const marker of ["detectDefaultCurrency", "convertedCardValue", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge"]) {
+  for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge"]) {
     assert.ok(recordHtml.includes(marker), marker);
   }
   for (const marker of ["Archived reputation history, 2009–2020", "Archived videos by publish year", "Current story views by publish year", "Daily page views across active domains"]) {
