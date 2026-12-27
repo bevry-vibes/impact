@@ -457,7 +457,7 @@ body.drawer-open .drawer { transform:none; }
   }
   const syntheticFilterState = readFilterStateFromUrl();
   const OWNER_EMAILS = ["b@lupton.cc", "b@bevry.me"];
-  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, drawerTimeframe: null, drawerCurrency: null, incomeTimeframe: syntheticFilterState.incomeTimeframe, currency: syntheticFilterState.currency, owner: null };
+  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, drawerTimeframe: null, drawerCurrency: null, incomeTimeframe: syntheticFilterState.incomeTimeframe, currency: syntheticFilterState.currency, owner: null, ownerBilling: null };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -693,9 +693,23 @@ body.drawer-open .drawer { transform:none; }
     }
     try { sessionStorage.removeItem("impact_mockup_owner"); } catch {}
     state.owner = null;
+    state.ownerBilling = null;
     renderOwnerButton();
     renderOwnerModal("Signed out.", "success");
     renderAll();
+    if (state.activeEco) openEco(state.activeEco);
+  }
+  async function loadOwnerBilling() {
+    if (!state.owner || state.owner.method !== "bevry-auth" || !/^https?:$/.test(location.protocol)) {
+      state.ownerBilling = null;
+      return;
+    }
+    try {
+      const response = await fetch("/api/owner/billing", { credentials: "same-origin", headers: { Accept: "application/json" } });
+      if (response.ok) {
+        state.ownerBilling = await response.json().catch(() => null);
+      }
+    } catch {}
     if (state.activeEco) openEco(state.activeEco);
   }
   async function loadOwnerSession() {
@@ -713,6 +727,7 @@ body.drawer-open .drawer { transform:none; }
               logoutFormToken: data.logoutFormToken,
             };
             renderOwnerButton();
+            loadOwnerBilling();
             return;
           }
         }
@@ -747,7 +762,7 @@ body.drawer-open .drawer { transform:none; }
       <p class="ob-note">Source: <a href="${esc(def.source.url)}" target="_blank" rel="noreferrer">${esc(def.source.label)}</a> · signed in as ${esc(state.owner.email)}</p>
       <div class="ob-section"><h4>Provider summary · ${esc(provider.label)}</h4><div class="ob-grid">
         <div class="ob-stat"><span>Invoices</span><strong>${num(provider.metrics.invoices)}</strong></div>
-        <div class="ob-stat"><span>Anonymised clients</span><strong>${num(provider.metrics.clients)}</strong></div>
+        <div class="ob-stat"><span>Clients</span><strong>${num(provider.metrics.clients)}</strong></div>
         <div class="ob-stat"><span>Invoice years</span><strong>${esc(provider.metrics.firstInvoiceYear || "—")}–${esc(provider.metrics.lastInvoiceYear || "—")}</strong></div>
         <div class="ob-stat"><span>Career span</span><strong>${esc(provider.metrics.firstYear || "—")}–${esc(provider.metrics.lastYear || "—")}</strong></div>
         ${currencyTotals}
@@ -759,7 +774,19 @@ body.drawer-open .drawer { transform:none; }
       </div></div>
       <div class="ob-section"><h4>Provider service rows <small style="text-transform:none;letter-spacing:0;font-weight:600">(source labels; multi-service invoices can overlap)</small></h4><div class="ob-table-wrap"><table><thead><tr><th>Service</th><th>Invoices</th><th>Currencies</th></tr></thead><tbody>${serviceRows}</tbody></table></div></div>
       <div class="ob-section"><h4>Yearly provider data (${esc(provider.metrics.firstYear)}–${esc(provider.metrics.lastYear)})</h4><div class="ob-table-wrap"><table><thead><tr><th>Year</th><th>Invoices</th><th>Amounts by currency</th></tr></thead><tbody>${yearRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div></div>
-      <p class="ob-note">${esc(def.source.note)} Currencies are shown in their recorded units and never converted or summed in this source view.</p>
+      ${(() => {
+        const ownerProvider = state.ownerBilling?.providers?.[map.provider];
+        if (!state.ownerBilling) return '<div class="ob-section"><h4>Clients</h4><p class="ob-note">Loading client aggregates…</p></div>';
+        if (!ownerProvider?.clients?.length) return '<div class="ob-section"><h4>Clients</h4><p class="ob-note">No client aggregates available.</p></div>';
+        const rows = ownerProvider.clients.map((client) => {
+          const currencies = Object.entries(client.byCurrency || {}).map(([code, row]) => `${code} ${fmtAmount(row.total)}`).join(" · ");
+          const services = Object.keys(client.services || {}).join(", ");
+          const years = client.firstYear === client.lastYear ? client.firstYear : `${client.firstYear}–${client.lastYear}`;
+          return `<tr><td><strong>${esc(client.name)}</strong>${client.projects?.length ? `<div style="color:var(--muted);font-size:9.5px">${esc(client.projects.join(", "))}</div>` : ""}</td><td>${num(client.invoices)}</td><td>${esc(years || "—")}</td><td>${esc(currencies || "—")}</td><td>${esc(services || "—")}</td></tr>`;
+        }).join("");
+        return `<div class="ob-section"><h4>Clients · ${esc(provider.label)} (${num(ownerProvider.clients.length)})</h4><div class="ob-table-wrap"><table><thead><tr><th>Client</th><th>Invoices</th><th>Years</th><th>Recorded currencies</th><th>Services</th></tr></thead><tbody>${rows}</tbody></table></div><p class="ob-note">Owner-only de-anonymised client aggregates; contacts, addresses, tax identifiers and invoice IDs are not shown.</p></div>`;
+      })()}
+      <p class="ob-note">Currencies are shown in their recorded units and never converted or summed in this source view.</p>
     </section>`;
   }
   function cardHtml(eco) {

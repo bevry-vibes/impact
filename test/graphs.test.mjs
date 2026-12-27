@@ -77,6 +77,39 @@ test("record detail page supports direct links and all metrics", () => {
   assert.ok(recordHtml.includes('window.addEventListener("popstate"'));
 });
 
+test("record page detail copy stays visitor-focused", () => {
+  for (const noise of [
+    "home card sidebar",
+    "customer/payer identifiers",
+    "Both views are shown together",
+    "Each deck is classified from its public Slides.com page",
+    "Every row uses the same Yearly",
+    "No public yearly series recorded for this metric",
+  ]) {
+    assert.ok(!recordHtml.includes(noise), noise);
+  }
+  for (const noise of [
+    "Bluesky & iNaturalist",
+    "Customer/payer identifiers and bank details withheld",
+    "Owner-verified full Hyperwallet history",
+    "Per-service 2026 split not exposed in public snapshot",
+    "zero-filled",
+  ]) {
+    assert.ok(!impactDataJs.includes(noise), noise);
+  }
+  assert.ok(recordHtml.includes("codaStripeHtml"));
+  assert.ok(recordHtml.includes("Income by timeframe"));
+  assert.ok(recordHtml.includes("timeframe-switch"));
+  assert.ok(recordHtml.includes("client-aggregates"));
+  assert.ok(!recordHtml.includes("The home card sidebar"));
+  assert.ok(!recordHtml.includes("Trailing 12 months · 2026 snapshot"));
+  assert.ok(!impactDataJs.includes("Trailing 12 months · 2026 snapshot"));
+  for (const html of [indexHtml, baluptonHtml]) {
+    assert.ok(html.includes("/api/owner/billing"));
+    assert.ok(html.includes("Owner-only de-anonymised client aggregates"));
+  }
+});
+
 test("Bluesky and iNaturalist are separate community cards", () => {
   assert.ok(impactDataJs.includes('"name": "Bluesky"'));
   assert.ok(impactDataJs.includes('"name": "iNaturalist"'));

@@ -43,6 +43,7 @@ Non-goals:
 | `public/index.html`, `public/balupton.html` | Selected A+ public overview for Bevry and Benjamin Lupton hosts (site fixed per host). |
 | `public/record.html` | Detail A dedicated record page with direct `?kind=…&id=…&metric=…` links and all recorded territory metrics. |
 | `public/impact-data.js`, `public/impact-common.js`, `public/interactive-chart.js` | Snapshot-derived design data, chart helpers, and linked interactive-chart component. |
+| `data/billing-owner.json` | Owner-only de-anonymised client aggregates served through `/api/owner/billing`, never exposed as a public asset. |
 | `public/app.js`, `public/styles.css`, `public/graphs.js` | Owner preview gallery and legacy banner/explorer assets. |
 | `public/preview.html`, `public/auth-page.js` | Owner-only design gallery shell and magic-link sign-in form. |
 | `.github/workflows/sync.yml` | Daily sync with `actions/cache` for `.cache/sync`, tests, and snapshot commit. |
@@ -63,6 +64,7 @@ Non-goals:
 - `/v1/cloudflare.json` (28-day requests, page views, daily unique visitor average, zone summaries, impact Worker totals)
 - `/v1/funding.json` (active bevry.me/fund sources with statuses, sponsor metrics, public sponsors; defunct services omitted)
 - `/v1/billing.json` (anonymised consulting aggregates by provider id, currency, year, service, yearly series, and yearly averages)
+- `/api/owner/billing` (session-gated owner-only de-anonymised client aggregates and project names from `data/billing-owner.json`; contacts, addresses, tax identifiers, and invoice IDs are excluded)
 - `/v1/billing/bevry.svg|json`, `/v1/billing/consulting.svg|json`, `/v1/billing/balupton.svg|json` (consulting banners and provider payloads)
 - `/v1/career.json` (verified CV experience, education, technical focus, and evidence links; legacy claims and confidential references excluded; Dorothy 2021–present)
 - `/v1/coda.json` (Coda Packs metadata, releases, pricing, public docs, owner-verified aggregate pack sales without customer names, and anonymised Stripe Express balance transactions/payouts)

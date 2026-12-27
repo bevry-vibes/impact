@@ -2,6 +2,7 @@
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
+import ownerBilling from "../data/billing-owner.json" with { type: "json" };
 import { buildBillingPayload, buildBillingProviderPayload, buildCareerPayload, buildCodaPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildEducationPayload, buildEmployeeIncomePayload, buildFundingPayload, buildGistsPayload, buildGitlabPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildResearchGatePayload, buildSocialPayload, buildSponsorsPayload, buildStackExchangePayload, buildTideliftPayload } from "../src/api.js";
 import { BILLING_SCOPES, DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
 import { buildBillingModel, buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
@@ -146,6 +147,17 @@ export async function handleRequest(request, env = {}, ctx = {}) {
       return handleAuthLogout(request, env);
     }
     return authErrorPage(404, "Not found", "Unknown auth endpoint.");
+  }
+
+  if (pathname === "/api/owner/billing") {
+    if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed("GET, HEAD");
+    const session = await getPreviewSession(request, env);
+    if (!session) {
+      const response = authJson({ error: "Owner sign-in required" }, 401, { "Cache-Control": "private, no-store" });
+      return isHead ? new Response(null, { status: response.status, headers: response.headers }) : response;
+    }
+    const response = authJson(ownerBilling, 200, { "Cache-Control": "private, no-store", "Set-Cookie": session.cookie });
+    return isHead ? new Response(null, { status: response.status, headers: response.headers }) : response;
   }
 
   if (pathname === "/preview" || pathname === "/preview.html") {

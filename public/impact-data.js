@@ -123,7 +123,7 @@ window.IMPACT_MOCKUP = {
           "value": 132778517
         }
       ],
-      "detail": "258 packages under @bevryme; 176.1M downloads in the last 30 days and 8.07B all-time. Top packages: domain-browser 51.3M, binaryextensions 24.8M, textextensions 24.6M, editions 23.5M, istextorbinary 22.8M.",
+      "detail": "258 packages under @bevryme with 176.1M downloads in the last 30 days and 8.07B all-time. Top packages: domain-browser 51.3M, binaryextensions 24.8M, textextensions 24.6M, editions 23.5M, istextorbinary 22.8M.",
       "url": "https://www.npmjs.com/~bevryme"
     },
     {
@@ -186,7 +186,7 @@ window.IMPACT_MOCKUP = {
           "value": 396023568
         }
       ],
-      "detail": "64 packages across browserify/ecosystem contributions and legacy projects; 449.4M downloads in the last 30 days and 33.27B all-time. Top packages: stream-browserify 126.8M, console-browserify 52.2M, tty-browserify 51.4M, vm-browserify 49.5M, timers-browserify 40.4M.",
+      "detail": "64 packages from Browserify contributions, related ecosystems and legacy projects, with 449.4M downloads in the last 30 days and 33.27B all-time. Top packages: stream-browserify 126.8M, console-browserify 52.2M, tty-browserify 51.4M, vm-browserify 49.5M, timers-browserify 40.4M.",
       "url": "https://www.npmjs.com/~balupton"
     },
     {
@@ -273,7 +273,7 @@ window.IMPACT_MOCKUP = {
           "value": 23121
         }
       ],
-      "detail": "397 owned repositories across balupton and 13 Bevry organisations; 23,121 stars and 655 contributors. Top repositories: browserstate/history.js 10,635★, docpad/docpad 3,045★, bevry/cson 1,339★, browserstate/ajaxify 596★, bevry/dorothy 585★.",
+      "detail": "397 owned repositories across Benjamin Lupton and 13 Bevry organisations, with 23,121 stars and 655 contributors. Most starred: browserstate/history.js (10,635★), docpad/docpad (3,045★), bevry/cson (1,339★), browserstate/ajaxify (596★), bevry/dorothy (585★).",
       "url": "https://github.com/balupton"
     },
     {
@@ -361,7 +361,7 @@ window.IMPACT_MOCKUP = {
           "value": 22931
         }
       ],
-      "detail": "364 non-fork public repositories across 13 Bevry GitHub organisations; 22,931 stars and 649 contributors. Top repositories: browserstate/history.js 10,635★, docpad/docpad 3,045★, bevry/cson 1,339★, browserstate/ajaxify 596★, bevry/dorothy 585★.",
+      "detail": "364 non-fork public repositories across 13 Bevry GitHub organisations, with 22,931 stars and 649 contributors. Most starred: browserstate/history.js (10,635★), docpad/docpad (3,045★), bevry/cson (1,339★), browserstate/ajaxify (596★), bevry/dorothy (585★).",
       "url": "https://github.com/bevry"
     },
     {
@@ -376,7 +376,7 @@ window.IMPACT_MOCKUP = {
       "value": "3",
       "sub": "168 all-time · 32 last 90d",
       "series": [],
-      "detail": "3 crates owned by balupton on crates.io (aural, macos-tcc, plex-media-location-rename); 168 all-time downloads and 32 in the last 90 days.",
+      "detail": "3 crates on crates.io: aural, macos-tcc and plex-media-location-rename. 168 all-time downloads and 32 in the last 90 days.",
       "url": "https://crates.io/users/balupton"
     },
     {
@@ -459,7 +459,7 @@ window.IMPACT_MOCKUP = {
           "value": 26
         }
       ],
-      "detail": "329 public gists, 690 files, 1,052 stars, 219 forks, 367 comments across 25 languages; 17 talk/training gists. Star/fork counts are current counts, not historical snapshots.",
+      "detail": "329 public gists with 690 files, 1,052 stars, 219 forks and 367 comments across 25 languages; 17 are talk or training gists. Star and fork counts are current, not historical.",
       "url": "https://gist.github.com/balupton"
     },
     {
@@ -499,7 +499,7 @@ window.IMPACT_MOCKUP = {
           "value": 5
         }
       ],
-      "detail": "6 published packs (CoinGecko, Formatting, Middle, Twitch, Twitter, Zapier Hooks) plus 4 repository drafts; 75 releases, 5 public docs using packs, $2/month per Doc Maker except Middle free. Repo: 14 stars, 35 commits.",
+      "detail": "6 published packs: CoinGecko, Formatting, Middle, Twitch, Twitter and Zapier Hooks. 75 releases and 5 public docs use the packs. Pricing is $2/month per Doc Maker, except Middle, which is free.",
       "url": "https://coda.io/@balupton/packs"
     },
     {
@@ -513,7 +513,7 @@ window.IMPACT_MOCKUP = {
       "value": "191",
       "sub": "3 projects · 0 followers",
       "series": [],
-      "detail": "GitLab profile @balupton: 2 personal projects and 1 contributed project (CardBook); 191 stars, 89 forks, 0 followers, 1 following; member since 2013-12-12; 2 contributions in the last 12 months.",
+      "detail": "GitLab @balupton: 2 personal projects and 1 contributed project (CardBook), with 191 stars, 89 forks and 1 following. Member since 12 December 2013; 2 contributions in the last 12 months.",
       "url": "https://gitlab.com/balupton"
     },
     {
@@ -609,8 +609,8 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "12 delivered conference/recorded talks and workshops across 10 hosts, including CampJS (5 records), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf, Node.js Interactive Europe, and a recorded talk on the road to open source.",
+      "seriesNote": "Delivered records by year, 2007–2026.",
+      "detail": "12 delivered conference talks and workshops across 10 hosts, including CampJS (5), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf and Node.js Interactive Europe.",
       "url": "/v1/education.json"
     },
     {
@@ -706,8 +706,8 @@ window.IMPACT_MOCKUP = {
           "value": 1
         }
       ],
-      "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "9 delivered meetup talks across 7 host records (6 organisations): PLUG (2), SydJS (2), Myplanet Digital (2 incl. Toronto meetup), Port80 Perth (1), Node.js Meetup (1), BrisJS (1).",
+      "seriesNote": "Delivered records by year, 2007–2026.",
+      "detail": "9 delivered meetup talks across 7 hosts: PLUG (2), SydJS (2), Myplanet Digital (2, including Toronto), Port80 Perth, Node.js Meetup and BrisJS.",
       "url": "/v1/education.json"
     },
     {
@@ -803,8 +803,8 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "seriesNote": "Delivered records per year, zero-filled 2007–2026.",
-      "detail": "7 delivered trainings/workshops across 5 host records: General Assembly Sydney (2), Hacker Retreat Berlin (3 incl. NodeSchools), NodeSchool Berlin, Codemaster Institute.",
+      "seriesNote": "Delivered records by year, 2007–2026.",
+      "detail": "7 delivered trainings and workshops across 5 hosts: General Assembly Sydney (2), Hacker Retreat Berlin (3, including NodeSchools), NodeSchool Berlin and Codemaster Institute.",
       "url": "/v1/education.json"
     },
     {
@@ -868,7 +868,7 @@ window.IMPACT_MOCKUP = {
           "value": 649
         }
       ],
-      "detail": "discourse.bevry.me public forum: 649 topics, 1,393 posts, 1,133,992 topic views, 165 registered users; 6 active users and 12 posts in the last 30 days.",
+      "detail": "discourse.bevry.me: 649 topics, 1,393 posts, 1,133,992 topic views and 165 registered users; 6 active users and 12 posts in the last 30 days.",
       "url": "https://discourse.bevry.me"
     },
     {
@@ -883,7 +883,7 @@ window.IMPACT_MOCKUP = {
       "value": "848",
       "sub": "204 videos · 177,906 views",
       "series": [],
-      "detail": "4 public channels: Benjamin Lupton (421 subscribers, 41 videos, 142,123 views), Bevry Study Group (398, 127, 34,720), Bevry Readings (24, 6, 800), Bevry Backstage (5, 30, 263). Owner-signed-in Studio 28-day analytics also recorded.",
+      "detail": "4 public channels: Benjamin Lupton (421 subscribers, 41 videos, 142,123 views), Bevry Study Group (398 subscribers, 127 videos, 34,720 views), Bevry Readings (24 subscribers, 6 videos, 800 views) and Bevry Backstage (5 subscribers, 30 videos, 263 views).",
       "url": "https://www.youtube.com/user/balupton"
     },
     {
@@ -897,7 +897,7 @@ window.IMPACT_MOCKUP = {
       "value": "1,193",
       "sub": "55,164 views · 51 stories",
       "series": [],
-      "detail": "Owner-verified Medium stats: 1,193 followers, 1 email subscriber, 51 stories with lifetime stats, 55,164 views, 19,850 reads; December 2026: 28 views, 6 reads, -1 followers; 96 published posts in the export.",
+      "detail": "Medium: 1,193 followers, 1 email subscriber and 51 stories, with 55,164 views and 19,850 reads. December 2026 recorded 28 views, 6 reads and -1 follower.",
       "url": "https://medium.com/@balupton"
     },
     {
@@ -911,7 +911,7 @@ window.IMPACT_MOCKUP = {
       "value": "49,209",
       "sub": "326 answers · 355 badges · 58 accounts",
       "series": [],
-      "detail": "58 Stack Exchange network accounts; Stack Overflow: 49,209 reputation, 326 answers, 76 questions, 355 badges; network total 57,626 reputation and 606 badges.",
+      "detail": "58 Stack Exchange network accounts. Stack Overflow: 49,209 reputation, 326 answers, 76 questions and 355 badges. Network totals: 57,626 reputation and 606 badges.",
       "url": "https://stackoverflow.com/users/130638/balupton"
     },
     {
@@ -942,9 +942,9 @@ window.IMPACT_MOCKUP = {
           "value": 7
         }
       ],
-      "detail": "Bluesky @balupton.bsky.social: 30 followers, 33 following, 19 posts, 14 engagements (7 likes, 6 replies, 1 reposts, 0 quotes; 0.74 average per post); joined 2023-07-05.",
+      "detail": "Bluesky @balupton.bsky.social: 30 followers, 33 following and 19 posts with 14 engagements (7 likes, 6 replies, 1 repost); joined July 2023.",
       "url": "https://bsky.app/profile/balupton.bsky.social",
-      "seriesNote": "Public posts per year from the AT Protocol author feed; Bluesky exposes current follower counts only."
+      "seriesNote": "Posts by year; follower count is current only."
     },
     {
       "id": "inaturalist",
@@ -1022,8 +1022,8 @@ window.IMPACT_MOCKUP = {
           "value": 134
         }
       ],
-      "seriesNote": "Public observations per year from the iNaturalist observations API; current species and engagement totals are grouped from the public profile.",
-      "detail": "iNaturalist @balupton: 887 observations, 517 species (606 species listed in observations), 3,212 photos, 12 faves, 43 comments, 6 identifications; member since 2019-10-10.",
+      "seriesNote": "Observations by year; species and engagement totals cover the full profile.",
+      "detail": "iNaturalist @balupton: 887 observations across 517 species, with 3,212 photos, 12 faves, 43 comments and 6 identifications. Member since October 2019.",
       "url": "https://www.inaturalist.org/people/balupton"
     },
     {
@@ -1037,7 +1037,7 @@ window.IMPACT_MOCKUP = {
       "value": "20",
       "sub": "0 citations · h-index 0 · Bevry affiliation",
       "series": [],
-      "detail": "Owner-signed-in ResearchGate profile: 20 followers, 25 following, 0 citations, h-index 0, Bevry Founder affiliation since July 2011, 3 disciplines.",
+      "detail": "ResearchGate: 20 followers, 25 following, 0 citations and an h-index of 0, with one Bevry Founder affiliation since July 2011 across 3 disciplines.",
       "url": "https://www.researchgate.net/profile/Benjamin-Lupton"
     },
     {
@@ -1052,7 +1052,7 @@ window.IMPACT_MOCKUP = {
       "value": "1.4M",
       "sub": "168.8K page views · 5,208 avg daily uniques",
       "series": [],
-      "detail": "Cloudflare 28-day web analytics: 7 active domains, 1,367,947 requests, 168,812 page views, 5,208 average daily unique visitors; top zone bevry.me (924,386 requests).",
+      "detail": "Cloudflare 28-day analytics: 7 active domains, 1,367,947 requests, 168,812 page views and 5,208 average daily unique visitors. Top domain: bevry.me with 924,386 requests.",
       "url": "https://www.cloudflare.com"
     },
     {
@@ -1148,9 +1148,9 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "detail": "Invoices related to Bevry projects (recorded Sponsorship invoices for DocPad and Bevry). 20 invoices across 4 anonymised clients; invoices in 2013–2014; averages divide by all 20 career years (2007–2026), including years with no invoice.",
+      "detail": "Invoices for Bevry projects (DocPad and Bevry sponsorships): 20 invoices across 4 anonymised clients in 2013–2014. Career averages divide by all 20 years from 2007 to 2026, including years without invoices.",
       "url": "/v1/billing.json",
-      "seriesNote": "Invoices per year, 2007–2026 (zero-filled career span).",
+      "seriesNote": "Invoices per year, 2007–2026.",
       "status": "inactive",
       "statusLabel": "Inactive · 2013–2014",
       "incomeGroup": "projects",
@@ -1207,7 +1207,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "$0",
           "metric": "Rolling 12 months",
-          "sub": "0 invoices recorded in 2026 · trailing 12 months",
+          "sub": "0 invoices in 2026",
           "amounts": [
             {
               "currency": "USD",
@@ -1227,7 +1227,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "AUD 471.96",
-      "sub": "20-year career average (2007–2026, zero-filled) · Stripe net receipts AUD 9,439.13 ÷ 20",
+      "sub": "20-year career average (2007–2026) · Stripe net receipts AUD 9,439.13 ÷ 20",
       "series": [
         {
           "label": "2007",
@@ -1310,8 +1310,8 @@ window.IMPACT_MOCKUP = {
           "value": 137853
         }
       ],
-      "seriesNote": "Stripe Express net receipts by year (AUD, after fees and refunds), 2007–2026 zero-filled; exports start 2022-12-07.",
-      "detail": "Coda Packs published by Benjamin Lupton / Bevry. Stripe Express exports (2022-12-07 to 2026-12-26): 1,520 payments, 86 refunds, 46 payouts; net receipts AUD 9,439.13 after AUD 336.01 refunds and AUD 13.73 fees; payouts AUD 8,627.18; remaining balance AUD 811.95. Customer/payer identifiers and bank details withheld. Sale notification snapshot (2025-04-23): 29 paid subscriptions, USD 304 gross MRR; customer names withheld.",
+      "seriesNote": "Stripe net receipts by year, after fees and refunds; Stripe history starts December 2022.",
+      "detail": "Coda Packs earnings are tracked through Stripe Express receipts and payouts, plus Coda sale notifications. Stripe net receipts are AUD 9,439.13 from 2022 to 2026; Coda sale notifications record 29 paid subscriptions and USD 304 gross MRR.",
       "url": "https://coda.io/@balupton/packs",
       "status": "active",
       "statusLabel": "Active · published packs",
@@ -1320,7 +1320,7 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "USD 304",
           "metric": "Active gross MRR observed",
-          "sub": "29 paid subs · USD 212.80 net after Coda 30% fee · observed 2025-04-23",
+          "sub": "29 paid subs · USD 212.80 net after Coda 30% fee · observed 23 Apr 2025",
           "amounts": [
             {
               "currency": "USD",
@@ -1331,7 +1331,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "AUD 471.96",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · Stripe net receipts AUD 9,439.13 ÷ 20",
+          "sub": "20-year career average (2007–2026) · Stripe net receipts AUD 9,439.13 ÷ 20",
           "amounts": [
             {
               "currency": "AUD",
@@ -1353,7 +1353,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "AUD 1,409.59",
           "metric": "Rolling 12 months",
-          "sub": "Net Stripe receipts after fees/refunds · 2025-12-27 to 2026-12-26",
+          "sub": "Net Stripe receipts after fees/refunds · 27 Dec 2025 – 26 Dec 2026",
           "amounts": [
             {
               "currency": "AUD",
@@ -1373,7 +1373,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "USD 605.70",
-      "sub": "20-year career average (2007–2026, zero-filled) · recurring + one-time",
+      "sub": "20-year career average (2007–2026) · recurring + one-time",
       "series": [
         {
           "label": "2007",
@@ -1456,9 +1456,9 @@ window.IMPACT_MOCKUP = {
           "value": 900
         }
       ],
-      "detail": "GitHub Sponsors for @balupton: 3 active sponsors, $9/month recurring, $12,114 all-time gross sponsorship ($1,583 one-time + $10,531 monthly recurring); 30 sponsors with payments, 22 public, 5 private, 3 unknown privacy.",
+      "detail": "GitHub Sponsors for @balupton: 3 active sponsors at $9/month and $12,114 all-time gross sponsorship ($1,583 one-time plus $10,531 recurring). 30 sponsors have paid; 22 are listed publicly.",
       "url": "https://github.com/sponsors/balupton",
-      "seriesNote": "Monthly recurring GitHub sponsorship at each year end (USD), zero-filled 2007–2026; no public series before 2019.",
+      "seriesNote": "Monthly recurring GitHub sponsorship at each year end; no history before 2019.",
       "status": "active",
       "statusLabel": "Active · current monthly",
       "incomeGroup": "sponsor",
@@ -1477,7 +1477,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "USD 605.70",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · recurring + one-time",
+          "sub": "20-year career average (2007–2026) · recurring + one-time",
           "amounts": [
             {
               "currency": "USD",
@@ -1499,7 +1499,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "USD 400",
           "metric": "Rolling 12 months",
-          "sub": "Sponsorship received in 2026 · trailing 12 months",
+          "sub": "Received in 2026",
           "amounts": [
             {
               "currency": "USD",
@@ -1519,7 +1519,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "USD 8",
-      "sub": "20-year career average (2007–2026, zero-filled) · public sponsors",
+      "sub": "20-year career average (2007–2026) · public sponsors",
       "series": [
         {
           "label": "2007",
@@ -1602,8 +1602,8 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "seriesNote": "Monthly recurring Open Collective sponsorship at each year end (USD), zero-filled 2007–2026.",
-      "detail": "Open Collective for the bevry collective is an active account currently receiving $0/month and 0 active sponsors; $160 all-time from 3 public contributors (2016–2023). Public sponsors only.",
+      "seriesNote": "Monthly recurring Open Collective sponsorship at each year end.",
+      "detail": "Open Collective for bevry is active with 0 current sponsors and $0/month, plus $160 all-time from 3 public contributors between 2016 and 2023.",
       "url": "https://opencollective.com/bevry",
       "status": "active",
       "statusLabel": "Active · $0 monthly",
@@ -1623,7 +1623,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "USD 8",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · public sponsors",
+          "sub": "20-year career average (2007–2026) · public sponsors",
           "amounts": [
             {
               "currency": "USD",
@@ -1645,7 +1645,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "USD 0",
           "metric": "Rolling 12 months",
-          "sub": "Sponsorship received in 2026 · trailing 12 months",
+          "sub": "Received in 2026",
           "amounts": [
             {
               "currency": "USD",
@@ -1665,7 +1665,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "USD 660",
-      "sub": "20-year career average (2007–2026, zero-filled)",
+      "sub": "20-year career average (2007–2026)",
       "series": [
         {
           "label": "2007",
@@ -1748,9 +1748,9 @@ window.IMPACT_MOCKUP = {
           "value": 390000
         }
       ],
-      "detail": "TideLift lifter program defunct Dec 2026. Owner-verified full Hyperwallet history: 50 TideLift payments totalling $13,200 USD Dec 2022–Dec 2026 plus 50 matching bank transfers; 6 funded packages; historical snapshot retained.",
+      "detail": "TideLift's lifter program ended in December 2026. Historical record: 50 payments totalling $13,200 USD from December 2022 to December 2026, plus 50 matching bank transfers and 6 funded packages.",
       "url": "https://tidelift.com/lifter/income",
-      "seriesNote": "TideLift payments received per year (USD), 2007–2026 zero-filled; 50 payments Dec 2022–Dec 2026, program defunct Dec 2026.",
+      "seriesNote": "TideLift payments per year; payments ran from December 2022 to December 2026.",
       "status": "defunct",
       "statusLabel": "Defunct · Dec 2026",
       "incomeGroup": "projects",
@@ -1769,7 +1769,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "USD 660",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled)",
+          "sub": "20-year career average (2007–2026)",
           "amounts": [
             {
               "currency": "USD",
@@ -1791,7 +1791,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "USD 3,900",
           "metric": "Rolling 12 months",
-          "sub": "Payments recorded in 2026 · trailing 12 months",
+          "sub": "Payments in 2026",
           "amounts": [
             {
               "currency": "USD",
@@ -1811,7 +1811,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "USD 36.40",
-      "sub": "20-year career average (2007–2026, zero-filled) · USD 727.92 ÷ 20",
+      "sub": "20-year career average (2007–2026) · USD 727.92 ÷ 20",
       "series": [
         {
           "label": "2007",
@@ -1894,8 +1894,8 @@ window.IMPACT_MOCKUP = {
           "value": 24958
         }
       ],
-      "seriesNote": "ThanksDev owner-dashboard income by year (USD), 2007–2026 zero-filled; ledger starts 2022-12-26; non-owned accounts excluded.",
-      "detail": "ThanksDev owner-authenticated dashboard history for gh/bevry only: 344 distributions from 32 donors totalling USD 727.92 since 2022-12-26; 5 payouts totalling USD 414.00; current balance USD 315.00. Other dashboard accounts without owner access/withdrawal rights excluded. Public rolling windows: USD 10.07 last 30 days, USD 219.74 last 365 days.",
+      "seriesNote": "ThanksDev income by year; history starts December 2022.",
+      "detail": "ThanksDev income for gh/bevry: 344 distributions from 32 donors totalling USD 727.92 since December 2022, with 5 payouts totalling USD 414.00 and a USD 315.00 balance. Public windows record USD 10.07 in the last 30 days and USD 219.74 in the last 365 days.",
       "url": "https://thanks.dev/d/gh/bevry",
       "status": "active",
       "statusLabel": "Active · rolling window",
@@ -1915,7 +1915,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "USD 36.40",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · USD 727.92 ÷ 20",
+          "sub": "20-year career average (2007–2026) · USD 727.92 ÷ 20",
           "amounts": [
             {
               "currency": "USD",
@@ -1926,7 +1926,7 @@ window.IMPACT_MOCKUP = {
         "lifespan": {
           "value": "USD 727.92",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "344 distributions from 32 donors since 2022-12-26 · 5 payouts USD 414.00 · balance USD 315.00",
+          "sub": "344 distributions from 32 donors since December 2022 · 5 payouts USD 414.00 · balance USD 315.00",
           "amounts": [
             {
               "currency": "USD",
@@ -1937,7 +1937,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "USD 249.58",
           "metric": "Rolling 12 months",
-          "sub": "Owner dashboard last-365-day window · 2025-12-21 to 2026-12-21",
+          "sub": "Last 365 days · 21 Dec 2025 – 21 Dec 2026",
           "amounts": [
             {
               "currency": "USD",
@@ -1957,10 +1957,10 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "Not recorded",
-      "sub": "No historical ledger; public current receiving only",
+      "sub": "No historical ledger; current total only",
       "series": [],
-      "seriesNote": "No public historical series; Liberapay public.json reports current patron count and receiving only.",
-      "detail": "Liberapay for bevry is an active account currently receiving $0/week from 0 patrons; no historical ledger is available.",
+      "seriesNote": "No historical series; current patron and receiving totals only.",
+      "detail": "Liberapay for bevry currently has 0 patrons and receives $0/week; no historical ledger is available.",
       "url": "https://liberapay.com/bevry",
       "status": "active",
       "statusLabel": "Active · $0 weekly",
@@ -1980,19 +1980,19 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "Not recorded",
           "metric": "Avg per career year",
-          "sub": "No historical ledger; public current receiving only",
+          "sub": "No historical ledger; current total only",
           "amounts": []
         },
         "lifespan": {
           "value": "Not recorded",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "No public historical series",
+          "sub": "No historical series",
           "amounts": []
         },
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "No historical ledger; public current receiving only",
+          "sub": "No historical ledger; current total only",
           "amounts": []
         }
       }
@@ -2007,7 +2007,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "AUD 775.39",
-      "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
+      "sub": "20-year career average (2007–2026) · recorded gross",
       "series": [
         {
           "label": "2007",
@@ -2090,8 +2090,8 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; 2008–2009 retained Platform Interactive payslips only.",
-      "detail": "Full-time employee at Platform Interactive (Nov 2008–Jul 2009): 5 retained payslips Nov 2008–Mar 2009 gross $15,507.73, tax $2,371, net $13,126.73, employer super $1,395.69; 8 bank wage credits $17,448.37; offer $40,000 salary + 9% super + $5,000 shares forfeited; reported $1,788 super deposit. PAYG employee income, separate from invoices.",
+      "seriesNote": "Gross AUD by year; payslips cover 2008–2009.",
+      "detail": "Full-time employee at Platform Interactive from November 2008 to July 2009. 5 payslips from November 2008 to March 2009 record gross $15,507.73, tax $2,371, net $13,126.73 and employer super $1,395.69. 8 bank wage credits total $17,448.37; the offer was $40,000 salary plus 9% super and $5,000 shares (forfeited); reported super deposit was $1,788.",
       "url": "/v1/employee-income.json",
       "status": "inactive",
       "statusLabel": "Inactive · 2008–2009",
@@ -2110,7 +2110,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "AUD 775.39",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
+          "sub": "20-year career average (2007–2026) · recorded gross",
           "amounts": [
             {
               "currency": "AUD",
@@ -2121,7 +2121,7 @@ window.IMPACT_MOCKUP = {
         "lifespan": {
           "value": "AUD 15,507.73",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "5 retained payslips Nov 2008–Mar 2009 · gross recorded · tax AUD 2,371 · net AUD 13,126.73",
+          "sub": "5 payslips Nov 2008–Mar 2009 · tax AUD 2,371 · net AUD 13,126.73",
           "amounts": [
             {
               "currency": "AUD",
@@ -2132,7 +2132,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "AUD 0",
           "metric": "Rolling 12 months",
-          "sub": "No PAYG gross recorded in 2026 · trailing 12 months",
+          "sub": "No PAYG income in 2026",
           "amounts": [
             {
               "currency": "AUD",
@@ -2152,7 +2152,7 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "Avg per career year",
       "value": "AUD 2,005.45",
-      "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
+      "sub": "20-year career average (2007–2026) · recorded gross",
       "series": [
         {
           "label": "2007",
@@ -2235,8 +2235,8 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "seriesNote": "Recorded gross AUD by year, 2007–2026 zero-filled; both PAYG payment summaries cover May–Jul 2017.",
-      "detail": "PAYG-employed via CXC Corporate Services for News Corp's TCOG Node.js template rendering service (May–Jul 2017): FY2016-17 gross $28,931 / tax $10,380; FY2017-18 gross $11,178 / tax $3,956; total gross $40,109, tax $14,336, net $25,773. PAYG employee income, separate from invoices.",
+      "seriesNote": "Gross AUD by year; payment summaries cover May–July 2017.",
+      "detail": "PAYG employment via CXC Corporate Services for News Corp's TCOG Node.js template rendering service from May to July 2017: gross $40,109, tax $14,336 and net $25,773. FY2016-17 was $28,931 gross and $10,380 tax; FY2017-18 was $11,178 gross and $3,956 tax.",
       "url": "/v1/employee-income.json",
       "status": "inactive",
       "statusLabel": "Inactive · 2017",
@@ -2255,7 +2255,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "AUD 2,005.45",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026, zero-filled) · recorded gross",
+          "sub": "20-year career average (2007–2026) · recorded gross",
           "amounts": [
             {
               "currency": "AUD",
@@ -2277,7 +2277,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "AUD 0",
           "metric": "Rolling 12 months",
-          "sub": "No PAYG gross recorded in 2026 · trailing 12 months",
+          "sub": "No PAYG income in 2026",
           "amounts": [
             {
               "currency": "AUD",
@@ -2299,8 +2299,8 @@ window.IMPACT_MOCKUP = {
       "value": "AUD 10,884.50",
       "sub": "4.1 invoices/career year · also EUR 302.50/yr · USD 1,612.95/yr",
       "series": [],
-      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
-      "detail": "Development, consulting & advisory: Development work (including multi-service invoices also labelled Consulting, Advisory or Security Analysis); 82 unique invoices totalling AUD 215,978 · EUR 4,450 · USD 32,259 (amounts stay in recorded currencies). Consulting is inactive: no active contracts.",
+      "seriesNote": "Service-level yearly series not recorded.",
+      "detail": "Development, consulting and advisory work across 82 invoices totalling AUD 215,978 · EUR 4,450 · USD 32,259. Includes multi-service invoices also labelled Consulting, Advisory or Security Analysis.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -2357,7 +2357,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "sub": "2026 split not recorded",
           "amounts": []
         }
       }
@@ -2374,8 +2374,8 @@ window.IMPACT_MOCKUP = {
       "value": "AUD 41.64",
       "sub": "0.15 invoices/career year · 20-year career average",
       "series": [],
-      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
-      "detail": "Education & workshops: 3 unique invoices totalling AUD 832.80 (Education). Consulting is inactive: no active contracts.",
+      "seriesNote": "Service-level yearly series not recorded.",
+      "detail": "Education and workshops across 3 invoices totalling AUD 832.80.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -2416,7 +2416,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "sub": "2026 split not recorded",
           "amounts": []
         }
       }
@@ -2433,8 +2433,8 @@ window.IMPACT_MOCKUP = {
       "value": "EUR 80",
       "sub": "0.15 invoices/career year · 20-year career average",
       "series": [],
-      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
-      "detail": "Dialect coaching: 3 unique invoices totalling EUR 1,600 (Dialect Coach). Consulting is inactive: no active contracts.",
+      "seriesNote": "Service-level yearly series not recorded.",
+      "detail": "Dialect coaching across 3 invoices totalling EUR 1,600.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -2475,7 +2475,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "sub": "2026 split not recorded",
           "amounts": []
         }
       }
@@ -2492,8 +2492,8 @@ window.IMPACT_MOCKUP = {
       "value": "AUD 43.96",
       "sub": "0.05 invoices/career year · 20-year career average",
       "series": [],
-      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
-      "detail": "Reimbursement: 1 unique invoice totalling AUD 879.23 (Reimbursement). Consulting is inactive: no active contracts.",
+      "seriesNote": "Service-level yearly series not recorded.",
+      "detail": "Reimbursements across 1 invoice totalling AUD 879.23.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -2534,7 +2534,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "sub": "2026 split not recorded",
           "amounts": []
         }
       }
@@ -2551,8 +2551,8 @@ window.IMPACT_MOCKUP = {
       "value": "GBP 9",
       "sub": "0.05 invoices/career year · 20-year career average",
       "series": [],
-      "seriesNote": "Per-service yearly series is available in bevry/billing; the public snapshot currently exposes aggregate invoice counts and currency totals.",
-      "detail": "Affiliate: 1 unique invoice totalling GBP 180 (Affiliate). Consulting is inactive: no active contracts.",
+      "seriesNote": "Service-level yearly series not recorded.",
+      "detail": "Affiliate income across 1 invoice totalling GBP 180.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -2593,7 +2593,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "Not recorded",
           "metric": "Rolling 12 months",
-          "sub": "Per-service 2026 split not exposed in public snapshot",
+          "sub": "2026 split not recorded",
           "amounts": []
         }
       }
@@ -2634,8 +2634,8 @@ window.IMPACT_MOCKUP = {
           "value": 1508
         }
       ],
-      "seriesNote": "Current Slides.com views grouped by deck creation year (not historical view counts).",
-      "detail": "Public Slides.com profile with 10 decks: 5 delivered talks/workshops, 4 proposals that were never given, and 1 demo/resource deck. Proposal decks are not counted as delivered talks. Linked talk records carry their Slides.com source link.",
+      "seriesNote": "Current views by deck creation year; historical view counts are not available.",
+      "detail": "10 public decks: 5 delivered talk or workshop decks, 4 proposals never given and 1 demo/resource deck. Proposals are not counted as delivered talks.",
       "url": "https://slides.com/balupton"
     }
   ],
@@ -3474,6 +3474,43 @@ window.IMPACT_MOCKUP = {
       "commits": 35,
       "createdAt": "2022-08-01",
       "language": "TypeScript"
+    },
+    "stripeExpress": {
+      "observedAt": "2026-12-27T22:05:22.255Z",
+      "metrics": {
+        "transactions": 1652,
+        "paymentCount": 1520,
+        "refundCount": 86,
+        "payoutCount": 46,
+        "firstTransactionAt": "2022-12-07T09:42:00.000Z",
+        "lastTransactionAt": "2026-12-26T11:33:00.000Z",
+        "firstPayoutAt": "2023-03-06T15:53:00.000Z",
+        "lastPayoutAt": "2026-07-04T12:45:00.000Z",
+        "paymentAmountCents": 978887,
+        "feeCents": 1373,
+        "paymentNetCents": 977514,
+        "refundAmountCents": -33601,
+        "netAfterRefundsCents": 943913,
+        "payoutTotalCents": 862718,
+        "remainingBalanceCents": 81195,
+        "customerFacingGrossUsdCents": 651890,
+        "customerFacingRefundUsdCents": -22246,
+        "customerFacingNetUsdCents": 629644,
+        "trailing12Months": {
+          "from": "2025-12-27",
+          "to": "2026-12-26",
+          "payments": 292,
+          "refunds": 11,
+          "payouts": 6,
+          "paymentAmountCents": 156759,
+          "feeCents": 1373,
+          "paymentNetCents": 155386,
+          "refundAmountCents": -14427,
+          "netCents": 140959,
+          "payoutCents": 91730,
+          "customerFacingNetUsdCents": 99551
+        }
+      }
     }
   },
   "career": [
@@ -7000,7 +7037,7 @@ window.IMPACT_MOCKUP = {
         "country": "Australia",
         "studio": {
           "observedAt": "2026-12-27T19:24:31.869Z",
-          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "source": "YouTube Studio",
           "period": "Last 28 days",
           "periodFrom": "2026-11-29",
           "periodTo": "2026-12-26",
@@ -7038,7 +7075,7 @@ window.IMPACT_MOCKUP = {
               "percent": 15
             }
           ],
-          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          "note": "Last 28 days of YouTube Studio performance."
         }
       },
       {
@@ -7054,7 +7091,7 @@ window.IMPACT_MOCKUP = {
         "country": "Australia",
         "studio": {
           "observedAt": "2026-12-27T19:24:31.869Z",
-          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "source": "YouTube Studio",
           "period": "Last 28 days",
           "periodFrom": "2026-11-29",
           "periodTo": "2026-12-26",
@@ -7071,7 +7108,7 @@ window.IMPACT_MOCKUP = {
             }
           ],
           "trafficSources": [],
-          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          "note": "Last 28 days of YouTube Studio performance."
         }
       },
       {
@@ -7087,7 +7124,7 @@ window.IMPACT_MOCKUP = {
         "country": "Australia",
         "studio": {
           "observedAt": "2026-12-27T19:24:31.869Z",
-          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "source": "YouTube Studio",
           "period": "Last 28 days",
           "periodFrom": "2026-11-29",
           "periodTo": "2026-12-26",
@@ -7125,7 +7162,7 @@ window.IMPACT_MOCKUP = {
               "percent": 0
             }
           ],
-          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          "note": "Last 28 days of YouTube Studio performance."
         }
       },
       {
@@ -7141,7 +7178,7 @@ window.IMPACT_MOCKUP = {
         "country": "Australia",
         "studio": {
           "observedAt": "2026-12-27T19:24:31.869Z",
-          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "source": "YouTube Studio",
           "period": "Last 28 days",
           "periodFrom": "2026-11-29",
           "periodTo": "2026-12-26",
@@ -7171,7 +7208,7 @@ window.IMPACT_MOCKUP = {
               "percent": 12
             }
           ],
-          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+          "note": "Last 28 days of YouTube Studio performance."
         }
       }
     ],
@@ -7368,32 +7405,32 @@ window.IMPACT_MOCKUP = {
       "label": "Active",
       "kicker": "Active · now",
       "title": "Current active amounts",
-      "scope": "Current rate/status · 2026 snapshot",
-      "summary": "What each source is receiving or earning now in the 2026 snapshot. Recurring accounts show their published cadence; inactive and defunct sources show $0 active. No historical or lifetime totals are mixed in."
+      "scope": "2026",
+      "summary": "Inactive sources show $0."
     },
     {
       "id": "rolling12",
       "label": "Rolling 12 months",
       "kicker": "Rolling 12 months",
-      "title": "Rolling 12 months",
-      "scope": "Trailing 12 months · 2026 snapshot",
-      "summary": "One shared trailing 12-month window for every card: recorded income in 2026 yearly ledgers, or ThanksDev's published last-365-day window. No current monthly rates, lifetime totals, or career averages are mixed in."
+      "title": "Last year's income",
+      "scope": "2025–2026",
+      "summary": "Includes ThanksDev's published 365-day window."
     },
     {
       "id": "lifespan",
       "label": "Lifespan",
       "kicker": "Lifespan · 2007–2026",
-      "title": "Lifespan totals",
-      "scope": "Full record · 2007–2026",
-      "summary": "One shared timespan for every card: full recorded total across the 20-year career span (2007–2026, zero-filled). No current rates or single-year snapshots are mixed in."
+      "title": "All recorded income",
+      "scope": "20 career years",
+      "summary": "Includes every year, even years with no income."
     },
     {
       "id": "yearly",
       "label": "Yearly",
-      "kicker": "Yearly · 2007–2026 avg",
-      "title": "Average per career year",
-      "scope": "20-year career average · 2007–2026",
-      "summary": "One shared timespan for every card: recorded total across 2007–2026 divided by 20 career years (zero-filled). No current rates, single-year snapshots, or lifetime totals are mixed in."
+      "kicker": "Average",
+      "title": "Per career year",
+      "scope": "20-year average",
+      "summary": "Recorded total divided by 20 years."
     }
   ],
   "incomeTotals": {
@@ -7777,7 +7814,7 @@ window.IMPACT_MOCKUP = {
           "id": "monthly",
           "label": "downloads in last 30 days",
           "value": "176.1M",
-          "note": "Recorded monthly downloads by year; card headline is the latest 30-day total.",
+          "note": "Average monthly downloads by year; headline is the latest 30 days.",
           "series": [
             {
               "label": "2015",
@@ -7833,7 +7870,7 @@ window.IMPACT_MOCKUP = {
           "id": "alltime",
           "label": "all-time downloads",
           "value": "8.1B",
-          "note": "Cumulative recorded downloads by year.",
+          "note": "Cumulative downloads by year.",
           "series": [
             {
               "label": "2015",
@@ -7889,7 +7926,7 @@ window.IMPACT_MOCKUP = {
           "id": "packages",
           "label": "packages",
           "value": "258",
-          "note": "Packages counted by year.",
+          "note": "Package count by year.",
           "series": [
             {
               "label": "2011",
@@ -7966,7 +8003,7 @@ window.IMPACT_MOCKUP = {
           "id": "stars",
           "label": "GitHub stars",
           "value": "23,121",
-          "note": "Current stars grouped by repository creation year (not historical snapshots).",
+          "note": "Current stars grouped by repository creation year.",
           "series": [
             {
               "label": "2009",
@@ -8211,7 +8248,7 @@ window.IMPACT_MOCKUP = {
           "id": "releases",
           "label": "public releases",
           "value": "75",
-          "note": "Release records returned by public Coda pack pages, grouped by year (CoinGecko returns latest 30 of 53).",
+          "note": "Public releases by year (CoinGecko lists its latest 30 of 53).",
           "series": [
             {
               "label": "2022",
@@ -8227,7 +8264,7 @@ window.IMPACT_MOCKUP = {
           "id": "stripe",
           "label": "Stripe net receipts",
           "value": "AUD 9,439.13",
-          "note": "Owner-exported Stripe Express net receipts by year (AUD, after fees/refunds; 2022 starts 7 Dec).",
+          "note": "Stripe net receipts by year (AUD, after fees and refunds); history starts December 2022.",
           "series": [
             {
               "label": "2022",
@@ -8255,14 +8292,14 @@ window.IMPACT_MOCKUP = {
           "id": "packs",
           "label": "published packs",
           "value": "6",
-          "note": "Current published pack count; no public yearly series recorded.",
+          "note": "Current published pack count; no yearly history.",
           "series": []
         },
         {
           "id": "subs",
           "label": "paid subscriptions observed",
           "value": "29",
-          "note": "Owner-verified sale notification snapshot (2025-04-23); no yearly ledger.",
+          "note": "Paid subscriptions observed on 23 April 2025; no yearly history.",
           "series": []
         }
       ]
@@ -8274,7 +8311,7 @@ window.IMPACT_MOCKUP = {
           "id": "delivered",
           "label": "delivered records",
           "value": "12",
-          "note": "Delivered records per year, zero-filled 2007–2026.",
+          "note": "Delivered records by year, 2007–2026.",
           "series": [
             {
               "label": "2007",
@@ -8362,7 +8399,7 @@ window.IMPACT_MOCKUP = {
           "id": "talks",
           "label": "delivered talks",
           "value": "9",
-          "note": "Delivered talks per year, zero-filled 2007–2026.",
+          "note": "Delivered talks by year, 2007–2026.",
           "series": [
             {
               "label": "2007",
@@ -8450,7 +8487,7 @@ window.IMPACT_MOCKUP = {
           "id": "workshops",
           "label": "delivered workshops",
           "value": "3",
-          "note": "Delivered workshops per year, zero-filled 2007–2026.",
+          "note": "Delivered workshops by year, 2007–2026.",
           "series": [
             {
               "label": "2007",
@@ -8543,7 +8580,7 @@ window.IMPACT_MOCKUP = {
           "id": "views",
           "label": "current deck views",
           "value": "34,211",
-          "note": "Current public views grouped by deck creation year (not historical snapshots).",
+          "note": "Current views grouped by deck creation year.",
           "series": [
             {
               "label": "2013",
@@ -8607,7 +8644,7 @@ window.IMPACT_MOCKUP = {
           "id": "delivered",
           "label": "delivered talks/workshops",
           "value": "5",
-          "note": "Delivered/workshop decks by creation year.",
+          "note": "Delivered talk and workshop decks by creation year.",
           "series": [
             {
               "label": "2013",
@@ -8631,7 +8668,7 @@ window.IMPACT_MOCKUP = {
           "id": "proposals",
           "label": "proposals not given",
           "value": "4",
-          "note": "Proposal decks never counted as delivered, by creation year.",
+          "note": "Proposal decks by creation year; never counted as delivered.",
           "series": [
             {
               "label": "2013",

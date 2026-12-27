@@ -294,6 +294,37 @@ test("owner sign-in returns to safe same-origin paths only", async () => {
   assert.equal(verifyPost.headers.get("location"), "/record.html?kind=income&id=billing-bevry");
 });
 
+test("owner billing endpoint is gated and returns client aggregates when signed in", async () => {
+  const env = makeEnv();
+  const unauth = await handleRequest(new Request(`${ORIGIN}/api/owner/billing`), env);
+  assert.equal(unauth.status, 401);
+  assert.equal((await unauth.json()).error, "Owner sign-in required");
+  assert.match(unauth.headers.get("cache-control"), /no-store/);
+
+  const now = Date.now();
+  const signedIn = {
+    version: 1,
+    state: "signed-in",
+    accountId: "b@lupton.cc",
+    accountKind: "owner",
+    name: "Benjamin Lupton",
+    role: "owner",
+    signedInAt: now,
+    expiresAt: now + 3_600_000,
+    logoutFormToken: "token",
+  };
+  const cookie = `${SESSION_COOKIE_NAME}=${await encryptJson(SECRET, signedIn, "impact:session")}`;
+  const response = await handleRequest(new Request(`${ORIGIN}/api/owner/billing`, { headers: { Cookie: cookie } }), env);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("cache-control"), /no-store/);
+  assert.ok(response.headers.get("set-cookie"));
+  const data = await response.json();
+  assert.ok(data.providers.consulting.clients.length > 0);
+  assert.ok(data.providers.consulting.clients.every((client) => client.name && client.invoices > 0));
+  assert.ok(data.providers.bevry.clients.length > 0);
+  assert.ok(data.providers.balupton.clients.length > 0);
+});
+
 test("both owner emails are accepted identically by default", async () => {
   const env = makeEnv({ OWNER_EMAILS: undefined });
   for (const email of ["b@lupton.cc", "b@bevry.me"]) {

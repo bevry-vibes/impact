@@ -1,0 +1,1797 @@
+{
+  "generatedAt": "2026-12-27T23:31:56.902Z",
+  "source": {
+    "label": "bevry/billing",
+    "url": "https://github.com/bevry/billing"
+  },
+  "privacy": "Owner-only response: includes client aggregates and project names, but no contacts, addresses, tax identifiers, or invoice IDs.",
+  "providers": {
+    "bevry": {
+      "label": "Bevry",
+      "projectScope": "bevry",
+      "clients": [
+        {
+          "id": "myplanet",
+          "name": "Myplanet Internet Solutions Ltd.",
+          "invoices": 15,
+          "paidInvoices": 15,
+          "unpaidInvoices": 0,
+          "firstYear": "2013",
+          "lastYear": "2014",
+          "byCurrency": {
+            "USD": {
+              "invoices": 14,
+              "total": 50000,
+              "paidTotal": 50000,
+              "unpaidTotal": 0
+            },
+            "CAD": {
+              "invoices": 1,
+              "total": 1065.93,
+              "paidTotal": 1065.93,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Sponsorship": {
+              "invoices": 15,
+              "byCurrency": {
+                "USD": 50000,
+                "CAD": 1065.93
+              }
+            }
+          },
+          "projects": [
+            "DocPad August",
+            "DocPad December 1/2",
+            "DocPad December 2/2",
+            "DocPad February",
+            "DocPad January 1/2",
+            "DocPad January 2/2",
+            "DocPad July",
+            "DocPad July Stipend",
+            "DocPad March",
+            "DocPad November 1/2",
+            "DocPad November 2/2",
+            "DocPad October 1/2",
+            "DocPad October 2/2",
+            "DocPad September 1/2",
+            "DocPad September 2/2"
+          ]
+        },
+        {
+          "id": "prismatik",
+          "name": "Prismatic Sphere Pty Ltd",
+          "invoices": 3,
+          "paidInvoices": 3,
+          "unpaidInvoices": 0,
+          "firstYear": "2014",
+          "lastYear": "2014",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 3,
+              "total": 900,
+              "paidTotal": 900,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Sponsorship": {
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 900
+              }
+            }
+          },
+          "projects": [
+            "November Sponsorship",
+            "October Sponsorship",
+            "September Sponsorship"
+          ]
+        },
+        {
+          "id": "buro",
+          "name": "Buro Communications Limited",
+          "invoices": 1,
+          "paidInvoices": 0,
+          "unpaidInvoices": 1,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "USD": {
+              "invoices": 1,
+              "total": 2000,
+              "paidTotal": 0,
+              "unpaidTotal": 2000
+            }
+          },
+          "services": {
+            "Sponsorship": {
+              "invoices": 1,
+              "byCurrency": {
+                "USD": 2000
+              }
+            }
+          },
+          "projects": [
+            "DocPad Importers"
+          ]
+        },
+        {
+          "id": "meemo",
+          "name": "Meeho! ApS",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 3000,
+              "paidTotal": 3000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Sponsorship": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 3000
+              }
+            }
+          },
+          "projects": [
+            "Bevry Sponsorship"
+          ]
+        }
+      ]
+    },
+    "consulting": {
+      "label": "Consulting",
+      "projectScope": "non-bevry",
+      "clients": [
+        {
+          "id": "bugherd",
+          "name": "BugHerd Pty Ltd",
+          "invoices": 14,
+          "paidInvoices": 10,
+          "unpaidInvoices": 4,
+          "firstYear": "2012",
+          "lastYear": "2012",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 14,
+              "total": 68250,
+              "paidTotal": 51750,
+              "unpaidTotal": 16500
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 14,
+              "byCurrency": {
+                "AUD": 68250
+              }
+            }
+          },
+          "projects": [
+            "bugherd"
+          ]
+        },
+        {
+          "id": "acidgreen",
+          "name": "AcidGreen Pty Ltd",
+          "invoices": 13,
+          "paidInvoices": 13,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2012",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 13,
+              "total": 57475,
+              "paidTotal": 57475,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 13,
+              "byCurrency": {
+                "AUD": 57475
+              }
+            }
+          },
+          "projects": [
+            "resmed",
+            "veda"
+          ]
+        },
+        {
+          "id": "oren",
+          "name": "Lancom Technology Solutions Pty Ltd",
+          "invoices": 11,
+          "paidInvoices": 10,
+          "unpaidInvoices": 1,
+          "firstYear": "2012",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 11,
+              "total": 21750,
+              "paidTotal": 18750,
+              "unpaidTotal": 3000
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 11,
+              "byCurrency": {
+                "AUD": 21750
+              }
+            }
+          },
+          "projects": [
+            "vizzy"
+          ]
+        },
+        {
+          "id": "7dots",
+          "name": "7dots Ltd",
+          "invoices": 6,
+          "paidInvoices": 6,
+          "unpaidInvoices": 0,
+          "firstYear": "2009",
+          "lastYear": "2010",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 6,
+              "total": 11475,
+              "paidTotal": 11475,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 6,
+              "byCurrency": {
+                "AUD": 11475
+              }
+            }
+          },
+          "projects": [
+            "Burn CC",
+            "Burn SOS"
+          ]
+        },
+        {
+          "id": "prismatik",
+          "name": "Prismatic Sphere Pty Ltd",
+          "invoices": 5,
+          "paidInvoices": 5,
+          "unpaidInvoices": 0,
+          "firstYear": "2014",
+          "lastYear": "2014",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 5,
+              "total": 18000,
+              "paidTotal": 18000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 5,
+              "byCurrency": {
+                "AUD": 18000
+              }
+            }
+          },
+          "projects": [
+            "Consulting Services"
+          ]
+        },
+        {
+          "id": "weareset",
+          "name": "We Are Set, Inc.",
+          "invoices": 5,
+          "paidInvoices": 5,
+          "unpaidInvoices": 0,
+          "firstYear": "2019",
+          "lastYear": "2019",
+          "byCurrency": {
+            "USD": {
+              "invoices": 5,
+              "total": 32259,
+              "paidTotal": 32259,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            },
+            "Consulting": {
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            },
+            "Advisory": {
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            }
+          },
+          "projects": [
+            "Textile"
+          ]
+        },
+        {
+          "id": "dean",
+          "name": "Dean Usher",
+          "invoices": 4,
+          "paidInvoices": 4,
+          "unpaidInvoices": 0,
+          "firstYear": "2007",
+          "lastYear": "2007",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 4,
+              "total": 3160,
+              "paidTotal": 3160,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3160
+              }
+            },
+            "Security Analysis": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 1960
+              }
+            }
+          },
+          "projects": [
+            "Education Research Solutions: ClickOnce Deployment System",
+            "Education Research Solutions: Prototype System",
+            "Education Research Solutions: Website Updates (Post ClickOnce)",
+            "Sciteq Website Updates"
+          ]
+        },
+        {
+          "id": "gentics",
+          "name": "Gentics Software GmbH",
+          "invoices": 4,
+          "paidInvoices": 4,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "EUR": {
+              "invoices": 4,
+              "total": 3750,
+              "paidTotal": 3750,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 4,
+              "byCurrency": {
+                "EUR": 3750
+              }
+            }
+          },
+          "projects": [
+            "Aloha Editor April",
+            "Aloha Editor June",
+            "Aloha Editor March",
+            "Aloha Editor May"
+          ]
+        },
+        {
+          "id": "ers",
+          "name": "Education Research Solutions",
+          "invoices": 3,
+          "paidInvoices": 3,
+          "unpaidInvoices": 0,
+          "firstYear": "2008",
+          "lastYear": "2008",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 3,
+              "total": 2650,
+              "paidTotal": 2650,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 2650
+              }
+            }
+          },
+          "projects": [
+            "June Batch",
+            "Newsletter System Updates",
+            "Newsletter System Updates: 3rd-4th Waves"
+          ]
+        },
+        {
+          "id": "operis",
+          "name": "Operis Momentus Pty Ltd",
+          "invoices": 3,
+          "paidInvoices": 2,
+          "unpaidInvoices": 1,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 3,
+              "total": 13500,
+              "paidTotal": 11250,
+              "unpaidTotal": 2250
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 13500
+              }
+            }
+          },
+          "projects": [
+            "topbetta"
+          ]
+        },
+        {
+          "id": "tipstevens",
+          "name": "Tip Stevens",
+          "invoices": 3,
+          "paidInvoices": 3,
+          "unpaidInvoices": 0,
+          "firstYear": "2022",
+          "lastYear": "2026",
+          "byCurrency": {
+            "EUR": {
+              "invoices": 3,
+              "total": 1600,
+              "paidTotal": 1600,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Dialect Coach": {
+              "invoices": 3,
+              "byCurrency": {
+                "EUR": 1600
+              }
+            }
+          },
+          "projects": [
+            "Tip Stevens - 2026 EPs",
+            "Tip Stevens - Bengal (Full EP)",
+            "Tip Stevens - Kaioty (Full EP)"
+          ]
+        },
+        {
+          "id": "99dresses",
+          "name": "99 Dresses",
+          "invoices": 2,
+          "paidInvoices": 2,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 2,
+              "total": 3000,
+              "paidTotal": 3000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 2,
+              "byCurrency": {
+                "AUD": 3000
+              }
+            }
+          },
+          "projects": [
+            "July Consulting",
+            "June Consulting"
+          ]
+        },
+        {
+          "id": "ga",
+          "name": "General Assembly Australia",
+          "invoices": 2,
+          "paidInvoices": 0,
+          "unpaidInvoices": 2,
+          "firstYear": "2012",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 2,
+              "total": 282.8,
+              "paidTotal": 0,
+              "unpaidTotal": 282.8
+            }
+          },
+          "services": {
+            "Education": {
+              "invoices": 2,
+              "byCurrency": {
+                "AUD": 282.8
+              }
+            }
+          },
+          "projects": [
+            "Choosing the Right Tech",
+            "Hands on with Node Workshop"
+          ]
+        },
+        {
+          "id": "martinic",
+          "name": "Martinic Computers",
+          "invoices": 2,
+          "paidInvoices": 2,
+          "unpaidInvoices": 0,
+          "firstYear": "2017",
+          "lastYear": "2017",
+          "byCurrency": {
+            "EUR": {
+              "invoices": 2,
+              "total": 700,
+              "paidTotal": 700,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 2,
+              "byCurrency": {
+                "EUR": 700
+              }
+            }
+          },
+          "projects": [
+            "Ember Deprecation Fixes"
+          ]
+        },
+        {
+          "id": "noosbox",
+          "name": "Noosbox Pty. Ltd.",
+          "invoices": 2,
+          "paidInvoices": 2,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 2,
+              "total": 3750,
+              "paidTotal": 3750,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 2,
+              "byCurrency": {
+                "AUD": 3750
+              }
+            }
+          },
+          "projects": [
+            "noosbox"
+          ]
+        },
+        {
+          "id": "basind",
+          "name": "BasinD Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 2000,
+              "paidTotal": 2000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 2000
+              }
+            }
+          },
+          "projects": [
+            "Evently"
+          ]
+        },
+        {
+          "id": "hasgeek",
+          "name": "HasGeek Media LLP",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 879.23,
+              "paidTotal": 879.23,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Reimbursement": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 879.23
+              }
+            }
+          },
+          "projects": [
+            "Meta Refresh 2013"
+          ]
+        },
+        {
+          "id": "inkjet",
+          "name": "Inkjet Wholesale",
+          "invoices": 1,
+          "paidInvoices": 0,
+          "unpaidInvoices": 1,
+          "firstYear": "2010",
+          "lastYear": "2010",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 500,
+              "paidTotal": 0,
+              "unpaidTotal": 500
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 500
+              }
+            }
+          },
+          "projects": [
+            "Security Evaluation"
+          ]
+        },
+        {
+          "id": "ibt",
+          "name": "Innovative Business Technologies",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2009",
+          "lastYear": "2009",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 3500,
+              "paidTotal": 3500,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 3500
+              }
+            }
+          },
+          "projects": [
+            "Gates System"
+          ]
+        },
+        {
+          "id": "murray",
+          "name": "Murray Hurps Software Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 0,
+          "unpaidInvoices": 1,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 2400,
+              "paidTotal": 0,
+              "unpaidTotal": 2400
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 2400
+              }
+            }
+          },
+          "projects": [
+            "fishbook"
+          ]
+        },
+        {
+          "id": "mydance",
+          "name": "My Dance",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2009",
+          "lastYear": "2009",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 2268,
+              "paidTotal": 2268,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 2268
+              }
+            }
+          },
+          "projects": [
+            "Website Package"
+          ]
+        },
+        {
+          "id": "partnerize",
+          "name": "Performance Horizon PTY Ltd T/A Partnerize",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2023",
+          "lastYear": "2023",
+          "byCurrency": {
+            "GBP": {
+              "invoices": 1,
+              "total": 180,
+              "paidTotal": 180,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Affiliate": {
+              "invoices": 1,
+              "byCurrency": {
+                "GBP": 180
+              }
+            }
+          },
+          "projects": [
+            "Partnerize Affiliate"
+          ]
+        },
+        {
+          "id": "thanksdev",
+          "name": "Thanks Dev Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2023",
+          "lastYear": "2023",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 1000,
+              "paidTotal": 1000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 1000
+              }
+            }
+          },
+          "projects": [
+            "Issues Analytics"
+          ]
+        },
+        {
+          "id": "thinkmill",
+          "name": "Thinkmill Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2014",
+          "lastYear": "2014",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 800,
+              "paidTotal": 800,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 800
+              }
+            }
+          },
+          "projects": [
+            "Consulting Services"
+          ]
+        },
+        {
+          "id": "vgw",
+          "name": "VGW Holdings Limited",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2021",
+          "lastYear": "2021",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 550,
+              "paidTotal": 550,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Education": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 550
+              }
+            }
+          },
+          "projects": [
+            "2021 July Workshop"
+          ]
+        },
+        {
+          "id": "writelink",
+          "name": "Writelink",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2008",
+          "lastYear": "2008",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 500,
+              "paidTotal": 500,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 500
+              }
+            }
+          },
+          "projects": [
+            "B2evolution Friends Plugin"
+          ]
+        }
+      ]
+    },
+    "balupton": {
+      "label": "balupton",
+      "projectScope": "all",
+      "clients": [
+        {
+          "id": "myplanet",
+          "name": "Myplanet Internet Solutions Ltd.",
+          "invoices": 15,
+          "paidInvoices": 15,
+          "unpaidInvoices": 0,
+          "firstYear": "2013",
+          "lastYear": "2014",
+          "byCurrency": {
+            "USD": {
+              "invoices": 14,
+              "total": 50000,
+              "paidTotal": 50000,
+              "unpaidTotal": 0
+            },
+            "CAD": {
+              "invoices": 1,
+              "total": 1065.93,
+              "paidTotal": 1065.93,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Sponsorship": {
+              "invoices": 15,
+              "byCurrency": {
+                "USD": 50000,
+                "CAD": 1065.93
+              }
+            }
+          },
+          "projects": [
+            "DocPad August",
+            "DocPad December 1/2",
+            "DocPad December 2/2",
+            "DocPad February",
+            "DocPad January 1/2",
+            "DocPad January 2/2",
+            "DocPad July",
+            "DocPad July Stipend",
+            "DocPad March",
+            "DocPad November 1/2",
+            "DocPad November 2/2",
+            "DocPad October 1/2",
+            "DocPad October 2/2",
+            "DocPad September 1/2",
+            "DocPad September 2/2"
+          ]
+        },
+        {
+          "id": "bugherd",
+          "name": "BugHerd Pty Ltd",
+          "invoices": 14,
+          "paidInvoices": 10,
+          "unpaidInvoices": 4,
+          "firstYear": "2012",
+          "lastYear": "2012",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 14,
+              "total": 68250,
+              "paidTotal": 51750,
+              "unpaidTotal": 16500
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 14,
+              "byCurrency": {
+                "AUD": 68250
+              }
+            }
+          },
+          "projects": [
+            "bugherd"
+          ]
+        },
+        {
+          "id": "acidgreen",
+          "name": "AcidGreen Pty Ltd",
+          "invoices": 13,
+          "paidInvoices": 13,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2012",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 13,
+              "total": 57475,
+              "paidTotal": 57475,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 13,
+              "byCurrency": {
+                "AUD": 57475
+              }
+            }
+          },
+          "projects": [
+            "resmed",
+            "veda"
+          ]
+        },
+        {
+          "id": "oren",
+          "name": "Lancom Technology Solutions Pty Ltd",
+          "invoices": 11,
+          "paidInvoices": 10,
+          "unpaidInvoices": 1,
+          "firstYear": "2012",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 11,
+              "total": 21750,
+              "paidTotal": 18750,
+              "unpaidTotal": 3000
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 11,
+              "byCurrency": {
+                "AUD": 21750
+              }
+            }
+          },
+          "projects": [
+            "vizzy"
+          ]
+        },
+        {
+          "id": "prismatik",
+          "name": "Prismatic Sphere Pty Ltd",
+          "invoices": 8,
+          "paidInvoices": 8,
+          "unpaidInvoices": 0,
+          "firstYear": "2014",
+          "lastYear": "2014",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 8,
+              "total": 18900,
+              "paidTotal": 18900,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 5,
+              "byCurrency": {
+                "AUD": 18000
+              }
+            },
+            "Sponsorship": {
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 900
+              }
+            }
+          },
+          "projects": [
+            "Consulting Services",
+            "November Sponsorship",
+            "October Sponsorship",
+            "September Sponsorship"
+          ]
+        },
+        {
+          "id": "7dots",
+          "name": "7dots Ltd",
+          "invoices": 6,
+          "paidInvoices": 6,
+          "unpaidInvoices": 0,
+          "firstYear": "2009",
+          "lastYear": "2010",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 6,
+              "total": 11475,
+              "paidTotal": 11475,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 6,
+              "byCurrency": {
+                "AUD": 11475
+              }
+            }
+          },
+          "projects": [
+            "Burn CC",
+            "Burn SOS"
+          ]
+        },
+        {
+          "id": "weareset",
+          "name": "We Are Set, Inc.",
+          "invoices": 5,
+          "paidInvoices": 5,
+          "unpaidInvoices": 0,
+          "firstYear": "2019",
+          "lastYear": "2019",
+          "byCurrency": {
+            "USD": {
+              "invoices": 5,
+              "total": 32259,
+              "paidTotal": 32259,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            },
+            "Consulting": {
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            },
+            "Advisory": {
+              "invoices": 5,
+              "byCurrency": {
+                "USD": 32259
+              }
+            }
+          },
+          "projects": [
+            "Textile"
+          ]
+        },
+        {
+          "id": "dean",
+          "name": "Dean Usher",
+          "invoices": 4,
+          "paidInvoices": 4,
+          "unpaidInvoices": 0,
+          "firstYear": "2007",
+          "lastYear": "2007",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 4,
+              "total": 3160,
+              "paidTotal": 3160,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 4,
+              "byCurrency": {
+                "AUD": 3160
+              }
+            },
+            "Security Analysis": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 1960
+              }
+            }
+          },
+          "projects": [
+            "Education Research Solutions: ClickOnce Deployment System",
+            "Education Research Solutions: Prototype System",
+            "Education Research Solutions: Website Updates (Post ClickOnce)",
+            "Sciteq Website Updates"
+          ]
+        },
+        {
+          "id": "gentics",
+          "name": "Gentics Software GmbH",
+          "invoices": 4,
+          "paidInvoices": 4,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "EUR": {
+              "invoices": 4,
+              "total": 3750,
+              "paidTotal": 3750,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 4,
+              "byCurrency": {
+                "EUR": 3750
+              }
+            }
+          },
+          "projects": [
+            "Aloha Editor April",
+            "Aloha Editor June",
+            "Aloha Editor March",
+            "Aloha Editor May"
+          ]
+        },
+        {
+          "id": "ers",
+          "name": "Education Research Solutions",
+          "invoices": 3,
+          "paidInvoices": 3,
+          "unpaidInvoices": 0,
+          "firstYear": "2008",
+          "lastYear": "2008",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 3,
+              "total": 2650,
+              "paidTotal": 2650,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 2650
+              }
+            }
+          },
+          "projects": [
+            "June Batch",
+            "Newsletter System Updates",
+            "Newsletter System Updates: 3rd-4th Waves"
+          ]
+        },
+        {
+          "id": "operis",
+          "name": "Operis Momentus Pty Ltd",
+          "invoices": 3,
+          "paidInvoices": 2,
+          "unpaidInvoices": 1,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 3,
+              "total": 13500,
+              "paidTotal": 11250,
+              "unpaidTotal": 2250
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 3,
+              "byCurrency": {
+                "AUD": 13500
+              }
+            }
+          },
+          "projects": [
+            "topbetta"
+          ]
+        },
+        {
+          "id": "tipstevens",
+          "name": "Tip Stevens",
+          "invoices": 3,
+          "paidInvoices": 3,
+          "unpaidInvoices": 0,
+          "firstYear": "2022",
+          "lastYear": "2026",
+          "byCurrency": {
+            "EUR": {
+              "invoices": 3,
+              "total": 1600,
+              "paidTotal": 1600,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Dialect Coach": {
+              "invoices": 3,
+              "byCurrency": {
+                "EUR": 1600
+              }
+            }
+          },
+          "projects": [
+            "Tip Stevens - 2026 EPs",
+            "Tip Stevens - Bengal (Full EP)",
+            "Tip Stevens - Kaioty (Full EP)"
+          ]
+        },
+        {
+          "id": "99dresses",
+          "name": "99 Dresses",
+          "invoices": 2,
+          "paidInvoices": 2,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 2,
+              "total": 3000,
+              "paidTotal": 3000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 2,
+              "byCurrency": {
+                "AUD": 3000
+              }
+            }
+          },
+          "projects": [
+            "July Consulting",
+            "June Consulting"
+          ]
+        },
+        {
+          "id": "ga",
+          "name": "General Assembly Australia",
+          "invoices": 2,
+          "paidInvoices": 0,
+          "unpaidInvoices": 2,
+          "firstYear": "2012",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 2,
+              "total": 282.8,
+              "paidTotal": 0,
+              "unpaidTotal": 282.8
+            }
+          },
+          "services": {
+            "Education": {
+              "invoices": 2,
+              "byCurrency": {
+                "AUD": 282.8
+              }
+            }
+          },
+          "projects": [
+            "Choosing the Right Tech",
+            "Hands on with Node Workshop"
+          ]
+        },
+        {
+          "id": "martinic",
+          "name": "Martinic Computers",
+          "invoices": 2,
+          "paidInvoices": 2,
+          "unpaidInvoices": 0,
+          "firstYear": "2017",
+          "lastYear": "2017",
+          "byCurrency": {
+            "EUR": {
+              "invoices": 2,
+              "total": 700,
+              "paidTotal": 700,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 2,
+              "byCurrency": {
+                "EUR": 700
+              }
+            }
+          },
+          "projects": [
+            "Ember Deprecation Fixes"
+          ]
+        },
+        {
+          "id": "noosbox",
+          "name": "Noosbox Pty. Ltd.",
+          "invoices": 2,
+          "paidInvoices": 2,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 2,
+              "total": 3750,
+              "paidTotal": 3750,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 2,
+              "byCurrency": {
+                "AUD": 3750
+              }
+            }
+          },
+          "projects": [
+            "noosbox"
+          ]
+        },
+        {
+          "id": "basind",
+          "name": "BasinD Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2011",
+          "lastYear": "2011",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 2000,
+              "paidTotal": 2000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 2000
+              }
+            }
+          },
+          "projects": [
+            "Evently"
+          ]
+        },
+        {
+          "id": "buro",
+          "name": "Buro Communications Limited",
+          "invoices": 1,
+          "paidInvoices": 0,
+          "unpaidInvoices": 1,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "USD": {
+              "invoices": 1,
+              "total": 2000,
+              "paidTotal": 0,
+              "unpaidTotal": 2000
+            }
+          },
+          "services": {
+            "Sponsorship": {
+              "invoices": 1,
+              "byCurrency": {
+                "USD": 2000
+              }
+            }
+          },
+          "projects": [
+            "DocPad Importers"
+          ]
+        },
+        {
+          "id": "hasgeek",
+          "name": "HasGeek Media LLP",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 879.23,
+              "paidTotal": 879.23,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Reimbursement": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 879.23
+              }
+            }
+          },
+          "projects": [
+            "Meta Refresh 2013"
+          ]
+        },
+        {
+          "id": "inkjet",
+          "name": "Inkjet Wholesale",
+          "invoices": 1,
+          "paidInvoices": 0,
+          "unpaidInvoices": 1,
+          "firstYear": "2010",
+          "lastYear": "2010",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 500,
+              "paidTotal": 0,
+              "unpaidTotal": 500
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 500
+              }
+            }
+          },
+          "projects": [
+            "Security Evaluation"
+          ]
+        },
+        {
+          "id": "ibt",
+          "name": "Innovative Business Technologies",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2009",
+          "lastYear": "2009",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 3500,
+              "paidTotal": 3500,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 3500
+              }
+            }
+          },
+          "projects": [
+            "Gates System"
+          ]
+        },
+        {
+          "id": "meemo",
+          "name": "Meeho! ApS",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 3000,
+              "paidTotal": 3000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Sponsorship": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 3000
+              }
+            }
+          },
+          "projects": [
+            "Bevry Sponsorship"
+          ]
+        },
+        {
+          "id": "murray",
+          "name": "Murray Hurps Software Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 0,
+          "unpaidInvoices": 1,
+          "firstYear": "2013",
+          "lastYear": "2013",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 2400,
+              "paidTotal": 0,
+              "unpaidTotal": 2400
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 2400
+              }
+            }
+          },
+          "projects": [
+            "fishbook"
+          ]
+        },
+        {
+          "id": "mydance",
+          "name": "My Dance",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2009",
+          "lastYear": "2009",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 2268,
+              "paidTotal": 2268,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 2268
+              }
+            }
+          },
+          "projects": [
+            "Website Package"
+          ]
+        },
+        {
+          "id": "partnerize",
+          "name": "Performance Horizon PTY Ltd T/A Partnerize",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2023",
+          "lastYear": "2023",
+          "byCurrency": {
+            "GBP": {
+              "invoices": 1,
+              "total": 180,
+              "paidTotal": 180,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Affiliate": {
+              "invoices": 1,
+              "byCurrency": {
+                "GBP": 180
+              }
+            }
+          },
+          "projects": [
+            "Partnerize Affiliate"
+          ]
+        },
+        {
+          "id": "thanksdev",
+          "name": "Thanks Dev Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2023",
+          "lastYear": "2023",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 1000,
+              "paidTotal": 1000,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 1000
+              }
+            }
+          },
+          "projects": [
+            "Issues Analytics"
+          ]
+        },
+        {
+          "id": "thinkmill",
+          "name": "Thinkmill Pty Ltd",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2014",
+          "lastYear": "2014",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 800,
+              "paidTotal": 800,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 800
+              }
+            }
+          },
+          "projects": [
+            "Consulting Services"
+          ]
+        },
+        {
+          "id": "vgw",
+          "name": "VGW Holdings Limited",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2021",
+          "lastYear": "2021",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 550,
+              "paidTotal": 550,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Education": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 550
+              }
+            }
+          },
+          "projects": [
+            "2021 July Workshop"
+          ]
+        },
+        {
+          "id": "writelink",
+          "name": "Writelink",
+          "invoices": 1,
+          "paidInvoices": 1,
+          "unpaidInvoices": 0,
+          "firstYear": "2008",
+          "lastYear": "2008",
+          "byCurrency": {
+            "AUD": {
+              "invoices": 1,
+              "total": 500,
+              "paidTotal": 500,
+              "unpaidTotal": 0
+            }
+          },
+          "services": {
+            "Development": {
+              "invoices": 1,
+              "byCurrency": {
+                "AUD": 500
+              }
+            }
+          },
+          "projects": [
+            "B2evolution Friends Plugin"
+          ]
+        }
+      ]
+    }
+  }
+}
