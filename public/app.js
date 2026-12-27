@@ -540,16 +540,6 @@ async function loadSummary() {
       setText("inat-observations", social.inaturalist.observations != null ? formatNumber(social.inaturalist.observations) : "—");
       setText("inat-species", social.inaturalist.species != null ? formatNumber(social.inaturalist.species) : "—");
     }
-    if (data.metrics.tidelift?.metrics) {
-      const tidelift = data.metrics.tidelift.metrics;
-      setText("funding-tidelift-monthly", formatCurrencyCents(tidelift.estimatedMonthlyIncomeCents || 0));
-      setText("funding-tidelift-packages", formatNumber(tidelift.fundedPackages || 0));
-      setText("funding-tidelift-receipts", formatCurrencyCents(tidelift.receiptsVisibleTotalCents || 0));
-      setText(
-        "funding-tidelift-meta",
-        `Estimated monthly income · last pay ${tidelift.lastPayDate || "—"} · next pay ${tidelift.nextPayDate || "—"} · ${formatNumber(tidelift.visibleReceiptCount || 0)} Hyperwallet entries in the visible date range.`,
-      );
-    }
     if (data.metrics.billing?.providers) {
       renderBillingProviders(data.metrics.billing.providers, isBevry);
     }

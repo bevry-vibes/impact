@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T17:29:45.568Z",
+  "generatedAt": "2026-12-27T17:41:12.910Z",
   "downloadsRecordedSince": "2015-01-10",
   "downloadsThrough": "2026-11-30",
   "latestMonth": "2026-11",
@@ -96,8 +96,10 @@
     {
       "id": "tidelift.com",
       "url": "https://tidelift.com/lifter/income",
-      "note": "Tidelift lifter income page and Hyperwallet payout receipts; owner-verified figures are snapshotted from the signed-in pages. Hyperwallet's receipt list has a limited date range.",
-      "receiptsUrl": "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml"
+      "note": "TideLift lifter program is defunct as of December 2026; owner-verified income and Hyperwallet receipt figures are retained as a historical snapshot. Hyperwallet's receipt list has a limited date range.",
+      "receiptsUrl": "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
+      "status": "defunct",
+      "defunctSince": "2026-12"
     },
     {
       "id": "bsky.app",
@@ -13205,24 +13207,6 @@
       "history": false,
       "note": "Ko-fi page linked from bevry.me/fund; no public revenue ledger."
     },
-    "tidelift": {
-      "label": "TideLift",
-      "account": null,
-      "url": "https://tidelift.com/lifter/income",
-      "receiptsUrl": "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
-      "defaultKey": null,
-      "category": "indirect",
-      "kind": "indirect",
-      "status": "owner-verified",
-      "history": false,
-      "note": "Tidelift lifter income and Hyperwallet payout receipts are owner-verified snapshots from the signed-in pages. Hyperwallet's receipt list has a limited date range.",
-      "observedAt": "2026-12-27T17:29:45.568Z",
-      "estimatedMonthlyIncomeCents": 30000,
-      "nextPayDate": "2027-01-05",
-      "lastPayDate": "2026-11-30",
-      "lastPaymentCents": 30000,
-      "fundedPackages": 6
-    },
     "gitcoin": {
       "label": "Gitcoin",
       "account": null,
@@ -14570,6 +14554,9 @@
       "income": "Current estimated monthly income from the signed-in TideLift lifter income page, $50 per funded package across 6 packages.",
       "receipts": "Hyperwallet transaction history visible in its limited date range; only TideLift payments are included in the receipt total.",
       "maintainerImpact": "TideLift maintainer impact data endpoint for the signed-in lifter account."
-    }
+    },
+    "status": "defunct",
+    "defunctSince": "2026-12",
+    "note": "TideLift announced that its lifter program is defunct as of December 2026; the owner-verified figures are retained as a historical snapshot."
   }
 }

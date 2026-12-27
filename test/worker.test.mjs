@@ -217,9 +217,10 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.ok(index.metrics.social.youtube.channels.length > 0);
   assert.ok(index.metrics.cloudflare.metrics.requests >= 0);
   assert.ok(index.metrics.highlights.topPackages.length > 0);
-  assert.ok(Object.keys(index.metrics.sponsorSources).includes("tidelift"));
+  assert.ok(!Object.keys(index.metrics.sponsorSources).includes("tidelift"));
   assert.ok(index.metrics.billing.providers.bevry.metrics.invoices > 0);
   assert.ok(index.metrics.tidelift.metrics.estimatedMonthlyIncomeCents > 0);
+  assert.equal(index.metrics.tidelift.status, "defunct");
 });
 
 test("splits Bevry and Benjamin Lupton impact by host and redirects balupton.com", async () => {

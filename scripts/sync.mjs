@@ -65,7 +65,6 @@ export const SPONSOR_SOURCE_DEFAULTS = {
   wise: { label: "Wise", account: null, url: "https://wise.com/pay/me/benjaminl52", defaultKey: null, category: "recommended", kind: "donation" },
   venmo: { label: "Venmo", account: null, url: "https://www.venmo.com/u/balupton", defaultKey: null, category: "alternative", kind: "donation" },
   kofi: { label: "Ko-fi", account: "balupton", url: "https://ko-fi.com/balupton", defaultKey: null, category: "alternative", kind: "donation" },
-  tidelift: { label: "TideLift", account: null, url: TIDELIFT_TASKS_URL, receiptsUrl: TIDELIFT_RECEIPTS_URL, defaultKey: null, category: "indirect", kind: "indirect" },
   gitcoin: { label: "Gitcoin", account: null, url: "https://gitcoin.co", defaultKey: null, category: "bounty", kind: "bounty" },
 };
 
@@ -74,6 +73,7 @@ export const SPONSOR_SOURCE_DEFAULTS = {
 export const DEFUNCT_FUNDING_SERVICES = [
   { id: "flattr", label: "Flattr", url: "https://bevry.me/flattr" },
   { id: "stackaid", label: "StackAid", url: "https://www.stackaid.us/invite?code=XPjRcdJeDz" },
+  { id: "tidelift", label: "TideLift", url: "https://tidelift.com/about/lifter", note: "Lifter program ended December 2026" },
   { id: "ringerhq", label: "RingerHQ", url: "https://www.ringerhq.com/experts/balupton" },
   { id: "bountysource", label: "Bountysource", url: "https://www.bountysource.com" },
   { id: "fundrequest", label: "FundRequest", url: "https://fundrequest.io" },
@@ -2572,27 +2572,6 @@ export async function syncSponsorSourceRegistry(now = new Date(), sponsors = {},
   sources.wise = { ...SPONSOR_SOURCE_DEFAULTS.wise, status: "not-supported", history: false, note: "Recommended one-time donation link from bevry.me/fund; no public ledger API." };
   sources.venmo = { ...SPONSOR_SOURCE_DEFAULTS.venmo, status: "not-supported", history: false, note: "One-time donation link from bevry.me/fund; no public ledger API." };
   sources.kofi = { ...SPONSOR_SOURCE_DEFAULTS.kofi, status: "not-supported", history: false, note: "Ko-fi page linked from bevry.me/fund; no public revenue ledger." };
-  const previousTidelift = previous?.tidelift || null;
-  const tideliftExtra = previous?.sponsorSources?.tidelift?.observedAt
-    ? {
-        status: "owner-verified",
-        observedAt: previous.sponsorSources.tidelift.observedAt,
-        estimatedMonthlyIncomeCents: previous.sponsorSources.tidelift.estimatedMonthlyIncomeCents,
-        nextPayDate: previous.sponsorSources.tidelift.nextPayDate,
-        lastPayDate: previous.sponsorSources.tidelift.lastPayDate,
-        lastPaymentCents: previous.sponsorSources.tidelift.lastPaymentCents,
-        fundedPackages: previous.sponsorSources.tidelift.fundedPackages,
-      }
-    : previousTidelift
-      ? { status: "owner-verified", observedAt: previousTidelift.generatedAt, estimatedMonthlyIncomeCents: previousTidelift.metrics?.estimatedMonthlyIncomeCents }
-      : { status: "requires-auth" };
-  sources.tidelift = {
-    ...SPONSOR_SOURCE_DEFAULTS.tidelift,
-    ...tideliftExtra,
-    history: false,
-    receiptsUrl: TIDELIFT_RECEIPTS_URL,
-    note: "Tidelift lifter income and Hyperwallet payout receipts require Tidelift/Hyperwallet authentication. Owner-verified figures are snapshotted from the signed-in lifter pages; Hyperwallet's receipt list has a limited date range.",
-  };
   sources.gitcoin = { ...SPONSOR_SOURCE_DEFAULTS.gitcoin, status: "not-supported", history: false, note: "Bounty service listed on bevry.me/fund; no public ledger connected." };
   return sources;
 }
@@ -2737,7 +2716,15 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   const social = await syncSocial(now, options.previous);
   const cloudflare = await syncCloudflare(now, options.previous);
   const billing = await syncBilling(now, options.previous);
-  const tidelift = options.previous?.tidelift || null;
+  const previousTidelift = options.previous?.tidelift || null;
+  const tidelift = previousTidelift
+    ? {
+        ...previousTidelift,
+        status: "defunct",
+        defunctSince: "2026-12",
+        note: "TideLift announced that its lifter program is defunct as of December 2026; the owner-verified figures are retained as a historical snapshot.",
+      }
+    : null;
   const latestMonth = latestCompleteMonth(now);
   return {
     schemaVersion: 1,
@@ -2846,7 +2833,9 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         id: "tidelift.com",
         url: TIDELIFT_TASKS_URL,
         receiptsUrl: TIDELIFT_RECEIPTS_URL,
-        note: "Tidelift lifter income page and Hyperwallet payout receipts; owner-verified figures are snapshotted from the signed-in pages. Hyperwallet's receipt list has a limited date range.",
+        status: "defunct",
+        defunctSince: "2026-12",
+        note: "TideLift lifter program is defunct as of December 2026; owner-verified income and Hyperwallet receipt figures are retained as a historical snapshot. Hyperwallet's receipt list has a limited date range.",
       },
       {
         id: "billing.bevry.me",

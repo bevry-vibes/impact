@@ -216,6 +216,9 @@ export function buildTideliftPayload(snapshot) {
     scope: "tidelift",
     label: "TideLift",
     title: "TideLift lifter income and impact",
+    status: data.status || "defunct",
+    defunctSince: data.defunctSince || "2026-12",
+    note: data.note || "TideLift lifter program is defunct as of December 2026; figures are historical.",
     generatedAt: data.generatedAt || snapshot.generatedAt,
     source: data.source,
     metrics: data.metrics,
@@ -290,6 +293,9 @@ export function buildIndexPayload(snapshot) {
     : null;
   const tideliftMetrics = snapshot.tidelift
     ? {
+        status: snapshot.tidelift.status || "defunct",
+        defunctSince: snapshot.tidelift.defunctSince || "2026-12",
+        note: snapshot.tidelift.note || "TideLift lifter program is defunct as of December 2026; figures are historical.",
         generatedAt: snapshot.tidelift.generatedAt,
         metrics: snapshot.tidelift.metrics,
         packages: snapshot.tidelift.packages || [],

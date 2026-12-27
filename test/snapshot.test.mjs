@@ -257,17 +257,13 @@ test("Cloudflare analytics metrics and series agree", () => {
 
 test("funding registry lists active services only and records owner-verified TideLift", () => {
   const sources = snapshot.sponsorSources;
-  for (const id of ["github", "opencollective", "thanksdev", "liberapay", "patreon", "buymeacoffee", "crypto", "paypal", "wise", "venmo", "kofi", "tidelift", "gitcoin"]) {
+  for (const id of ["github", "opencollective", "thanksdev", "liberapay", "patreon", "buymeacoffee", "crypto", "paypal", "wise", "venmo", "kofi", "gitcoin"]) {
     assert.ok(sources[id], id);
     assert.ok(sources[id].url, id);
   }
-  for (const id of ["flattr", "stackaid", "ringerhq", "bountysource", "fundrequest", "bounties", "gitcash"]) {
+  for (const id of ["flattr", "stackaid", "tidelift", "ringerhq", "bountysource", "fundrequest", "bounties", "gitcash"]) {
     assert.equal(sources[id], undefined, id);
   }
-  assert.equal(sources.tidelift.status, "owner-verified");
-  assert.equal(sources.tidelift.estimatedMonthlyIncomeCents, 30000);
-  assert.equal(sources.tidelift.url, "https://tidelift.com/lifter/income");
-  assert.equal(sources.tidelift.receiptsUrl, "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml");
   assert.equal(sources.opencollective.dashboardUrl, "https://opencollective.com/dashboard/bevry");
   assert.ok(snapshot.sources.some((source) => source.id === "crates.io"));
   assert.ok(snapshot.sources.some((source) => source.id === "youtube.com"));
@@ -306,9 +302,12 @@ test("billing impact is separated by provider id and anonymised", () => {
   for (const provider of Object.values(billing.providers)) walk(provider);
 });
 
-test("TideLift owner-verified income and impact metrics are recorded", () => {
+test("TideLift historical owner-verified income and impact metrics are recorded as defunct", () => {
   const tidelift = snapshot.tidelift;
   assert.ok(tidelift, "tidelift section is present");
+  assert.equal(tidelift.status, "defunct");
+  assert.equal(tidelift.defunctSince, "2026-12");
+  assert.ok(tidelift.note.includes("defunct"));
   assert.equal(tidelift.metrics.estimatedMonthlyIncomeCents, 30000);
   assert.equal(tidelift.metrics.fundedPackages, 6);
   assert.equal(tidelift.metrics.approvedLiftings, 7);
