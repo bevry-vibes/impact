@@ -355,40 +355,40 @@ body.drawer-open .drawer { transform:none; }
   <div class="wrap">
     <section class="hero">
       <div>
-        <p class="eyebrow">Public impact record · snapshot <span id="snapshot-date">28 Dec 2026</span></p>
+        <p class="eyebrow">Public impact record · updated <span id="snapshot-date">28 Dec 2026</span></p>
         <h1 id="hero-title">The measurable impact of Benjamin Lupton.</h1>
-        <p class="lede" id="hero-lede">Verified public-API and owner records for packages, repositories, talks, community, reach, and income. Every number links to its source.</p>
+        <p class="lede" id="hero-lede">Verified public records for packages, repositories, talks, community, reach and income.</p>
         <div class="hero-actions"><a class="btn primary" href="#details">See the current numbers ↓</a><a class="btn" href="#income">Income &amp; billing</a><span class="hero-note" id="site-caption"></span></div>
       </div>
       <aside class="hero-card" aria-label="Snapshot at a glance">
-        <div class="label">Snapshot at a glance</div>
+        <div class="label">At a glance</div>
         <div class="hero-mini" id="hero-mini"></div>
-        <p class="hero-note" style="margin-top:12px">No estimates. Private billing details, tax identifiers, and personal references are never published.</p>
+        <p class="hero-note" style="margin-top:12px">No estimates; private billing details and contacts are not published.</p>
       </aside>
     </section>
 
     <section class="section" id="glance">
-      <div class="section-head"><div><p class="eyebrow">01 · Headline numbers</p><h2>What the record shows at a glance.</h2></div><p>Recorded totals for the selected view, updated <span id="snapshot-date-2">28 Dec 2026</span>. Open any number for its series and source.</p></div>
+      <div class="section-head"><div><p class="eyebrow">01 · Headline numbers</p><h2>What the record shows at a glance.</h2></div><p>Updated <span id="snapshot-date-2">28 Dec 2026</span>.</p></div>
       <div class="stats" id="hero-stats"></div>
     </section>
 
     <section class="section" id="details">
-      <div class="section-head"><div><p class="eyebrow">02 · Current snapshot details</p><h2>Top packages, repositories, channels, and web traffic.</h2></div><p>Live details for the selected view. Full lists, filters, and JSON downloads are available from every card and the API links below.</p></div>
+      <div class="section-head"><div><p class="eyebrow">02 · Current details</p><h2>Top packages, repositories, channels, and web traffic.</h2></div><p>Top items for the selected view.</p></div>
       <div class="details-grid" id="details-grid"></div>
     </section>
 
     <section class="section" id="journey">
-      <div class="section-head"><div><p class="eyebrow">03 · Experience</p><h2>Roles and projects, 2005–present.</h2></div><p>Verified entries from the CV. Unverified or legacy claims stay out of the public record.</p></div>
+      <div class="section-head"><div><p class="eyebrow">03 · Experience</p><h2>Roles and projects, 2005–present.</h2></div><p>Public roles and projects.</p></div>
       <div class="timeline" id="timeline"></div>
     </section>
 
     <section class="section" id="bodies">
-      <div class="section-head"><div><p class="eyebrow">04 · Software, education, community &amp; reach</p><h2>What has been built, taught, and reached.</h2></div><p>Cards are ranked most impressive first within each column. Open any card for its own record, series, and source.</p></div>
+      <div class="section-head"><div><p class="eyebrow">04 · Software, education, community &amp; reach</p><h2>What has been built, taught, and reached.</h2></div><p>Open any card for its record, series and source.</p></div>
       <div class="territories-wrap"><div class="territories" id="territories-grid"></div></div>
     </section>
 
     <section class="section" id="income">
-      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Average per career year is reference data in its own card above; the joined switch below filters every card in this pane between Active, Rolling 12 months, and Lifespan.</p></div>
+      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div></div>
       <div class="income-average-card" id="income-average-card" aria-label="Average per career year reference"></div>
       <div class="timeframe-switch" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
       <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
@@ -400,7 +400,7 @@ body.drawer-open .drawer { transform:none; }
       <div>
         <p class="eyebrow">06 · Sponsor</p>
         <h2>Sponsor open-source maintenance.</h2>
-        <p>Direct sponsorship funds ongoing maintenance across packages, repositories, Dorothy, writing, and public community work. Public sponsors are listed; private sponsors count only in totals.</p>
+        <p>Direct sponsorship funds ongoing open-source maintenance.</p>
         <div class="support-actions">
           <a class="btn primary" href="https://github.com/sponsors/balupton" target="_blank" rel="noreferrer">Sponsor on GitHub</a>
           <a class="btn" href="https://opencollective.com/bevry" target="_blank" rel="noreferrer">Open Collective</a>
@@ -411,12 +411,12 @@ body.drawer-open .drawer { transform:none; }
         <h3>Where support goes</h3>
         <ul>
           <li>Open-source maintenance across packages, repositories, crates, and Dorothy.</li>
-          <li>Public writing, community, education, and openly documented impact data.</li>
-          <li>No sponsorship is treated as consulting income; every source stays separate in the income timeline.</li>
+          <li>Writing, community, education and public impact data.</li>
+          <li>Sponsorship stays separate from consulting income.</li>
         </ul>
       </aside>
     </div>
-    <div class="wrap footer-row"><p class="footer" style="border-top:1px solid var(--line);padding-top:18px;margin-top:26px">Method: public APIs first; owner-verified snapshots clearly labelled; no estimates, client identities, tax identifiers, or personal references; retired or unverifiable legacy claims are omitted. · <a href="https://github.com/bevry-vibes/impact">Source</a> · <a href="/v1/index.json">API</a> · <a href="https://impact.bevry.me/">Bevry impact</a></p><div class="footer-owner"><button type="button" class="owner-access" id="owner-access-button" data-owner-open>Owner sign in</button></div></div>
+    <div class="wrap footer-row"><p class="footer" style="border-top:1px solid var(--line);padding-top:18px;margin-top:26px">Public impact record · source links on every card. · <a href="https://github.com/bevry-vibes/impact">Source</a> · <a href="/v1/index.json">API</a> · <a href="https://impact.bevry.me/">Bevry impact</a></p><div class="footer-owner"><button type="button" class="owner-access" id="owner-access-button" data-owner-open>Owner sign in</button></div></div>
   </section>
 
 
@@ -594,21 +594,21 @@ body.drawer-open .drawer { transform:none; }
     if (state.owner) {
       modal.innerHTML = `
         <div class="om-head"><div><div class="kicker">Owner access</div><h3 id="owner-modal-title">Signed in</h3></div><button type="button" class="om-close" id="owner-modal-close" aria-label="Close">×</button></div>
-        <p>Signed in as <strong>${esc(state.owner.email)}</strong>${state.owner.method === "local-preview" ? " · local mockup preview session" : " · bevry-auth magic-link session"}. Open any billing card to see the billing data that comprises it.</p>
+        <p>Signed in as <strong>${esc(state.owner.email)}</strong>.</p>
         <div class="om-actions"><button type="button" class="btn" data-owner-logout>Sign out</button></div>
         <p class="note">b@lupton.cc and b@bevry.me behave the same.</p>`;
       return;
     }
     modal.innerHTML = `
       <div class="om-head"><div><div class="kicker">Owner access</div><h3 id="owner-modal-title">Owner sign in</h3></div><button type="button" class="om-close" id="owner-modal-close" aria-label="Close">×</button></div>
-      <p>Sign in with <strong>b@lupton.cc</strong> or <strong>b@bevry.me</strong> — both owner addresses behave the same. Magic-link auth follows <a href="https://github.com/bevry-vibes/bevry-auth" target="_blank" rel="noreferrer">bevry-auth</a>, then billing cards reveal the billing data that comprises them.</p>
+      <p>Sign in with <strong>b@lupton.cc</strong> or <strong>b@bevry.me</strong>.</p>
       <form class="om-form" id="owner-login-form">
         <label for="owner-email-input">Owner email</label>
         <input id="owner-email-input" name="email" type="email" required autocomplete="email" placeholder="b@lupton.cc or b@bevry.me">
         <button type="submit" class="btn primary">Email me a sign-in link</button>
       </form>
       <p id="owner-login-status" class="om-status ${esc(statusClass)}" role="status" aria-live="polite">${statusMessage}</p>
-      <p class="note">${document.body.dataset.production === "true" ? "A bevry-auth magic link returns you to this page and unlocks owner billing detail." : "On this static mockup preview, either owner address starts a local preview session. When served by the impact Worker, the bevry-auth magic-link endpoints (/api/auth/request, /api/auth/verify, /api/auth/session) handle sign-in."}</p>`;
+`;
   }
   function openOwnerModal() {
     renderOwnerModal();
@@ -752,7 +752,7 @@ body.drawer-open .drawer { transform:none; }
     const map = def?.cardMap?.[eco.id];
     if (!map) return "";
     if (!state.owner) {
-      return `<section class="owner-billing-locked"><div class="ob-title">Owner billing data <span class="owner-only-badge">Owner only</span></div><p>Sign in with b@lupton.cc or b@bevry.me to see the billing data that comprises this card.</p><button type="button" class="btn" data-owner-open>Owner sign in</button></section>`;
+      return `<section class="owner-billing-locked"><div class="ob-title">Owner billing data <span class="owner-only-badge">Owner only</span></div><p>Sign in to see billing detail.</p><button type="button" class="btn" data-owner-open>Owner sign in</button></section>`;
     }
     const provider = def.providers?.[map.provider];
     if (!provider) return "";
@@ -775,7 +775,7 @@ body.drawer-open .drawer { transform:none; }
         <div class="ob-stat"><span>Invoices</span><strong>${num(service?.invoices || 0)}</strong></div>
         <div class="ob-stat" style="grid-column:1/-1"><span>Recorded currencies</span><strong>${esc(Object.entries(service?.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</strong></div>
       </div></div>
-      <div class="ob-section"><h4>Provider service rows <small style="text-transform:none;letter-spacing:0;font-weight:600">(source labels; multi-service invoices can overlap)</small></h4><div class="ob-table-wrap"><table><thead><tr><th>Service</th><th>Invoices</th><th>Currencies</th></tr></thead><tbody>${serviceRows}</tbody></table></div></div>
+      <div class="ob-section"><h4>Provider service rows</h4><div class="ob-table-wrap"><table><thead><tr><th>Service</th><th>Invoices</th><th>Currencies</th></tr></thead><tbody>${serviceRows}</tbody></table></div></div>
       <div class="ob-section"><h4>Yearly provider data (${esc(provider.metrics.firstYear)}–${esc(provider.metrics.lastYear)})</h4><div class="ob-table-wrap"><table><thead><tr><th>Year</th><th>Invoices</th><th>Amounts by currency</th></tr></thead><tbody>${yearRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div></div>
       ${(() => {
         const ownerProvider = state.ownerBilling?.providers?.[map.provider];
@@ -787,9 +787,9 @@ body.drawer-open .drawer { transform:none; }
           const years = client.firstYear === client.lastYear ? client.firstYear : `${client.firstYear}–${client.lastYear}`;
           return `<tr><td><strong>${esc(client.name)}</strong>${client.projects?.length ? `<div style="color:var(--muted);font-size:9.5px">${esc(client.projects.join(", "))}</div>` : ""}</td><td>${num(client.invoices)}</td><td>${esc(years || "—")}</td><td>${esc(currencies || "—")}</td><td>${esc(services || "—")}</td></tr>`;
         }).join("");
-        return `<div class="ob-section"><h4>Clients · ${esc(provider.label)} (${num(ownerProvider.clients.length)}) <span class="owner-only-badge">Owner only</span></h4><div class="ob-table-wrap"><table><thead><tr><th>Client</th><th>Invoices</th><th>Years</th><th>Recorded currencies</th><th>Services</th></tr></thead><tbody>${rows}</tbody></table></div><p class="ob-note">Owner-only de-anonymised client aggregates; contacts, addresses, tax identifiers and invoice IDs are not shown.</p></div>`;
+        return `<div class="ob-section"><h4>Clients · ${esc(provider.label)} (${num(ownerProvider.clients.length)}) <span class="owner-only-badge">Owner only</span></h4><div class="ob-table-wrap"><table><thead><tr><th>Client</th><th>Invoices</th><th>Years</th><th>Recorded currencies</th><th>Services</th></tr></thead><tbody>${rows}</tbody></table></div><p class="ob-note">Owner-only client aggregates · contacts and invoice IDs omitted.</p></div>`;
       })()}
-      <p class="ob-note">Currencies are shown in their recorded units and never converted or summed in this source view.</p>
+      
     </section>`;
   }
   function cardHtml(eco) {
@@ -871,13 +871,13 @@ body.drawer-open .drawer { transform:none; }
         <h3>YouTube &amp; forum</h3>
         <p class="detail-sub">Public channels and discourse.bevry.me.</p>
         <ul class="detail-list">${list(channelRows)}</ul>
-        <p class="detail-foot">${num(d.youtubeTotals.channels)} channels · ${num(d.youtubeTotals.subscribers)} subscribers · ${num(d.youtubeTotals.videos)} videos · ${compact(d.youtubeTotals.views)} views. Forum: ${num(d.discourse.topics)} topics · ${num(d.discourse.posts)} posts · ${compact(d.discourse.views)} views · ${num(d.discourse.users)} users.</p>
+        <p class="detail-foot">${num(d.youtubeTotals.channels)} channels · ${num(d.youtubeTotals.subscribers)} subscribers · ${num(d.youtubeTotals.videos)} videos · ${compact(d.youtubeTotals.views)} views · Forum: ${num(d.discourse.topics)} topics · ${num(d.discourse.posts)} posts · ${compact(d.discourse.views)} views · ${num(d.discourse.users)} users.</p>
       </article>
       <article class="detail-panel">
         <h3>Web reach &amp; open data</h3>
-        <p class="detail-sub">Cloudflare 28-day traffic and public JSON records.</p>
+        <p class="detail-sub">Cloudflare 28-day traffic.</p>
         <ul class="detail-list">${list(zoneRows)}</ul>
-        <p class="detail-foot">${num(d.cloudflare.requests)} requests · ${num(d.cloudflare.pageViews)} page views · ${num(d.cloudflare.avgDailyUniques)} avg daily uniques across ${num(d.cloudflare.zones)} domains. JSON: ${d.jsonExamples.map((url) => `<a href="${esc(url)}">${esc(url.replace("/v1/", ""))}</a>`).join(" · ")}</p>
+        <p class="detail-foot">${num(d.cloudflare.requests)} requests · ${num(d.cloudflare.pageViews)} page views · ${num(d.cloudflare.avgDailyUniques)} avg daily uniques across ${num(d.cloudflare.zones)} domains</p>
       </article>
     `;
   }
@@ -888,11 +888,11 @@ body.drawer-open .drawer { transform:none; }
     const all = view.all;
     if (state.site === "bevry") {
       $("hero-title").textContent = "The measurable impact of Bevry.";
-      $("hero-lede").textContent = "Verified public-API and owner records for Bevry packages, repositories, Coda Packs, talks, community, web reach, and invoices. Every number links to its source.";
+      $("hero-lede").textContent = "Verified public records for Bevry packages, repositories, Coda Packs, talks, community, reach and invoices.";
       $("site-caption").textContent = "Bevry-only view";
     } else {
       $("hero-title").textContent = "The measurable impact of Benjamin Lupton.";
-      $("hero-lede").textContent = "Verified public-API and owner records for packages, repositories, talks, community, reach, and income. Every number links to its source.";
+      $("hero-lede").textContent = "Verified public records for packages, repositories, talks, community, reach and income.";
       $("site-caption").textContent = "All Benjamin Lupton impact";
     }
     $("hero-mini").innerHTML = view.hero.map((item) => `<div><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`).join("");
@@ -915,7 +915,7 @@ body.drawer-open .drawer { transform:none; }
           : "Ranked by reach: web traffic, forum, reputation, and audiences.";
       return `<section class="lane ${cat.id}">
         <div class="lane-title"><i></i><span>${esc(cat.label)}</span><small>${items.length} cards</small></div>
-        <p class="lane-note">${esc(note)}</p>
+        
         <div class="lane-list ${cat.id === "education" ? "edu-sub" : ""}">${items.map((eco) => cardHtml(eco)).join("")}</div>
       </section>`;
     }).join("");
@@ -936,7 +936,6 @@ body.drawer-open .drawer { transform:none; }
     const conversionRateYear = M.exchangeRates?.method || "Historical ECB annual average rates";
     $("income-average-card").innerHTML = `
       <div class="avg-header"><div><span class="tf-kicker">${esc(avgTimeframe.kicker)}</span><strong class="avg-title">${esc(avgTimeframe.title)}</strong><span class="avg-scope">${esc(avgTimeframe.scope)}</span></div><span class="avg-note">Reference only · does not filter</span></div>
-      <p>${esc(avgTimeframe.summary)} Every record contributes its recorded total divided by the same 20 career years; unavailable annual ledgers stay labelled “Not recorded”. Column totals show the combined average per career year for each income column.</p>
       <div class="avg-grid">${visibleGroups.map((group) => {
         const items = sortFor(allIncomeItems.filter((eco) => eco.incomeGroup === group.id), ranking.income || []);
         const colTotals = (totals.columns || []).find((col) => col.id === group.id);
@@ -953,10 +952,10 @@ body.drawer-open .drawer { transform:none; }
         }).join("")}</ul></div>`;
       }).join("")}</div>
       <div class="avg-grand">
-        <div class="avg-grand-head"><span class="tf-kicker">All-time total across everything · ${esc(totals.span || "2007–2026")}</span><span class="avg-note">${isConverted ? `Converted to ${esc(state.currency)} · historical rates` : "Per currency · never converted or summed"}</span></div>
+        <div class="avg-grand-head"><span class="tf-kicker">All-time total across everything · ${esc(totals.span || "2007–2026")}</span><span class="avg-note">${isConverted ? `Converted to ${esc(state.currency)} · historical ECB rates` : "Recorded currencies"}</span></div>
         <div class="avg-grand-values">${isConverted ? `<div><span>${esc(state.currency)}</span><strong>${esc(convertedAllTime.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</strong></div>` : (totals.allTime || []).map((item) => `<div><span>${esc(item.currency)}</span><strong>${esc(fmtAmount(item.amount))}</strong></div>`).join("")}</div>
         <div class="avg-grand-sub"><span>All columns average total / yr</span><strong>${isConverted ? esc(formatMoney(convertedAllAverage, state.currency)) : esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
-        <small>${esc(totals.note || "")}${isConverted ? ` ${esc(conversionRateYear)}` : ""}</small>
+        <small>${isConverted ? esc(conversionRateYear) : ""}</small>
       </div>`;
     const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "rolling12" || timeframe.id === "lifespan");
     $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
@@ -971,7 +970,7 @@ body.drawer-open .drawer { transform:none; }
       if (!items.length) return "";
       return `<section class="lane income">
         <div class="lane-title"><i></i><span>${esc(group.label)}</span><small>${items.length} cards</small></div>
-        <p class="lane-note">${esc(group.note)}</p>
+        
         <div class="lane-list">${items.map((eco) => cardHtml(eco)).join("")}</div>
       </section>`;
     }).join("");

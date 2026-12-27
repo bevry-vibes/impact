@@ -123,7 +123,7 @@ window.IMPACT_MOCKUP = {
           "value": 132778517
         }
       ],
-      "detail": "258 packages under @bevryme with 176.1M downloads in the last 30 days and 8.07B all-time. Top packages: domain-browser 51.3M, binaryextensions 24.8M, textextensions 24.6M, editions 23.5M, istextorbinary 22.8M.",
+      "detail": "Packages maintained by Bevry under @bevryme.",
       "url": "https://www.npmjs.com/~bevryme"
     },
     {
@@ -186,7 +186,7 @@ window.IMPACT_MOCKUP = {
           "value": 396023568
         }
       ],
-      "detail": "64 packages from Browserify contributions, related ecosystems and legacy projects, with 449.4M downloads in the last 30 days and 33.27B all-time. Top packages: stream-browserify 126.8M, console-browserify 52.2M, tty-browserify 51.4M, vm-browserify 49.5M, timers-browserify 40.4M.",
+      "detail": "Associated packages connected to Benjamin Lupton and legacy projects.",
       "url": "https://www.npmjs.com/~balupton"
     },
     {
@@ -273,7 +273,7 @@ window.IMPACT_MOCKUP = {
           "value": 23121
         }
       ],
-      "detail": "397 owned repositories across Benjamin Lupton and 13 Bevry organisations, with 23,121 stars and 655 contributors. Most starred: browserstate/history.js (10,635★), docpad/docpad (3,045★), bevry/cson (1,339★), browserstate/ajaxify (596★), bevry/dorothy (585★).",
+      "detail": "Public repositories owned by Benjamin Lupton and Bevry organisations.",
       "url": "https://github.com/balupton"
     },
     {
@@ -361,7 +361,7 @@ window.IMPACT_MOCKUP = {
           "value": 22931
         }
       ],
-      "detail": "364 non-fork public repositories across 13 Bevry GitHub organisations, with 22,931 stars and 649 contributors. Most starred: browserstate/history.js (10,635★), docpad/docpad (3,045★), bevry/cson (1,339★), browserstate/ajaxify (596★), bevry/dorothy (585★).",
+      "detail": "Non-fork public repositories across Bevry's GitHub organisations.",
       "url": "https://github.com/bevry"
     },
     {
@@ -376,7 +376,7 @@ window.IMPACT_MOCKUP = {
       "value": "3",
       "sub": "168 all-time · 32 last 90d",
       "series": [],
-      "detail": "3 crates on crates.io: aural, macos-tcc and plex-media-location-rename. 168 all-time downloads and 32 in the last 90 days.",
+      "detail": "Rust crates published by Benjamin Lupton on crates.io.",
       "url": "https://crates.io/users/balupton"
     },
     {
@@ -459,7 +459,7 @@ window.IMPACT_MOCKUP = {
           "value": 26
         }
       ],
-      "detail": "329 public gists with 690 files, 1,052 stars, 219 forks and 367 comments across 25 languages; 17 are talk or training gists. Star and fork counts are current, not historical.",
+      "detail": "Public GitHub Gists by Benjamin Lupton.",
       "url": "https://gist.github.com/balupton"
     },
     {
@@ -499,7 +499,7 @@ window.IMPACT_MOCKUP = {
           "value": 5
         }
       ],
-      "detail": "6 published packs: CoinGecko, Formatting, Middle, Twitch, Twitter and Zapier Hooks. 75 releases and 5 public docs use the packs. Pricing is $2/month per Doc Maker, except Middle, which is free.",
+      "detail": "Published Coda Packs by Benjamin Lupton, with release history and pricing.",
       "url": "https://coda.io/@balupton/packs"
     },
     {
@@ -513,7 +513,7 @@ window.IMPACT_MOCKUP = {
       "value": "191",
       "sub": "3 projects · 0 followers",
       "series": [],
-      "detail": "GitLab @balupton: 2 personal projects and 1 contributed project (CardBook), with 191 stars, 89 forks and 1 following. Member since 12 December 2013; 2 contributions in the last 12 months.",
+      "detail": "Benjamin Lupton's GitLab profile and projects.",
       "url": "https://gitlab.com/balupton"
     },
     {
@@ -610,7 +610,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records by year, 2007–2026.",
-      "detail": "12 delivered conference talks and workshops across 10 hosts, including CampJS (5), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf and Node.js Interactive Europe.",
+      "detail": "Delivered conference talks and workshops.",
       "url": "/v1/education.json"
     },
     {
@@ -707,7 +707,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records by year, 2007–2026.",
-      "detail": "9 delivered meetup talks across 7 hosts: PLUG (2), SydJS (2), Myplanet Digital (2, including Toronto), Port80 Perth, Node.js Meetup and BrisJS.",
+      "detail": "Delivered meetup talks.",
       "url": "/v1/education.json"
     },
     {
@@ -804,7 +804,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Delivered records by year, 2007–2026.",
-      "detail": "7 delivered trainings and workshops across 5 hosts: General Assembly Sydney (2), Hacker Retreat Berlin (3, including NodeSchools), NodeSchool Berlin and Codemaster Institute.",
+      "detail": "Delivered trainings and workshops.",
       "url": "/v1/education.json"
     },
     {
@@ -868,7 +868,7 @@ window.IMPACT_MOCKUP = {
           "value": 649
         }
       ],
-      "detail": "discourse.bevry.me: 649 topics, 1,393 posts, 1,133,992 topic views and 165 registered users; 6 active users and 12 posts in the last 30 days.",
+      "detail": "Public activity on discourse.bevry.me.",
       "url": "https://discourse.bevry.me"
     },
     {
@@ -900,9 +900,9 @@ window.IMPACT_MOCKUP = {
           "value": 14
         }
       ],
-      "detail": "4 public channels: Benjamin Lupton (421 subscribers, 41 videos, 142,123 views), Bevry Study Group (398 subscribers, 127 videos, 34,720 views), Bevry Readings (24 subscribers, 6 videos, 800 views) and Bevry Backstage (5 subscribers, 30 videos, 263 views).",
+      "detail": "Public YouTube channels and channel totals.",
       "url": "https://www.youtube.com/user/balupton",
-      "seriesNote": "Videos with publish dates in the YouTube Takeout archive (36 dated videos, 2014–2020); subscriber counts are current only."
+      "seriesNote": "Archived videos by publish year (2014–2020); subscribers are current."
     },
     {
       "id": "medium",
@@ -960,9 +960,9 @@ window.IMPACT_MOCKUP = {
           "value": 61
         }
       ],
-      "detail": "Medium: 1,193 followers, 1 email subscriber and 51 stories, with 55,164 views and 19,850 reads. December 2026 recorded 28 views, 6 reads and -1 follower.",
+      "detail": "Medium stories and audience.",
       "url": "https://medium.com/@balupton",
-      "seriesNote": "Current story views grouped by publish year (2013–2024); historical view snapshots are not available."
+      "seriesNote": "Current story views by publish year (2013–2024)."
     },
     {
       "id": "stackexchange",
@@ -1008,9 +1008,9 @@ window.IMPACT_MOCKUP = {
           "value": 49209
         }
       ],
-      "detail": "58 Stack Exchange network accounts. Stack Overflow: 49,209 reputation, 326 answers, 76 questions and 355 badges. Network totals: 57,626 reputation and 606 badges.",
+      "detail": "Stack Exchange accounts and reputation.",
       "url": "https://stackoverflow.com/users/130638/balupton",
-      "seriesNote": "Stack Overflow reputation snapshots from the Wayback Machine (2009–2020) and current 2026 total."
+      "seriesNote": "Archived reputation history, 2009–2020, plus current 2026 total."
     },
     {
       "id": "bluesky",
@@ -1040,7 +1040,7 @@ window.IMPACT_MOCKUP = {
           "value": 7
         }
       ],
-      "detail": "Bluesky @balupton.bsky.social: 30 followers, 33 following and 19 posts with 14 engagements (7 likes, 6 replies, 1 repost); joined July 2023.",
+      "detail": "Bluesky profile and posts.",
       "url": "https://bsky.app/profile/balupton.bsky.social",
       "seriesNote": "Posts by year; follower count is current only."
     },
@@ -1121,7 +1121,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Observations by year; species and engagement totals cover the full profile.",
-      "detail": "iNaturalist @balupton: 887 observations across 517 species, with 3,212 photos, 12 faves, 43 comments and 6 identifications. Member since October 2019.",
+      "detail": "iNaturalist observations and species.",
       "url": "https://www.inaturalist.org/people/balupton"
     },
     {
@@ -1135,7 +1135,7 @@ window.IMPACT_MOCKUP = {
       "value": "20",
       "sub": "0 citations · h-index 0 · Bevry affiliation",
       "series": [],
-      "detail": "ResearchGate: 20 followers, 25 following, 0 citations and an h-index of 0, with one Bevry Founder affiliation since July 2011 across 3 disciplines.",
+      "detail": "ResearchGate academic profile.",
       "url": "https://www.researchgate.net/profile/Benjamin-Lupton"
     },
     {
@@ -1263,9 +1263,9 @@ window.IMPACT_MOCKUP = {
           "value": 6729
         }
       ],
-      "detail": "Cloudflare 28-day analytics: 7 active domains, 1,367,947 requests, 168,812 page views and 5,208 average daily unique visitors. Top domain: bevry.me with 924,386 requests.",
+      "detail": "Cloudflare web analytics across active domains.",
       "url": "https://www.cloudflare.com",
-      "seriesNote": "Daily page views across active zones for the last 28 days (29 Nov–26 Dec 2026)."
+      "seriesNote": "Daily page views across active domains, last 28 days."
     },
     {
       "id": "billing-bevry",
@@ -1360,7 +1360,7 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "detail": "Invoices for Bevry projects (DocPad and Bevry sponsorships): 20 invoices across 4 anonymised clients in 2013–2014. Career averages divide by all 20 years from 2007 to 2026, including years without invoices.",
+      "detail": "Invoices for Bevry projects (DocPad and Bevry sponsorships), 2013–2014.",
       "url": "/v1/billing.json",
       "seriesNote": "Invoices per year, 2007–2026.",
       "status": "inactive",
@@ -1523,7 +1523,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Stripe net receipts by year, after fees and refunds; Stripe history starts December 2022.",
-      "detail": "Coda Packs earnings are tracked through Stripe Express receipts and payouts, plus Coda sale notifications. Stripe net receipts are AUD 9,439.13 from 2022 to 2026; Coda sale notifications record 29 paid subscriptions and USD 304 gross MRR.",
+      "detail": "Coda Packs earnings from Stripe receipts, payouts and Coda sale notifications.",
       "url": "https://coda.io/@balupton/packs",
       "status": "active",
       "statusLabel": "Active · published packs",
@@ -1532,7 +1532,7 @@ window.IMPACT_MOCKUP = {
         "active": {
           "value": "USD 304",
           "metric": "Active gross MRR observed",
-          "sub": "29 paid subs · USD 212.80 net after Coda 30% fee · observed 23 Apr 2025",
+          "sub": "29 paid subscriptions, observed 23 Apr 2025.",
           "amounts": [
             {
               "currency": "USD",
@@ -1543,7 +1543,7 @@ window.IMPACT_MOCKUP = {
         "yearly": {
           "value": "AUD 471.96",
           "metric": "Avg per career year",
-          "sub": "20-year career average (2007–2026) · Stripe net receipts AUD 9,439.13 ÷ 20",
+          "sub": "Stripe net receipts divided by 20 career years.",
           "amounts": [
             {
               "currency": "AUD",
@@ -1554,7 +1554,7 @@ window.IMPACT_MOCKUP = {
         "lifespan": {
           "value": "AUD 9,439.13",
           "metric": "Lifespan total · 2007–2026",
-          "sub": "Net Stripe receipts after AUD 336.01 refunds and AUD 13.73 fees · 46 payouts AUD 8,627.18 · balance AUD 811.95",
+          "sub": "Net Stripe receipts, after fees and refunds.",
           "amounts": [
             {
               "currency": "AUD",
@@ -1565,7 +1565,7 @@ window.IMPACT_MOCKUP = {
         "rolling12": {
           "value": "AUD 1,409.59",
           "metric": "Rolling 12 months",
-          "sub": "Net Stripe receipts after fees/refunds · 27 Dec 2025 – 26 Dec 2026",
+          "sub": "Net Stripe receipts for the trailing year.",
           "amounts": [
             {
               "currency": "AUD",
@@ -1668,7 +1668,7 @@ window.IMPACT_MOCKUP = {
           "value": 900
         }
       ],
-      "detail": "GitHub Sponsors for @balupton: 3 active sponsors at $9/month and $12,114 all-time gross sponsorship ($1,583 one-time plus $10,531 recurring). 30 sponsors have paid; 22 are listed publicly.",
+      "detail": "GitHub Sponsors for @balupton, including recurring and one-time sponsorship.",
       "url": "https://github.com/sponsors/balupton",
       "seriesNote": "Monthly recurring GitHub sponsorship at each year end; no history before 2019.",
       "status": "active",
@@ -1815,7 +1815,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Monthly recurring Open Collective sponsorship at each year end.",
-      "detail": "Open Collective for bevry is active with 0 current sponsors and $0/month, plus $160 all-time from 3 public contributors between 2016 and 2023.",
+      "detail": "Open Collective contributions for the Bevry collective.",
       "url": "https://opencollective.com/bevry",
       "status": "active",
       "statusLabel": "Active · $0 monthly",
@@ -1960,7 +1960,7 @@ window.IMPACT_MOCKUP = {
           "value": 390000
         }
       ],
-      "detail": "TideLift's lifter program ended in December 2026. Historical record: 50 payments totalling $13,200 USD from December 2022 to December 2026, plus 50 matching bank transfers and 6 funded packages.",
+      "detail": "Historical TideLift lifter income before the program ended in December 2026.",
       "url": "https://tidelift.com/lifter/income",
       "seriesNote": "TideLift payments per year; payments ran from December 2022 to December 2026.",
       "status": "defunct",
@@ -2107,7 +2107,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "ThanksDev income by year; history starts December 2022.",
-      "detail": "ThanksDev income for gh/bevry: 344 distributions from 32 donors totalling USD 727.92 since December 2022, with 5 payouts totalling USD 414.00 and a USD 315.00 balance. Public windows record USD 10.07 in the last 30 days and USD 219.74 in the last 365 days.",
+      "detail": "ThanksDev income for the gh/bevry account.",
       "url": "https://thanks.dev/d/gh/bevry",
       "status": "active",
       "statusLabel": "Active · rolling window",
@@ -2171,8 +2171,8 @@ window.IMPACT_MOCKUP = {
       "value": "Not recorded",
       "sub": "No historical ledger; current total only",
       "series": [],
-      "seriesNote": "No historical series; current patron and receiving totals only.",
-      "detail": "Liberapay for bevry currently has 0 patrons and receives $0/week; no historical ledger is available.",
+      "seriesNote": "No historical series; current totals only.",
+      "detail": "Liberapay patronage for bevry.",
       "url": "https://liberapay.com/bevry",
       "status": "active",
       "statusLabel": "Active · $0 weekly",
@@ -2302,8 +2302,8 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "seriesNote": "Gross AUD by year; payslips cover 2008–2009.",
-      "detail": "Full-time employee at Platform Interactive from November 2008 to July 2009. 5 payslips from November 2008 to March 2009 record gross $15,507.73, tax $2,371, net $13,126.73 and employer super $1,395.69. 8 bank wage credits total $17,448.37; the offer was $40,000 salary plus 9% super and $5,000 shares (forfeited); reported super deposit was $1,788.",
+      "seriesNote": "Gross AUD by year; payslips 2008–2009.",
+      "detail": "Platform Interactive employment (Nov 2008–Jul 2009): gross AUD 15,507.73, tax AUD 2,371, net AUD 13,126.73, super AUD 1,395.69.",
       "url": "/v1/employee-income.json",
       "status": "inactive",
       "statusLabel": "Inactive · 2008–2009",
@@ -2447,8 +2447,8 @@ window.IMPACT_MOCKUP = {
           "value": 0
         }
       ],
-      "seriesNote": "Gross AUD by year; payment summaries cover May–July 2017.",
-      "detail": "PAYG employment via CXC Corporate Services for News Corp's TCOG Node.js template rendering service from May to July 2017: gross $40,109, tax $14,336 and net $25,773. FY2016-17 was $28,931 gross and $10,380 tax; FY2017-18 was $11,178 gross and $3,956 tax.",
+      "seriesNote": "Gross AUD by year; payment summaries May–July 2017.",
+      "detail": "News Corp / CXC PAYG employment (May–Jul 2017): gross AUD 40,109, tax AUD 14,336, net AUD 25,773.",
       "url": "/v1/employee-income.json",
       "status": "inactive",
       "statusLabel": "Inactive · 2017",
@@ -2593,7 +2593,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Invoices per year, 2007–2026.",
-      "detail": "Development, consulting and advisory work across 82 invoices totalling AUD 215,978 · EUR 4,450 · USD 32,259. Includes multi-service invoices also labelled Consulting, Advisory or Security Analysis.",
+      "detail": "Development, consulting and advisory across 82 invoices.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -2749,7 +2749,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Invoices per year, 2007–2026.",
-      "detail": "Education and workshops across 3 invoices totalling AUD 832.80.",
+      "detail": "Education and workshops across 3 invoices.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -2889,7 +2889,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Invoices per year, 2007–2026.",
-      "detail": "Dialect coaching across 3 invoices totalling EUR 1,600.",
+      "detail": "Dialect coaching across 3 invoices.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -3029,7 +3029,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Invoices per year, 2007–2026.",
-      "detail": "Reimbursements across 1 invoice totalling AUD 879.23.",
+      "detail": "Reimbursements across 1 invoice.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -3169,7 +3169,7 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Invoices per year, 2007–2026.",
-      "detail": "Affiliate income across 1 invoice totalling GBP 180.",
+      "detail": "Affiliate income across 1 invoice.",
       "url": "https://github.com/bevry/billing",
       "status": "inactive",
       "statusLabel": "Inactive · no active contracts",
@@ -3251,8 +3251,8 @@ window.IMPACT_MOCKUP = {
           "value": 1508
         }
       ],
-      "seriesNote": "Current views by deck creation year; historical view counts are not available.",
-      "detail": "10 public decks: 5 delivered talk or workshop decks, 4 proposals never given and 1 demo/resource deck. Proposals are not counted as delivered talks.",
+      "seriesNote": "Current views by deck creation year.",
+      "detail": "Slides.com talk, workshop, proposal and demo decks.",
       "url": "https://slides.com/balupton"
     }
   ],
@@ -6448,7 +6448,7 @@ window.IMPACT_MOCKUP = {
             "links": []
           }
         ],
-        "description": "12 delivered conference/recorded talks and workshops across 10 hosts, including CampJS (5 records), Meta Refresh (2), Aloha Editor Developer Conference, Gyaan Adda NID Bangalore, JS Remote Conf, Node.js Interactive Europe, and a recorded talk on the road to open source."
+        "description": "Delivered conference talks and workshops."
       },
       {
         "id": "education-meetups",
@@ -6767,7 +6767,7 @@ window.IMPACT_MOCKUP = {
             ]
           }
         ],
-        "description": "9 delivered meetup talks across 7 host records (6 organisations): PLUG (2), SydJS (2), Myplanet Digital (2 incl. Toronto meetup), Port80 Perth (1), Node.js Meetup (1), BrisJS (1)."
+        "description": "Delivered meetup talks."
       },
       {
         "id": "education-trainings",
@@ -6986,7 +6986,7 @@ window.IMPACT_MOCKUP = {
             "links": []
           }
         ],
-        "description": "7 delivered trainings/workshops across 5 host records: General Assembly Sydney (2), Hacker Retreat Berlin (3 incl. NodeSchools), NodeSchool Berlin, Codemaster Institute."
+        "description": "Delivered trainings and workshops."
       }
     ],
     "educationEvents": [
@@ -7194,7 +7194,7 @@ window.IMPACT_MOCKUP = {
             "links": []
           }
         ],
-        "description": "5 delivered records across 3 events: DocPad Workshop; WebRTC & Web Components; Building an open-source Skype with WebRTC & Web Components (workshop)…."
+        "description": "5 delivered records."
       },
       {
         "id": "plug",
@@ -7345,7 +7345,7 @@ window.IMPACT_MOCKUP = {
             ]
           }
         ],
-        "description": "2 delivered records across 1 event: Dorothy: A Dotfile Ecosystem; Dorothy in 2026."
+        "description": "2 delivered records."
       },
       {
         "id": "general-assembly",
@@ -7470,7 +7470,7 @@ window.IMPACT_MOCKUP = {
             "links": []
           }
         ],
-        "description": "2 delivered records across 1 event: Hands on with Node; Choosing the Right Tech."
+        "description": "2 delivered records."
       },
       {
         "id": "hacker-retreat",
@@ -7637,7 +7637,7 @@ window.IMPACT_MOCKUP = {
             ]
           }
         ],
-        "description": "4 delivered records across 3 events: Hacker Retreat Berlin — teaching residency; Hacker Retreat Berlin 2014 — mentor & workshop lead; NodeSchool Berlin — mentor…."
+        "description": "4 delivered records."
       }
     ],
     "channels": [
@@ -7998,22 +7998,22 @@ window.IMPACT_MOCKUP = {
     {
       "id": "projects",
       "label": "Projects",
-      "note": "Coda Packs sales, Bevry project invoices (disjoint from non-Bevry consulting), and TideLift historical."
+      "note": "Coda Packs sales, Bevry project invoices and TideLift."
     },
     {
       "id": "consulting",
       "label": "Consulting",
-      "note": "Non-Bevry consulting invoices by mutually exclusive service card — all inactive; no active contracts."
+      "note": "Non-Bevry consulting invoices."
     },
     {
       "id": "employee",
       "label": "Employee",
-      "note": "PAYG employment by employer — both inactive."
+      "note": "PAYG employment by employer."
     },
     {
       "id": "sponsor",
       "label": "Sponsor",
-      "note": "Active sponsorship and donation accounts."
+      "note": "Sponsorship and donation accounts."
     }
   ],
   "incomeTimeframes": [
@@ -8207,7 +8207,7 @@ window.IMPACT_MOCKUP = {
         "amount": 1065.93
       }
     ],
-    "note": "Per-currency totals only: currencies are never converted or summed. Every invoice/card appears once: the All project invoices roll-up was removed; Bevry project invoices (20) and the five non-Bevry consulting service cards (90) are disjoint; Coda Packs and TideLift are separate project income; ThanksDev includes gh/bevry owner history only (non-owned accounts excluded); Liberapay has no ledger."
+    "note": ""
   },
   "incomeTotalsBevry": {
     "careerYears": 20,
@@ -8292,12 +8292,12 @@ window.IMPACT_MOCKUP = {
         "amount": 1065.93
       }
     ],
-    "note": "Bevry-only view: excludes consulting, employee, and all-project invoice roll-ups. Per-currency totals only — currencies are never converted or summed. Every card appears once; Coda Packs/ThanksDev ledgers included; non-owned ThanksDev accounts excluded; Liberapay has no ledger."
+    "note": ""
   },
   "exchangeRates": {
     "source": "ECB euro foreign exchange reference rates via Frankfurter API",
     "sourceUrl": "https://api.frankfurter.dev/",
-    "method": "Annual average of daily ECB reference rates for each calendar year; 2026 is year-to-date through 2026-12-24. Historical rates only — never current spot rates.",
+    "method": "Historical ECB annual average rates · 2026 YTD to 24 Dec",
     "base": "USD",
     "unitsPerUsd": true,
     "byYear": {
@@ -9312,7 +9312,7 @@ window.IMPACT_MOCKUP = {
     "source": {
       "label": "bevry/billing",
       "url": "https://github.com/bevry/billing",
-      "note": "Anonymised billing aggregates from the strongbox-decrypted local bevry/billing checkout. Client names, project names, contacts, and invoice IDs are not published; amounts stay in recorded currencies."
+      "note": "Aggregate invoice data from bevry/billing."
     },
     "cardMap": {
       "billing-bevry": {

@@ -94,6 +94,10 @@ test("record page detail copy stays visitor-focused", () => {
     "Owner-verified full Hyperwallet history",
     "Per-service 2026 split not exposed in public snapshot",
     "zero-filled",
+    "Per-currency totals only",
+    "Every invoice/card appears once",
+    "Annual average of daily ECB reference rates",
+    "The home card sidebar shows",
   ]) {
     assert.ok(!impactDataJs.includes(noise), noise);
   }
@@ -106,14 +110,14 @@ test("record page detail copy stays visitor-focused", () => {
   assert.ok(!impactDataJs.includes("Trailing 12 months · 2026 snapshot"));
   for (const html of [indexHtml, baluptonHtml]) {
     assert.ok(html.includes("/api/owner/billing"));
-    assert.ok(html.includes("Owner-only de-anonymised client aggregates"));
+    assert.ok(html.includes("Owner-only client aggregates · contacts and invoice IDs omitted."));
     assert.ok(html.includes("owner-only-badge"));
     assert.ok(html.includes("const chartHtml = hasSeries ?"));
   }
   for (const marker of ["detectDefaultCurrency", "convertedCardValue", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge"]) {
     assert.ok(recordHtml.includes(marker), marker);
   }
-  for (const marker of ["Stack Overflow reputation snapshots from the Wayback Machine", "Videos with publish dates in the YouTube Takeout archive", "Current story views grouped by publish year", "Daily page views across active zones"]) {
+  for (const marker of ["Archived reputation history, 2009–2020", "Archived videos by publish year", "Current story views by publish year", "Daily page views across active domains"]) {
     assert.ok(impactDataJs.includes(marker), marker);
   }
 });
