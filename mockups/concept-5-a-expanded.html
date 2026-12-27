@@ -95,7 +95,21 @@ h3 { font-size:22px; font-weight:600; }
 .territories { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; min-width:860px; align-items:start; }
 .income-columns { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; align-items:start; min-width:1080px; }
 /* Shared income timeframe selector: three joined summary cards */
+.income-average-card { background:linear-gradient(135deg,#f1f8f3 0%,#fffdf8 68%); border:1px solid #b9d6c3; border-left:4px solid var(--income); border-radius:18px; padding:16px 18px; margin-bottom:14px; box-shadow:0 8px 24px rgba(50,42,24,.04); }
+.income-average-card .avg-header { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+.income-average-card .avg-header .tf-kicker { color:var(--income); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.income-average-card .avg-title { display:block; font:600 22px/1.1 Georgia, serif; letter-spacing:-.02em; margin-top:3px; }
+.income-average-card .avg-scope { display:block; color:var(--muted); font-size:11px; font-weight:700; margin-top:3px; }
+.income-average-card .avg-note { border:1px solid #b9d6c3; background:var(--income-soft); color:var(--income); border-radius:999px; padding:4px 8px; font-size:9.5px; font-weight:850; text-transform:uppercase; letter-spacing:.07em; white-space:nowrap; }
+.income-average-card > p { margin:8px 0 12px; color:var(--muted); font-size:11.5px; max-width:900px; }
+.income-average-card .avg-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.income-average-card .avg-group { color:var(--income); font-size:9.5px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding-bottom:5px; border-bottom:1px solid #c9ddcf; margin-bottom:5px; }
+.income-average-card ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.income-average-card li { display:flex; justify-content:space-between; gap:8px; font-size:10.5px; line-height:1.35; }
+.income-average-card li span { color:var(--muted); }
+.income-average-card li strong { font-weight:750; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .timeframe-switch { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--paper); box-shadow:0 8px 24px rgba(50,42,24,.04); margin-bottom:10px; }
+.timeframe-switch.two-up { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 .timeframe-card { border:0; border-left:1px solid var(--line); background:transparent; text-align:left; padding:15px 17px; cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:background .15s ease; }
 .timeframe-card:first-child { border-left:0; }
 .timeframe-card:hover { background:#faf5ea; }
@@ -171,7 +185,8 @@ body.drawer-open .drawer { transform:none; }
 .drawer .chart { margin:16px 0; color:var(--green); }
 .footer { padding:30px 0 52px; color:var(--muted); font-size:12px; }
 @media (max-width:900px) { .hero,.support-grid,.details-grid { grid-template-columns:1fr; } .stats,.insights { grid-template-columns:1fr 1fr; } .topnav { display:none; } }
-@media (max-width:700px) { .timeframe-switch { grid-template-columns:1fr; } .timeframe-card { border-left:0; border-top:1px solid var(--line); } .timeframe-card:first-child { border-top:0; } }
+@media (max-width:900px) { .income-average-card .avg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:700px) { .timeframe-switch, .timeframe-switch.two-up { grid-template-columns:1fr; } .timeframe-card { border-left:0; border-top:1px solid var(--line); } .timeframe-card:first-child { border-top:0; } .income-average-card .avg-grid { grid-template-columns:1fr; } }
 @media (max-width:600px) { .stats,.insights { grid-template-columns:1fr; } .tl-item { grid-template-columns:1fr; gap:4px; } }
 </style>
 </head>
@@ -222,8 +237,9 @@ body.drawer-open .drawer { transform:none; }
     </section>
 
     <section class="section" id="income">
-      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Every card in this pane uses the same selected timeframe; active sources first, then historical, defunct, or dormant.</p></div>
-      <div class="timeframe-switch" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
+      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Average per career year is reference data in its own card above; the joined switch below filters every card in this pane between Active and Lifespan only.</p></div>
+      <div class="income-average-card" id="income-average-card" aria-label="Average per career year reference"></div>
+      <div class="timeframe-switch two-up" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
       <p class="timeframe-rule" id="income-timeframe-rule" role="status"></p>
       <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
       <p class="footer" style="padding-bottom:0">Income timelines are 2007–2026 zero-filled. Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Coda Packs are observed owner-verified MRR snapshots, not annual revenue or payouts.</p>
@@ -262,7 +278,7 @@ body.drawer-open .drawer { transform:none; }
 (function () {
   const { esc, num, money, siteData, sparkline, barChart, lineChart } = window.MockupCommon;
   const M = window.IMPACT_MOCKUP;
-  const state = { site: "balupton", activeEco: null, incomeTimeframe: "yearly" };
+  const state = { site: "balupton", activeEco: null, incomeTimeframe: "active" };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -336,7 +352,7 @@ body.drawer-open .drawer { transform:none; }
       ruleEl.className = "timeframe-rule violation";
       console.error(msg, violations.map((card) => card.dataset.eco));
     } else {
-      ruleEl.textContent = `Timeframe rule satisfied: ${cards.length}/${cards.length} income cards use ${timeframe.kicker} — ${timeframe.scope}.`;
+      ruleEl.textContent = `Timeframe rule satisfied: ${cards.length}/${cards.length} income cards use ${timeframe.kicker} — ${timeframe.scope}. Average per career year is shown above as reference only.`;
       ruleEl.className = "timeframe-rule ok";
     }
   }
@@ -414,15 +430,25 @@ body.drawer-open .drawer { transform:none; }
       </section>`;
     }).join("");
     $("territories-grid").innerHTML = territoryHtml;
-    const timeframes = all.incomeTimeframes || [];
+    const allTimeframes = all.incomeTimeframes || [];
+    const avgTimeframe = allTimeframes.find((timeframe) => timeframe.id === "yearly") || { kicker: "Yearly · 2007–2026 avg", title: "Average per career year", scope: "20-year career average · 2007–2026", summary: "One shared timespan for every record: recorded total across 2007–2026 divided by 20 career years (zero-filled)." };
+    const incomeGroups = all.incomeGroups || [];
+    const allIncomeItems = view.ecosystems.filter((eco) => eco.category === "income");
+    $("income-average-card").innerHTML = `
+      <div class="avg-header"><div><span class="tf-kicker">${esc(avgTimeframe.kicker)}</span><strong class="avg-title">${esc(avgTimeframe.title)}</strong><span class="avg-scope">${esc(avgTimeframe.scope)}</span></div><span class="avg-note">Reference only · does not filter</span></div>
+      <p>${esc(avgTimeframe.summary)} Every record contributes its recorded total divided by the same 20 career years; unavailable annual ledgers stay labelled “Not recorded”.</p>
+      <div class="avg-grid">${incomeGroups.map((group) => {
+        const items = sortFor(allIncomeItems.filter((eco) => eco.incomeGroup === group.id), ranking.income || []);
+        return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div><ul>${items.map((eco) => `<li><span>${esc(eco.name)}</span><strong>${esc(eco.timeframes?.yearly?.value || "Not recorded")}</strong></li>`).join("")}</ul></div>`;
+      }).join("")}</div>`;
+    const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "lifespan");
     $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
       <span class="tf-kicker">${esc(timeframe.kicker)}</span>
       <strong class="tf-title">${esc(timeframe.title)}</strong>
       <span class="tf-scope">${esc(timeframe.scope)}</span>
       <p>${esc(timeframe.summary)}</p>
     </button>`).join("");
-    const incomeItems = sortFor(view.ecosystems.filter((eco) => eco.category === "income"), ranking.income || []);
-    const incomeGroups = all.incomeGroups || [];
+    const incomeItems = sortFor(allIncomeItems, ranking.income || []);
     $("income-columns").innerHTML = incomeGroups.map((group) => {
       const items = incomeItems.filter((eco) => eco.incomeGroup === group.id);
       if (!items.length) return "";
