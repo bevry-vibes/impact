@@ -28,7 +28,7 @@
     const coords = values.map((value, index) => [3 + index * step, height - 5 - ((value - min) / span) * (height - 12)]);
     const path = coords.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
     const area = `${path} L${(coords.at(-1)[0]).toFixed(1)} ${height - 2} L${coords[0][0].toFixed(1)} ${height - 2} Z`;
-    return `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" preserveAspectRatio="none" role="img" aria-label="${esc(options.label || "Trend")}"><path d="${area}" fill="${color}" fill-opacity=".10"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${coords.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${color}"><title>${esc(points[i].label)}: ${num(points[i].value)}</title></circle>`).join("")}</svg>`;
+    return `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" preserveAspectRatio="none" role="img" aria-label="${esc(options.label || "Trend")}"><path d="${area}" fill="${color}" fill-opacity=".10"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${coords.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${color}"><title>${esc(points[i].label)}: ${options.format ? esc(options.format(points[i].value)) : num(points[i].value)}</title></circle>`).join("")}</svg>`;
   }
   function barChart(points, options = {}) {
     const width = options.width || 560;
@@ -47,7 +47,7 @@
       const barHeight = Math.max(2, ((value / max) * (height - top - bottom)));
       const x = left + i * (barWidth + gap);
       const y = height - bottom - barHeight;
-      return `<g><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${barHeight.toFixed(1)}" rx="4" fill="${color}" fill-opacity="${options.opacity || ".82"}"><title>${esc(p.label)}: ${options.money ? money(value) : num(value)}</title></rect><text x="${(x + barWidth / 2).toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".65">${esc(String(p.label).slice(0, 8))}</text></g>`;
+      return `<g><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${barHeight.toFixed(1)}" rx="4" fill="${color}" fill-opacity="${options.opacity || ".82"}"><title>${esc(p.label)}: ${options.format ? esc(options.format(value)) : options.money ? money(value) : num(value)}</title></rect><text x="${(x + barWidth / 2).toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".65">${esc(String(p.label).slice(0, 8))}</text></g>`;
     }).join("")}</svg>`;
   }
   function lineChart(points, options = {}) {
@@ -66,7 +66,7 @@
     const step = values.length > 1 ? (width - left - right) / (values.length - 1) : 0;
     const coords = values.map((value, i) => [left + i * step, height - bottom - ((value - min) / span) * (height - top - bottom)]);
     const path = coords.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-    return `<svg class="mock-line-chart" viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="${esc(options.label || "Line chart")}">${[0.25, 0.5, 0.75].map((p) => `<line x1="${left}" y1="${(top + (height - top - bottom) * p).toFixed(1)}" x2="${width - right}" y2="${(top + (height - top - bottom) * p).toFixed(1)}" stroke="currentColor" stroke-opacity=".08"/>`).join("")}<path d="${path}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${coords.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${color}"><title>${esc(points[i].label)}: ${num(points[i].value)}</title></circle>`).join("")}${coords.map(([x, y], i) => i % Math.max(1, Math.ceil(points.length / 6)) === 0 || i === points.length - 1 ? `<text x="${x.toFixed(1)}" y="${height - 8}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".6">${esc(points[i].label)}</text>` : "").join("")}</svg>`;
+    return `<svg class="mock-line-chart" viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="${esc(options.label || "Line chart")}">${[0.25, 0.5, 0.75].map((p) => `<line x1="${left}" y1="${(top + (height - top - bottom) * p).toFixed(1)}" x2="${width - right}" y2="${(top + (height - top - bottom) * p).toFixed(1)}" stroke="currentColor" stroke-opacity=".08"/>`).join("")}<path d="${path}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${coords.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${color}"><title>${esc(points[i].label)}: ${options.format ? esc(options.format(points[i].value)) : num(points[i].value)}</title></circle>`).join("")}${coords.map(([x, y], i) => i % Math.max(1, Math.ceil(points.length / 6)) === 0 || i === points.length - 1 ? `<text x="${x.toFixed(1)}" y="${height - 8}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".6">${esc(points[i].label)}</text>` : "").join("")}</svg>`;
   }
   window.MockupCommon = { esc, money, num, siteData, sparkline, barChart, lineChart };
 })();

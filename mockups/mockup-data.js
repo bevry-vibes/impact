@@ -7669,5 +7669,890 @@ window.IMPACT_MOCKUP = {
         "CAD": 1.394197
       }
     }
+  },
+  "territoryMetrics": {
+    "npm-bevryme": {
+      "primary": "monthly",
+      "metrics": [
+        {
+          "id": "monthly",
+          "label": "downloads in last 30 days",
+          "value": "176.1M",
+          "note": "Recorded monthly downloads by year; card headline is the latest 30-day total.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 2083156
+            },
+            {
+              "label": "2016",
+              "value": 7436036
+            },
+            {
+              "label": "2017",
+              "value": 14864775
+            },
+            {
+              "label": "2018",
+              "value": 31007195
+            },
+            {
+              "label": "2019",
+              "value": 47628044
+            },
+            {
+              "label": "2020",
+              "value": 64717121
+            },
+            {
+              "label": "2021",
+              "value": 86049520
+            },
+            {
+              "label": "2022",
+              "value": 80882714
+            },
+            {
+              "label": "2023",
+              "value": 68834438
+            },
+            {
+              "label": "2024",
+              "value": 66056918
+            },
+            {
+              "label": "2025",
+              "value": 81234771
+            },
+            {
+              "label": "2026",
+              "value": 132778517
+            }
+          ]
+        },
+        {
+          "id": "alltime",
+          "label": "all-time downloads",
+          "value": "8.1B",
+          "note": "Cumulative recorded downloads by year.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 24997877
+            },
+            {
+              "label": "2016",
+              "value": 114230309
+            },
+            {
+              "label": "2017",
+              "value": 292607603
+            },
+            {
+              "label": "2018",
+              "value": 664693938
+            },
+            {
+              "label": "2019",
+              "value": 1236230461
+            },
+            {
+              "label": "2020",
+              "value": 2012835914
+            },
+            {
+              "label": "2021",
+              "value": 3045430154
+            },
+            {
+              "label": "2022",
+              "value": 4016022726
+            },
+            {
+              "label": "2023",
+              "value": 4842035977
+            },
+            {
+              "label": "2024",
+              "value": 5634718991
+            },
+            {
+              "label": "2025",
+              "value": 6609536246
+            },
+            {
+              "label": "2026",
+              "value": 8070099937
+            }
+          ]
+        },
+        {
+          "id": "packages",
+          "label": "packages",
+          "value": "258",
+          "note": "Packages counted by year.",
+          "series": [
+            {
+              "label": "2011",
+              "value": 14
+            },
+            {
+              "label": "2012",
+              "value": 54
+            },
+            {
+              "label": "2013",
+              "value": 114
+            },
+            {
+              "label": "2014",
+              "value": 145
+            },
+            {
+              "label": "2015",
+              "value": 157
+            },
+            {
+              "label": "2016",
+              "value": 164
+            },
+            {
+              "label": "2017",
+              "value": 167
+            },
+            {
+              "label": "2018",
+              "value": 192
+            },
+            {
+              "label": "2019",
+              "value": 202
+            },
+            {
+              "label": "2020",
+              "value": 219
+            },
+            {
+              "label": "2021",
+              "value": 232
+            },
+            {
+              "label": "2022",
+              "value": 234
+            },
+            {
+              "label": "2023",
+              "value": 256
+            },
+            {
+              "label": "2024",
+              "value": 258
+            },
+            {
+              "label": "2025",
+              "value": 258
+            },
+            {
+              "label": "2026",
+              "value": 258
+            }
+          ]
+        }
+      ]
+    },
+    "repos-owned": {
+      "primary": "stars",
+      "metrics": [
+        {
+          "id": "stars",
+          "label": "GitHub stars",
+          "value": "23,121",
+          "note": "Current stars grouped by repository creation year (not historical snapshots).",
+          "series": [
+            {
+              "label": "2009",
+              "value": 106
+            },
+            {
+              "label": "2010",
+              "value": 993
+            },
+            {
+              "label": "2011",
+              "value": 17809
+            },
+            {
+              "label": "2012",
+              "value": 18382
+            },
+            {
+              "label": "2013",
+              "value": 21787
+            },
+            {
+              "label": "2014",
+              "value": 22002
+            },
+            {
+              "label": "2015",
+              "value": 22203
+            },
+            {
+              "label": "2016",
+              "value": 22313
+            },
+            {
+              "label": "2017",
+              "value": 22725
+            },
+            {
+              "label": "2018",
+              "value": 22853
+            },
+            {
+              "label": "2019",
+              "value": 22910
+            },
+            {
+              "label": "2020",
+              "value": 23034
+            },
+            {
+              "label": "2021",
+              "value": 23067
+            },
+            {
+              "label": "2022",
+              "value": 23082
+            },
+            {
+              "label": "2023",
+              "value": 23111
+            },
+            {
+              "label": "2024",
+              "value": 23112
+            },
+            {
+              "label": "2025",
+              "value": 23113
+            },
+            {
+              "label": "2026",
+              "value": 23121
+            }
+          ]
+        },
+        {
+          "id": "repositories",
+          "label": "repositories",
+          "value": "397",
+          "note": "Repositories by creation year.",
+          "series": [
+            {
+              "label": "2009",
+              "value": 2
+            },
+            {
+              "label": "2010",
+              "value": 18
+            },
+            {
+              "label": "2011",
+              "value": 41
+            },
+            {
+              "label": "2012",
+              "value": 94
+            },
+            {
+              "label": "2013",
+              "value": 187
+            },
+            {
+              "label": "2014",
+              "value": 234
+            },
+            {
+              "label": "2015",
+              "value": 250
+            },
+            {
+              "label": "2016",
+              "value": 267
+            },
+            {
+              "label": "2017",
+              "value": 273
+            },
+            {
+              "label": "2018",
+              "value": 304
+            },
+            {
+              "label": "2019",
+              "value": 317
+            },
+            {
+              "label": "2020",
+              "value": 343
+            },
+            {
+              "label": "2021",
+              "value": 353
+            },
+            {
+              "label": "2022",
+              "value": 356
+            },
+            {
+              "label": "2023",
+              "value": 380
+            },
+            {
+              "label": "2024",
+              "value": 383
+            },
+            {
+              "label": "2025",
+              "value": 386
+            },
+            {
+              "label": "2026",
+              "value": 397
+            }
+          ]
+        },
+        {
+          "id": "contributors",
+          "label": "contributors",
+          "value": "655",
+          "note": "Contributors grouped by repository creation year.",
+          "series": [
+            {
+              "label": "2009",
+              "value": 0
+            },
+            {
+              "label": "2010",
+              "value": 0
+            },
+            {
+              "label": "2011",
+              "value": 0
+            },
+            {
+              "label": "2012",
+              "value": 0
+            },
+            {
+              "label": "2013",
+              "value": 0
+            },
+            {
+              "label": "2014",
+              "value": 0
+            },
+            {
+              "label": "2015",
+              "value": 0
+            },
+            {
+              "label": "2016",
+              "value": 0
+            },
+            {
+              "label": "2017",
+              "value": 0
+            },
+            {
+              "label": "2018",
+              "value": 0
+            },
+            {
+              "label": "2019",
+              "value": 0
+            },
+            {
+              "label": "2020",
+              "value": 0
+            },
+            {
+              "label": "2021",
+              "value": 0
+            },
+            {
+              "label": "2022",
+              "value": 0
+            },
+            {
+              "label": "2023",
+              "value": 0
+            },
+            {
+              "label": "2024",
+              "value": 0
+            },
+            {
+              "label": "2025",
+              "value": 0
+            },
+            {
+              "label": "2026",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "coda-packs": {
+      "primary": "releases",
+      "metrics": [
+        {
+          "id": "releases",
+          "label": "public releases",
+          "value": "75",
+          "note": "Release records returned by public Coda pack pages, grouped by year (CoinGecko returns latest 30 of 53).",
+          "series": [
+            {
+              "label": "2022",
+              "value": 47
+            },
+            {
+              "label": "2023",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "stripe",
+          "label": "Stripe net receipts",
+          "value": "AUD 9,439.13",
+          "note": "Owner-exported Stripe Express net receipts by year (AUD, after fees/refunds; 2022 starts 7 Dec).",
+          "series": [
+            {
+              "label": "2022",
+              "value": 71.59
+            },
+            {
+              "label": "2023",
+              "value": 1308.72
+            },
+            {
+              "label": "2024",
+              "value": 3114.8
+            },
+            {
+              "label": "2025",
+              "value": 3565.49
+            },
+            {
+              "label": "2026",
+              "value": 1378.53
+            }
+          ]
+        },
+        {
+          "id": "packs",
+          "label": "published packs",
+          "value": "6",
+          "note": "Current published pack count; no public yearly series recorded.",
+          "series": []
+        },
+        {
+          "id": "subs",
+          "label": "paid subscriptions observed",
+          "value": "29",
+          "note": "Owner-verified sale notification snapshot (2025-04-23); no yearly ledger.",
+          "series": []
+        }
+      ]
+    },
+    "education-conferences": {
+      "primary": "delivered",
+      "metrics": [
+        {
+          "id": "delivered",
+          "label": "delivered records",
+          "value": "12",
+          "note": "Delivered records per year, zero-filled 2007–2026.",
+          "series": [
+            {
+              "label": "2007",
+              "value": 0
+            },
+            {
+              "label": "2008",
+              "value": 0
+            },
+            {
+              "label": "2009",
+              "value": 0
+            },
+            {
+              "label": "2010",
+              "value": 0
+            },
+            {
+              "label": "2011",
+              "value": 1
+            },
+            {
+              "label": "2012",
+              "value": 0
+            },
+            {
+              "label": "2013",
+              "value": 4
+            },
+            {
+              "label": "2014",
+              "value": 3
+            },
+            {
+              "label": "2015",
+              "value": 1
+            },
+            {
+              "label": "2016",
+              "value": 1
+            },
+            {
+              "label": "2017",
+              "value": 0
+            },
+            {
+              "label": "2018",
+              "value": 0
+            },
+            {
+              "label": "2019",
+              "value": 0
+            },
+            {
+              "label": "2020",
+              "value": 0
+            },
+            {
+              "label": "2021",
+              "value": 0
+            },
+            {
+              "label": "2022",
+              "value": 0
+            },
+            {
+              "label": "2023",
+              "value": 2
+            },
+            {
+              "label": "2024",
+              "value": 0
+            },
+            {
+              "label": "2025",
+              "value": 0
+            },
+            {
+              "label": "2026",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "talks",
+          "label": "delivered talks",
+          "value": "9",
+          "note": "Delivered talks per year, zero-filled 2007–2026.",
+          "series": [
+            {
+              "label": "2007",
+              "value": 0
+            },
+            {
+              "label": "2008",
+              "value": 0
+            },
+            {
+              "label": "2009",
+              "value": 0
+            },
+            {
+              "label": "2010",
+              "value": 0
+            },
+            {
+              "label": "2011",
+              "value": 1
+            },
+            {
+              "label": "2012",
+              "value": 0
+            },
+            {
+              "label": "2013",
+              "value": 2
+            },
+            {
+              "label": "2014",
+              "value": 2
+            },
+            {
+              "label": "2015",
+              "value": 1
+            },
+            {
+              "label": "2016",
+              "value": 1
+            },
+            {
+              "label": "2017",
+              "value": 0
+            },
+            {
+              "label": "2018",
+              "value": 0
+            },
+            {
+              "label": "2019",
+              "value": 0
+            },
+            {
+              "label": "2020",
+              "value": 0
+            },
+            {
+              "label": "2021",
+              "value": 0
+            },
+            {
+              "label": "2022",
+              "value": 0
+            },
+            {
+              "label": "2023",
+              "value": 2
+            },
+            {
+              "label": "2024",
+              "value": 0
+            },
+            {
+              "label": "2025",
+              "value": 0
+            },
+            {
+              "label": "2026",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "workshops",
+          "label": "delivered workshops",
+          "value": "3",
+          "note": "Delivered workshops per year, zero-filled 2007–2026.",
+          "series": [
+            {
+              "label": "2007",
+              "value": 0
+            },
+            {
+              "label": "2008",
+              "value": 0
+            },
+            {
+              "label": "2009",
+              "value": 0
+            },
+            {
+              "label": "2010",
+              "value": 0
+            },
+            {
+              "label": "2011",
+              "value": 0
+            },
+            {
+              "label": "2012",
+              "value": 0
+            },
+            {
+              "label": "2013",
+              "value": 2
+            },
+            {
+              "label": "2014",
+              "value": 1
+            },
+            {
+              "label": "2015",
+              "value": 0
+            },
+            {
+              "label": "2016",
+              "value": 0
+            },
+            {
+              "label": "2017",
+              "value": 0
+            },
+            {
+              "label": "2018",
+              "value": 0
+            },
+            {
+              "label": "2019",
+              "value": 0
+            },
+            {
+              "label": "2020",
+              "value": 0
+            },
+            {
+              "label": "2021",
+              "value": 0
+            },
+            {
+              "label": "2022",
+              "value": 0
+            },
+            {
+              "label": "2023",
+              "value": 0
+            },
+            {
+              "label": "2024",
+              "value": 0
+            },
+            {
+              "label": "2025",
+              "value": 0
+            },
+            {
+              "label": "2026",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "slides-decks": {
+      "primary": "views",
+      "metrics": [
+        {
+          "id": "views",
+          "label": "current deck views",
+          "value": "34,211",
+          "note": "Current public views grouped by deck creation year (not historical snapshots).",
+          "series": [
+            {
+              "label": "2013",
+              "value": 11952
+            },
+            {
+              "label": "2014",
+              "value": 10628
+            },
+            {
+              "label": "2016",
+              "value": 6716
+            },
+            {
+              "label": "2018",
+              "value": 2004
+            },
+            {
+              "label": "2021",
+              "value": 1403
+            },
+            {
+              "label": "2022",
+              "value": 1508
+            }
+          ]
+        },
+        {
+          "id": "decks",
+          "label": "decks",
+          "value": "10",
+          "note": "Decks created per year.",
+          "series": [
+            {
+              "label": "2013",
+              "value": 3
+            },
+            {
+              "label": "2014",
+              "value": 3
+            },
+            {
+              "label": "2016",
+              "value": 1
+            },
+            {
+              "label": "2018",
+              "value": 1
+            },
+            {
+              "label": "2021",
+              "value": 1
+            },
+            {
+              "label": "2022",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "delivered",
+          "label": "delivered talks/workshops",
+          "value": "5",
+          "note": "Delivered/workshop decks by creation year.",
+          "series": [
+            {
+              "label": "2013",
+              "value": 1
+            },
+            {
+              "label": "2014",
+              "value": 2
+            },
+            {
+              "label": "2016",
+              "value": 1
+            },
+            {
+              "label": "2022",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "proposals",
+          "label": "proposals not given",
+          "value": "4",
+          "note": "Proposal decks never counted as delivered, by creation year.",
+          "series": [
+            {
+              "label": "2013",
+              "value": 1
+            },
+            {
+              "label": "2014",
+              "value": 1
+            },
+            {
+              "label": "2018",
+              "value": 1
+            },
+            {
+              "label": "2021",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
   }
 };
