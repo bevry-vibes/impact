@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228m";
+const ASSET_VERSION = "20261228n";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -401,9 +401,9 @@ function formatAverageNumber(value) {
 }
 
 function renderBillingProviders(providers, isBevry) {
-  const entries = isBevry
-    ? [providers?.bevry].filter(Boolean)
-    : [providers?.bevry, providers?.balupton].filter(Boolean);
+  const entries = (isBevry
+    ? [providers?.bevry]
+    : [providers?.bevry, providers?.consulting, providers?.balupton]).filter(Boolean);
   if (!entries.length) {
     setHtml("billing-providers", '<p class="muted small">No anonymised billing data in the snapshot.</p>');
     return;
@@ -415,11 +415,12 @@ function renderBillingProviders(providers, isBevry) {
       const careerYears = Number(metrics.careerYears ?? metrics.spanYears) || 0;
       const lastYear = metrics.lastYear || "—";
       const yearsWithInvoices = Number(metrics.yearsWithInvoices) || 0;
-      const providerIds = provider.providerIds || [];
-      const isBevryProjects = provider.projectScope === "bevry";
-      const entityScope = isBevryProjects
-        ? `Bevry projects only: recorded Sponsorship invoices for DocPad and Bevry (${metrics.firstYear || "—"}–${lastYear}). Consulting on non-Bevry projects is counted under Benjamin Lupton even when a Bevry Pty Ltd invoice was issued. Bevry Pty Ltd shut down on 23 June 2015 (<a href="https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb" target="_blank" rel="noreferrer">Changes to Bevry</a>); ongoing Bevry and Benjamin Lupton work continues under his sole trader.`
-        : `Non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are related to Bevry work; Bevry project billing is shown separately as Bevry projects.`;
+      const scope = provider.projectScope || "all";
+      const entityScope = scope === "bevry"
+        ? `Bevry: billing related to Bevry projects — recorded Sponsorship invoices for DocPad and Bevry. All career years since 2007 count, including years with no invoice. Consulting on non-Bevry projects belongs to the Consulting view even when invoiced under Bevry Pty Ltd. Bevry Pty Ltd shut down on 23 June 2015 (<a href="https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb" target="_blank" rel="noreferrer">Changes to Bevry</a>); ongoing Bevry and Benjamin Lupton work continues under his sole trader.`
+        : scope === "non-bevry"
+          ? `Consulting: billing related to non-Bevry projects — client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are related to Bevry work; Bevry project billing is shown separately as bevry.`
+          : `balupton: all billing across the career — Bevry projects and non-Bevry projects combined, across every career year since 2007.`;
       const avgCareer = formatCurrencyAmount(metrics.averagePrimaryCurrencyPerCareerYear ?? metrics.averagePrimaryCurrencyPerSpanYear ?? 0, currency);
       const currencies = Object.entries(provider.byCurrency || {})
         .map(([currencyCode, row]) => {
@@ -430,14 +431,14 @@ function renderBillingProviders(providers, isBevry) {
         .join("");
       const services = Object.keys(provider.services || {});
       return `<article class="billing-card">
-        <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· source invoice provider ids ${escapeHtml(providerIds.join(", "))}</span></h4>
+        <h4>${escapeHtml(provider.label || "Provider")} <span class="muted">· ${escapeHtml(scope === "all" ? "all projects" : scope === "bevry" ? "Bevry projects" : "non-Bevry projects")}</span></h4>
         <p class="muted small">${entityScope}</p>
         <div class="stat-row">
           <div><strong>${escapeHtml(avgCareer)}</strong><span>avg ${escapeHtml(currency)} / career year</span></div>
           <div><strong>${escapeHtml(formatAverageNumber(metrics.averageInvoicesPerCareerYear ?? metrics.averageInvoicesPerSpanYear))}</strong><span>avg invoices / career year</span></div>
           <div><strong>${escapeHtml(formatAverageNumber(metrics.averageNewClientsPerCareerYear ?? metrics.averageNewClientsPerSpanYear))}</strong><span>avg new clients / career year</span></div>
         </div>
-        <p class="muted small"><strong>Yearly averages divide by every year from the first invoice through the last invoice for this billing group (${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)}, ${formatNumber(careerYears)} career years), including years with no invoice; every year in that span is active.</strong> ${formatNumber(yearsWithInvoices)} of ${formatNumber(careerYears)} years had invoices. All-time recorded totals cover ${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)} and are not annual income.</p>
+        <p class="muted small"><strong>Yearly averages divide by every career year since 2007 (${escapeHtml(`${metrics.firstYear || "—"}–${lastYear}`)}, ${formatNumber(careerYears)} career years), including years with no invoice; every year in the career is active.</strong> This view had invoices in ${formatNumber(yearsWithInvoices)} of ${formatNumber(careerYears)} years${metrics.firstInvoiceYear ? ` (first invoice ${escapeHtml(metrics.firstInvoiceYear)})` : ""}. All-time recorded totals are not annual income.</p>
         <div class="stat-row">
           <div><strong>${formatNumber(metrics.invoices)}</strong><span>all-time invoices</span></div>
           <div><strong>${formatNumber(metrics.clients)}</strong><span>clients (anonymised)</span></div>
@@ -674,6 +675,75 @@ async function loadSummary() {
           `${formatNumber(engagement.photos)} photos · ${formatNumber(engagement.faves)} faves · ${formatNumber(engagement.comments)} comments across ${formatNumber(social.inaturalist.observations || 0)} observations · ${formatNumber(social.inaturalist.speciesObservedListed || 0)} species in listed observations`,
         );
       }
+    }
+    if (social?.youtube) {
+      const studioChannels = (social.youtube.channels || []).filter((channel) => !isBevry || channel.id !== "balupton").filter((channel) => channel.studio);
+      if (studioChannels.length) {
+        setText("yt-studio-views", formatNumber(studioChannels.reduce((sum, channel) => sum + (Number(channel.studio.views) || 0), 0)));
+        setText("yt-studio-watch", String(Math.round(studioChannels.reduce((sum, channel) => sum + (Number(channel.studio.watchTimeHours) || 0), 0) * 10) / 10));
+        setText("yt-studio-audience", formatNumber(studioChannels.reduce((sum, channel) => sum + (Number(channel.studio.monthlyAudience) || 0), 0)));
+        setText("yt-studio-net-subs", String(studioChannels.reduce((sum, channel) => sum + (Number(channel.studio.netSubscribers) || 0), 0)));
+      }
+    }
+    const education = data.metrics.education;
+    if (education) {
+      setText("edu-delivered", formatNumber(education.delivered || 0));
+      setText("edu-talks", formatNumber(education.talks || 0));
+      setText("edu-workshops", formatNumber(education.workshops || 0));
+      setText("edu-trainings", formatNumber(education.trainings || 0));
+      setText("edu-proposals", formatNumber(education.proposals || 0));
+      setText("edu-host-years", `${formatNumber(education.hosts || 0)} hosts across ${formatNumber(education.activeYears || 0)} active years (${education.firstYear || "—"}–${education.latestYear || "—"})`);
+      setText("edu-campjs", formatNumber(education.campjsItems || 0));
+      setText("edu-plug", formatNumber(education.plugItems || 0));
+      const eduBilling = education.educationBillingByCurrency?.AUD != null ? ` · ${formatCurrencyAmount(education.educationBillingByCurrency.AUD, "AUD")}` : "";
+      setText("edu-billing", `Education billing: ${formatNumber(education.educationInvoices || 0)} invoice mentions${eduBilling}`);
+    }
+    const gists = data.metrics.gists;
+    if (gists) {
+      setText("gist-count", formatNumber(gists.gists || 0));
+      setText("gist-files", formatNumber(gists.files || 0));
+      setText("gist-stars", formatNumber(gists.stars || 0));
+      setText("gist-forks", formatNumber(gists.forks || 0));
+      setText("gist-comments", formatNumber(gists.comments || 0));
+      setText("gist-talk-training", formatNumber(gists.talkTrainingGists || 0));
+      setText("gist-since", String(gists.earliestCreatedAt || "").slice(0, 4) || "—");
+    }
+    const stackexchange = data.metrics.stackexchange;
+    if (stackexchange) {
+      setText("stack-so-rep", formatNumber(stackexchange.stackoverflowReputation || 0));
+      setText("stack-so-answers", formatNumber(stackexchange.stackoverflowAnswers || 0));
+      setText("stack-so-badges", formatNumber(stackexchange.stackoverflowBadges || 0));
+      setText("stack-accounts", formatNumber(stackexchange.accounts || 0));
+      setText("stack-total-rep", formatNumber(stackexchange.reputationTotal || 0));
+      setText("stack-questions", formatNumber(stackexchange.stackoverflowQuestions || 0));
+    }
+    const gitlab = data.metrics.gitlab;
+    if (gitlab) {
+      setText("gitlab-projects", formatNumber(gitlab.projects || 0));
+      setText("gitlab-contributed", formatNumber(gitlab.contributedProjects || 0));
+      setText("gitlab-stars", formatNumber(gitlab.totalStars || 0));
+      setText("gitlab-followers", formatNumber(gitlab.followers || 0));
+      setText("gitlab-following", formatNumber(gitlab.following || 0));
+      setText("gitlab-member", gitlab.memberSince || "—");
+      setText("gitlab-contributions", formatNumber(gitlab.recentContributions12Months || 0));
+    }
+    const researchgate = data.metrics.researchgate;
+    if (researchgate) {
+      setText("rg-followers", formatNumber(researchgate.followers || 0));
+      setText("rg-following", formatNumber(researchgate.following || 0));
+      setText("rg-citations", formatNumber(researchgate.citations || 0));
+      setText("rg-hindex", formatNumber(researchgate.hIndex || 0));
+      setText("rg-disciplines", formatNumber(researchgate.disciplines || 0));
+      setText("rg-affiliations", formatNumber(researchgate.affiliations || 0));
+      setText("rg-items", formatNumber(researchgate.researchItems || 0));
+    }
+    const website = data.metrics.website;
+    if (website) {
+      setText("website-highlights", formatNumber(website.highlights || 0));
+      setText("website-comparisons", formatNumber(website.currentComparisons || 0));
+      setText("website-branches", formatNumber((website.branchesScanned || []).length || 9));
+      setText("website-gh-followers", formatNumber(website.githubFollowers || 0));
+      setText("website-so-rep", formatNumber(website.stackoverflowReputation || 0));
     }
     if (data.metrics.billing?.providers) {
       renderBillingProviders(data.metrics.billing.providers, isBevry);
@@ -1158,7 +1228,7 @@ function buildDatasetDefs(site) {
     load: async () => {
       const data = await loadJson("/v1/billing.json");
       const providers = data.providers || {};
-      const selected = isBevry ? [["bevry", providers.bevry]] : Object.entries(providers);
+      const selected = isBevry ? [["bevry", providers.bevry]] : [["bevry", providers.bevry], ["consulting", providers.consulting], ["balupton", providers.balupton]].filter(([, provider]) => provider);
       const rows = [];
       for (const [id, provider] of selected) {
         if (!provider) continue;
@@ -1179,7 +1249,7 @@ function buildDatasetDefs(site) {
       }
       return {
         rows,
-        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Grouped by project relation, not billing entity: Bevry projects are recorded Sponsorship invoices for DocPad/Bevry; consulting on non-Bevry projects belongs to Benjamin Lupton even when invoiced under Bevry Pty Ltd, and sole-trader invoices are not all Bevry work. Yearly averages divide by every year from first to last invoice for each group, including zero-income years. ${selected.map(([, provider]) => provider ? `${provider.label}: ${provider.metrics.averageInvoicesPerCareerYear ?? provider.metrics.averageInvoicesPerSpanYear} invoices per career year over ${provider.metrics.careerYears ?? provider.metrics.spanYears} years; ${provider.metrics.primaryCurrency} ${provider.metrics.averagePrimaryCurrencyPerCareerYear ?? provider.metrics.averagePrimaryCurrencyPerSpanYear} per career year (yearsWithInvoices: ${provider.metrics.yearsWithInvoices ?? "—"})` : "").filter(Boolean).join("; ")}. Amounts stay in their recorded currencies.`,
+        note: `Anonymised aggregates only: client names, contacts, project names, and invoice IDs are never published. Three views across every career year since 2007: bevry = related to Bevry projects; consulting = related to non-Bevry projects; balupton = all projects together (Bevry + non-Bevry). Yearly averages divide by every career year since 2007, including zero-income years. ${selected.map(([, provider]) => provider ? `${provider.label}: ${provider.metrics.averageInvoicesPerCareerYear ?? provider.metrics.averageInvoicesPerSpanYear} invoices per career year over ${provider.metrics.careerYears ?? provider.metrics.spanYears} years; ${provider.metrics.primaryCurrency} ${provider.metrics.averagePrimaryCurrencyPerCareerYear ?? provider.metrics.averagePrimaryCurrencyPerSpanYear} per career year (yearsWithInvoices: ${provider.metrics.yearsWithInvoices ?? "—"})` : "").filter(Boolean).join("; ")}. Amounts stay in their recorded currencies.`,
       };
     },
     columns: [
@@ -1199,13 +1269,14 @@ function buildDatasetDefs(site) {
     load: async () => {
       const data = await loadJson("/v1/billing.json");
       const providers = data.providers || {};
-      const selected = isBevry ? ["bevry"] : Object.keys(providers);
+      const selected = isBevry ? ["bevry"] : ["bevry", "consulting", "balupton"].filter((id) => providers[id]);
       const rows = selected.map((id) => {
         const provider = providers[id];
         const averages = provider?.annualAverages || {};
         return {
           providerId: id,
           provider: provider.label,
+          projectScope: provider.projectScope || "",
           providerIds: (provider.providerIds || []).join(", "),
           invoices: provider.metrics.invoices,
           clients: provider.metrics.clients,
@@ -1220,15 +1291,16 @@ function buildDatasetDefs(site) {
       });
       return {
         rows,
-        note: "Yearly averages divide by every year from the first invoice through the last invoice for each billing group, including years with zero income; all-time totals are not annual income. Grouping is by project relation: Bevry projects are recorded Sponsorship invoices for DocPad/Bevry; consulting on non-Bevry projects belongs to Benjamin Lupton even when invoiced under Bevry Pty Ltd, and sole-trader invoices include non-Bevry work. Bevry Pty Ltd shut down on 23 June 2015 (https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb); ongoing Bevry and Benjamin Lupton work continues under his sole trader. Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
+        note: "Three comparable views across every career year since 2007: bevry = billing related to Bevry projects; consulting = billing related to non-Bevry projects (including Pty Ltd non-Bevry client work and sole-trader work — not all sole-trader invoices are Bevry work); balupton = all billing (Bevry + non-Bevry). Yearly averages divide by every career year since 2007, including years with zero income; all-time totals are not annual income. Amounts stay in recorded currencies and are never converted or summed across currencies. Client identities, contacts, projects, and invoice IDs remain private.",
       };
     },
     columns: [
-      { label: "Provider", accessor: (row) => row.provider, format: (value) => String(value || "") },
-      { label: "Provider IDs", accessor: (row) => row.providerIds, format: (value) => String(value || "") },
+      { label: "View", accessor: (row) => row.provider, format: (value) => String(value || "") },
+      { label: "Project relation", accessor: (row) => row.projectScope, format: (value) => String(value || "") },
+      { label: "Source invoice provider IDs", accessor: (row) => row.providerIds, format: (value) => String(value || "") },
       { label: "Invoices", accessor: (row) => row.invoices, format: formatNumber },
       { label: "Clients (anonymised)", accessor: (row) => row.clients, format: formatNumber },
-      { label: "Career years (first–last invoice)", accessor: (row) => row.careerYears, format: formatNumber },
+      { label: "Career years (since 2007)", accessor: (row) => row.careerYears, format: formatNumber },
       { label: "Years with invoices", accessor: (row) => row.yearsWithInvoices, format: formatNumber },
       { label: "Avg invoices / career year", accessor: (row) => row.invoicesPerCareerYear, format: (value) => String(value ?? "") },
       { label: "Avg new clients / career year", accessor: (row) => row.newClientsPerCareerYear, format: (value) => String(value ?? "") },
@@ -1261,21 +1333,89 @@ function buildDatasetDefs(site) {
     label: "Platform audience impact",
     description: isBevry ? "Audience impact and reach for Bevry's public platforms." : "Audience impact and reach for every public platform.",
     load: async () => {
-      const [social, discourse, cloudflare] = await Promise.all([loadJson("/v1/social.json"), loadJson("/v1/discourse.json"), loadJson("/v1/cloudflare.json")]);
+      const [social, discourse, cloudflare, gists, education, stackexchange, gitlab, researchgate] = await Promise.all([
+        loadJson("/v1/social.json"),
+        loadJson("/v1/discourse.json"),
+        loadJson("/v1/cloudflare.json"),
+        loadJson("/v1/gists.json"),
+        loadJson("/v1/education.json"),
+        loadJson("/v1/stackexchange.json"),
+        loadJson("/v1/gitlab.json"),
+        loadJson("/v1/researchgate.json"),
+      ]);
       const rows = [];
       const ytChannels = (social.youtube?.channels || []).filter((channel) => !isBevry || channel.id !== "balupton");
       const ytSubscribers = ytChannels.reduce((sum, channel) => sum + (Number(channel.subscribers) || 0), 0);
       const ytVideos = ytChannels.reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0);
       const ytViews = ytChannels.reduce((sum, channel) => sum + (Number(channel.views) || 0), 0);
       const ytListed = (social.youtube?.videos || []).filter((video) => !isBevry || video.channelId !== "balupton").length;
+      const studioChannels = ytChannels.filter((channel) => channel.studio);
+      const studioViews = studioChannels.reduce((sum, channel) => sum + (Number(channel.studio.views) || 0), 0);
+      const studioWatch = Math.round(studioChannels.reduce((sum, channel) => sum + (Number(channel.studio.watchTimeHours) || 0), 0) * 10) / 10;
+      const studioAudience = studioChannels.reduce((sum, channel) => sum + (Number(channel.studio.monthlyAudience) || 0), 0);
       rows.push({
         platform: "YouTube",
         audience: `${formatNumber(ytSubscribers)} subscribers`,
         content: `${formatNumber(ytVideos)} videos · ${formatNumber(ytListed)} listed with per-video stats`,
         reach: `${formatNumber(ytViews)} total views · avg ${formatNumber(ytVideos ? Math.round(ytViews / ytVideos) : 0)} views/video`,
-        details: `${formatNumber(ytChannels.length)} channels`,
+        details: `${formatNumber(ytChannels.length)} channels${studioChannels.length ? ` · Studio 28d: ${formatNumber(studioViews)} views, ${studioWatch} watch hours, ${formatNumber(studioAudience)} monthly audience` : ""}`,
         url: "https://www.youtube.com",
       });
+      const ed = education || {};
+      const edMetrics = ed.metrics || {};
+      const edActivity = (ed.billingActivities?.categories || []).find((category) => category.id === "education");
+      rows.push({
+        platform: "Talks, training & workshops",
+        audience: `${formatNumber(edMetrics.delivered || 0)} delivered records · ${formatNumber(edMetrics.hosts || 0)} hosts`,
+        content: `${formatNumber(edMetrics.talks || 0)} talks · ${formatNumber(edMetrics.workshops || 0)} workshops · ${formatNumber(edMetrics.trainings || 0)} trainings · ${formatNumber(edMetrics.proposals || 0)} proposals`,
+        reach: `${edMetrics.activeYears || 0} active years (${edMetrics.firstYear || "—"}–${edMetrics.latestYear || "—"}) · ${formatNumber(edMetrics.campjsItems || 0)} CampJS · ${formatNumber(edMetrics.plugItems || 0)} PLUG`,
+        details: `Education billing: ${formatNumber(edActivity?.invoices || edMetrics.educationInvoices || 0)} invoice mentions${edActivity?.byCurrency?.AUD ? ` · ${formatCurrencyAmount(edActivity.byCurrency.AUD, "AUD")}` : ""}; website branches, gists, email archive, and videos`,
+        url: "https://github.com/balupton/website",
+      });
+      if (!isBevry && gists) {
+        const gm = gists.metrics || {};
+        rows.push({
+          platform: "GitHub Gists",
+          audience: `${formatNumber(gm.stars || 0)} stars · ${formatNumber(gm.forks || 0)} forks`,
+          content: `${formatNumber(gm.gists || 0)} gists · ${formatNumber(gm.files || 0)} files · ${formatNumber(gm.languages || 0)} languages`,
+          reach: `${formatNumber(gm.comments || 0)} comments · ${formatNumber(gm.talkTrainingGists || 0)} talk/training gists`,
+          details: `Since ${String(gm.earliestCreatedAt || "").slice(0, 4) || "—"} · latest update ${String(gm.latestUpdatedAt || "").slice(0, 10) || "—"}`,
+          url: "https://gist.github.com/balupton",
+        });
+      }
+      if (!isBevry && stackexchange) {
+        const sm = stackexchange.metrics || {};
+        rows.push({
+          platform: "Stack Exchange",
+          audience: `${formatNumber(sm.accounts || 0)} network accounts · ${formatNumber(sm.activeAccounts || 0)} active`,
+          content: `${formatNumber(sm.networkAnswers || 0)} answers · ${formatNumber(sm.networkQuestions || 0)} questions · ${formatNumber(sm.networkBadges || 0)} badges`,
+          reach: `${formatNumber(sm.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(sm.stackoverflowReputation || 0)}`,
+          details: `Stack Overflow: ${formatNumber(sm.stackoverflowAnswers || 0)} answers, ${formatNumber(sm.stackoverflowBadges || 0)} badges; website claim: ${sm.websiteClaim || "—"}`,
+          url: "https://stackoverflow.com/users/130638/balupton",
+        });
+      }
+      if (!isBevry && gitlab) {
+        const glm = gitlab.metrics || {};
+        rows.push({
+          platform: "GitLab",
+          audience: `${formatNumber(glm.followers || 0)} followers · ${formatNumber(glm.following || 0)} following`,
+          content: `${formatNumber(glm.projects || 0)} personal projects · ${formatNumber(glm.contributedProjects || 0)} contributed projects`,
+          reach: `${formatNumber(glm.totalStars || 0)} stars · ${formatNumber(glm.totalForks || 0)} forks`,
+          details: `Member since ${glm.memberSince || "—"} · ${formatNumber(glm.recentContributions12Months || 0)} contributions in 12 months`,
+          url: "https://gitlab.com/balupton",
+        });
+      }
+      if (!isBevry && researchgate) {
+        const rm = researchgate.metrics || {};
+        rows.push({
+          platform: "ResearchGate",
+          audience: `${formatNumber(rm.followers || 0)} followers · ${formatNumber(rm.following || 0)} following`,
+          content: `${formatNumber(rm.researchItems || 0)} research items · ${formatNumber(rm.affiliations || 0)} affiliation · ${formatNumber(rm.disciplines || 0)} disciplines`,
+          reach: `${formatNumber(rm.citations || 0)} citations · h-index ${formatNumber(rm.hIndex || 0)}`,
+          details: `Owner-signed-in ResearchGate profile; affiliation since 2011; ${formatNumber(rm.skills || 0)} skill`,
+          url: "https://www.researchgate.net/profile/Benjamin-Lupton",
+        });
+      }
       if (!isBevry) {
         const medium = social.medium || {};
         const summary = medium.statsSummary || {};
@@ -1351,6 +1491,232 @@ function buildDatasetDefs(site) {
       { label: "Details", accessor: (row) => row.details, wrap: true },
     ],
   });
+
+  defs.push({
+    id: "education",
+    label: "Talks, training & workshops",
+    description: "Recorded talks, workshops, trainings, proposals, and talk resources from balupton/website branches, gists, email archive, videos, and anonymised billing.",
+    load: async () => {
+      const data = await loadJson("/v1/education.json");
+      const rows = (data.items || []).filter((item) => !isBevry || item.bevryRelated !== false);
+      const delivered = rows.filter((item) => item.status === "delivered");
+      return {
+        rows,
+        note: `${formatNumber(rows.length)} education records: ${formatNumber(delivered.length)} delivered (talks, workshops, trainings, mentoring), ${formatNumber(rows.filter((item) => item.kind === "proposal").length)} proposals, plus resources. Billing activity categories: ${(data.billingActivities?.categories || []).map((category) => `${category.label} ${formatNumber(category.invoices)} invoice mentions`).join("; ")}. Multi-service invoices can overlap categories. Owner-verified from website branches, gists, email archive, videos, and anonymised billing; no private email contents or client/project names are published.`,
+      };
+    },
+    columns: [
+      { label: "Date", accessor: (row) => row.date || row.year || "", format: (value) => String(value || "") },
+      { label: "Title", accessor: (row) => row.title, link: (row) => (row.links || []).find((link) => link.url)?.url || null, wrap: true },
+      { label: "Kind", accessor: (row) => row.kind, format: (value) => String(value || "") },
+      { label: "Status", accessor: (row) => row.status, format: (value) => String(value || "") },
+      { label: "Host / event", accessor: (row) => row.host, wrap: true },
+      { label: "Location", accessor: (row) => row.location, wrap: true },
+      { label: "Topics", accessor: (row) => (row.topics || []).join(", "), wrap: true },
+      { label: "Links", accessor: (row) => (row.links || []).map((link) => `${link.label}: ${link.url}`).join(" · "), wrap: true },
+      { label: "Evidence", accessor: (row) => (row.sources || []).map((source) => source.label).join(" · "), wrap: true },
+      { label: "Description", accessor: (row) => row.description, wrap: true },
+    ],
+  });
+
+  defs.push({
+    id: "tidelift-payments",
+    label: "TideLift payments (defunct)",
+    description: "Full historical Hyperwallet payment history for the defunct TideLift lifter program: 50 TideLift payments from Dec 2022 to Dec 2026.",
+    load: async () => {
+      const data = await loadJson("/v1/tidelift.json");
+      const payments = data.receipts?.payments || [];
+      return {
+        rows: payments,
+        note: `Historical Hyperwallet Transaction History retrieved by setting From to 01/01/2022: ${formatNumber(payments.length)} TideLift payments totalling ${formatCurrencyCents(data.receipts?.visibleTotalCents || 0)} USD, plus matching bank transfers. TideLift's lifter program is defunct as of December 2026.`,
+      };
+    },
+    columns: [
+      { label: "Date", accessor: (row) => row.date, format: (value) => String(value || "") },
+      { label: "Description", accessor: (row) => row.description, format: (value) => String(value || ""), wrap: true },
+      { label: "Amount", accessor: (row) => row.amountCents, format: formatCurrencyCents },
+      { label: "Source", accessor: () => "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml", link: () => "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml", format: () => "Hyperwallet" },
+    ],
+  });
+
+  defs.push({
+    id: "youtube-studio",
+    label: "YouTube Studio insights",
+    description: "Owner-signed-in YouTube Studio channel insights for the last 28 days (29 Nov – 26 Dec 2026).",
+    load: async () => {
+      const data = await loadJson("/v1/social.json");
+      const channels = (data.youtube?.channels || []).filter((channel) => !isBevry || channel.id !== "balupton");
+      return {
+        rows: channels.map((channel) => ({
+          channel: channel.name,
+          channelId: channel.id,
+          subscribers: channel.subscribers,
+          studio: channel.studio || {},
+        })),
+        note: "Owner-signed-in YouTube Studio overview for 29 Nov – 26 Dec 2026: 28-day views, watch time hours, net subscribers, 48-hour views, total subscribers, monthly audience, top content, and traffic sources. Channels without recorded Studio data show only public totals.",
+      };
+    },
+    columns: [
+      { label: "Channel", accessor: (row) => row.channel, format: (value) => String(value || "") },
+      { label: "Total subscribers", accessor: (row) => row.studio.totalSubscribers ?? row.subscribers, format: formatNumber },
+      { label: "Views · 28 days", accessor: (row) => row.studio.views, format: (value) => value == null ? "—" : formatNumber(value) },
+      { label: "Watch time · hours", accessor: (row) => row.studio.watchTimeHours, format: (value) => value == null ? "—" : String(value) },
+      { label: "Net subscribers · 28 days", accessor: (row) => row.studio.netSubscribers, format: (value) => value == null ? "—" : String(value) },
+      { label: "48-hour views", accessor: (row) => row.studio.views48Hours, format: (value) => value == null ? "—" : formatNumber(value) },
+      { label: "Monthly audience", accessor: (row) => row.studio.monthlyAudience, format: (value) => value == null ? "—" : formatNumber(value) },
+      { label: "Top content", accessor: (row) => (row.studio.topContent || []).map((item) => `${item.title} (${formatNumber(item.views)})`).join(" · "), wrap: true },
+      { label: "Traffic sources", accessor: (row) => (row.studio.trafficSources || []).map((item) => `${item.source} ${item.percent}%`).join(" · "), wrap: true },
+    ],
+  });
+
+  if (!isBevry) {
+    defs.push({
+      id: "gists",
+      label: "GitHub Gists",
+      description: "All public gists for balupton with files, languages, stars, forks, comments, and creation dates.",
+      load: async () => {
+        const data = await loadJson("/v1/gists.json");
+        const rows = (data.gists || []).map((gist) => ({
+          ...gist,
+          languages: [...new Set((gist.filesList || []).map((file) => file.language).filter(Boolean))].join(", "),
+          fileNames: (gist.filesList || []).map((file) => file.name).join(", "),
+        }));
+        return {
+          rows,
+          note: `${formatNumber(data.metrics?.gists || 0)} public gists · ${formatNumber(data.metrics?.files || 0)} files · ${formatNumber(data.metrics?.stars || 0)} stars · ${formatNumber(data.metrics?.forks || 0)} forks · ${formatNumber(data.metrics?.comments || 0)} comments · ${formatNumber(data.metrics?.talkTrainingGists || 0)} talk/training gists. Star/fork counts are current public counts, not historical snapshots.`,
+        };
+      },
+      columns: [
+        { label: "Created", accessor: (row) => row.createdAt ? String(row.createdAt).slice(0, 10) : "", format: (value) => value },
+        { label: "Gist", accessor: (row) => row.description, link: (row) => row.url, wrap: true },
+        { label: "Files", accessor: (row) => row.filesCount, format: formatNumber },
+        { label: "Stars", accessor: (row) => row.stars, format: formatNumber },
+        { label: "Forks", accessor: (row) => row.forks, format: formatNumber },
+        { label: "Comments", accessor: (row) => row.comments, format: formatNumber },
+        { label: "Languages", accessor: (row) => row.languages, wrap: true },
+        { label: "Updated", accessor: (row) => row.updatedAt ? String(row.updatedAt).slice(0, 10) : "", format: (value) => value },
+      ],
+    });
+
+    defs.push({
+      id: "stackexchange",
+      label: "Stack Exchange accounts",
+      description: "All Stack Exchange network accounts for balupton: reputation, answers, questions, badges, and activity.",
+      load: async () => {
+        const data = await loadJson("/v1/stackexchange.json");
+        const rows = (data.accounts || []).map((account) => ({
+          ...account,
+          gold: account.badges?.gold || 0,
+          silver: account.badges?.silver || 0,
+          bronze: account.badges?.bronze || 0,
+        }));
+        return {
+          rows,
+          note: `${formatNumber(data.metrics?.accounts || 0)} network accounts · ${formatNumber(data.metrics?.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(data.metrics?.stackoverflowReputation || 0)} reputation, ${formatNumber(data.metrics?.stackoverflowAnswers || 0)} answers, ${formatNumber(data.metrics?.stackoverflowBadges || 0)} badges. Website 2012 highlight: ${data.metrics?.websiteClaim || "—"}.`,
+        };
+      },
+      columns: [
+        { label: "Site", accessor: (row) => row.site, link: (row) => row.url, wrap: true },
+        { label: "Reputation", accessor: (row) => row.reputation, format: formatNumber },
+        { label: "Answers", accessor: (row) => row.answers, format: formatNumber },
+        { label: "Questions", accessor: (row) => row.questions, format: formatNumber },
+        { label: "Gold", accessor: (row) => row.gold, format: formatNumber },
+        { label: "Silver", accessor: (row) => row.silver, format: formatNumber },
+        { label: "Bronze", accessor: (row) => row.bronze, format: formatNumber },
+        { label: "Created", accessor: (row) => row.createdAt ? String(row.createdAt).slice(0, 10) : "", format: (value) => value },
+      ],
+    });
+
+    defs.push({
+      id: "gitlab",
+      label: "GitLab projects",
+      description: "Public GitLab personal and contributed projects for @balupton.",
+      load: async () => {
+        const data = await loadJson("/v1/gitlab.json");
+        return {
+          rows: data.projects || [],
+          note: `${formatNumber(data.metrics?.projects || 0)} personal projects · ${formatNumber(data.metrics?.contributedProjects || 0)} contributed projects · ${formatNumber(data.metrics?.totalStars || 0)} stars · ${formatNumber(data.metrics?.totalForks || 0)} forks · ${formatNumber(data.metrics?.followers || 0)} followers · ${formatNumber(data.metrics?.following || 0)} following · member since ${data.metrics?.memberSince || "—"} · ${formatNumber(data.metrics?.recentContributions12Months || 0)} contributions in last 12 months.`,
+        };
+      },
+      columns: [
+        { label: "Project", accessor: (row) => row.name, link: (row) => row.url, wrap: true },
+        { label: "Path", accessor: (row) => row.pathWithNamespace, wrap: true },
+        { label: "Relation", accessor: (row) => row.kind, format: (value) => String(value || "") },
+        { label: "Stars", accessor: (row) => row.stars, format: formatNumber },
+        { label: "Forks", accessor: (row) => row.forks, format: formatNumber },
+        { label: "Created", accessor: (row) => row.createdAt ? String(row.createdAt).slice(0, 10) : "", format: (value) => value },
+        { label: "Last activity", accessor: (row) => row.lastActivityAt ? String(row.lastActivityAt).slice(0, 10) : "", format: (value) => value },
+        { label: "Visibility", accessor: (row) => row.visibility, format: (value) => String(value || "") },
+        { label: "Topics", accessor: (row) => (row.topics || []).join(", "), wrap: true },
+        { label: "Description", accessor: (row) => row.description, wrap: true },
+      ],
+    });
+
+    defs.push({
+      id: "researchgate",
+      label: "ResearchGate profile",
+      description: "Owner-signed-in ResearchGate profile metrics for Benjamin Lupton.",
+      load: async () => {
+        const data = await loadJson("/v1/researchgate.json");
+        const m = data.metrics || {};
+        return {
+          rows: [{
+            name: data.profile?.name || "Benjamin Arthur Lupton",
+            role: data.profile?.role || "—",
+            affiliation: data.profile?.affiliation?.name || "—",
+            followers: m.followers || 0,
+            following: m.following || 0,
+            citations: m.citations || 0,
+            hIndex: m.hIndex || 0,
+            affiliations: m.affiliations || 0,
+            disciplines: m.disciplines || 0,
+            skills: m.skills || 0,
+            languages: m.languages || 0,
+            questions: m.questions || 0,
+            researchItems: m.researchItems || 0,
+            url: data.source?.profileUrl || "https://www.researchgate.net/profile/Benjamin-Lupton",
+          }],
+          note: data.note || "Owner-signed-in ResearchGate profile metrics.",
+        };
+      },
+      columns: [
+        { label: "Profile", accessor: (row) => row.name, link: (row) => row.url, wrap: true },
+        { label: "Role", accessor: (row) => row.role, wrap: true },
+        { label: "Affiliation", accessor: (row) => row.affiliation, wrap: true },
+        { label: "Followers", accessor: (row) => row.followers, format: formatNumber },
+        { label: "Following", accessor: (row) => row.following, format: formatNumber },
+        { label: "Citations", accessor: (row) => row.citations, format: formatNumber },
+        { label: "h-index", accessor: (row) => row.hIndex, format: formatNumber },
+        { label: "Disciplines", accessor: (row) => row.disciplines, format: formatNumber },
+        { label: "Skills", accessor: (row) => row.skills, format: formatNumber },
+        { label: "Research items", accessor: (row) => row.researchItems, format: formatNumber },
+        { label: "Questions", accessor: (row) => row.questions, format: formatNumber },
+      ],
+    });
+
+    defs.push({
+      id: "website",
+      label: "balupton/website highlights",
+      description: "Metrics, rankings, and awards balupton/website considered important across all branches, compared with current platform values where available.",
+      load: async () => {
+        const data = await loadJson("/v1/website.json");
+        return {
+          rows: data.items || [],
+          note: `${formatNumber(data.metrics?.highlights || 0)} recorded highlights across ${formatNumber(data.metrics?.platforms || 0)} platforms from ${(data.source?.branchesScanned || []).length} scanned website branches; ${formatNumber(data.metrics?.currentComparisons || 0)} have current API comparisons. Historical values are preserved as recorded on the website.`,
+        };
+      },
+      columns: [
+        { label: "Platform", accessor: (row) => row.platform, format: (value) => String(value || "") },
+        { label: "Highlight", accessor: (row) => row.label, link: (row) => row.sourceUrl || null, wrap: true },
+        { label: "Recorded", accessor: (row) => row.recorded, wrap: true },
+        { label: "Recorded value", accessor: (row) => row.recordedValue, format: (value) => value == null ? "—" : formatNumber(value) },
+        { label: "Current", accessor: (row) => row.current, wrap: true },
+        { label: "Current value", accessor: (row) => row.currentValue, format: (value) => value == null ? "—" : formatNumber(value) },
+        { label: "Period", accessor: (row) => row.period, format: (value) => String(value || "") },
+        { label: "Note", accessor: (row) => row.note, wrap: true },
+      ],
+    });
+  }
 
   return defs;
 }

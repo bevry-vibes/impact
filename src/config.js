@@ -35,7 +35,7 @@ export const NPM_SCOPES = ["bevryme", "balupton"];
 export const REPO_SCOPES = ["owned", "bevry-creations", "balupton-contributions"];
 export const SPONSOR_SCOPES = ["github", "opencollective"];
 export const DISCOURSE_SCOPES = ["community"];
-export const BILLING_SCOPES = ["bevry", "balupton"];
+export const BILLING_SCOPES = ["bevry", "consulting", "balupton"];
 
 export function findDesign(id) {
   return DESIGNS.find((design) => design.id === id) || null;

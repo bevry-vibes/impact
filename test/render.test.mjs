@@ -20,6 +20,7 @@ const models = {
   sponsors: buildSponsorsModel(snapshot),
   "sponsors/opencollective": buildSponsorsModel(snapshot, "opencollective"),
   "billing/bevry": buildBillingModel(snapshot, "bevry"),
+  "billing/consulting": buildBillingModel(snapshot, "consulting"),
   "billing/balupton": buildBillingModel(snapshot, "balupton"),
   discourse: buildDiscourseModel(snapshot),
 };
@@ -218,7 +219,7 @@ test("Open Collective and Discourse models and payloads expose the expected scop
   assert.equal(buildDiscourseModel(null), null);
   assert.equal(buildSponsorsModel(snapshot, "missing"), null);
 
-  for (const providerId of ["bevry", "balupton"]) {
+  for (const providerId of ["bevry", "consulting", "balupton"]) {
     const billing = models[`billing/${providerId}`];
     assert.ok(billing, providerId);
     assert.deepEqual(billing.panels.map((panel) => panel.id), ["invoices", "clients", "annualBilling"]);

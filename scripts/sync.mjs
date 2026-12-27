@@ -2156,6 +2156,10 @@ export async function syncSocial(now = new Date(), previous = null) {
     }
   }
   youtubeVideos.sort((a, b) => String(a.publishedText || "").localeCompare(String(b.publishedText || "")) || (b.views || 0) - (a.views || 0) || a.title.localeCompare(b.title));
+  for (const channel of youtubeChannels) {
+    const previousChannel = previousSocial?.youtube?.channels?.find((entry) => entry.id === channel.id);
+    if (previousChannel?.studio) channel.studio = previousChannel.studio;
+  }
   const youtube = {
     status: availableYouTube.length ? "available" : "unavailable",
     channels: youtubeChannels,
@@ -2167,7 +2171,8 @@ export async function syncSocial(now = new Date(), previous = null) {
     },
     videos: youtubeVideos,
     videosListed: youtubeVideos.length,
-    note: "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. The videos list comes from the public Videos, Shorts, and Streams tabs; YouTube exposes current values only and relative publish ages, not a public historical series.",
+    ...(previousSocial?.youtube?.studios ? { studios: previousSocial.youtube.studios } : {}),
+    note: "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. The videos list comes from the public Videos, Shorts, and Streams tabs. Owner-signed-in YouTube Studio insights supply 28-day views, watch time, subscribers, monthly audience, top content, and traffic sources; YouTube exposes current values only, not a public historical series.",
   };
 
   let twitch;
@@ -2395,6 +2400,133 @@ export async function syncSocial(now = new Date(), previous = null) {
     inaturalist,
     profiles,
   };
+}
+
+function buildGistsSection(apiGists, profileMeta, now, previous = null) {
+  const previousById = new Map((previous?.gists?.gistsList || []).map((gist) => [gist.id, gist]));
+  const gistsList = apiGists.map((gist) => {
+    const files = Object.entries(gist.files || {}).map(([name, file]) => ({
+      name,
+      language: file.language || null,
+      size: Number(file.size) || 0,
+    }));
+    const meta = profileMeta[gist.id] || previousById.get(gist.id) || { stars: 0, forks: 0 };
+    return {
+      id: gist.id,
+      description: gist.description || Object.keys(gist.files || {})[0] || "Untitled gist",
+      url: gist.html_url || `https://gist.github.com/balupton/${gist.id}`,
+      createdAt: gist.created_at || null,
+      updatedAt: gist.updated_at || null,
+      public: gist.public !== false,
+      filesCount: files.length,
+      filesList: files,
+      comments: Number(gist.comments) || 0,
+      stars: Number(meta.stars) || 0,
+      forks: Number(meta.forks) || 0,
+    };
+  });
+  gistsList.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")) || a.id.localeCompare(b.id));
+  const languages = new Set();
+  for (const gist of gistsList) for (const file of gist.filesList) if (file.language) languages.add(file.language);
+  const yearMap = new Map();
+  for (const gist of gistsList) {
+    const year = String(gist.createdAt || "").slice(0, 4);
+    if (!year) continue;
+    if (!yearMap.has(year)) yearMap.set(year, { year, gists: 0, files: 0, comments: 0, stars: 0, forks: 0 });
+    const row = yearMap.get(year);
+    row.gists += 1;
+    row.files += gist.filesCount;
+    row.comments += gist.comments;
+    row.stars += gist.stars;
+    row.forks += gist.forks;
+  }
+  let cumulativeGists = 0;
+  let cumulativeFiles = 0;
+  const byYear = [...yearMap.values()].sort((a, b) => a.year.localeCompare(b.year)).map((row) => {
+    cumulativeGists += row.gists;
+    cumulativeFiles += row.files;
+    return { ...row, cumulativeGists, cumulativeFiles };
+  });
+  const createdDates = gistsList.map((gist) => gist.createdAt).filter(Boolean).sort();
+  const updatedDates = gistsList.map((gist) => gist.updatedAt).filter(Boolean).sort();
+  const talkTrainingPattern = /talk|train|workshop|presentation|presenting|speaker|conference|meetup|lesson|course/i;
+  const talkTrainingGists = gistsList.filter((gist) => talkTrainingPattern.test(gist.description + " " + gist.filesList.map((file) => file.name).join(" ")) && !/lecture 4|adamiyyah|is_present|youtube timestamps/i.test(gist.description));
+  const totalFiles = gistsList.reduce((sum, gist) => sum + gist.filesCount, 0);
+  const totalComments = gistsList.reduce((sum, gist) => sum + gist.comments, 0);
+  const totalStars = gistsList.reduce((sum, gist) => sum + gist.stars, 0);
+  const totalForks = gistsList.reduce((sum, gist) => sum + gist.forks, 0);
+  return {
+    generatedAt: now.toISOString(),
+    source: {
+      profileUrl: "https://gist.github.com/balupton",
+      apiUrl: "https://api.github.com/users/balupton/gists",
+      note: "Public GitHub Gists API (all public gists, files, comments, creation/update dates) plus public gist pages for star/fork counts.",
+    },
+    metrics: {
+      gists: gistsList.length,
+      files: totalFiles,
+      comments: totalComments,
+      stars: totalStars,
+      forks: totalForks,
+      languages: languages.size,
+      talkTrainingGists: talkTrainingGists.length,
+      earliestCreatedAt: createdDates[0] || null,
+      latestCreatedAt: createdDates.at(-1) || null,
+      latestUpdatedAt: updatedDates.at(-1) || null,
+      averageFilesPerGist: gistsList.length ? Math.round((totalFiles / gistsList.length) * 100) / 100 : 0,
+      averageStarsPerGist: gistsList.length ? Math.round((totalStars / gistsList.length) * 100) / 100 : 0,
+    },
+    series: { byYear },
+    gistsList,
+    note: "All public gists for balupton. Star/fork totals are current public counts attributed to each gist's creation year, not historical snapshots. Some listed gists are talk/training notes and resources.",
+  };
+}
+
+export async function syncGists(now = new Date(), previous = null) {
+  try {
+    const apiGists = [];
+    let page = 1;
+    while (page <= 10) {
+      const { data } = await githubFetch(`/users/balupton/gists?per_page=100&page=${page}`, { cacheTtlMs: 6 * HOUR_MS });
+      const batch = Array.isArray(data) ? data : [];
+      if (!batch.length) break;
+      apiGists.push(...batch);
+      if (batch.length < 100) break;
+      page += 1;
+    }
+    if (!apiGists.length) throw new Error("gist API returned no gists");
+    const profileMeta = {};
+    let profilePage = 1;
+    let hasNext = true;
+    while (hasNext && profilePage <= 50) {
+      try {
+        const { data: html } = await cachedText(`https://gist.github.com/balupton?page=${profilePage}`, {
+          cacheTtlMs: 6 * HOUR_MS,
+          cacheKey: `gists:profile:${profilePage}`,
+          headers: { Accept: "text/html" },
+        });
+        const blocks = String(html || "").split('<div class="gist-snippet">').slice(1);
+        for (const block of blocks) {
+          const idMatch = block.match(/href="\/balupton\/([a-f0-9]+)(?:\/forks|\/stargazers|#comments|")/);
+          if (!idMatch) continue;
+          const id = idMatch[1];
+          const forks = Number((block.match(/([0-9,]+)\s*forks?/) || [])[1]?.replaceAll(",", "")) || 0;
+          const stars = Number((block.match(/([0-9,]+)\s*stars?/) || [])[1]?.replaceAll(",", "")) || 0;
+          profileMeta[id] = { stars, forks };
+        }
+        hasNext = new RegExp(`href="https://gist.github.com/balupton\\?page=${profilePage + 1}"`).test(String(html || ""));
+        profilePage += 1;
+      } catch (error) {
+        console.warn(`  gist profile page ${profilePage} failed: ${error?.message || error}`);
+        break;
+      }
+    }
+    return buildGistsSection(apiGists, profileMeta, now, previous);
+  } catch (error) {
+    console.warn(`  gists sync failed: ${error?.message || error}`);
+    if (previous?.gists) return { ...previous.gists, reusedPreviousSnapshot: true };
+    return null;
+  }
 }
 
 export async function syncCrates(now = new Date(), previous = null) {
@@ -2677,16 +2809,27 @@ export function summarizeBillingData({ entities, invoices, services }) {
     const labels = (invoice.services || []).map((key) => services?.[key] || String(key));
     return labels.includes("Sponsorship");
   };
+  const allInvoiceYears = rows
+    .map((invoice) => Number(billingYear(invoice.issued)))
+    .filter((year) => Number.isFinite(year) && year > 0);
+  const careerFirstYear = allInvoiceYears.length ? Math.min(...allInvoiceYears) : null;
+  const careerLastYear = allInvoiceYears.length ? Math.max(...allInvoiceYears) : null;
+  const careerYears = careerFirstYear != null && careerLastYear != null ? careerLastYear - careerFirstYear + 1 : 0;
   const groups = {
     bevry: {
-      label: "Bevry projects",
+      label: "Bevry",
       projectScope: "bevry",
       match: isBevryProjectInvoice,
     },
-    balupton: {
-      label: "Benjamin Lupton · non-Bevry projects",
+    consulting: {
+      label: "Consulting",
       projectScope: "non-bevry",
       match: (invoice) => !isBevryProjectInvoice(invoice),
+    },
+    balupton: {
+      label: "balupton",
+      projectScope: "all",
+      match: () => true,
     },
   };
   const providers = {};
@@ -2731,17 +2874,17 @@ export function summarizeBillingData({ entities, invoices, services }) {
     }
     const years = [...byYear.values()].sort((a, b) => a.year.localeCompare(b.year));
     const yearsWithInvoices = years.length;
-    const firstYearNumber = years.length ? Number(years[0].year) : null;
-    const lastYearNumber = years.length ? Number(years[years.length - 1].year) : null;
-    // Every calendar year from the first invoice through the last invoice year counts in that entity's
-    // career averages, including years with no invoice (zero-income years are still active career years).
-    // Bevry Pty Ltd only covers the Pty Ltd entity (2011-2014); ongoing work is under the sole trader.
-    const spanYears = firstYearNumber != null && lastYearNumber != null ? lastYearNumber - firstYearNumber + 1 : 0;
-    const careerYears = spanYears;
+    const firstInvoiceYearNumber = years.length ? Number(years[0].year) : null;
+    const lastInvoiceYearNumber = years.length ? Number(years[years.length - 1].year) : null;
+    // All billing career averages span every year since the first invoice across the entire career (2007),
+    // including zero-income years. Every group (Bevry, Consulting, balupton) uses the same career span so the
+    // three views are comparable: Bevry = related to Bevry projects, Consulting = non-Bevry projects,
+    // balupton = all Bevry and non-Bevry projects together.
+    const spanYears = careerYears;
     const activeYears = careerYears;
     const yearRange = [];
-    if (firstYearNumber != null && lastYearNumber != null) {
-      for (let year = firstYearNumber; year <= lastYearNumber; year += 1) {
+    if (careerFirstYear != null && careerLastYear != null) {
+      for (let year = careerFirstYear; year <= careerLastYear; year += 1) {
         const key = String(year);
         const row = byYear.get(key) || { year: key, invoices: 0, byCurrency: {} };
         yearRange.push({
@@ -2815,8 +2958,10 @@ export function summarizeBillingData({ entities, invoices, services }) {
         clients: clients.size,
         currencies: Object.keys(currencies).length,
         services: Object.keys(serviceSeries).length,
-        firstYear: yearSeries.length ? yearSeries[0].year : null,
-        lastYear: lastYearNumber != null ? String(lastYearNumber) : null,
+        firstYear: careerFirstYear != null ? String(careerFirstYear) : null,
+        lastYear: careerLastYear != null ? String(careerLastYear) : null,
+        firstInvoiceYear: firstInvoiceYearNumber != null ? String(firstInvoiceYearNumber) : null,
+        lastInvoiceYear: lastInvoiceYearNumber != null ? String(lastInvoiceYearNumber) : null,
         activeYears,
         spanYears,
         careerYears,
@@ -2871,6 +3016,45 @@ export function summarizeBillingData({ entities, invoices, services }) {
   return providers;
 }
 
+function buildBillingActivities(providers) {
+  const serviceTotals = new Map();
+  for (const provider of Object.values(providers || {})) {
+    if (provider.projectScope === "all") continue;
+    for (const [name, row] of Object.entries(provider.services || {})) {
+      if (!serviceTotals.has(name)) serviceTotals.set(name, { invoices: 0, byCurrency: {} });
+      const target = serviceTotals.get(name);
+      target.invoices += Number(row.invoices) || 0;
+      for (const [currency, amount] of Object.entries(row.byCurrency || {})) {
+        target.byCurrency[currency] = (target.byCurrency[currency] || 0) + (Number(amount) || 0);
+      }
+    }
+  }
+  const definitions = [
+    { id: "consulting", label: "Development, consulting & advisory", services: ["Development", "Consulting", "Advisory", "Security Analysis"] },
+    { id: "education", label: "Education & workshops", services: ["Education"] },
+    { id: "sponsorship", label: "Bevry project sponsorship", services: ["Sponsorship"] },
+    { id: "coaching", label: "Dialect coaching", services: ["Dialect Coach"] },
+    { id: "affiliate", label: "Affiliate", services: ["Affiliate"] },
+    { id: "reimbursement", label: "Reimbursement", services: ["Reimbursement"] },
+  ];
+  return {
+    note: "Anonymised aggregate by service category across both project-relation groups. An invoice that names multiple services contributes to each service category, so category invoice counts may overlap; no client, project, contact, or invoice IDs are included.",
+    categories: definitions.map((definition) => {
+      const byCurrency = {};
+      let invoices = 0;
+      for (const service of definition.services) {
+        const row = serviceTotals.get(service);
+        if (!row) continue;
+        invoices += row.invoices;
+        for (const [currency, amount] of Object.entries(row.byCurrency)) {
+          byCurrency[currency] = roundMoney((byCurrency[currency] || 0) + amount);
+        }
+      }
+      return { id: definition.id, label: definition.label, services: definition.services, invoices, byCurrency };
+    }),
+  };
+}
+
 export async function syncBilling(now = new Date(), previous = null) {
   try {
     const repoPath = resolve(process.env.BILLING_REPO_PATH || resolve(ROOT, "../billing"));
@@ -2908,19 +3092,20 @@ export async function syncBilling(now = new Date(), previous = null) {
         anonymisation:
           "Only aggregate counts and amounts by provider, currency, year, and service are published. Client names, contacts, project names, and invoice IDs are never exported.",
         providers,
+        activities: buildBillingActivities(providers),
         methodology: {
           invoices: "Invoice records from the bevry/billing source data, grouped by project relation: Bevry projects vs non-Bevry projects.",
           providers:
-            "Grouping is by project relation, not billing entity. 'Bevry projects' includes only invoices for Bevry projects (recorded Sponsorship invoices for DocPad and Bevry). 'Benjamin Lupton · non-Bevry projects' includes all other invoices: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd.",
+            "Three comparable views across the entire career since 2007: 'bevry' is billing related to Bevry projects (recorded Sponsorship invoices for DocPad and Bevry); 'consulting' is billing related to non-Bevry projects (client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd); 'balupton' is all billing together (Bevry projects + non-Bevry projects).",
           classification:
-            "Bevry-related billing is determined by project relation, not by legal entity. Consulting on non-Bevry projects belongs to Benjamin Lupton even when invoiced under Bevry Pty Ltd. Sole-trader invoices are also not all Bevry work; they include non-Bevry client and personal projects. Bevry Pty Ltd shut down on 23 June 2015 (https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb); ongoing Bevry and Benjamin Lupton work continues under Benjamin Lupton's sole trader (provider ids balupton and balupton-my).",
+            "Grouping is by project relation, not by legal entity. Consulting on non-Bevry projects belongs to the Consulting view even when invoiced under Bevry Pty Ltd. Sole-trader invoices are also not all Bevry work; they include non-Bevry client and personal projects. Bevry Pty Ltd shut down on 23 June 2015 (https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb); ongoing Bevry and Benjamin Lupton work continues under Benjamin Lupton's sole trader (provider ids balupton and balupton-my).",
           currencies:
             "Amounts stay in their recorded invoice currency and are never converted or summed across currencies.",
           clients: "Count of distinct client entity ids per provider; client identities are not published.",
           services: "An invoice can name more than one service, so service invoice counts may overlap.",
           unpaid: "Unpaid invoices are included in total invoice amounts and reported separately.",
           averages:
-            "Yearly averages divide by every calendar year from the first invoice through the last invoice year for that group (career years), including years with zero income; every year in that span is active. yearsWithInvoices counts only years that had invoices. Yearly averages are the meaningful income measure because all-time totals span many years. Per-currency averages stay in their recorded currency.",
+            "Yearly averages divide by every calendar year across the entire billing career since the first invoice (2007 through the latest invoice year), including years with zero income; every year in the career is active. All three views (Bevry, Consulting, balupton) use the same career years so they are comparable. yearsWithInvoices counts only years that had invoices in that view. Yearly averages are the meaningful income measure because all-time totals span many years. Per-currency averages stay in their recorded currency.",
           series:
             "Year series include every year from the first to last invoice year, with zero-filled gaps for chart timelines. primaryCurrency is the currency with the most invoices (tie-break by total).",
         },
@@ -3206,8 +3391,14 @@ export async function buildSnapshot(now = new Date(), options = {}) {
   const discourse = await syncDiscourse(now, options.previous);
   const crates = await syncCrates(now, options.previous);
   const social = await syncSocial(now, options.previous);
+  const gists = await syncGists(now, options.previous);
   const cloudflare = await syncCloudflare(now, options.previous);
   const billing = await syncBilling(now, options.previous);
+  const education = options.previous?.education || null;
+  const stackexchange = options.previous?.stackexchange || null;
+  const gitlab = options.previous?.gitlab || null;
+  const researchgate = options.previous?.researchgate || null;
+  const website = options.previous?.website || null;
   const previousTidelift = options.previous?.tidelift || null;
   const tidelift = previousTidelift
     ? {
@@ -3327,13 +3518,38 @@ export async function buildSnapshot(now = new Date(), options = {}) {
         receiptsUrl: TIDELIFT_RECEIPTS_URL,
         status: "defunct",
         defunctSince: "2026-12",
-        note: "TideLift lifter program is defunct as of December 2026; owner-verified income and Hyperwallet receipt figures are retained as a historical snapshot. Hyperwallet's receipt list has a limited date range.",
+        note: "TideLift lifter program is defunct as of December 2026; owner-verified income and full Hyperwallet payment history ($13,200 USD across 50 payments) are retained as a historical snapshot.",
       },
       {
         id: "billing.bevry.me",
         url: "https://billing.bevry.me",
         repo: "https://github.com/bevry/billing",
-        note: "Strongbox-decrypted invoice records aggregated and anonymised by provider id (bevry and balupton) for consulting impact",
+        note: "Strongbox-decrypted invoice records aggregated and anonymised by project relation (Bevry projects vs non-Bevry projects) for consulting impact",
+      },
+      {
+        id: "gist.github.com",
+        url: "https://gist.github.com/balupton",
+        note: "public gists, files, comments, stars, forks, creation/update dates",
+      },
+      {
+        id: "github.com/balupton/website",
+        url: "https://github.com/balupton/website",
+        note: "all branches scanned for talks, training, talks links, and cached gist/talk resources",
+      },
+      {
+        id: "tidelift.hyperwallet.com",
+        url: "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
+        note: "full historical TideLift payments and transfers (From set to 2022; 50 payments totalling $13,200 USD)",
+      },
+      {
+        id: "plug.org.au",
+        url: "https://www.plug.org.au",
+        note: "Perth Linux Users Group talk history (Dorothy 2022, Dorothy 2026)",
+      },
+      {
+        id: "campjs.com",
+        url: "https://campjs.com",
+        note: "CampJS talks/workshops attendance and schedules (2013, 2014, 2023)",
       },
     ],
     fallbacks: {
@@ -3352,9 +3568,15 @@ export async function buildSnapshot(now = new Date(), options = {}) {
     discourse,
     ...(crates ? { crates } : {}),
     ...(social ? { social } : {}),
+    ...(gists ? { gists } : {}),
     ...(cloudflare ? { cloudflare } : {}),
     ...(billing ? { billing } : {}),
     ...(tidelift ? { tidelift } : {}),
+    ...(education ? { education } : {}),
+    ...(stackexchange ? { stackexchange } : {}),
+    ...(gitlab ? { gitlab } : {}),
+    ...(researchgate ? { researchgate } : {}),
+    ...(website ? { website } : {}),
   };
 }
 

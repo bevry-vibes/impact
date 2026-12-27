@@ -384,8 +384,10 @@ export function buildBillingModel(snapshot, providerId = "bevry") {
     },
   ];
   const subtitle = provider.projectScope === "bevry"
-    ? `Anonymised billing for Bevry projects: recorded Sponsorship invoices for DocPad and Bevry. Consulting on non-Bevry projects is counted under Benjamin Lupton even when issued under Bevry Pty Ltd.`
-    : `Anonymised billing for Benjamin Lupton's non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are Bevry work.`;
+    ? `Bevry: anonymised billing related to Bevry projects across every career year since 2007 (recorded Sponsorship invoices for DocPad and Bevry). Consulting on non-Bevry projects is in the Consulting view even when issued under Bevry Pty Ltd.`
+    : provider.projectScope === "non-bevry"
+      ? `Consulting: anonymised billing related to non-Bevry projects across every career year since 2007 (client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry invoices issued under Bevry Pty Ltd).`
+      : `balupton: all anonymised billing across every career year since 2007, combining Bevry projects and non-Bevry projects.`;
   return {
     kind: "billing",
     scope: providerId,

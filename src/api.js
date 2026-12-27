@@ -150,6 +150,104 @@ export function buildSocialPayload(snapshot) {
   };
 }
 
+export function buildGistsPayload(snapshot) {
+  const data = snapshot?.gists;
+  if (!data) return null;
+  return {
+    scope: "gists",
+    label: "GitHub Gists",
+    title: "GitHub Gists statistics",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    series: data.series,
+    gists: data.gistsList || [],
+    note: data.note,
+    methodology: {
+      gists: "All public gists returned by the GitHub Gists API for balupton, with files, comments, creation dates, and update dates.",
+      starsForks: "Star and fork counts are current public counts recorded from gist pages and attributed to the gist creation year for grouped charts; they are not historical snapshots.",
+    },
+  };
+}
+
+export function buildEducationPayload(snapshot) {
+  const data = snapshot?.education;
+  if (!data) return null;
+  return {
+    scope: "education",
+    label: "Talks, training & workshops",
+    title: "Talks, training, and workshops",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    sources: data.sources,
+    metrics: data.metrics,
+    series: data.series,
+    items: data.items || [],
+    billingActivities: data.billingActivities || snapshot?.billing?.activities || null,
+    methodology: data.methodology,
+  };
+}
+
+export function buildStackExchangePayload(snapshot) {
+  const data = snapshot?.stackexchange;
+  if (!data) return null;
+  return {
+    scope: "stackexchange",
+    label: "Stack Exchange",
+    title: "Stack Exchange reputation and network accounts",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    accounts: data.accounts || [],
+    note: data.metrics?.websiteClaim || null,
+  };
+}
+
+export function buildGitlabPayload(snapshot) {
+  const data = snapshot?.gitlab;
+  if (!data) return null;
+  return {
+    scope: "gitlab",
+    label: "GitLab",
+    title: "GitLab projects and profile metrics",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    projects: data.projects || [],
+    note: data.note || null,
+  };
+}
+
+export function buildResearchGatePayload(snapshot) {
+  const data = snapshot?.researchgate;
+  if (!data) return null;
+  return {
+    scope: "researchgate",
+    label: "ResearchGate",
+    title: "ResearchGate profile metrics",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    observedAt: data.observedAt || data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    profile: data.profile || null,
+    note: data.note || null,
+  };
+}
+
+export function buildWebsitePayload(snapshot) {
+  const data = snapshot?.website;
+  if (!data) return null;
+  return {
+    scope: "website",
+    label: "balupton/website highlights",
+    title: "balupton/website metrics and rankings",
+    generatedAt: data.generatedAt || snapshot.generatedAt,
+    source: data.source,
+    metrics: data.metrics,
+    items: data.items || [],
+    note: data.note || null,
+  };
+}
+
 export function buildBillingProviderPayload(snapshot, providerId) {
   const billing = snapshot?.billing;
   const provider = billing?.providers?.[providerId];
@@ -313,7 +411,16 @@ export function buildIndexPayload(snapshot) {
         generatedAt: snapshot.billing.generatedAt,
         anonymisation: snapshot.billing.anonymisation,
         providers: snapshot.billing.providers,
+        activities: snapshot.billing.activities || null,
       }
+    : null;
+  const gistsMetrics = snapshot.gists ? { ...snapshot.gists.metrics } : null;
+  const educationMetrics = snapshot.education ? { ...snapshot.education.metrics } : null;
+  const stackexchangeMetrics = snapshot.stackexchange ? { ...snapshot.stackexchange.metrics } : null;
+  const gitlabMetrics = snapshot.gitlab ? { ...snapshot.gitlab.metrics } : null;
+  const researchgateMetrics = snapshot.researchgate ? { ...snapshot.researchgate.metrics } : null;
+  const websiteMetrics = snapshot.website
+    ? { ...snapshot.website.metrics, branchesScanned: snapshot.website.source?.branchesScanned || [] }
     : null;
   const tideliftMetrics = snapshot.tidelift
     ? {
@@ -377,11 +484,19 @@ export function buildIndexPayload(snapshot) {
       discourseJson: "/v1/discourse.json",
       cratesJson: "/v1/crates.json",
       socialJson: "/v1/social.json",
+      gistsJson: "/v1/gists.json",
+      educationJson: "/v1/education.json",
+      stackexchangeJson: "/v1/stackexchange.json",
+      gitlabJson: "/v1/gitlab.json",
+      researchgateJson: "/v1/researchgate.json",
+      websiteJson: "/v1/website.json",
       cloudflareJson: "/v1/cloudflare.json",
       fundingJson: "/v1/funding.json",
       billingJson: "/v1/billing.json",
       billingBevrySvg: "/v1/billing/bevry.svg",
       billingBevryJson: "/v1/billing/bevry.json",
+      billingConsultingSvg: "/v1/billing/consulting.svg",
+      billingConsultingJson: "/v1/billing/consulting.json",
       billingBaluptonSvg: "/v1/billing/balupton.svg",
       billingBaluptonJson: "/v1/billing/balupton.json",
       tideliftJson: "/v1/tidelift.json",
@@ -410,6 +525,12 @@ export function buildIndexPayload(snapshot) {
       discourse: discourseMetrics,
       crates: cratesMetrics,
       social: socialMetrics,
+      gists: gistsMetrics,
+      education: educationMetrics,
+      stackexchange: stackexchangeMetrics,
+      gitlab: gitlabMetrics,
+      researchgate: researchgateMetrics,
+      website: websiteMetrics,
       cloudflare: cloudflareMetrics,
       billing: billingMetrics,
       tidelift: tideliftMetrics,

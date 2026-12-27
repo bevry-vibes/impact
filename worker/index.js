@@ -2,7 +2,7 @@
 // Routes /v1/* for SVG and JSON banners; serves the static landing page from ASSETS for other paths.
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
-import { buildBillingPayload, buildBillingProviderPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildFundingPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildSocialPayload, buildSponsorsPayload, buildTideliftPayload } from "../src/api.js";
+import { buildBillingPayload, buildBillingProviderPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildEducationPayload, buildFundingPayload, buildGistsPayload, buildGitlabPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildResearchGatePayload, buildSocialPayload, buildSponsorsPayload, buildStackExchangePayload, buildTideliftPayload, buildWebsitePayload } from "../src/api.js";
 import { BILLING_SCOPES, DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
 import { buildBillingModel, buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
@@ -206,6 +206,42 @@ export async function handleRequest(request, env = {}, ctx = {}) {
     const snapshot = await loadSnapshot(env);
     const payload = buildCloudflarePayload(snapshot);
     return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no Cloudflare analytics"));
+  }
+
+  if (pathname === "/v1/gists.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildGistsPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no gists data"));
+  }
+
+  if (pathname === "/v1/education.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildEducationPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no education data"));
+  }
+
+  if (pathname === "/v1/stackexchange.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildStackExchangePayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no Stack Exchange data"));
+  }
+
+  if (pathname === "/v1/gitlab.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildGitlabPayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no GitLab data"));
+  }
+
+  if (pathname === "/v1/researchgate.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildResearchGatePayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no ResearchGate data"));
+  }
+
+  if (pathname === "/v1/website.json") {
+    const snapshot = await loadSnapshot(env);
+    const payload = buildWebsitePayload(snapshot);
+    return finish(payload ? jsonResponse(payload) : errorResponse(404, "Snapshot has no website metrics"));
   }
 
   if (pathname === "/v1/funding.json") {

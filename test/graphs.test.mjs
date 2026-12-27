@@ -15,7 +15,7 @@ test("both public sites include the interactive graph explorer", () => {
     assert.ok(html.includes('id="graph-explorer"'), name);
     assert.ok(html.includes('id="graph-breadcrumb"'), name);
     assert.ok(html.includes('id="graph-view"'), name);
-    assert.match(html, /<script src="\/graphs\.js\?v=20261228m"><\/script>/, name);
+    assert.match(html, /<script src="\/graphs\.js\?v=20261228n"><\/script>/, name);
     assert.match(html, /<a href="#graphs">Graphs<\/a>/, name);
   }
 });
@@ -59,6 +59,18 @@ test("graph explorer covers every ecosystem and drill-down layer", () => {
     "buildFundingEcosystem",
     "buildBillingEcosystem",
     "buildTideliftEcosystem",
+    "buildEducationEcosystem",
+    "buildGistsEcosystem",
+    "buildStackExchangeEcosystem",
+    "buildGitlabEcosystem",
+    "buildResearchGateEcosystem",
+    "buildWebsiteEcosystem",
+    "buildBillingActivitiesEcosystem",
+    "GRAPH_CATEGORIES",
+    "renderMiniChart",
+    "wireMiniCharts",
+    "data-graph-category",
+    "data-graph-link",
     "data-graph-open",
     "data-graph-item",
     "data-graph-chart",

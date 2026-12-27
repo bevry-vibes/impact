@@ -8,6 +8,7 @@
     snapshot: null,
     ecosystems: [],
     ecosystemId: null,
+    categoryFilter: "all",
     itemId: null,
     chartId: null,
     itemChartId: null,
@@ -17,6 +18,15 @@
     pageLimit: 80,
     initialized: false,
   };
+
+  const GRAPH_CATEGORIES = [
+    { id: "all", label: "All", description: "Every ecosystem and platform behind the numbers." },
+    { id: "software", label: "Software", description: "Package registries, repositories, crates, and code snippets — strictly separated from social/audience platforms." },
+    { id: "education", label: "Education", description: "Talks, workshops, trainings, mentoring, proposals, and speaking resources from the website branches, gists, email archive, billing, and videos." },
+    { id: "community", label: "Community", description: "Audience, channels, writing, forum, conversation, and field-observation platforms." },
+    { id: "consulting", label: "Consulting", description: "Anonymised consulting and project billing, including service-activity categories." },
+    { id: "misc", label: "Misc", description: "Web analytics, funding platforms, the funding registry, and the historical TideLift snapshot." },
+  ];
 
   const n = (value, fallback = 0) => {
     const parsed = Number(value);
@@ -183,6 +193,7 @@
       ];
       result.push({
         id: `npm-${scopeId}`,
+        category: "software",
         label: `npm · @${scopeId}`,
         kicker: "npm ecosystem",
         description: `Packages, versions, dependents, and recorded downloads for the @${scopeId} npm maintainer scope.`,
@@ -312,6 +323,7 @@
       const labels = { "bevry-creations": "GitHub · Bevry creations", owned: "GitHub · Owned repositories", "balupton-contributions": "GitHub · Contributions" };
       return {
         id: `repos-${scopeId}`,
+        category: "software",
         label: labels[scopeId] || data.title || scopeId,
         kicker: "GitHub ecosystem",
         description: data.title || data.label || "GitHub repositories, stars, contributors, and commits.",
@@ -433,6 +445,7 @@
     ];
     return {
       id: "discourse",
+      category: "community",
       label: "Discourse · Bevry forum",
       kicker: "Community platform",
       description: "Public topics, posts, views, and likes from discourse.bevry.me.",
@@ -540,6 +553,7 @@
     }
     return {
       id: "cloudflare",
+      category: "misc",
       label: isBevry ? "Cloudflare · Bevry web reach" : "Cloudflare · Web analytics",
       kicker: "Web analytics",
       description: isBevry ? "Recorded HTTP requests, page views, and unique visitors across Bevry-branded Cloudflare zones." : "Recorded HTTP requests, page views, and unique visitors across all active Cloudflare zones.",
@@ -576,18 +590,29 @@
     }
     const items = [];
     for (const channel of channels) {
+      const studio = channel.studio || null;
+      const studioCharts = studio ? [
+        seriesChart("channel-studio", "YouTube Studio · last 28 days", [
+          point("Views", studio.views),
+          point("Watch time (hours)", studio.watchTimeHours),
+          point("Net subscribers", studio.netSubscribers),
+          point("48-hour views", studio.views48Hours),
+          point("Monthly audience", studio.monthlyAudience),
+        ], { layout: "h-bars", note: "Owner-signed-in YouTube Studio overview, 29 Nov – 26 Dec 2026. Negative net subscribers are shown as recorded." }),
+      ] : [];
       items.push({
         id: `channel:${channel.id}`,
         label: channel.name || channel.id,
         sublabel: `${formatNumber(channel.subscribers)} subscribers · ${formatNumber(channel.videos)} videos · ${formatCompact(channel.views)} views`,
         kind: "Channel",
-        searchText: [channel.name, channel.handle, channel.description, "channel"].join(" "),
+        searchText: [channel.name, channel.handle, channel.description, "channel", ...(studio ? [studio.topContent?.map((c) => c.title).join(" "), studio.source] : [])].join(" "),
         url: channel.canonicalUrl || channel.url,
         metrics: [
           metric("Subscribers", channel.subscribers),
           metric("Videos", channel.videos),
           metric("Total views", channel.views, "compact"),
           metric("Avg views per video", n(channel.videos) ? n(channel.views) / n(channel.videos) : 0),
+          ...(studio ? [metric("Studio views · 28 days", studio.views), metric("Studio watch time · hours", studio.watchTimeHours), metric("Studio net subscribers · 28 days", studio.netSubscribers), metric("Studio monthly audience", studio.monthlyAudience)] : []),
         ],
         charts: [
           seriesChart("channel-audience", "Channel audience", [
@@ -595,12 +620,19 @@
             point("Videos", channel.videos),
             point("Total views", channel.views, { format: "compact" }),
           ], { layout: "h-bars", note: "Current recorded channel totals from the public YouTube channel page." }),
+          ...studioCharts,
         ],
         details: [
           { label: "Handle", value: channel.handle || "—" },
           { label: "Joined", value: channel.joinedAt || "—" },
           { label: "Country", value: channel.country || "—" },
           { label: "Description", value: channel.description || "—" },
+          ...(studio ? [
+            { label: "Studio period", value: `${studio.period} (${studio.periodFrom} – ${studio.periodTo})` },
+            { label: "Studio views / watch time", value: `${formatNumber(studio.views)} views · ${studio.watchTimeHours} watch hours · ${formatNumber(studio.views48Hours)} 48h views` },
+            { label: "Studio top content", value: (studio.topContent || []).map((item) => `${item.title} (${formatNumber(item.views)})`).join(" · ") || "—" },
+            { label: "Studio traffic sources", value: (studio.trafficSources || []).map((item) => `${item.source} ${item.percent}%`).join(" · ") || "Not enough data" },
+          ] : []),
         ],
         datasetId: "youtube-videos",
       });
@@ -669,9 +701,26 @@
         detail: `${formatNumber(ids.length)} videos in the ${tab} tab`,
         drill: { title: `YouTube ${tab} videos`, itemIds: ids },
       })), { layout: "h-bars", format: "compact" }),
+      ...(channels.some((channel) => channel.studio) ? [
+        seriesChart("studio-views", "Studio views · last 28 days", channels.filter((channel) => channel.studio).sort((a, b) => n(b.studio.views) - n(a.studio.views)).map((channel) => point(channel.name, channel.studio.views, {
+          itemId: `channel:${channel.id}`,
+          detail: `${formatNumber(channel.studio.views)} views · ${channel.studio.watchTimeHours} watch hours · ${channel.studio.monthlyAudience} monthly audience — click to open this channel`,
+        })), { layout: "h-bars", description: "Owner-signed-in YouTube Studio channel insights for the last 28 days (29 Nov – 26 Dec 2026)." }),
+        seriesChart("studio-watch-time", "Studio watch time (hours) · last 28 days", channels.filter((channel) => channel.studio).sort((a, b) => n(b.studio.watchTimeHours) - n(a.studio.watchTimeHours)).map((channel) => point(channel.name, channel.studio.watchTimeHours, {
+          format: (value) => `${Math.round(value * 10) / 10} h`,
+          itemId: `channel:${channel.id}`,
+          detail: `${channel.studio.watchTimeHours} watch hours · ${formatNumber(channel.studio.views)} views`,
+        })), { layout: "h-bars" }),
+        seriesChart("studio-monthly-audience", "Studio monthly audience", channels.filter((channel) => channel.studio).sort((a, b) => n(b.studio.monthlyAudience) - n(a.studio.monthlyAudience)).map((channel) => point(channel.name, channel.studio.monthlyAudience, {
+          itemId: `channel:${channel.id}`,
+          detail: `${formatNumber(channel.studio.monthlyAudience)} monthly audience · ${channel.studio.netSubscribers} net subscribers`,
+        })), { layout: "h-bars" }),
+      ] : []),
     ];
+    const studioChannels = channels.filter((channel) => channel.studio);
     return {
       id: "youtube",
+      category: "community",
       label: isBevry ? "YouTube · Bevry channels" : "YouTube · Channels",
       kicker: "Video platform",
       description: isBevry ? "Bevry channels, subscribers, videos, and per-video views." : "All channels, subscribers, videos, and per-video views.",
@@ -689,6 +738,12 @@
         metric("Videos", sum(channels, "videos")),
         metric("Total views", sum(channels, "views"), "compact"),
         metric("Videos listed with stats", videos.length),
+        ...(studioChannels.length ? [
+          metric("Studio views · 28 days", sum(studioChannels, (channel) => channel.studio.views)),
+          metric("Studio watch time · hours", Math.round(sum(studioChannels, (channel) => channel.studio.watchTimeHours) * 10) / 10),
+          metric("Studio net subscribers · 28 days", sum(studioChannels, (channel) => channel.studio.netSubscribers)),
+          metric("Studio monthly audience", sum(studioChannels, (channel) => channel.studio.monthlyAudience)),
+        ] : []),
       ],
       charts,
       items,
@@ -719,6 +774,7 @@
     };
     return {
       id: "twitch",
+      category: "community",
       label: "Twitch · Livestreams",
       kicker: "Livestream platform",
       description: "Current Twitch follower community for balupton.",
@@ -783,6 +839,7 @@
     const years = [...new Set([...storiesByYear.keys(), ...viewsByYear.keys()])].sort();
     return {
       id: "medium",
+      category: "community",
       label: "Medium · Writing & audience",
       kicker: "Writing platform",
       description: "Owner-verified Medium followers, email subscribers, story views, reads, and export summary.",
@@ -881,6 +938,7 @@
     ];
     return {
       id: "bluesky",
+      category: "community",
       label: "Bluesky · Conversation",
       kicker: "Social platform",
       description: "Followers, posts, and engagement for @balupton.bsky.social from the public AT Protocol API.",
@@ -978,6 +1036,7 @@
     ];
     return {
       id: "inaturalist",
+      category: "community",
       label: "iNaturalist · Field observations",
       kicker: "Field observations",
       description: "Observations, species, photos, faves, and comments from iNaturalist/balupton.",
@@ -1048,6 +1107,7 @@
     ];
     return {
       id: "crates",
+      category: "software",
       label: isBevry ? "Rust crates · Bevry" : "Rust crates · crates.io",
       kicker: "Rust ecosystem",
       description: "Rust crates, versions, and recorded downloads from crates.io.",
@@ -1144,6 +1204,7 @@
     ];
     return {
       id: `sponsors-${sourceId}`,
+      category: "misc",
       label: `${nameLabel} · Sponsors`,
       kicker: "Funding platform",
       description: isGithub ? "Public GitHub Sponsors, with private sponsors counted only in aggregate totals." : "Open Collective public sponsors and revenue series for Bevry.",
@@ -1208,6 +1269,7 @@
     });
     return {
       id: "funding-options",
+      category: "misc",
       label: "Funding options registry",
       kicker: "Funding registry",
       description: "Active funding services and their source availability. Defunct services are recorded on the Discourse funding post instead of being listed as active.",
@@ -1351,11 +1413,14 @@
     ];
     return {
       id: `billing-${providerId}`,
-      label: `Consulting · ${data.label}`,
+      category: "consulting",
+      label: `Billing · ${data.label}`,
       kicker: "Consulting & billing (anonymised)",
       description: data.projectScope === "bevry"
-        ? "Anonymised billing for Bevry projects only: recorded Sponsorship invoices for DocPad and Bevry (2013–2014). Consulting on non-Bevry projects is counted under Benjamin Lupton even when a Bevry Pty Ltd invoice was issued. Bevry Pty Ltd shut down on 23 June 2015 (Changes to Bevry); ongoing Bevry and Benjamin Lupton work continues under his sole trader. Client names, contacts, projects, and invoice IDs stay private."
-        : "Anonymised billing for Benjamin Lupton's non-Bevry projects: client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are related to Bevry work; Bevry project billing is shown separately as Bevry projects. Client names, contacts, projects, and invoice IDs stay private.",
+        ? "Bevry: anonymised billing related to Bevry projects across every career year since 2007 (20 career years including zero-income years). Recorded Sponsorship invoices for DocPad and Bevry; consulting on non-Bevry projects is in the Consulting view even when issued under Bevry Pty Ltd. Bevry Pty Ltd shut down on 23 June 2015 (Changes to Bevry); ongoing Bevry and Benjamin Lupton work continues under his sole trader. Client names, contacts, projects, and invoice IDs stay private."
+        : data.projectScope === "non-bevry"
+          ? "Consulting: anonymised billing related to non-Bevry projects across every career year since 2007 (20 career years including zero-income years): client consulting, workshops, reimbursements, affiliate/coaching, and sole-trader work, including non-Bevry client invoices issued under Bevry Pty Ltd. Not all sole-trader invoices are related to Bevry work. Client names, contacts, projects, and invoice IDs stay private."
+          : "balupton: all anonymised billing across every career year since 2007 (20 career years including zero-income years), combining Bevry projects and non-Bevry projects. Client names, contacts, projects, and invoice IDs stay private.",
       sourceUrl: snapshot.billing?.source?.url || "https://github.com/bevry/billing",
       datasetId: "billing-years",
       itemNoun: "years, services, and currencies",
@@ -1367,7 +1432,7 @@
       ],
       metrics: [
         metric(`Avg ${currency} / career year`, metrics.averagePrimaryCurrencyPerCareerYear ?? metrics.averagePrimaryCurrencyPerSpanYear, (value) => formatCurrencyAmount(value, currency)),
-        metric("Career years (first–last invoice)", metrics.careerYears ?? metrics.spanYears),
+        metric("Career years (since 2007)", metrics.careerYears ?? metrics.spanYears),
         metric("Years with invoices", metrics.yearsWithInvoices),
         metric("All-time invoices", metrics.invoices),
         metric("Clients (anonymised)", metrics.clients),
@@ -1418,17 +1483,28 @@
         sublabel: `${formatCurrencyCents(amount)} · ${payment.description || "TideLift payment"}`,
         kind: "Payment",
         searchText: [payment.date, payment.description].join(" "),
-        url: null,
+        url: "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
         metrics: [metric("Amount", amount, "currencyCents")],
         charts: [
-          seriesChart("tidelift-payment", "Payment amount", [point(payment.date || `Payment ${index + 1}`, amount, { format: "currencyCents" })], { layout: "h-bars", note: "Visible Hyperwallet receipt entries from the historical snapshot." }),
+          seriesChart("tidelift-payment", "Payment amount", [point(payment.date || `Payment ${index + 1}`, amount, { format: "currencyCents" })], { layout: "h-bars", note: "Historical Hyperwallet receipt entry (full history retrieved by setting From to 01/01/2022)." }),
         ],
         details: [
           { label: "Date", value: payment.date || "—" },
           { label: "Description", value: payment.description || "—" },
+          { label: "Source", value: "Hyperwallet Transaction History (TideLift)" },
         ],
-        datasetId: "tidelift-packages",
+        datasetId: "tidelift-payments",
       });
+    });
+    const paymentsByYear = new Map();
+    payments.forEach((payment, index) => {
+      const year = String(payment.date || "").slice(0, 4);
+      if (!year) return;
+      if (!paymentsByYear.has(year)) paymentsByYear.set(year, { totalCents: 0, count: 0, itemIds: [] });
+      const row = paymentsByYear.get(year);
+      row.totalCents += n(payment.amountCents);
+      row.count += 1;
+      row.itemIds.push(`payment:${index}`);
     });
     const charts = [
       seriesChart("package-income", "Estimated monthly income by package", [...packages].sort((a, b) => n(b.estimatedMonthlyIncomeCents) - n(a.estimatedMonthlyIncomeCents)).map((pkg) => point(pkg.name, pkg.estimatedMonthlyIncomeCents, {
@@ -1436,11 +1512,19 @@
         itemId: `package:${pkg.name}`,
         detail: `${formatCurrencyCents(pkg.estimatedMonthlyIncomeCents)} per month — click to open this package`,
       })), { layout: "h-bars", format: "currencyCents" }),
-      seriesChart("receipts", "Visible TideLift payments", payments.map((payment, index) => point(payment.date || `Payment ${index + 1}`, payment.amountCents, {
+      seriesChart("receipts-by-year", "TideLift payments by year", [...paymentsByYear.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([year, row]) => point(year, row.totalCents, {
         format: "currencyCents",
-        itemId: `payment:${index}`,
-        detail: `${formatCurrencyCents(payment.amountCents)} — ${payment.description || "payment"}`,
-      })), { layout: "h-bars", format: "currencyCents" }),
+        detail: `${row.count} payment${row.count === 1 ? "" : "s"} · ${formatCurrencyCents(row.totalCents)} received in ${year} — click to list them`,
+        drill: { title: `TideLift payments in ${year}`, itemIds: row.itemIds },
+      })), { format: "currencyCents", description: "Full Hyperwallet payment history: 50 TideLift payments totalling $13,200 USD from Dec 2022 to Dec 2026. Click a year bar to list those payments." }),
+      seriesChart("recent-payments", "Recent TideLift payments", payments.slice(0, 20).map((payment) => {
+        const index = payments.indexOf(payment);
+        return point(payment.date || `Payment ${index + 1}`, payment.amountCents, {
+          format: "currencyCents",
+          itemId: `payment:${index}`,
+          detail: `${formatCurrencyCents(payment.amountCents)} — ${payment.description || "payment"} — click to open this payment`,
+        });
+      }), { layout: "h-bars", format: "currencyCents", description: "Latest 20 payments; search the item list below for all 50." }),
       seriesChart("maintainer-impact", "Maintainer impact (historical snapshot)", Object.entries(metrics.maintainerImpact || {}).map(([key, value]) => point(
         key.replace(/([A-Z])/g, " $1").replace(/^./, (character) => character.toUpperCase()),
         value,
@@ -1448,20 +1532,637 @@
     ];
     return {
       id: "tidelift",
+      category: "misc",
       label: "TideLift · Historical snapshot",
       kicker: "Defunct funding platform",
-      description: "Historical owner-verified TideLift lifter income, funded packages, and receipts. The TideLift lifter program is defunct as of December 2026.",
-      sourceUrl: data.source?.incomeUrl || "https://tidelift.com/lifter/income",
+      description: "Historical owner-verified TideLift lifter income, funded packages, and the full Hyperwallet payment history ($13,200 USD across 50 payments, Dec 2022–Dec 2026). The TideLift lifter program is defunct as of December 2026.",
+      sourceUrl: "https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml",
       datasetId: "tidelift-packages",
       itemNoun: "packages and payments",
       metrics: [
         metric("Status", "Defunct since December 2026"),
+        metric("Historical TideLift payments", metrics.historicalPaymentsTotalCents ?? metrics.receiptsVisibleTotalCents, "currencyCents"),
+        metric("Payments received", metrics.historicalPaymentCount ?? metrics.visiblePaymentCount),
         metric("Estimated monthly income", metrics.estimatedMonthlyIncomeCents, "currencyCents"),
         metric("Funded packages", metrics.fundedPackages),
         metric("Total liftings", metrics.totalLiftings),
-        metric("Visible receipts total", metrics.receiptsVisibleTotalCents, "currencyCents"),
+        metric("First payment", metrics.firstPaymentDate || "—"),
+        metric("Latest payment", metrics.lastPaymentDate || "—"),
       ],
       charts,
+      items,
+    };
+  }
+
+  function buildStackExchangeEcosystem(snapshot) {
+    const data = snapshot.stackexchange;
+    if (!data) return null;
+    const accounts = data.accounts || [];
+    const items = accounts.map((account) => ({
+      id: `se:${account.site}:${account.userId}`,
+      label: account.site,
+      sublabel: `${formatNumber(account.reputation)} reputation · ${formatNumber(account.answers)} answers · ${formatNumber(account.questions)} questions · ${formatNumber(account.badges.total)} badges`,
+      kind: "Stack Exchange site",
+      searchText: [account.site, account.userId, "stackexchange", "stack overflow"].join(" "),
+      url: account.url,
+      metrics: [
+        metric("Reputation", account.reputation),
+        metric("Answers", account.answers),
+        metric("Questions", account.questions),
+        metric("Badges", account.badges.total),
+        metric("Gold badges", account.badges.gold),
+        metric("Silver badges", account.badges.silver),
+        metric("Bronze badges", account.badges.bronze),
+      ],
+      charts: [
+        seriesChart("account-metrics", "Account metrics", [
+          point("Reputation", account.reputation, { format: "compact" }),
+          point("Answers", account.answers),
+          point("Questions", account.questions),
+          point("Badges", account.badges.total),
+        ], { layout: "h-bars", note: "Current public Stack Exchange API values for this network account." }),
+      ],
+      details: [
+        { label: "Site", value: account.site },
+        { label: "User id", value: String(account.userId) },
+        { label: "Account id", value: String(account.accountId) },
+        { label: "Created", value: String(account.createdAt || "").slice(0, 10) || "—" },
+        { label: "Last access", value: String(account.lastAccessAt || "").slice(0, 10) || "—" },
+        { label: "Badges", value: `${account.badges.gold} gold · ${account.badges.silver} silver · ${account.badges.bronze} bronze` },
+      ],
+      datasetId: "stackexchange",
+    }));
+    const so = accounts.find((account) => account.site === "Stack Overflow") || accounts[0];
+    const charts = [
+      seriesChart("reputation-by-site", "Reputation by Stack Exchange site", accounts.slice(0, 25).map((account) => point(account.site, account.reputation, {
+        format: "compact",
+        itemId: `se:${account.site}:${account.userId}`,
+        detail: `${formatNumber(account.reputation)} reputation · ${formatNumber(account.answers)} answers · ${formatNumber(account.questions)} questions — click to open this account`,
+      })), { layout: "h-bars", format: "compact", description: "Top 25 network sites by reputation; search the item list for all 58 accounts." }),
+      seriesChart("answers-by-site", "Answers by site", [...accounts].sort((a, b) => b.answers - a.answers).slice(0, 25).map((account) => point(account.site, account.answers, {
+        itemId: `se:${account.site}:${account.userId}`,
+        detail: `${formatNumber(account.answers)} answers · ${formatNumber(account.questions)} questions on ${account.site}`,
+      })), { layout: "h-bars" }),
+      seriesChart("badges-by-site", "Badges by site", [...accounts].sort((a, b) => b.badges.total - a.badges.total).slice(0, 25).map((account) => point(account.site, account.badges.total, {
+        itemId: `se:${account.site}:${account.userId}`,
+        detail: `${account.badges.gold} gold · ${account.badges.silver} silver · ${account.badges.bronze} bronze on ${account.site}`,
+      })), { layout: "h-bars" }),
+    ];
+    const m = data.metrics || {};
+    return {
+      id: "stackexchange",
+      category: "community",
+      label: "Stack Exchange · Reputation & answers",
+      kicker: "Developer Q&A network",
+      description: "Stack Overflow and 57 other Stack Exchange network accounts: reputation, answers, questions, badges, and activity. Includes the 2012 website's Stack Overflow ranking claim.",
+      sourceUrl: data.source?.profileUrl || "https://stackoverflow.com/users/130638/balupton",
+      datasetId: "stackexchange",
+      itemNoun: "site accounts",
+      metrics: [
+        metric("Network accounts", m.accounts),
+        metric("Active accounts", m.activeAccounts),
+        metric("Reputation total", m.reputationTotal, "compact"),
+        metric("Stack Overflow reputation", m.stackoverflowReputation),
+        metric("Stack Overflow answers", m.stackoverflowAnswers),
+        metric("Stack Overflow questions", m.stackoverflowQuestions),
+        metric("Stack Overflow badges", m.stackoverflowBadges),
+        metric("Network answers", m.networkAnswers),
+        metric("Network badges", m.networkBadges),
+      ],
+      charts,
+      items,
+    };
+  }
+
+  function buildGitlabEcosystem(snapshot) {
+    const data = snapshot.gitlab;
+    if (!data) return null;
+    const projects = data.projects || [];
+    const items = projects.map((project) => ({
+      id: `gitlab:${project.id}`,
+      label: project.name,
+      sublabel: `${project.kind === "contributed" ? "Contributed" : "Personal"} · ${formatNumber(project.stars)} stars · ${formatNumber(project.forks)} forks · ${String(project.lastActivityAt || "").slice(0, 10)}`,
+      kind: project.kind === "contributed" ? "Contributed project" : "Personal project",
+      searchText: [project.name, project.pathWithNamespace, project.description, ...(project.topics || [])].join(" "),
+      url: project.url,
+      metrics: [
+        metric("Stars", project.stars),
+        metric("Forks", project.forks),
+        metric("Created", String(project.createdAt || "").slice(0, 10) || "—"),
+      ],
+      charts: [
+        seriesChart("gitlab-project-metrics", "Project metrics", [
+          point("Stars", project.stars),
+          point("Forks", project.forks),
+        ], { layout: "h-bars", note: "Public GitLab API project values for @balupton." }),
+      ],
+      details: [
+        { label: "Path", value: project.pathWithNamespace },
+        { label: "Relation", value: project.kind === "contributed" ? "Contributed project" : "Personal project" },
+        { label: "Created", value: String(project.createdAt || "").slice(0, 10) || "—" },
+        { label: "Last activity", value: String(project.lastActivityAt || "").slice(0, 10) || "—" },
+        { label: "Visibility", value: project.visibility || "public" },
+        { label: "Topics", value: (project.topics || []).join(", ") || "—" },
+        { label: "Description", value: project.description || "—" },
+      ],
+      datasetId: "gitlab",
+    }));
+    const charts = [
+      seriesChart("stars-by-project", "Stars by GitLab project", [...projects].sort((a, b) => b.stars - a.stars).map((project) => point(project.name, project.stars, {
+        itemId: `gitlab:${project.id}`,
+        detail: `${formatNumber(project.stars)} stars · ${formatNumber(project.forks)} forks · ${project.kind} — click to open this project`,
+      })), { layout: "h-bars" }),
+      seriesChart("projects-by-year", "Projects by creation year", [...new Set(projects.map((project) => String(project.createdAt || "").slice(0, 4)).filter(Boolean))].sort().map((year) => {
+        const ids = projects.filter((project) => String(project.createdAt || "").startsWith(year)).map((project) => `gitlab:${project.id}`);
+        return point(year, ids.length, { detail: `${ids.length} project${ids.length === 1 ? "" : "s"} created in ${year}`, drill: { title: `GitLab projects created in ${year}`, itemIds: ids } });
+      }), { description: "Click a year bar to list those GitLab projects." }),
+    ];
+    const m = data.metrics || {};
+    return {
+      id: "gitlab",
+      category: "software",
+      label: "GitLab · @balupton",
+      kicker: "GitLab projects",
+      description: "Public GitLab projects, contributed projects, stars, forks, followers, and recent contributions for @balupton.",
+      sourceUrl: data.source?.profileUrl || "https://gitlab.com/balupton",
+      datasetId: "gitlab",
+      itemNoun: "projects",
+      metrics: [
+        metric("Personal projects", m.projects),
+        metric("Contributed projects", m.contributedProjects),
+        metric("Stars (all listed)", m.totalStars),
+        metric("Forks (all listed)", m.totalForks),
+        metric("Followers", m.followers),
+        metric("Following", m.following),
+        metric("Contributions · 12 months", m.recentContributions12Months),
+        metric("Member since", m.memberSince || "—"),
+      ],
+      charts,
+      items,
+    };
+  }
+
+  function buildResearchGateEcosystem(snapshot) {
+    const data = snapshot.researchgate;
+    if (!data) return null;
+    const profile = data.profile || {};
+    const m = data.metrics || {};
+    const item = {
+      id: "researchgate:profile",
+      label: profile.name || "Benjamin Lupton",
+      sublabel: `${formatNumber(m.followers)} followers · ${formatNumber(m.following)} following · ${formatNumber(m.citations)} citations · h-index ${formatNumber(m.hIndex)}`,
+      kind: "Researcher profile",
+      searchText: [profile.name, profile.role, profile.location, profile.affiliation?.name, ...(profile.disciplines || []), ...(profile.skills || [])].join(" "),
+      url: data.source?.profileUrl || "https://www.researchgate.net/profile/Benjamin-Lupton",
+      metrics: [
+        metric("Followers", m.followers),
+        metric("Following", m.following),
+        metric("Citations", m.citations),
+        metric("h-index", m.hIndex),
+        metric("Affiliations", m.affiliations),
+        metric("Disciplines", m.disciplines),
+        metric("Research items", m.researchItems),
+        metric("Questions", m.questions),
+      ],
+      charts: [
+        seriesChart("researchgate-profile-metrics", "ResearchGate profile metrics", [
+          point("Followers", m.followers),
+          point("Following", m.following),
+          point("Citations", m.citations),
+          point("h-index", m.hIndex),
+          point("Disciplines", m.disciplines),
+          point("Affiliations", m.affiliations),
+        ], { layout: "h-bars", note: "Owner-signed-in ResearchGate profile metrics recorded on 28 Dec 2026." }),
+      ],
+      details: [
+        { label: "Profile", value: profile.name || "—" },
+        { label: "Credentials", value: profile.credentials || "—" },
+        { label: "Role", value: profile.role || "—" },
+        { label: "Location", value: profile.location || "—" },
+        { label: "Affiliation", value: profile.affiliation ? `${profile.affiliation.name} · ${profile.affiliation.role} · since ${profile.affiliation.since}` : "—" },
+        { label: "Disciplines", value: (profile.disciplines || []).join(", ") || "—" },
+        { label: "Skills", value: (profile.skills || []).join(", ") || "—" },
+        { label: "Languages", value: (profile.languages || []).join(", ") || "—" },
+      ],
+      datasetId: "researchgate",
+    };
+    return {
+      id: "researchgate",
+      category: "community",
+      label: "ResearchGate · Academic profile",
+      kicker: "Research network",
+      description: "ResearchGate profile metrics (followers, following, citations, h-index, affiliation, disciplines). Read from the owner-signed-in profile page.",
+      sourceUrl: data.source?.profileUrl || "https://www.researchgate.net/profile/Benjamin-Lupton",
+      datasetId: "researchgate",
+      itemNoun: "profile",
+      metrics: [
+        metric("Followers", m.followers),
+        metric("Following", m.following),
+        metric("Citations", m.citations),
+        metric("h-index", m.hIndex),
+        metric("Affiliations", m.affiliations),
+        metric("Disciplines", m.disciplines),
+        metric("Research items", m.researchItems),
+        metric("Questions", m.questions),
+      ],
+      charts: [
+        seriesChart("researchgate-metrics", "ResearchGate profile metrics", [
+          point("Followers", m.followers),
+          point("Following", m.following),
+          point("Citations", m.citations),
+          point("h-index", m.hIndex),
+          point("Affiliations", m.affiliations),
+          point("Disciplines", m.disciplines),
+          point("Skills", m.skills),
+          point("Questions", m.questions),
+        ], { layout: "h-bars", itemId: item.id, detail: "Click to open the full ResearchGate profile item" }),
+      ],
+      items: [item],
+    };
+  }
+
+  function buildWebsiteEcosystem(snapshot) {
+    const data = snapshot.website;
+    if (!data) return null;
+    const items = (data.items || []).map((item) => {
+      const points = [];
+      if (item.recordedValue != null) points.push(point("Recorded on website", item.recordedValue, { detail: item.recorded }));
+      if (item.currentValue != null) points.push(point("Current value", item.currentValue, { detail: item.current || "Current platform value" }));
+      return {
+        id: item.id,
+        label: `${item.platform} · ${item.label}`,
+        sublabel: `${item.period || "Website"} · ${item.recorded}`,
+        kind: "Website highlight",
+        searchText: [item.platform, item.label, item.recorded, item.current, item.period, item.note].join(" "),
+        url: item.sourceUrl || data.source?.repoUrl || "https://github.com/balupton/website",
+        metrics: [
+          metric("Platform", item.platform),
+          metric("Recorded", item.recorded),
+          metric("Recorded value", item.recordedValue ?? "—"),
+          metric("Current", item.current || "—"),
+          metric("Current value", item.currentValue ?? "—"),
+        ],
+        charts: points.length ? [
+          seriesChart("website-record-vs-current", "Recorded website value vs current", points, { layout: "h-bars", note: item.note || "Historical website highlight compared with current platform data where available." }),
+        ] : [],
+        details: [
+          { label: "Platform", value: item.platform },
+          { label: "Recorded", value: item.recorded },
+          { label: "Period", value: item.period || "—" },
+          { label: "Current", value: item.current || "—" },
+          { label: "Note", value: item.note || "—" },
+          { label: "Source", value: item.sourceUrl || "balupton/website" },
+        ],
+        datasetId: "website",
+      };
+    });
+    const platformGroups = new Map();
+    for (const item of items) {
+      const platform = item.metrics?.[0]?.value || "Other";
+      if (!platformGroups.has(platform)) platformGroups.set(platform, []);
+      platformGroups.get(platform).push(item.id);
+    }
+    const recordedItems = (data.items || []).filter((item) => item.recordedValue != null);
+    const charts = [
+      seriesChart("highlights-by-platform", "Website highlights by platform", [...platformGroups.entries()].map(([platform, ids]) => point(platform, ids.length, {
+        detail: `${ids.length} recorded website highlight${ids.length === 1 ? "" : "s"} for ${platform}`,
+        drill: { title: `${platform} website highlights`, itemIds: ids },
+      })), { layout: "h-bars" }),
+      seriesChart("recorded-metrics", "Recorded website values", recordedItems.map((item) => point(`${item.platform} · ${item.label}`, item.recordedValue, {
+        shortLabel: shortText(`${item.platform} · ${item.label}`, 36),
+        format: "compact",
+        itemId: item.id,
+        detail: `${item.recorded} — click to compare with the current value`,
+      })), { layout: "h-bars", format: "compact" }),
+    ];
+    const m = data.metrics || {};
+    return {
+      id: "website-highlights",
+      category: "misc",
+      label: "balupton/website · Rankings & highlights",
+      kicker: "Website metrics",
+      description: "Metrics, rankings, and awards that balupton/website considered important — Stack Overflow ranking claims, GitHub rankings/followers/stars, DocPad and History.js highlights, speaking — compared with current platform values where available.",
+      sourceUrl: data.source?.repoUrl || "https://github.com/balupton/website",
+      datasetId: "website",
+      itemNoun: "website highlights",
+      metrics: [
+        metric("Highlights", m.highlights),
+        metric("Platforms", m.platforms),
+        metric("Current comparisons", m.currentComparisons),
+        metric("GitHub followers", m.githubFollowers),
+        metric("GitHub following", m.githubFollowing),
+        metric("Public GitHub repos", m.githubPublicRepos),
+        metric("Stack Overflow reputation", m.stackoverflowReputation),
+        metric("Branches scanned", (data.source?.branchesScanned || []).length),
+      ],
+      charts,
+      items,
+    };
+  }
+
+  function buildEducationEcosystem(snapshot, isBevry) {
+    const data = snapshot.education;
+    if (!data) return null;
+    const allItems = (data.items || []).filter((item) => !isBevry || item.bevryRelated !== false);
+    const capitalize = (value) => {
+      const text = String(value || "record");
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    };
+    const formatCurrencyMap = (byCurrency) =>
+      Object.entries(byCurrency || {}).map(([currency, amount]) => formatCurrencyAmount(amount, currency)).join(" · ") || "—";
+    const items = allItems.map((item) => {
+      const kindLabel = capitalize(item.kind);
+      const links = item.links || [];
+      const topics = item.topics || [];
+      const firstLink = links.find((link) => link && link.url);
+      const details = [
+        { label: "Kind", value: kindLabel },
+        { label: "Status", value: item.status || "—" },
+        { label: "Date", value: item.date || item.year || "—" },
+        { label: "Host / event", value: item.host || "—" },
+        { label: "Location", value: item.location || "—" },
+        { label: "Topics", value: topics.join(", ") || "—" },
+        { label: "Description", value: item.description || "—" },
+      ];
+      if (links.length) details.push({ label: "Links", value: links.map((link) => link.label + ": " + (link.url || "local record")).join(" · ") });
+      if (item.sources?.length) details.push({ label: "Evidence", value: item.sources.map((source) => source.label).join(" · ") });
+      return {
+        id: item.id,
+        label: item.title,
+        sublabel: item.status + " · " + kindLabel + " · " + (item.date || item.year || "—") + " · " + (item.host || "—"),
+        kind: kindLabel,
+        searchText: [item.title, item.host, item.location, item.description, item.status, item.kind, item.date, item.year, ...topics, ...links.map((link) => link.label)].join(" "),
+        url: firstLink?.url || null,
+        metrics: [
+          metric("Kind", kindLabel),
+          metric("Status", item.status || "—"),
+          metric("Date", item.date || "—"),
+          metric("Year", item.year || "—"),
+          metric("Links", links.length),
+          metric("Topics", topics.length),
+        ],
+        charts: [
+          seriesChart("education-record", "Recorded education details", [
+            point("Delivered", item.status === "delivered" ? 1 : 0),
+            point("Links", links.length),
+            point("Topics", topics.length),
+          ], { layout: "h-bars", note: "Owner-verified education record from website branches, gists, email archive, videos, and anonymised billing aggregates." }),
+        ],
+        details,
+        datasetId: "education",
+      };
+    });
+
+    const delivered = allItems.filter((item) => item.status === "delivered");
+    const kindItems = new Map();
+    for (const item of allItems) {
+      const kind = capitalize(item.kind);
+      if (!kindItems.has(kind)) kindItems.set(kind, []);
+      kindItems.get(kind).push(item.id);
+    }
+    const statusItems = new Map();
+    for (const item of allItems) {
+      const status = item.status || "unknown";
+      if (!statusItems.has(status)) statusItems.set(status, []);
+      statusItems.get(status).push(item.id);
+    }
+    const hostItems = new Map();
+    for (const item of allItems) {
+      const host = item.host || "—";
+      if (!hostItems.has(host)) hostItems.set(host, []);
+      hostItems.get(host).push(item.id);
+    }
+    const yearItems = new Map();
+    for (const item of delivered) {
+      const year = String(item.year || String(item.date || "").slice(0, 4));
+      if (!year) continue;
+      if (!yearItems.has(year)) yearItems.set(year, []);
+      yearItems.get(year).push(item.id);
+    }
+    const activityCategories = snapshot.billing?.activities?.categories || data.billingActivities?.categories || [];
+    const educationActivity = activityCategories.find((category) => category.id === "education");
+    const charts = [
+      seriesChart("events-by-year", "Delivered talks, workshops & trainings by year", [...yearItems.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([year, ids]) => point(year, ids.length, {
+        detail: `${formatNumber(ids.length)} delivered record${ids.length === 1 ? "" : "s"} in ${year} — click to list them`,
+        drill: { title: `Delivered education records in ${year}`, itemIds: ids },
+      })), { description: "Click a year bar to list the delivered talks, workshops, trainings, and mentoring residencies from that year." }),
+      seriesChart("kinds", "Education records by type", [...kindItems.entries()].sort((a, b) => b[1].length - a[1].length).map(([kind, ids]) => point(kind, ids.length, {
+        detail: `${formatNumber(ids.length)} recorded ${kind.toLowerCase()} item${ids.length === 1 ? "" : "s"}`,
+        drill: { title: `${kind} records`, itemIds: ids },
+      })), { layout: "h-bars", description: "Click a type bar to filter the education records." }),
+      seriesChart("statuses", "Education records by status", [...statusItems.entries()].sort((a, b) => b[1].length - a[1].length).map(([status, ids]) => point(status, ids.length, {
+        detail: `${formatNumber(ids.length)} record${ids.length === 1 ? "" : "s"} with status ${status}`,
+        drill: { title: `Education records with status: ${status}`, itemIds: ids },
+      })), { layout: "h-bars" }),
+      seriesChart("hosts", "Top hosts and events", [...hostItems.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 18).map(([host, ids]) => point(host, ids.length, {
+        detail: `${formatNumber(ids.length)} education record${ids.length === 1 ? "" : "s"} at ${host}`,
+        drill: { title: `Education records at ${host}`, itemIds: ids },
+      })), { layout: "h-bars" }),
+      seriesChart("billing-activities", "Billing by activity category (invoice mentions)", activityCategories.map((category) => point(category.label, category.invoices, {
+        detail: `${formatNumber(category.invoices)} service invoice mention${category.invoices === 1 ? "" : "s"} · ${formatCurrencyMap(category.byCurrency)} (anonymised; multi-service invoices can overlap)`,
+      })), { layout: "h-bars", description: "Anonymised billing aggregated by activity category: consulting/development, education/workshops, sponsorship, coaching, affiliate, reimbursement." }),
+    ];
+    if (educationActivity?.byCurrency) {
+      const educationPoints = Object.entries(educationActivity.byCurrency).map(([currency, amount]) => point(currency, amount, {
+        format: (value) => formatCurrencyAmount(value, currency),
+        detail: `${formatCurrencyAmount(amount, currency)} billed across ${formatNumber(educationActivity.invoices)} Education service invoice mentions`,
+      }));
+      charts.push(seriesChart("education-billing", "Education & workshop billing by currency", educationPoints, { layout: "h-bars", description: "Anonymised Education service billing. Amounts stay in their recorded currencies and are never converted." }));
+    }
+    const deliveredTalks = delivered.filter((item) => item.kind === "talk").length;
+    const deliveredWorkshops = delivered.filter((item) => item.kind === "workshop").length;
+    const deliveredTrainings = delivered.filter((item) => item.kind === "training").length;
+    const proposals = allItems.filter((item) => item.kind === "proposal").length;
+    const itemKinds = [{ id: "all", label: "All" }].concat(
+      [...kindItems.entries()].sort((a, b) => b[1].length - a[1].length).map(([kind, ids]) => ({ id: kind, label: `${kind}s (${formatNumber(ids.length)})` })),
+    );
+    return {
+      id: "education",
+      category: "education",
+      label: "Talks, training & workshops",
+      kicker: "Education & speaking",
+      description: "All recorded talks, workshops, trainings, mentoring residencies, proposals, and talk resources, with CampJS, PLUG, Meta Refresh, SydJS, General Assembly, Hacker Retreat, and conference history.",
+      sourceUrl: "https://github.com/balupton/website",
+      datasetId: "education",
+      itemNoun: "education records",
+      itemKinds,
+      metrics: [
+        metric("Delivered records", delivered.length),
+        metric("Talks", deliveredTalks),
+        metric("Workshops", deliveredWorkshops),
+        metric("Trainings / mentoring", deliveredTrainings),
+        metric("Proposals", proposals),
+        metric("Hosts & events", hostItems.size),
+        metric("Active years", yearItems.size),
+        metric("Education invoices", educationActivity?.invoices || data.metrics?.educationInvoices || 0),
+        metric("Education & workshop billing", formatCurrencyMap(educationActivity?.byCurrency || data.metrics?.educationBillingByCurrency || {})),
+        metric("Years", `${data.metrics?.firstYear || "—"}–${data.metrics?.latestYear || "—"}`),
+      ],
+      charts,
+      items,
+    };
+  }
+
+  function buildGistsEcosystem(snapshot, isBevry) {
+    if (isBevry) return null;
+    const data = snapshot.gists;
+    if (!data) return null;
+    const gists = data.gistsList || [];
+    const items = gists.map((gist) => {
+      const languages = [...new Set((gist.filesList || []).map((file) => file.language).filter(Boolean))];
+      const fileNames = (gist.filesList || []).map((file) => file.name + (file.language ? ` (${file.language})` : "")).join(", ");
+      return {
+        id: `gist:${gist.id}`,
+        label: gist.description || "Untitled gist",
+        sublabel: `${formatNumber(gist.filesCount)} file${gist.filesCount === 1 ? "" : "s"} · ${formatNumber(gist.stars)} stars · ${formatNumber(gist.forks)} forks · ${formatNumber(gist.comments)} comments · ${String(gist.createdAt || "").slice(0, 10)}`,
+        kind: "Gist",
+        searchText: [gist.description, gist.id, fileNames, languages.join(" "), gist.createdAt, gist.updatedAt].join(" "),
+        url: gist.url,
+        metrics: [
+          metric("Files", gist.filesCount),
+          metric("Stars", gist.stars),
+          metric("Forks", gist.forks),
+          metric("Comments", gist.comments),
+        ],
+        charts: [
+          seriesChart("gist-engagement", "Gist engagement and files", [
+            point("Stars", gist.stars),
+            point("Forks", gist.forks),
+            point("Comments", gist.comments),
+            point("Files", gist.filesCount),
+          ], { layout: "h-bars", note: "Current public gist counts recorded from gist pages and the GitHub Gists API; stars/forks are not historical snapshots." }),
+        ],
+        details: [
+          { label: "Created", value: String(gist.createdAt || "").slice(0, 10) || "—" },
+          { label: "Updated", value: String(gist.updatedAt || "").slice(0, 10) || "—" },
+          { label: "Gist id", value: gist.id },
+          { label: "Files", value: fileNames || "—" },
+          { label: "Languages", value: languages.join(", ") || "—" },
+        ],
+        datasetId: "gists",
+      };
+    });
+    const gistsById = new Map(items.map((item) => [item.id, item]));
+    const byYear = data.series?.byYear || [];
+    const yearItemIds = new Map();
+    for (const gist of gists) {
+      const year = String(gist.createdAt || "").slice(0, 4);
+      if (!year) continue;
+      if (!yearItemIds.has(year)) yearItemIds.set(year, []);
+      yearItemIds.get(year).push(`gist:${gist.id}`);
+    }
+    const languageItems = new Map();
+    for (const gist of gists) {
+      const language = (gist.filesList || []).find((file) => file.language)?.language || "Other";
+      if (!languageItems.has(language)) languageItems.set(language, []);
+      languageItems.get(language).push(`gist:${gist.id}`);
+    }
+    const charts = [
+      seriesChart("gists-by-year", "Gists created per year", byYear.map((row) => point(row.year, row.gists, {
+        detail: `${formatNumber(row.gists)} gist${row.gists === 1 ? "" : "s"} · ${formatNumber(row.files)} files · ${formatNumber(row.stars)} stars (current counts attributed to creation year)`,
+        drill: { title: `Gists created in ${row.year}`, itemIds: yearItemIds.get(row.year) || [] },
+      })), { description: "Click a year bar to list the gists created that year." }),
+      seriesChart("cumulative-gists", "Cumulative gists", byYear.map((row) => point(row.year, row.cumulativeGists, { detail: `${formatNumber(row.cumulativeGists)} gists by the end of ${row.year}` })), { layout: "line" }),
+      seriesChart("files-by-year", "Files added by gist creation year", byYear.map((row) => point(row.year, row.files, {
+        detail: `${formatNumber(row.files)} files across gists created in ${row.year}`,
+        drill: { title: `Gists created in ${row.year}`, itemIds: yearItemIds.get(row.year) || [] },
+      }))),
+      seriesChart("stars-by-year", "Current stars by gist creation year", byYear.map((row) => point(row.year, row.stars, {
+        detail: `${formatNumber(row.stars)} current stars on gists created in ${row.year} (not a historical star snapshot)`,
+        drill: { title: `Gists created in ${row.year}`, itemIds: yearItemIds.get(row.year) || [] },
+      }))),
+      seriesChart("top-gists", "Top gists by current stars", [...gists].sort((a, b) => n(b.stars) - n(a.stars)).slice(0, 25).map((gist) => point(gist.description || "Untitled gist", gist.stars, {
+        shortLabel: shortText(gist.description || "Untitled gist", 36),
+        itemId: `gist:${gist.id}`,
+        detail: `${formatNumber(gist.stars)} stars · ${formatNumber(gist.forks)} forks · ${formatNumber(gist.comments)} comments — click to open this gist`,
+      })), { layout: "h-bars", description: "Click a bar to open that gist's detailed graph and source link." }),
+      seriesChart("gists-by-language", "Gists by primary language", [...languageItems.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 18).map(([language, ids]) => point(language, ids.length, {
+        detail: `${formatNumber(ids.length)} gist${ids.length === 1 ? "" : "s"} with primary language ${language}`,
+        drill: { title: `${language} gists`, itemIds: ids },
+      })), { layout: "h-bars" }),
+    ];
+    const metrics = data.metrics || {};
+    return {
+      id: "gists",
+      category: "software",
+      label: "GitHub Gists · Code snippets",
+      kicker: "Gists & snippets",
+      description: "All public gists for balupton: files, languages, comments, stars, forks, talk/training gists, and yearly creation series.",
+      sourceUrl: data.source?.profileUrl || "https://gist.github.com/balupton",
+      datasetId: "gists",
+      itemNoun: "gists",
+      metrics: [
+        metric("Gists", metrics.gists),
+        metric("Files", metrics.files),
+        metric("Stars", metrics.stars),
+        metric("Forks", metrics.forks),
+        metric("Comments", metrics.comments),
+        metric("Languages", metrics.languages),
+        metric("Talk/training gists", metrics.talkTrainingGists),
+        metric("Since", String(metrics.earliestCreatedAt || "").slice(0, 4) || "—"),
+      ],
+      charts,
+      items,
+    };
+  }
+
+  function buildBillingActivitiesEcosystem(snapshot) {
+    const data = snapshot.billing?.activities;
+    if (!data) return null;
+    const categories = data.categories || [];
+    const formatCurrencyMap = (byCurrency) =>
+      Object.entries(byCurrency || {}).map(([currency, amount]) => formatCurrencyAmount(amount, currency)).join(" · ") || "—";
+    const items = categories.map((category) => {
+      const points = Object.entries(category.byCurrency || {}).map(([currency, amount]) => point(currency, amount, {
+        format: (value) => formatCurrencyAmount(value, currency),
+      }));
+      const metrics = [metric("Invoice mentions", category.invoices)];
+      for (const [currency, amount] of Object.entries(category.byCurrency || {})) {
+        metrics.push(metric(`${currency} billed`, amount, (value) => formatCurrencyAmount(value, currency)));
+      }
+      return {
+        id: `activity:${category.id}`,
+        label: category.label,
+        sublabel: `${formatNumber(category.invoices)} service invoice mentions · ${formatCurrencyMap(category.byCurrency)}`,
+        kind: "Activity category",
+        searchText: [category.label, ...(category.services || []), ...Object.keys(category.byCurrency || {})].join(" "),
+        url: "https://billing.bevry.me",
+        metrics,
+        charts: [
+          seriesChart("activity-currency", "Billed by currency", points, { layout: "h-bars", note: "Anonymised billing aggregate; amounts stay in their recorded currencies and are never converted." }),
+        ],
+        details: [
+          { label: "Services", value: (category.services || []).join(", ") || "—" },
+          { label: "Invoice mentions", value: formatNumber(category.invoices) },
+          { label: "By currency", value: formatCurrencyMap(category.byCurrency) },
+          { label: "Privacy", value: "Anonymised aggregate only; no client, project, contact, or invoice IDs" },
+        ],
+        datasetId: "billing-providers",
+      };
+    });
+    const education = categories.find((category) => category.id === "education");
+    return {
+      id: "billing-activities",
+      category: "consulting",
+      label: "Billing · Activity categories",
+      kicker: "Consulting, training & more",
+      description: "All anonymised billing grouped by service activity: consulting/development, education/workshops, sponsorship, coaching, affiliate, and reimbursement. A multi-service invoice contributes to each named service, so categories may overlap.",
+      sourceUrl: "https://github.com/bevry/billing",
+      datasetId: "billing-providers",
+      itemNoun: "activity categories",
+      metrics: [
+        metric("Activity categories", categories.length),
+        metric("Service invoice mentions", categories.reduce((sum, category) => sum + n(category.invoices), 0)),
+        metric("Education & workshop invoices", education?.invoices || 0),
+        metric("Education & workshop billing", formatCurrencyMap(education?.byCurrency || {})),
+        metric("Total recorded invoices", snapshot.billing?.providers ? Object.values(snapshot.billing.providers).reduce((sum, provider) => sum + n(provider.metrics?.invoices), 0) : 0),
+      ],
+      charts: [
+        seriesChart("categories-by-invoices", "Service invoice mentions by activity", [...categories].sort((a, b) => n(b.invoices) - n(a.invoices)).map((category) => point(category.label, category.invoices, {
+          itemId: `activity:${category.id}`,
+          detail: `${formatNumber(category.invoices)} service invoice mentions · ${formatCurrencyMap(category.byCurrency)} — click to open this category`,
+        })), { layout: "h-bars", description: "Click a bar to open that activity category's currency breakdown." }),
+      ],
       items,
     };
   }
@@ -1475,22 +2176,34 @@
     };
     add(buildNpmEcosystems(snapshot, isBevry));
     add(buildRepoEcosystems(snapshot, isBevry));
+    add(buildCratesEcosystem(snapshot, isBevry));
+    if (!isBevry) {
+      add(buildGistsEcosystem(snapshot, isBevry));
+      add(buildGitlabEcosystem(snapshot));
+    }
+    add(buildEducationEcosystem(snapshot, isBevry));
     add(buildDiscourseEcosystem(snapshot));
-    add(buildCloudflareEcosystem(snapshot, isBevry));
     add(buildYoutubeEcosystem(snapshot, isBevry));
     if (!isBevry) {
       add(buildTwitchEcosystem(snapshot));
       add(buildMediumEcosystem(snapshot));
       add(buildBlueskyEcosystem(snapshot));
       add(buildInaturalistEcosystem(snapshot));
+      add(buildStackExchangeEcosystem(snapshot));
+      add(buildResearchGateEcosystem(snapshot));
     }
-    add(buildCratesEcosystem(snapshot, isBevry));
+    add(buildBillingEcosystem(snapshot, "bevry"));
+    if (!isBevry) {
+      add(buildBillingEcosystem(snapshot, "consulting"));
+      add(buildBillingEcosystem(snapshot, "balupton"));
+    }
+    add(buildBillingActivitiesEcosystem(snapshot));
+    add(buildCloudflareEcosystem(snapshot, isBevry));
     add(buildSponsorSourceEcosystem(snapshot, "github", isBevry));
     add(buildSponsorSourceEcosystem(snapshot, "opencollective", isBevry));
     add(buildFundingEcosystem(snapshot));
-    add(buildBillingEcosystem(snapshot, "bevry"));
-    if (!isBevry) add(buildBillingEcosystem(snapshot, "balupton"));
     add(buildTideliftEcosystem(snapshot));
+    if (!isBevry) add(buildWebsiteEcosystem(snapshot));
     return list.map((ecosystem) => ({ ...ecosystem, items: (ecosystem.items || []).map((item) => ({ ...item })) }));
   }
 
@@ -1501,21 +2214,89 @@
     return `<div class="graph-metrics">${metrics.map((entry) => `<div class="graph-metric"><span>${escapeHtml(entry.label)}</span><strong>${escapeHtml(fmtValue(entry.value, entry.format))}</strong></div>`).join("")}</div>`;
   }
 
-  function renderMiniBars(chart) {
+  function renderMiniChart(ecosystem, chart) {
     const points = (chart?.points || []).slice(0, 18);
-    if (!points.length) return "";
+    if (!points.length) return `<p class="muted small">No chart data recorded.</p>`;
     const max = Math.max(...points.map((entry) => Math.abs(n(entry.value))), 1);
-    const width = 180;
-    const height = 44;
+    const width = 220;
+    const height = 54;
     const gap = 2;
     const barWidth = Math.max(2, (width - gap * (points.length - 1)) / points.length);
-    const rects = points.map((entry, index) => {
+    const bars = points.map((entry, index) => {
       const barHeight = Math.max(2, (Math.abs(n(entry.value)) / max) * (height - 4));
       const x = index * (barWidth + gap);
       const y = height - barHeight;
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${barHeight.toFixed(1)}" rx="1"></rect>`;
+      const valueText = fmtValue(entry.value, entry.format || chart.format || "number");
+      return `<g class="graph-mini-point" data-mini-index="${index}" tabindex="0" role="button" aria-label="${escapeHtml(`${entry.label}: ${valueText}`)}"><rect class="graph-mini-bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${barHeight.toFixed(1)}" rx="1"></rect></g>`;
     }).join("");
-    return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true" focusable="false">${rects}</svg>`;
+    return `<div class="graph-mini-chart" data-mini-eco="${escapeHtml(ecosystem.id)}" data-mini-chart="${escapeHtml(chart.id)}">
+      <div class="graph-mini-head"><span>${escapeHtml(chart.label)}</span><span class="graph-mini-hint">hover / click</span></div>
+      <div class="graph-mini-canvas">
+        <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(`${ecosystem.label} — ${chart.label}`)}">${bars}</svg>
+        <div class="graph-tooltip" hidden></div>
+      </div>
+    </div>`;
+  }
+
+  function openMiniPoint(ecosystem, chart, point) {
+    state.ecosystemId = ecosystem.id;
+    state.itemId = point.itemId || null;
+    state.chartId = chart.id;
+    state.group = !point.itemId && point.drill ? { title: point.drill.title || `Selected: ${point.label}`, itemIds: point.drill.itemIds || [] } : null;
+    state.query = "";
+    state.kindFilter = "all";
+    state.pageLimit = 80;
+    state.itemChartId = null;
+    renderCurrentView();
+    if (!state.itemId) document.querySelector("#graph-item-list-wrap")?.closest(".graph-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function wireMiniCharts() {
+    const view = document.getElementById("graph-view");
+    if (!view) return;
+    for (const container of view.querySelectorAll(".graph-mini-chart")) {
+      const ecosystem = state.ecosystems.find((entry) => entry.id === container.dataset.miniEco);
+      const chart = ecosystem?.charts?.find((entry) => entry.id === container.dataset.miniChart);
+      if (!ecosystem || !chart) continue;
+      const points = (chart.points || []).slice(0, 18);
+      const tooltip = container.querySelector(".graph-tooltip");
+      const canvas = container.querySelector(".graph-mini-canvas");
+      const show = (entry, target) => {
+        if (!tooltip || !canvas) return;
+        const valueText = fmtValue(entry.value, entry.format || chart.format || "number");
+        tooltip.innerHTML = `<strong>${escapeHtml(entry.label)}</strong><span>${escapeHtml(valueText)}</span>${entry.detail ? `<span>${escapeHtml(entry.detail)}</span>` : ""}`;
+        tooltip.hidden = false;
+        const canvasRect = canvas.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        const left = Math.max(4, Math.min(Math.max(120, canvasRect.width - 250), targetRect.left - canvasRect.left + targetRect.width / 2 - 70));
+        const top = Math.max(4, targetRect.top - canvasRect.top - 8);
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+        tooltip.style.transform = "translateY(-100%)";
+      };
+      const hide = () => {
+        if (tooltip) tooltip.hidden = true;
+      };
+      container.querySelectorAll(".graph-mini-point").forEach((node) => {
+        const index = Number(node.dataset.miniIndex);
+        const entry = points[index];
+        if (!entry) return;
+        node.addEventListener("mouseenter", () => show(entry, node));
+        node.addEventListener("mousemove", () => show(entry, node));
+        node.addEventListener("mouseleave", hide);
+        node.addEventListener("focus", () => show(entry, node));
+        node.addEventListener("blur", hide);
+        const activate = (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          openMiniPoint(ecosystem, chart, entry);
+        };
+        node.addEventListener("click", activate);
+        node.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") activate(event);
+        });
+      });
+    }
   }
 
   function axisLabel(value, format) {
@@ -1686,19 +2467,43 @@
     const view = document.getElementById("graph-view");
     if (!view) return;
     const totalItems = state.ecosystems.reduce((total, ecosystem) => total + (ecosystem.items?.length || 0), 0);
+    const activeCategory = GRAPH_CATEGORIES.some((category) => category.id === state.categoryFilter) ? state.categoryFilter : "all";
+    state.categoryFilter = activeCategory;
+    const categories = activeCategory === "all" ? GRAPH_CATEGORIES.filter((category) => category.id !== "all") : GRAPH_CATEGORIES.filter((category) => category.id === activeCategory);
+    const sections = categories.map((category) => {
+      const members = state.ecosystems.filter((ecosystem) => (ecosystem.category || "misc") === category.id);
+      if (!members.length) return "";
+      return `<section class="graph-category" data-graph-category-section="${escapeHtml(category.id)}">
+        <div class="graph-category-head">
+          <p class="card-kicker">${escapeHtml(category.label)}</p>
+          <h3>${escapeHtml(category.label)} ecosystems · ${formatNumber(members.length)}</h3>
+          <p class="muted small">${escapeHtml(category.description)}</p>
+        </div>
+        <div class="graph-card-grid">${members.map((ecosystem) => {
+          const primary = ecosystem.charts?.[0];
+          return `<article class="graph-card" data-category="${escapeHtml(ecosystem.category || "misc")}">
+            <button type="button" class="graph-card-top" data-graph-open="${escapeHtml(ecosystem.id)}">
+              <span class="graph-card-kicker">${escapeHtml(ecosystem.kicker || "Ecosystem")}</span>
+              <strong>${escapeHtml(ecosystem.label)}</strong>
+              <span class="graph-card-desc">${escapeHtml(ecosystem.description || "")}</span>
+              <span class="graph-card-metrics">${(ecosystem.metrics || []).slice(0, 3).map((entry) => `<span><b>${escapeHtml(fmtValue(entry.value, entry.format))}</b> ${escapeHtml(entry.label)}</span>`).join("")}</span>
+              <span class="graph-card-cta">${ecosystem.items?.length ? `Drill into ${formatNumber(ecosystem.items.length)} ${escapeHtml(ecosystem.itemNoun || "items")} →` : "Open graph →"}</span>
+            </button>
+            <div class="graph-card-spark">${renderMiniChart(ecosystem, primary)}</div>
+          </article>`;
+        }).join("")}</div>
+      </section>`;
+    }).join("");
     view.innerHTML = `
-      <p class="muted small">Click any ecosystem card to open its interactive charts and item drill-down. ${formatNumber(state.ecosystems.length)} ecosystems · ${formatNumber(totalItems)} drillable items behind the numbers. Charts use recorded public data; where a platform exposes no historical series, the graph shows current values and says so.</p>
-      <div class="graph-card-grid">${state.ecosystems.map((ecosystem) => {
-        const primary = ecosystem.charts?.[0];
-        return `<button type="button" class="graph-card" data-graph-open="${escapeHtml(ecosystem.id)}">
-          <span class="graph-card-kicker">${escapeHtml(ecosystem.kicker || "Ecosystem")}</span>
-          <strong>${escapeHtml(ecosystem.label)}</strong>
-          <span class="graph-card-desc">${escapeHtml(ecosystem.description || "")}</span>
-          <span class="graph-card-metrics">${(ecosystem.metrics || []).slice(0, 3).map((entry) => `<span><b>${escapeHtml(fmtValue(entry.value, entry.format))}</b> ${escapeHtml(entry.label)}</span>`).join("")}</span>
-          <span class="graph-card-spark">${renderMiniBars(primary)}</span>
-          <span class="graph-card-cta">${ecosystem.items?.length ? `Drill into ${formatNumber(ecosystem.items.length)} ${escapeHtml(ecosystem.itemNoun || "items")} →` : "Open graph →"}</span>
-        </button>`;
-      }).join("")}</div>`;
+      <div class="graph-overview-head">
+        <p class="muted small">Click any ecosystem card or chart bar to drill down. ${formatNumber(state.ecosystems.length)} ecosystems · ${formatNumber(totalItems)} drillable items behind the numbers. Every chart is interactive; where a platform exposes no historical series, the graph shows current values and says so.</p>
+        <div class="graph-categories" role="tablist" aria-label="Ecosystem categories">${GRAPH_CATEGORIES.map((category) => {
+          const count = category.id === "all" ? state.ecosystems.length : state.ecosystems.filter((ecosystem) => (ecosystem.category || "misc") === category.id).length;
+          return `<button type="button" role="tab" aria-selected="${category.id === activeCategory}" class="${category.id === activeCategory ? "is-active" : ""}" data-graph-category="${escapeHtml(category.id)}">${escapeHtml(category.label)} <span>${formatNumber(count)}</span></button>`;
+        }).join("")}</div>
+      </div>
+      ${sections}`;
+    wireMiniCharts();
   }
 
   function renderEcosystem(ecosystem) {
@@ -1798,8 +2603,9 @@
     const item = ecosystem && state.itemId ? (ecosystem.items || []).find((entry) => entry.id === state.itemId) : null;
     if (breadcrumb) {
       const parts = [];
+      const activeCategory = GRAPH_CATEGORIES.find((category) => category.id === state.categoryFilter && category.id !== "all");
       if (ecosystem) parts.push('<button type="button" data-graph-home>All ecosystems</button>');
-      else parts.push('<span aria-current="page">All ecosystems</span>');
+      else parts.push(`<span aria-current="page">All ecosystems${activeCategory ? ` · ${escapeHtml(activeCategory.label)}` : ""}</span>`);
       if (ecosystem) {
         if (state.itemId || state.group) {
           parts.push('<span class="sep">/</span>');
@@ -1880,6 +2686,15 @@
     const root = document.getElementById("graph-explorer");
     if (!root) return;
     root.addEventListener("click", (event) => {
+      const categoryTarget = event.target.closest("[data-graph-category]");
+      if (categoryTarget) {
+        state.categoryFilter = categoryTarget.dataset.graphCategory || "all";
+        state.ecosystemId = null;
+        state.itemId = null;
+        state.group = null;
+        renderCurrentView();
+        return;
+      }
       const target = event.target.closest("[data-graph-home],[data-graph-open],[data-graph-chart],[data-graph-item],[data-graph-back-to-ecosystem],[data-graph-kind],[data-graph-group-clear],[data-graph-more],[data-graph-item-chart]");
       if (!target) return;
       const ecosystem = state.ecosystems.find((entry) => entry.id === state.ecosystemId);
@@ -1939,6 +2754,15 @@
         state.itemChartId = target.dataset.graphItemChart;
         renderCurrentView();
       }
+    });
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-graph-link]");
+      if (!link) return;
+      const id = link.dataset.graphLink;
+      if (!state.ecosystems.some((ecosystem) => ecosystem.id === id)) return;
+      event.preventDefault();
+      openEcosystem(id);
+      document.getElementById("graph-explorer")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 

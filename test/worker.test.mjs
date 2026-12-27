@@ -197,10 +197,17 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   for (const [path, scope] of [
     ["/v1/crates.json", "crates"],
     ["/v1/social.json", "social"],
+    ["/v1/gists.json", "gists"],
+    ["/v1/education.json", "education"],
+    ["/v1/stackexchange.json", "stackexchange"],
+    ["/v1/gitlab.json", "gitlab"],
+    ["/v1/researchgate.json", "researchgate"],
+    ["/v1/website.json", "website"],
     ["/v1/cloudflare.json", "cloudflare"],
     ["/v1/funding.json", "funding"],
     ["/v1/billing.json", "billing"],
     ["/v1/billing/bevry.json", "billing"],
+    ["/v1/billing/consulting.json", "billing"],
     ["/v1/billing/balupton.json", "billing"],
     ["/v1/tidelift.json", "tidelift"],
   ]) {
@@ -213,11 +220,19 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   const index = await (await get("/v1/index.json")).json();
   assert.equal(index.endpoints.cratesJson, "/v1/crates.json");
   assert.equal(index.endpoints.socialJson, "/v1/social.json");
+  assert.equal(index.endpoints.gistsJson, "/v1/gists.json");
+  assert.equal(index.endpoints.educationJson, "/v1/education.json");
+  assert.equal(index.endpoints.stackexchangeJson, "/v1/stackexchange.json");
+  assert.equal(index.endpoints.gitlabJson, "/v1/gitlab.json");
+  assert.equal(index.endpoints.researchgateJson, "/v1/researchgate.json");
+  assert.equal(index.endpoints.websiteJson, "/v1/website.json");
   assert.equal(index.endpoints.cloudflareJson, "/v1/cloudflare.json");
   assert.equal(index.endpoints.fundingJson, "/v1/funding.json");
   assert.equal(index.endpoints.billingJson, "/v1/billing.json");
   assert.equal(index.endpoints.billingBevrySvg, "/v1/billing/bevry.svg");
   assert.equal(index.endpoints.billingBevryJson, "/v1/billing/bevry.json");
+  assert.equal(index.endpoints.billingConsultingSvg, "/v1/billing/consulting.svg");
+  assert.equal(index.endpoints.billingConsultingJson, "/v1/billing/consulting.json");
   assert.equal(index.endpoints.billingBaluptonSvg, "/v1/billing/balupton.svg");
   assert.equal(index.endpoints.billingBaluptonJson, "/v1/billing/balupton.json");
   assert.equal(index.endpoints.tideliftJson, "/v1/tidelift.json");
@@ -231,7 +246,7 @@ test("serves new data source JSON endpoints and index metadata", async () => {
   assert.ok(index.metrics.billing.providers.bevry.metrics.invoices > 0);
   assert.ok(index.metrics.tidelift.metrics.estimatedMonthlyIncomeCents > 0);
   assert.equal(index.metrics.tidelift.status, "defunct");
-  for (const providerId of ["bevry", "balupton"]) {
+  for (const providerId of ["bevry", "consulting", "balupton"]) {
     const svg = await get(`/v1/billing/${providerId}.svg?design=aurora&theme=light`);
     assert.equal(svg.status, 200, providerId);
     assert.match(svg.headers.get("content-type"), /image\/svg\+xml/);

@@ -20,6 +20,7 @@ Goals:
 - Add complete public analytics datasets and explorer UI for all packages, repositories, posts, videos, crates, observations, zones, public sponsors, funding options, billing aggregates, and historical TideLift packages; add consulting billing graphs with yearly breakdowns and yearly averages; keep privacy only for non-public billing/sponsorship details. (done)
 - Add Medium creator stats (followers, subscribers, 51 stories with views/reads, monthly stats, export summary) and per-platform audience impact/reach details for YouTube, Twitch, Medium, Bluesky, iNaturalist, Discourse, and Cloudflare. (done)
 - Add feature-card total rows and explore-all links, an interactive drill-down graph explorer for every ecosystem/platform and every package/post/item, and career-span billing yearly averages since the first invoice. (done)
+- Group graph explorer into Software / Education / Community / Consulting / Misc categories; add three-view billing career model since 2007 (bevry, consulting, balupton) with activity categories; add gists, talks/training/workshops, Stack Exchange, GitLab, ResearchGate, website highlights/rankings, YouTube Studio analytics, and full TideLift Hyperwallet history; make every graph interactive (overview mini charts + evidence drill links). (done)
 - Update the balupton profile README and GitHub Sponsors infographics with the new Aurora npm banners.
 - Keep ecosyste.ms as the primary public repository source instead of scraping GitHub Insights/traffic, which requires push-authorized tokens.
 
