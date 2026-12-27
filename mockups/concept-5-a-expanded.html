@@ -23,9 +23,16 @@ button { font:inherit; }
 .currency-seg { opacity:.38; filter:saturate(.55); transition:opacity .4s ease, filter .4s ease, box-shadow .4s ease; }
 .currency-seg.is-visible { opacity:1; filter:none; box-shadow:0 0 0 2px rgba(31,107,79,.14); }
 .currency-seg button:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
-.owner-access { border:1px solid var(--line); background:var(--paper); color:var(--muted); border-radius:999px; padding:6px 11px; font-size:11px; font-weight:750; cursor:pointer; white-space:nowrap; }
-.owner-access:hover { border-color:var(--green); color:var(--ink); }
-.owner-access.is-owner { border-color:#a8cdb8; background:var(--green-soft); color:var(--green); }
+.owner-access { border:0; background:transparent; color:var(--muted); padding:2px 0; font-size:10.5px; font-weight:650; cursor:pointer; white-space:nowrap; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:2px; }
+.owner-access:hover { color:var(--green); }
+.owner-access.is-owner { color:var(--green); }
+.footer-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.footer-row .footer { flex:1 1 460px; }
+.footer-owner { flex:0 0 auto; padding-top:30px; }
+.drawer .drawer-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; float:right; }
+.drawer .more-details { border:1px solid var(--line); background:var(--paper); color:var(--green); border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:750; text-decoration:none; white-space:nowrap; }
+.drawer .more-details:hover { border-color:var(--green); }
+.drawer .close { float:none; flex:0 0 32px; }
 .owner-modal-back { position:fixed; inset:0; background:rgba(25,30,25,.38); z-index:50; display:none; }
 .owner-modal { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:min(440px,94vw); max-height:88vh; overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 24px 70px rgba(0,0,0,.18); padding:22px; z-index:51; display:none; }
 body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { display:block; }
@@ -260,7 +267,6 @@ body.drawer-open .drawer { transform:none; }
     <button type="button" class="active" data-site="balupton">All impact</button>
     <button type="button" data-site="bevry">Bevry</button>
   </div>
-  <button type="button" class="owner-access" id="owner-access-button" data-owner-open>Owner sign in</button>
 </div></header>
 <main>
   <div class="wrap">
@@ -328,7 +334,7 @@ body.drawer-open .drawer { transform:none; }
         </ul>
       </aside>
     </div>
-    <div class="wrap"><p class="footer" style="border-top:1px solid var(--line);padding-top:18px;margin-top:26px">Method: public APIs first; owner-verified snapshots clearly labelled; no estimates, client identities, tax identifiers, or personal references; retired or unverifiable legacy claims are omitted. Mockup A+ — guided narrative with four territory columns, split education types, reach inside community, income last with 2007–present timelines, and sponsorship calls after income.</p></div>
+    <div class="wrap footer-row"><p class="footer" style="border-top:1px solid var(--line);padding-top:18px;margin-top:26px">Method: public APIs first; owner-verified snapshots clearly labelled; no estimates, client identities, tax identifiers, or personal references; retired or unverifiable legacy claims are omitted. Mockup A+ — guided narrative with four territory columns, split education types, reach inside community, income last with 2007–present timelines, and sponsorship calls after income.</p><div class="footer-owner"><button type="button" class="owner-access" id="owner-access-button" data-owner-open>Owner sign in</button></div></div>
   </section>
 
 
@@ -350,7 +356,7 @@ body.drawer-open .drawer { transform:none; }
     return "original";
   }
   const OWNER_EMAILS = ["b@lupton.cc", "b@bevry.me"];
-  const state = { site: "balupton", activeEco: null, incomeTimeframe: "active", currency: detectDefaultCurrency(), owner: null };
+  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, incomeTimeframe: "active", currency: detectDefaultCurrency(), owner: null };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -431,6 +437,13 @@ body.drawer-open .drawer { transform:none; }
   function isBillingIncomeEco(eco) {
     return Boolean(eco && eco.category === "income" && (eco.id.startsWith("billing-") || eco.id.startsWith("consulting-")));
   }
+  function detailUrlFor(eco) {
+    if (!eco) return "detail-a-record-page.html";
+    if (eco.category === "income") return `detail-a-record-page.html?kind=income&id=${encodeURIComponent(eco.id)}`;
+    if (eco.id === "slides-decks") return "detail-a-record-page.html?kind=education&id=slides";
+    if (eco.id.startsWith("education-")) return `detail-a-record-page.html?kind=education&id=${encodeURIComponent(eco.id)}`;
+    return `detail-a-record-page.html?kind=ecosystem&id=${encodeURIComponent(eco.id)}`;
+  }
   function displayCurrencyFor(eco, tf) {
     if (state.currency !== "original") return state.currency;
     if (isBillingIncomeEco(eco)) return tf?.amounts?.[0]?.currency || "USD";
@@ -476,7 +489,7 @@ body.drawer-open .drawer { transform:none; }
         <button type="submit" class="btn primary">Email me a sign-in link</button>
       </form>
       <p id="owner-login-status" class="om-status ${esc(statusClass)}" role="status" aria-live="polite">${statusMessage}</p>
-      <p class="note">On this static mockup preview, either owner address starts a local preview session. When served by the impact Worker, the bevry-auth magic-link endpoints (/api/auth/request, /api/auth/verify, /api/auth/session) handle sign-in.</p>`;
+      <p class="note">${document.body.dataset.production === "true" ? "A bevry-auth magic link returns you to this page and unlocks owner billing detail." : "On this static mockup preview, either owner address starts a local preview session. When served by the impact Worker, the bevry-auth magic-link endpoints (/api/auth/request, /api/auth/verify, /api/auth/session) handle sign-in."}</p>`;
   }
   function openOwnerModal() {
     renderOwnerModal();
@@ -497,6 +510,7 @@ body.drawer-open .drawer { transform:none; }
       return;
     }
     if (status) status.textContent = "Requesting sign-in link…";
+    const production = document.body.dataset.production === "true";
     let endpointHandled = false;
     if (/^https?:$/.test(location.protocol)) {
       try {
@@ -504,7 +518,7 @@ body.drawer-open .drawer { transform:none; }
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, returnTo: location.pathname + location.search }),
         });
         const contentType = response.headers.get("content-type") || "";
         if (contentType.includes("application/json")) {
@@ -524,7 +538,15 @@ body.drawer-open .drawer { transform:none; }
           if (status) { status.className = "om-status success"; status.textContent = data.message || "If that address is the owner, a sign-in link has been sent."; }
           return;
         }
+        if (production) {
+          if (status) { status.className = "om-status error"; status.textContent = `Sign-in service unavailable (HTTP ${response.status}).`; }
+          return;
+        }
       } catch {
+        if (production) {
+          if (status) { status.className = "om-status error"; status.textContent = "Could not reach the sign-in service. Please try again."; }
+          return;
+        }
         // Static preview / no Worker origin: fall through to local mock session.
       }
     }
@@ -841,7 +863,7 @@ body.drawer-open .drawer { transform:none; }
     }).join("")}</ul>` : "";
     const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
     const displayDetail = convertMoneyText(eco.detail, state.currency, detailRange);
-    $("drawer").innerHTML = `<button class="close" type="button" id="drawer-close" aria-label="Close">×</button><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    $("drawer").innerHTML = `<div class="drawer-actions"><a class="more-details" href="${esc(detailUrlFor(eco))}">More details ↗</a><button class="close" type="button" id="drawer-close" aria-label="Close">×</button></div><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
     scheduleCurrencyEmphasis();

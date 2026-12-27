@@ -51,6 +51,9 @@ body.overlay-open .overlay-back { opacity:1; pointer-events:auto; }
 .overlay.xwide { width:min(860px,97vw); }
 body.overlay-open .overlay { transform:none; }
 .overlay-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:10px; }
+.overlay-actions { display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.overlay-actions .more-details { border:1px solid var(--line); background:var(--paper); color:var(--green); border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:750; text-decoration:none; white-space:nowrap; }
+.overlay-actions .more-details:hover { border-color:var(--green); }
 .overlay .close { border:1px solid var(--line); background:transparent; border-radius:50%; width:32px; height:32px; cursor:pointer; flex:0 0 32px; }
 .kicker { margin:0 0 5px; font-size:10px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
 .overlay h2 { margin:0; font:500 29px/1.08 Georgia, serif; letter-spacing:-.02em; }
@@ -62,8 +65,9 @@ body.overlay-open .overlay { transform:none; }
 .metric-block .block-title { margin:0; font:600 18px/1.1 Georgia, serif; }
 .metric-block .block-label { color:var(--muted); font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
 .metric-block .block-value { font:600 24px/1 Georgia, serif; white-space:nowrap; text-align:right; }
-.metric-block .block-value.is-axis { display:flex; flex-direction:column; align-items:flex-end; gap:3px; font-size:16px; line-height:1.1; color:var(--green); }
-.metric-block .block-value.is-axis small { font:850 8px ui-sans-serif, sans-serif; letter-spacing:.08em; color:var(--muted); margin-right:4px; text-transform:uppercase; }
+.metric-block .block-value.is-axis { display:flex; flex-direction:column; align-items:flex-end; gap:2px; line-height:1.05; color:var(--ink); }
+.metric-block .block-value.is-axis .bv-value { font:600 24px/1.05 Georgia, serif; letter-spacing:-.01em; }
+.metric-block .block-value.is-axis .bv-period { font:750 10px/1.2 ui-sans-serif, sans-serif; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
 .metric-note { color:var(--muted); font-size:11.5px; margin:5px 0 0; }
 .chart-host { color:var(--green); margin-top:8px; }
 .axis-readout { margin-top:6px; min-height:17px; color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
@@ -135,9 +139,9 @@ body.overlay-open .overlay { transform:none; }
   const $ = (id) => document.getElementById(id);
   const sampleIds = ["npm-bevryme", "repos-owned", "coda-packs", "education-conferences", "slides-decks"];
   const selections = [
-    { id: "select-1", mode: "crosshair", title: "S1 · E1 + Pattern 3 — per-graph crosshair + readout", note: "Each stacked graph has its own hover crosshair and tooltip, plus an inline line below the chart stating the active axis intersection (period × value · metric)." },
-    { id: "select-2", mode: "linked", title: "S2 · E1 + Pattern 3 — linked period across all graphs", note: "Hovering any graph selects that period across every metric: guides move to the same x-axis period on all charts where it exists, and a period dock summarises every metric's value for that period." },
-    { id: "select-3", mode: "dock", title: "S3 · E1 + Pattern 3 — charts + sticky detail dock", note: "The sidebar becomes a master-detail pane: stacked charts on the left and a sticky detail dock on the right showing the active axis intersection, metric label, note, and same-period values for the other metrics." },
+    { id: "select-1", mode: "crosshair", title: "S1 · E1 + Pattern 3 — per-graph crosshair + readout", note: "Each stacked graph has its own hover crosshair and readout below the chart stating the active period and value; no hover tooltip." },
+    { id: "select-2", mode: "linked", title: "S2 · E1 + Pattern 3 — linked period across all graphs", note: "Hovering any graph selects that period across every metric: guides move to the same period on every chart where it exists, and a period dock summarises every metric's value for that period." },
+    { id: "select-3", mode: "dock", title: "S3 · E1 + Pattern 3 — charts + sticky detail dock", note: "The sidebar becomes a master-detail pane: stacked charts on the left and a sticky detail dock on the right showing the active period and value, metric label, note, and same-period values for the other metrics." },
   ];
   let controllers = {};
   let activeSelectionId = null;
@@ -169,6 +173,12 @@ body.overlay-open .overlay { transform:none; }
     return (v) => num(v);
   }
   function colorFor(eco) { return eco.category === "software" ? "#1d5fd0" : eco.category === "education" ? "#6929c4" : "#006d6f"; }
+  function detailUrlFor(eco) {
+    if (!eco) return "detail-a-record-page.html";
+    if (eco.id === "slides-decks") return "detail-a-record-page.html?kind=education&id=slides";
+    if (eco.id.startsWith("education-")) return `detail-a-record-page.html?kind=education&id=${encodeURIComponent(eco.id)}`;
+    return `detail-a-record-page.html?kind=ecosystem&id=${encodeURIComponent(eco.id)}`;
+  }
   function cardHtml(sel, eco) {
     const def = metricsFor(eco);
     const primary = primaryMetric(eco);
@@ -200,7 +210,7 @@ body.overlay-open .overlay { transform:none; }
       <div class="dock-value">${esc(fmt(point.value))}</div>
       <div class="dock-metric">${esc(metric.label)}</div>
       <p>${esc(metric.note || "")}</p>
-      <div class="dock-axis"><strong>X axis:</strong> ${esc(point.label)}<br><strong>Y axis:</strong> ${esc(fmt(point.value))}</div>
+      <div class="dock-axis"><strong>Period:</strong> ${esc(point.label)}<br><strong>Value:</strong> ${esc(fmt(point.value))}</div>
       <div class="dock-same"><div class="dock-same-title">Same period · all metrics</div><ul>${rows.map(({ metric: m, value }) => `<li><span>${esc(m.label)}</span><strong>${esc(value || "—")}</strong></li>`).join("")}</ul></div>`;
   }
   function updatePeriodDock(eco, def, label) {
@@ -232,7 +242,7 @@ body.overlay-open .overlay { transform:none; }
       const row = (metric.series || []).find((point) => String(point.label) === String(label));
       const fmt = formatFor(eco, metric);
       el.classList.add("is-axis");
-      el.innerHTML = `<span><small>X</small>${esc(label)}</span><span><small>Y</small>${row ? esc(fmt(row.value)) : "—"}</span>`;
+      el.innerHTML = `<span class="bv-value">${row ? esc(fmt(row.value)) : "—"}</span><span class="bv-period">${esc(label)}</span>`;
     });
   }
   function updateAllReadouts(eco, def, label) {
@@ -242,8 +252,8 @@ body.overlay-open .overlay { transform:none; }
       const row = (metric.series || []).find((point) => String(point.label) === String(label));
       const fmt = formatFor(eco, metric);
       readout.innerHTML = row
-        ? `<strong>${esc(label)}</strong> × <strong>${esc(fmt(row.value))}</strong> · ${esc(metric.label)}`
-        : `<strong>${esc(label)}</strong> × <strong>—</strong> · ${esc(metric.label)}`;
+        ? `<strong>${esc(label)}</strong> · <strong>${esc(fmt(row.value))}</strong> · ${esc(metric.label)}`
+        : `<strong>${esc(label)}</strong> · <strong>—</strong> · ${esc(metric.label)}`;
     });
   }
   function syncLinkedHover(eco, def, label, sourceId, sourcePoint) {
@@ -305,12 +315,12 @@ body.overlay-open .overlay { transform:none; }
     activeDef = metricsFor(eco);
     const overlay = $("overlay");
     overlay.className = "overlay" + (sel.mode === "dock" ? " xwide" : "");
-    const header = `<div class="overlay-head"><div><div class="kicker">${esc(eco.category)} · E1 card + Pattern 3 sidebar · ${activeDef.metrics.length} metrics</div><h2>${esc(eco.name)}</h2><p class="desc">${esc(eco.metric)} · ${esc(eco.sub)}</p></div><button class="close" type="button" id="overlay-close" aria-label="Close">×</button></div>`;
+    const header = `<div class="overlay-head"><div><div class="kicker">${esc(eco.category)} · E1 card + Pattern 3 sidebar · ${activeDef.metrics.length} metrics</div><h2>${esc(eco.name)}</h2><p class="desc">${esc(eco.metric)} · ${esc(eco.sub)}</p></div><div class="overlay-actions"><a class="more-details" href="${esc(detailUrlFor(eco))}">More details ↗</a><button class="close" type="button" id="overlay-close" aria-label="Close">×</button></div></div>`;
     const tip = sel.mode === "crosshair"
-      ? '<div class="tip-banner">Hover any graph to activate its axis intersection across every metric: each top-right card value swaps to the X × Y axis values while hovered, all guides sync, and each readout below shows its period × value × metric.</div>'
+      ? '<div class="tip-banner">Hover any graph to sync every chart: each top-right metric value swaps to that period’s value — keeping the big number on the same metric axis — and each readout below shows the active period and value.</div>'
       : sel.mode === "linked"
-        ? '<div class="tip-banner">Hover any graph to select one period across all metrics. Every top-right card value swaps to the X × Y axis values while hovered; guides and the period dock update together.</div>'
-        : '<div class="tip-banner">Hover any graph to sync every chart and change every top-right card value to its X × Y axis values while hovered; the detail dock updates on the right.</div>';
+        ? '<div class="tip-banner">Hover any graph to select one period across all metrics. Every top-right metric value swaps to that period’s value on the same axis; guides and the period dock update together.</div>'
+        : '<div class="tip-banner">Hover any graph to sync every chart and change every top-right metric value to that period’s value on the same axis; the detail dock updates on the right.</div>';
     const footer = `<div class="overlay-footer"><span>Real recorded data · E1 + Pattern 3 interactive sidebar</span><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></div>`;
     if (sel.mode === "dock") {
       const blocks = activeDef.metrics.map((metric, i) => renderBlock(eco, activeDef, metric, i)).join("");

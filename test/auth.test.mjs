@@ -14,6 +14,7 @@ import {
   isExpired,
   isSameOriginRequest,
   readCookie,
+  sanitizeReturnTo,
   SESSION_COOKIE_NAME,
 } from "../worker/auth.js";
 
@@ -126,7 +127,7 @@ test("magic-link verify sets a signed-in cookie, preview is server-gated, and lo
     new Request(`${ORIGIN}/api/auth/request`, {
       method: "POST",
       headers: sameOriginHeaders({ "Content-Type": "application/json", "cf-connecting-ip": "198.51.100.3" }),
-      body: JSON.stringify({ email: "b@lupton.cc" }),
+      body: JSON.stringify({ email: "b@lupton.cc", returnTo: "/preview" }),
     }),
     env,
   );
@@ -137,7 +138,7 @@ test("magic-link verify sets a signed-in cookie, preview is server-gated, and lo
   const unauthPreview = await handleRequest(new Request(`${ORIGIN}/preview`, { headers: { "cf-connecting-ip": "198.51.100.3" } }), env);
   assert.equal(unauthPreview.status, 200);
   const unauthBody = await unauthPreview.text();
-  assert.ok(unauthBody.includes("Design preview sign in"));
+  assert.ok(unauthBody.includes("Owner sign in"));
   assert.ok(!unauthBody.includes("OWNER GALLERY"));
   const directAsset = await handleRequest(new Request(`${ORIGIN}/preview.html`, { headers: { "cf-connecting-ip": "198.51.100.3" } }), env);
   assert.equal(directAsset.status, 302);
@@ -237,7 +238,7 @@ test("verify rejects browser mismatches, tampered links, expired pending state, 
 
   const tamperedCookie = `${SESSION_COOKIE_NAME}=${expiredToken.slice(0, -1)}x`;
   const previewTampered = await handleRequest(new Request(`${ORIGIN}/preview`, { headers: { Cookie: tamperedCookie } }), env);
-  assert.ok((await previewTampered.text()).includes("Design preview sign in"));
+  assert.ok((await previewTampered.text()).includes("Owner sign in"));
 });
 
 test("missing email provider fails closed without leaking a magic link", async () => {
@@ -254,6 +255,43 @@ test("missing email provider fails closed without leaking a magic link", async (
   const body = await response.text();
   assert.ok(!body.includes("/api/auth/verify?token="));
   assert.equal(response.headers.get("set-cookie"), null);
+});
+
+test("owner sign-in returns to safe same-origin paths only", async () => {
+  assert.equal(sanitizeReturnTo("/"), "/");
+  assert.equal(sanitizeReturnTo("/balupton.html?x=1#income"), "/balupton.html?x=1#income");
+  assert.equal(sanitizeReturnTo("/record.html?kind=income&id=billing-bevry"), "/record.html?kind=income&id=billing-bevry");
+  assert.equal(sanitizeReturnTo("https://evil.example/"), "/");
+  assert.equal(sanitizeReturnTo("//evil.example/"), "/");
+  assert.equal(sanitizeReturnTo("/\\evil.example/"), "/");
+  assert.equal(sanitizeReturnTo("javascript:alert(1)"), "/");
+  assert.equal(sanitizeReturnTo("/ok", "/fallback"), "/ok");
+
+  const env = makeEnv();
+  const email = "b@lupton.cc";
+  const requestResponse = await handleRequest(
+    new Request(`${ORIGIN}/api/auth/request`, {
+      method: "POST",
+      headers: sameOriginHeaders({ "Content-Type": "application/json", "cf-connecting-ip": "198.51.100.9" }),
+      body: JSON.stringify({ email, returnTo: "/record.html?kind=income&id=billing-bevry" }),
+    }),
+    env,
+  );
+  const pendingCookie = cookieFromResponse(requestResponse);
+  const { devLink } = await requestResponse.json();
+  const token = new URL(devLink).searchParams.get("token");
+  const verifyGet = await handleRequest(new Request(devLink, { headers: { Cookie: pendingCookie, "cf-connecting-ip": "198.51.100.9" } }), env);
+  assert.equal(verifyGet.status, 200);
+  const verifyPost = await handleRequest(
+    new Request(`${ORIGIN}/api/auth/verify`, {
+      method: "POST",
+      headers: sameOriginHeaders({ Cookie: pendingCookie, "Content-Type": "application/x-www-form-urlencoded", "cf-connecting-ip": "198.51.100.9" }),
+      body: new URLSearchParams({ token }).toString(),
+    }),
+    env,
+  );
+  assert.equal(verifyPost.status, 303);
+  assert.equal(verifyPost.headers.get("location"), "/record.html?kind=income&id=billing-bevry");
 });
 
 test("both owner emails are accepted identically by default", async () => {

@@ -56,6 +56,9 @@ body.overlay-open .overlay-back { opacity:1; pointer-events:auto; }
 body.overlay-open .overlay.drawer { transform:none; opacity:1; }
 body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
 .overlay-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:12px; }
+.overlay-actions { display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.overlay-actions .more-details { border:1px solid var(--line); background:var(--paper); color:var(--green); border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:750; text-decoration:none; white-space:nowrap; }
+.overlay-actions .more-details:hover { border-color:var(--green); }
 .overlay .close { border:1px solid var(--line); background:transparent; border-radius:50%; width:32px; height:32px; cursor:pointer; flex:0 0 32px; }
 .kicker { margin:0 0 5px; font-size:10px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
 .overlay h2 { margin:0; font:500 29px/1.08 Georgia, serif; letter-spacing:-.02em; }
@@ -77,8 +80,9 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
 .metric-table td { padding:6px 9px; border-bottom:1px solid #ece5d8; font-variant-numeric:tabular-nums; }
 .metric-table tr:last-child td { border-bottom:0; }
 .overlay .chart-host { margin-top:8px; color:var(--green); }
-.metric-block .block-value.is-axis { display:flex; flex-direction:column; align-items:flex-end; gap:3px; font-size:16px; line-height:1.1; color:var(--green); white-space:nowrap; text-align:right; }
-.metric-block .block-value.is-axis small { font:850 8px ui-sans-serif, sans-serif; letter-spacing:.08em; color:var(--muted); margin-right:4px; text-transform:uppercase; }
+.metric-block .block-value.is-axis { display:flex; flex-direction:column; align-items:flex-end; gap:2px; line-height:1.05; color:var(--ink); white-space:nowrap; text-align:right; }
+.metric-block .block-value.is-axis .bv-value { font:600 24px/1.05 Georgia, serif; letter-spacing:-.01em; }
+.metric-block .block-value.is-axis .bv-period { font:750 10px/1.2 ui-sans-serif, sans-serif; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
 .overlay .tip-banner { border:1px solid #c9ddcf; background:var(--green-soft); color:#315b48; border-radius:11px; padding:8px 10px; font-size:11px; margin:10px 0; }
 .overlay-footer { border-top:1px solid var(--line); margin-top:16px; padding-top:12px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:11px; }
 .overlay-footer a { color:var(--green); font-weight:750; text-decoration:none; }
@@ -152,6 +156,13 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
     const def = metricsFor(eco);
     return def.metrics.find((m) => m.id === def.primary) || def.metrics[0];
   }
+  function detailUrlFor(eco) {
+    if (!eco) return "detail-a-record-page.html";
+    if (eco.category === "income") return `detail-a-record-page.html?kind=income&id=${encodeURIComponent(eco.id)}`;
+    if (eco.id === "slides-decks") return "detail-a-record-page.html?kind=education&id=slides";
+    if (eco.id.startsWith("education-")) return `detail-a-record-page.html?kind=education&id=${encodeURIComponent(eco.id)}`;
+    return `detail-a-record-page.html?kind=ecosystem&id=${encodeURIComponent(eco.id)}`;
+  }
   function formatFor(eco, metric) {
     if (metric.id === "stripe") return (v) => "AUD " + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     if (eco.id === "npm-bevryme") {
@@ -212,7 +223,7 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
         const row = (metric.series || []).find((point) => String(point.label) === String(label));
         const fmt = formatFor(eco, metric);
         el.classList.add("is-axis");
-        el.innerHTML = `<span><small>X</small>${esc(label)}</span><span><small>Y</small>${row ? esc(fmt(row.value)) : "—"}</span>`;
+        el.innerHTML = `<span class="bv-value">${row ? esc(fmt(row.value)) : "—"}</span><span class="bv-period">${esc(label)}</span>`;
       });
     };
     const clearAll = () => {
@@ -251,7 +262,7 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
     state.metricId = metric.id;
     const overlay = $("overlay");
     overlay.className = `overlay ${pattern.mode === "modal" ? "modal" : "drawer"}${pattern.mode === "stacked" ? " wide" : ""}`;
-    const header = `<div class="overlay-head"><div><div class="kicker">${esc(eco.category)} · ${def.metrics.length} metrics</div><h2>${esc(eco.name)}</h2><p class="desc">${esc(eco.metric)} · ${esc(eco.sub)}</p></div><button class="close" type="button" id="overlay-close" aria-label="Close">×</button></div>`;
+    const header = `<div class="overlay-head"><div><div class="kicker">${esc(eco.category)} · ${def.metrics.length} metrics</div><h2>${esc(eco.name)}</h2><p class="desc">${esc(eco.metric)} · ${esc(eco.sub)}</p></div><div class="overlay-actions"><a class="more-details" href="${esc(detailUrlFor(eco))}">More details ↗</a><button class="close" type="button" id="overlay-close" aria-label="Close">×</button></div></div>`;
     const footer = `<div class="overlay-footer"><span>Real recorded data · clicked-view experiment</span><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></div>`;
     if (pattern.mode === "drawer") {
       const tabs = `<div class="metric-tabs" role="tablist">${def.metrics.map((item) => `<button type="button" class="${item.id === metric.id ? "active" : ""}" data-select-metric="${esc(item.id)}">${esc(item.label)} · ${esc(item.value)}</button>`).join("")}</div>`;
@@ -261,7 +272,7 @@ body.overlay-open .overlay.modal { transform:translate(-50%,-50%); opacity:1; }
       overlay.innerHTML = `${header}<div class="modal-grid"><aside>${list}</aside><div class="modal-main">${metricView(eco, metric, false)}</div></div>${footer}`;
     } else {
       const blocks = def.metrics.map((item, index) => `<article class="metric-block"><div class="block-head"><div><h3 class="block-title">${esc(item.label)}</h3><div class="block-label">${esc(eco.name)} · metric</div></div><div class="block-value" data-block-value="${index}">${esc(item.value)}</div></div><p class="metric-note">${esc(item.note || "")}</p><div class="chart-host" data-chart-index="${index}"></div></article>`).join("");
-      overlay.innerHTML = `${header}<div class="tip-banner">Hover any graph point to sync every chart and swap each top-right metric value to its X × Y axis values while hovered.</div><div class="metric-stack">${blocks}</div>${footer}`;
+      overlay.innerHTML = `${header}<div class="tip-banner">Hover any graph point to sync every chart and swap each top-right metric value to that period’s value on the same axis while hovered.</div><div class="metric-stack">${blocks}</div>${footer}`;
     }
     document.body.classList.add("overlay-open");
     $("overlay-close").onclick = closeOverlay;

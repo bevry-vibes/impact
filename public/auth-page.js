@@ -11,7 +11,7 @@ form?.addEventListener("submit", async (event) => {
     const response = await fetch("/api/auth/request", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, returnTo: location.pathname + location.search }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {

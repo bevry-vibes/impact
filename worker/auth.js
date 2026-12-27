@@ -182,6 +182,18 @@ function getSecret(env) {
   return secret;
 }
 
+export function sanitizeReturnTo(value, fallback = "/") {
+  const raw = String(value || "").trim();
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\") || /[\r\n\t]/.test(raw)) return fallback;
+  try {
+    const checked = new URL(raw, "https://impact.invalid");
+    if (checked.origin !== "https://impact.invalid") return fallback;
+    return checked.pathname + checked.search + checked.hash;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function readSignedInSession(request, env) {
   try {
     const secret = getSecret(env);
@@ -259,8 +271,8 @@ export function loginPage(env = {}) {
 <body class="auth-body">
   <main class="auth-card">
     <p class="eyebrow">impact · owner access</p>
-    <h1>Design preview sign in</h1>
-    <p class="muted">The public site shows the chosen design. Sign in as the owner to preview every design, theme, and embed snippet.</p>
+    <h1>Owner sign in</h1>
+    <p class="muted">Sign in as the owner to unlock billing-card detail and preview designs, themes, and embed snippets.</p>
     <form id="auth-request-form" class="auth-form" autocomplete="on">
       <label for="auth-email">Owner email</label>
       <input id="auth-email" name="email" type="email" required autocomplete="email" placeholder="${email}" value="${email}">
@@ -290,10 +302,10 @@ export function verifyPage(token) {
   <main class="auth-card">
     <p class="eyebrow">impact · owner access</p>
     <h1>Confirm sign in</h1>
-    <p class="muted">This link is valid for this browser for one hour. Confirm to open the owner design preview.</p>
+    <p class="muted">This link is valid for this browser for one hour. Confirm to complete owner sign-in.</p>
     <form method="POST" action="/api/auth/verify" class="auth-form">
       <input type="hidden" name="token" value="${String(token).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]))}">
-      <button type="submit" class="button primary">Open owner preview</button>
+      <button type="submit" class="button primary">Complete sign in</button>
     </form>
     <p class="small"><a href="/">Cancel and return home</a></p>
   </main>
@@ -337,8 +349,8 @@ async function sendMagicLink(env, to, link) {
       body: JSON.stringify({
         from: env.EMAIL_FROM,
         to,
-        subject: "Sign in to impact.bevry.me owner preview",
-        text: `Use this link to open the owner design preview on impact.bevry.me:\n\n${link}\n\nThis link expires in one hour and only works in this browser.\n`,
+        subject: "Sign in to impact.bevry.me",
+        text: `Use this link to sign in as the owner on impact.bevry.me:\n\n${link}\n\nThis link expires in one hour and only works in this browser.\n`,
       }),
       signal: controller.signal,
     });
@@ -385,17 +397,27 @@ export async function handleAuthRequest(request, env, ctx) {
   const now = Date.now();
   const token = randomToken(32);
   const tokenHash = await hashToken(token);
+  const origin = getRequestOrigin(request, env.PUBLIC_ORIGIN);
+  let defaultReturnTo = "/";
+  try {
+    const referer = request.headers.get("referer");
+    if (referer) {
+      const refUrl = new URL(referer);
+      if (refUrl.origin === origin) defaultReturnTo = refUrl.pathname + refUrl.search;
+    }
+  } catch {}
+  const returnTo = sanitizeReturnTo(body.returnTo, defaultReturnTo);
   const state = {
     version: 1,
     state: "awaiting-email-link",
     accountId: email,
     accountKind: "owner",
     magicLinkTokenHash: tokenHash,
+    returnTo,
     createdAt: now,
     expiresAt: now + PENDING_TTL_MS,
   };
   const cookie = await issueSessionCookie(env, state, Math.floor(PENDING_TTL_MS / 1000));
-  const origin = getRequestOrigin(request, env.PUBLIC_ORIGIN);
   const link = `${origin}/api/auth/verify?token=${encodeURIComponent(token)}`;
   if (env.RELOOP_API_KEY && env.EMAIL_FROM) {
     try {
@@ -477,7 +499,7 @@ export async function handleAuthVerifyPost(request, env) {
   return new Response(null, {
     status: 303,
     headers: baseAuthHeaders("text/plain; charset=utf-8", {
-      Location: "/preview",
+      Location: sanitizeReturnTo(result.state.returnTo, "/"),
       "Set-Cookie": cookie,
     }),
   });

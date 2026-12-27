@@ -6,7 +6,7 @@ Bevry-branded impact hub: <https://impact.bevry.me/>. Benjamin Lupton's full per
 
 `impact.bevry.me` shows only Bevry-branded impact: Bevry npm, Bevry GitHub creations across the bevry/.github org list plus bevry-vibes (with top repositories ordered only from those orgs), Open Collective, Discourse, Bevry YouTube channels, Bevry Cloudflare zones, Rust crates, Bevry consulting aggregates, and active Bevry funding options. `impact.balupton.com` shows all of Benjamin Lupton's impact: both npm scopes, contributions, owned repositories, GitHub Sponsors, personal social channels (Twitch, Medium, Bluesky, iNaturalist), all Cloudflare zones, consulting work for both provider ids, and both Bevry and personal consulting aggregates.
 
-Embeddable SVG and JSON banners remain available for GitHub profile READMEs and GitHub Sponsors pages. The owner-only design preview at <https://impact.bevry.me/preview> is gated by [bevry-auth](https://github.com/bevry-vibes/bevry-auth) magic-link sessions and shows every design, theme, and embed snippet; the public sites show one chosen design (Aurora).
+The public sites now use the selected **A+ overview** and **Detail A record page** (`/record.html?kind=…&id=…`): a narrative hero, headline numbers, snapshot details, experience timeline, Software / Education / Community & reach cards, an Income pane with shared Active / Rolling 12 months / Lifespan timeframes and historical-currency toggle, and sponsorship calls after income. The footer has a small owner sign-in control. Embeddable SVG and JSON banners remain available for GitHub profile READMEs and GitHub Sponsors pages. The owner-only design preview at <https://impact.bevry.me/preview> is gated by [bevry-auth](https://github.com/bevry-vibes/bevry-auth) magic-link sessions and shows every design, theme, and embed snippet.
 
 <p align="center">
   <picture>
@@ -88,6 +88,7 @@ The public page is written for people who have never heard of Bevry or Benjamin 
 
 - `/preview` serves a magic-link sign-in page until an owner session cookie is present, then serves the owner design gallery.
 - `/preview.html` is never served without a session; unauthenticated requests redirect to `/preview`.
+- Public pages have a small **Owner sign in** control in the footer. Both `b@lupton.cc` and `b@bevry.me` sign in identically; when signed in, opening a billing card reveals the anonymised `bevry/billing` provider/service/year/currency data that comprises it. Magic-link verification returns owners to the page that requested sign-in via a sanitized `returnTo` path.
 - Auth follows [bevry-auth](https://github.com/bevry-vibes/bevry-auth): one AES-GCM encrypted `__Host-impact-session` cookie, browser-bound one-hour magic links that store only the token hash in a pending cookie, a three-day idle session refreshed on every authenticated request, same-origin POST checks, rate-limit hook, and fail-closed email delivery.
 - Owner accounts default to `b@lupton.cc` and `b@bevry.me`; override with `OWNER_EMAILS`.
 - Required production secrets: `SESSION_ENCRYPTION_KEY` (32 random bytes in base64url), `RELOOP_API_KEY`, and `EMAIL_FROM` (an address on a Reloop-verified domain). Set `AUTH_DEV_LINK=true` only for local development; it returns the link instead of emailing it.
@@ -97,7 +98,7 @@ The public page is written for people who have never heard of Bevry or Benjamin 
   npx wrangler secret put EMAIL_FROM
   ```
 
-Owner preview controls: theme (`auto`/`light`/`dark`), all three designs (`aurora`, `ledger`, `compact`), all eight scopes, and copyable embed snippets. The public page renders the Aurora design.
+Owner preview controls: theme (`auto`/`light`/`dark`), all three designs (`aurora`, `ledger`, `compact`), all eight scopes, and copyable embed snippets. The public overview uses the selected A+ design with E1 card styling and links every card to its Detail A record page.
 
 ## embedding
 

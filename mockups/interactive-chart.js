@@ -8,11 +8,6 @@
       .ic-root:focus-visible { box-shadow:0 0 0 2px color-mix(in srgb, currentColor 35%, transparent); border-radius:8px; }
       .ic-root svg { display:block; width:100%; height:auto; overflow:visible; }
       .ic-root .ic-overlay { cursor:crosshair; }
-      .ic-tooltip { position:absolute; z-index:3; pointer-events:none; opacity:0; transition:opacity .12s ease; background:#1e2a24; color:#fffdf8; border-radius:10px; padding:7px 9px; min-width:110px; max-width:220px; box-shadow:0 10px 28px rgba(0,0,0,.18); font:11px/1.35 ui-sans-serif,system-ui,sans-serif; }
-      .ic-root.ic-has-active .ic-tooltip { opacity:1; }
-      .ic-tooltip .ic-tip-label { color:rgba(255,253,248,.68); font-size:9.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
-      .ic-tooltip .ic-tip-value { font:600 17px/1.1 Georgia,serif; margin-top:2px; }
-      .ic-tooltip .ic-tip-metric { color:rgba(255,253,248,.72); font-size:9.5px; margin-top:1px; }
     `;
     document.head.appendChild(style);
   }
@@ -83,9 +78,8 @@
     container.tabIndex = 0;
     container.setAttribute("role", "img");
     container.setAttribute("aria-label", aria);
-    container.innerHTML = `<div class="ic-tooltip" aria-hidden="true"></div><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(aria)}">${grid}${seriesMarkup}${xLabels}<line class="ic-guide-v" x1="0" y1="${margin.top}" x2="0" y2="${margin.top + plotH}" stroke="currentColor" stroke-opacity=".38" stroke-dasharray="3 3" stroke-width="1" style="display:none"/><line class="ic-guide-h" x1="${margin.left}" y1="0" x2="${width - margin.right}" y2="0" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3" stroke-width="1" style="display:none"/><circle class="ic-active-dot" cx="0" cy="0" r="5" fill="${color}" stroke="#fffdf8" stroke-width="2.2" style="display:none"/><rect class="ic-overlay" x="${margin.left}" y="${margin.top}" width="${plotW}" height="${plotH}" fill="transparent"/></svg>`;
+    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(aria)}">${grid}${seriesMarkup}${xLabels}<line class="ic-guide-v" x1="0" y1="${margin.top}" x2="0" y2="${margin.top + plotH}" stroke="currentColor" stroke-opacity=".38" stroke-dasharray="3 3" stroke-width="1" style="display:none"/><line class="ic-guide-h" x1="${margin.left}" y1="0" x2="${width - margin.right}" y2="0" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3" stroke-width="1" style="display:none"/><circle class="ic-active-dot" cx="0" cy="0" r="5" fill="${color}" stroke="#fffdf8" stroke-width="2.2" style="display:none"/><rect class="ic-overlay" x="${margin.left}" y="${margin.top}" width="${plotW}" height="${plotH}" fill="transparent"/></svg>`;
     const svg = container.querySelector("svg");
-    const tooltip = container.querySelector(".ic-tooltip");
     const guideV = container.querySelector(".ic-guide-v");
     const guideH = container.querySelector(".ic-guide-h");
     const activeDot = container.querySelector(".ic-active-dot");
@@ -94,14 +88,6 @@
     let activeIndex = -1;
     let linkedController = options.controller || null;
 
-    function setTooltip(point, i) {
-      tooltip.innerHTML = `<div class="ic-tip-label">${esc(point.label)}</div><div class="ic-tip-value">${esc(format(point.value))}</div><div class="ic-tip-metric">${esc(options.label || "")}</div>`;
-      const x = xCenter(i);
-      const y = yOf(point.value);
-      tooltip.style.left = ((x / width) * 100).toFixed(2) + "%";
-      tooltip.style.top = ((y / height) * 100).toFixed(2) + "%";
-      tooltip.style.transform = i > points.length / 2 ? "translate(calc(-100% - 12px), -115%)" : "translate(12px, -115%)";
-    }
     function activate(i, silent) {
       if (i < 0 || i >= points.length) { clear(silent); return; }
       activeIndex = i;
@@ -119,8 +105,6 @@
       activeDot.style.display = "";
       bars.forEach((bar, idx) => { bar.setAttribute("fill-opacity", idx === i ? "1" : ".45"); });
       dots.forEach((dot, idx) => { dot.setAttribute("r", idx === i ? "4.6" : "3"); dot.setAttribute("fill-opacity", idx === i ? "1" : ".55"); });
-      setTooltip(point, i);
-      container.classList.add("ic-has-active");
       if (!silent) {
         if (typeof options.onHover === "function") options.onHover(point, i, api);
       }
@@ -132,7 +116,6 @@
       activeDot.style.display = "none";
       bars.forEach((bar) => bar.setAttribute("fill-opacity", ".78"));
       dots.forEach((dot) => { dot.setAttribute("r", "3"); dot.setAttribute("fill-opacity", "1"); });
-      container.classList.remove("ic-has-active");
       if (!silent && typeof options.onLeave === "function") options.onLeave(api);
     }
     function indexFromEvent(event) {

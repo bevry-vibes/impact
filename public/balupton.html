@@ -1,662 +1,924 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Benjamin Lupton impact — all work, measured in public</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Lupton impact — all work, measured in public</title>
   <meta name="description" content="Measurable impact of Benjamin Lupton (balupton): npm packages, GitHub repositories, Rust crates, consulting and billing, community, audience reach, and transparent funding.">
   <meta property="og:title" content="Benjamin Lupton impact">
   <meta property="og:description" content="All of Benjamin Lupton's open-source, consulting, community, and audience impact, measured in public.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://impact.balupton.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=20261228t">
+<style>
+:root { --bg:#f4eee2; --paper:#fffdf8; --ink:#1e2a24; --muted:#667069; --green:#1f6b4f; --green-soft:#dfeee5; --line:#d9d0c0; --blue:#1d5fd0; --blue-soft:#e4edfb; --education:#6929c4; --education-soft:#efe7fb; --community:#006d6f; --community-soft:#e0f0ef; --income:#157347; --income-soft:#e2f2e8; --rose:#ad2a5f; --rose-soft:#fae3ed; --shadow:0 18px 50px rgba(50,42,24,.08); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color:inherit; }
+button { font:inherit; }
+.topbar { position:sticky; top:0; z-index:20; background:rgba(244,238,226,.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.topbar-inner { max-width:1240px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; height:60px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:750; letter-spacing:-.01em; }
+.brand-mark { width:28px; height:28px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:800; }
+.topnav { display:flex; gap:18px; font-size:13px; color:var(--muted); }
+.topnav a { text-decoration:none; }
+.seg { display:flex; background:#e8e0d1; padding:3px; border-radius:999px; gap:2px; }
+.seg button { border:0; background:transparent; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
+.seg button.active { background:var(--ink); color:#fff; }
+.currency-seg { opacity:.38; filter:saturate(.55); transition:opacity .4s ease, filter .4s ease, box-shadow .4s ease; }
+.currency-seg.is-visible { opacity:1; filter:none; box-shadow:0 0 0 2px rgba(31,107,79,.14); }
+.currency-seg button:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
+.owner-access { border:0; background:transparent; color:var(--muted); padding:2px 0; font-size:10.5px; font-weight:650; cursor:pointer; white-space:nowrap; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:2px; }
+.owner-access:hover { color:var(--green); }
+.owner-access.is-owner { color:var(--green); }
+.footer-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.footer-row .footer { flex:1 1 460px; }
+.footer-owner { flex:0 0 auto; padding-top:30px; }
+.drawer .drawer-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; float:right; }
+.drawer .more-details { border:1px solid var(--line); background:var(--paper); color:var(--green); border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:750; text-decoration:none; white-space:nowrap; }
+.drawer .more-details:hover { border-color:var(--green); }
+.drawer .close { float:none; flex:0 0 32px; }
+.owner-modal-back { position:fixed; inset:0; background:rgba(25,30,25,.38); z-index:50; display:none; }
+.owner-modal { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:min(440px,94vw); max-height:88vh; overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 24px 70px rgba(0,0,0,.18); padding:22px; z-index:51; display:none; }
+body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { display:block; }
+.owner-modal .om-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.owner-modal .om-close { border:1px solid var(--line); background:transparent; border-radius:50%; width:30px; height:30px; cursor:pointer; flex:0 0 30px; }
+.owner-modal .kicker { margin:0 0 5px; color:var(--green); font-size:10px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+.owner-modal h3 { margin:0; font:500 28px/1.08 Georgia, serif; letter-spacing:-.02em; }
+.owner-modal p { color:var(--muted); font-size:12px; }
+.owner-modal .om-form { display:grid; gap:9px; margin-top:14px; }
+.owner-modal label { font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+.owner-modal input { width:100%; border:1px solid var(--line); background:#fffdf8; border-radius:10px; padding:9px 10px; font:inherit; color:var(--ink); }
+.owner-modal .om-status { min-height:18px; font-size:11.5px; color:var(--muted); }
+.owner-modal .om-status.error { color:var(--rose); }
+.owner-modal .om-status.success { color:var(--green); }
+.owner-modal .om-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.owner-billing-detail, .owner-billing-locked { margin-top:16px; border-top:1px solid var(--line); padding-top:14px; }
+.owner-billing-locked { background:#f7f1e5; border:1px dashed #cfc4b1; border-radius:13px; padding:13px; }
+.owner-billing-locked .ob-title, .owner-billing-detail .ob-title { font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; color:var(--green); margin-bottom:5px; }
+.owner-billing-locked p { margin:0 0 9px; color:var(--muted); font-size:12px; }
+.owner-billing-detail .ob-section { margin-top:12px; }
+.owner-billing-detail .ob-section h4 { margin:0 0 6px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+.owner-billing-detail .ob-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.owner-billing-detail .ob-stat { border:1px solid var(--line); border-radius:9px; padding:7px 8px; background:#fffdf8; }
+.owner-billing-detail .ob-stat span { display:block; color:var(--muted); font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+.owner-billing-detail .ob-stat strong { display:block; font-size:12px; margin-top:2px; font-variant-numeric:tabular-nums; }
+.owner-billing-detail .ob-table-wrap { max-height:190px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+.owner-billing-detail table { width:100%; border-collapse:collapse; font-size:10.5px; }
+.owner-billing-detail th { position:sticky; top:0; background:#fffdf8; text-align:left; padding:6px 7px; color:var(--muted); font-size:8.5px; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--line); }
+.owner-billing-detail td { padding:5px 7px; border-bottom:1px solid #ece5d8; font-variant-numeric:tabular-nums; vertical-align:top; }
+.owner-billing-detail tr:last-child td { border-bottom:0; }
+.owner-billing-detail tr.is-selected td { background:var(--green-soft); font-weight:750; }
+.owner-billing-detail .ob-note { color:var(--muted); font-size:10.5px; line-height:1.45; margin:6px 0 0; }
+.wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+.hero { padding:52px 0 28px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:40px; align-items:end; }
+.eyebrow { margin:0 0 10px; color:var(--green); text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:800; }
+h1,h2,h3 { font-family:Georgia, "Times New Roman", serif; letter-spacing:-.025em; margin:0; line-height:1.08; }
+h1 { font-size:clamp(42px, 6vw, 72px); font-weight:500; }
+h2 { font-size:clamp(30px, 4vw, 44px); font-weight:500; }
+h3 { font-size:22px; font-weight:600; }
+.lede { margin:18px 0 0; max-width:650px; font-size:18px; color:#3e4a43; }
+.hero-note { margin:0; color:var(--muted); font-size:12px; }
+.hero-card { background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:22px; box-shadow:var(--shadow); }
+.hero-card .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:800; }
+.hero-mini { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:15px; }
+.hero-mini div { border-top:1px solid var(--line); padding-top:10px; }
+.hero-mini strong { display:block; font:600 28px/1 Georgia, serif; }
+.hero-mini span { color:var(--muted); font-size:12px; }
+.hero-actions { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; align-items:center; }
+.btn { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:9px 15px; font-size:12px; font-weight:750; text-decoration:none; border:1px solid var(--line); background:var(--paper); cursor:pointer; }
+.btn.primary { background:var(--green); border-color:var(--green); color:#fff; }
+.section { padding:48px 0; border-top:1px solid var(--line); }
+.section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:22px; }
+.section-head p { max-width:600px; color:var(--muted); margin:8px 0 0; }
+.stats { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+.stat { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 8px 24px rgba(50,42,24,.05); }
+.stat strong { display:block; font:500 clamp(28px, 4vw, 40px)/1 Georgia, serif; }
+.stat .s-label { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--green); }
+.stat .s-sub { display:block; margin-top:8px; color:var(--muted); font-size:12px; }
+.insights { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:14px; }
+.insight { background:var(--green-soft); border:1px solid #c5dccf; border-radius:16px; padding:16px; font-size:13px; }
+.insight b { display:block; font-family:Georgia, serif; font-size:20px; font-weight:500; margin-bottom:4px; }
+.details-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+.detail-panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:17px; box-shadow:0 8px 24px rgba(50,42,24,.05); }
+.detail-panel h3 { font-size:21px; margin-bottom:3px; }
+.detail-sub { color:var(--muted); font-size:11.5px; margin:0 0 11px; }
+.detail-list { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.detail-list li { display:flex; justify-content:space-between; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding-top:7px; font-size:12px; }
+.detail-list li:first-child { border-top:0; padding-top:0; }
+.detail-list strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.detail-foot { margin-top:10px; color:var(--muted); font-size:11px; }
+.status-pill { display:inline-block; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.06em; padding:2px 6px; border-radius:999px; margin-top:6px; border:1px solid; }
+.status-pill.active { color:var(--green); background:var(--green-soft); border-color:#a8cdb8; }
+.status-pill.historical { color:var(--muted); background:#efebe2; border-color:#d6cfc0; }
+.status-pill.inactive { color:#7b7d75; background:#f2eee5; border-color:#d6cfc0; }
+.status-pill.defunct { color:#5f615a; background:#e2dfd5; border:1px dashed #b8b1a2; }
+/* Defunct: clearly disabled — grey, muted, bespoke struck-through name */
+.node.is-defunct { background:#e5e2d9; border:1px dashed #b6afa0; color:#64665f; box-shadow:none; opacity:.76; }
+.node.is-defunct:hover { transform:none; box-shadow:none; border-color:#aba393; }
+.node.is-defunct .n-name { text-decoration:line-through; text-decoration-thickness:1.5px; color:#5d5f58; }
+.node.is-defunct .n-value, .node.is-defunct .n-sub { color:#696b63; }
+.node.is-defunct .n-metric { color:#7b7d75; }
+.node.is-defunct .income-timeline { color:#858177; }
+.node.is-defunct .income-timeline .bar { fill:#8f8b80; }
+.node.is-defunct .income-timeline .zero { fill:#8f8b80; fill-opacity:.25; }
+.node.is-defunct .timeline-note { color:#7b7d75; }
+/* Inactive: very subtle — keep card readable, just slightly desaturated and quieter */
+.node.is-inactive { background:#fbf8f2; border-color:#e1dacc; box-shadow:0 4px 12px rgba(50,42,24,.02); }
+.node.is-inactive:hover { transform:none; box-shadow:0 6px 16px rgba(50,42,24,.05); border-color:#d3cbbb; }
+.node.is-inactive .n-name { color:#4d544e; }
+.node.is-inactive .n-value { color:#4b534c; }
+.node.is-inactive .n-sub, .node.is-inactive .n-metric { color:#8b8f88; }
+.node.is-inactive .status-pill.inactive { color:#8a8c84; background:#f7f4ec; border-color:#e2dccf; }
+.node.is-inactive .income-timeline { color:#b8b2a5; }
+.node.is-inactive .income-timeline .bar { fill:#c2bcae; }
+.node.is-inactive .income-timeline .zero { fill:#dcd6c9; fill-opacity:.35; }
+.node.is-inactive .timeline-note { color:#9fa097; }
+.timeline { display:grid; gap:0; border-left:2px solid var(--line); margin-left:8px; }
+.tl-item { display:grid; grid-template-columns:124px minmax(0,1fr); gap:18px; padding:14px 0 14px 18px; position:relative; }
+.tl-item::before { content:""; position:absolute; left:-6px; top:21px; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid var(--bg); }
+.tl-period { font:700 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--green); }
+.tl-body h3 { font-size:18px; font-family:inherit; font-weight:650; }
+.tl-body p { margin:5px 0 0; color:var(--muted); font-size:13px; }
+/* Territories: four columns from C, income last */
+.territories-wrap { overflow-x:auto; padding-bottom:4px; }
+.territories { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; min-width:860px; align-items:start; }
+.income-columns { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; align-items:start; min-width:1080px; }
+/* Shared income timeframe selector: three joined summary cards */
+.income-average-card { background:linear-gradient(135deg,#f1f8f3 0%,#fffdf8 68%); border:1px solid #b9d6c3; border-left:4px solid var(--income); border-radius:18px; padding:16px 18px; margin-bottom:14px; box-shadow:0 8px 24px rgba(50,42,24,.04); }
+.income-average-card .avg-header { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+.income-average-card .avg-header .tf-kicker { color:var(--income); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.income-average-card .avg-title { display:block; font:600 22px/1.1 Georgia, serif; letter-spacing:-.02em; margin-top:3px; }
+.income-average-card .avg-scope { display:block; color:var(--muted); font-size:11px; font-weight:700; margin-top:3px; }
+.income-average-card .avg-note { border:1px solid #b9d6c3; background:var(--income-soft); color:var(--income); border-radius:999px; padding:4px 8px; font-size:9.5px; font-weight:850; text-transform:uppercase; letter-spacing:.07em; white-space:nowrap; }
+.income-average-card > p { margin:8px 0 12px; color:var(--muted); font-size:11.5px; max-width:900px; }
+.income-average-card .avg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; align-items:stretch; }
+.income-average-card .avg-col { background:rgba(255,253,248,.72); border:1px solid #c9ddcf; border-radius:13px; padding:10px 11px; min-width:0; display:flex; flex-direction:column; }
+.income-average-card .avg-group { color:var(--income); font-size:9.5px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding-bottom:5px; border-bottom:1px solid #c9ddcf; margin-bottom:5px; }
+.income-average-card .avg-col-total { border-bottom:1px solid #e2ece4; padding-bottom:7px; margin-bottom:6px; }
+.income-average-card .avg-col-total span { display:block; color:var(--muted); font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
+.income-average-card .avg-col-total strong { display:block; font:600 18px/1.1 Georgia, serif; letter-spacing:-.02em; margin-top:3px; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-col-total small { display:block; color:var(--muted); font-size:9.5px; line-height:1.35; margin-top:3px; }
+.income-average-card ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.income-average-card li { display:flex; justify-content:space-between; gap:8px; font-size:10.5px; line-height:1.35; }
+.income-average-card li span { color:var(--muted); }
+.income-average-card li strong { font-weight:750; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.income-average-card li strong small { display:block; margin-top:2px; color:var(--muted); font-size:9px; font-weight:600; line-height:1.3; white-space:normal; }
+.income-average-card .avg-grand { margin-top:14px; padding-top:14px; border-top:2px solid var(--ink); display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.income-average-card .avg-grand-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.income-average-card .avg-grand-head .tf-kicker { font-size:10px; }
+.income-average-card .avg-grand-values { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:baseline; }
+.income-average-card .avg-grand-values div { display:flex; align-items:baseline; gap:6px; }
+.income-average-card .avg-grand-values span { color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+.income-average-card .avg-grand-values strong { font:600 clamp(22px,2.6vw,32px)/1 Georgia, serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-grand-sub { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; color:var(--muted); font-size:10.5px; }
+.income-average-card .avg-grand-sub span { font-weight:800; text-transform:uppercase; letter-spacing:.07em; font-size:9px; }
+.income-average-card .avg-grand-sub strong { color:var(--ink); font-weight:750; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-grand small { display:block; color:var(--muted); font-size:10px; line-height:1.4; }
+.timeframe-switch { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--paper); box-shadow:0 8px 24px rgba(50,42,24,.04); margin-bottom:10px; }
+.timeframe-switch.two-up { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.timeframe-card { border:0; border-left:1px solid var(--line); background:transparent; text-align:left; padding:15px 17px; cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:background .15s ease; }
+.timeframe-card:first-child { border-left:0; }
+.timeframe-card:hover { background:#faf5ea; }
+.timeframe-card.active { background:var(--income-soft); box-shadow:inset 0 -3px 0 var(--income); }
+.timeframe-card .tf-kicker { color:var(--income); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.timeframe-card .tf-title { font:600 20px/1.1 Georgia, serif; letter-spacing:-.02em; }
+.timeframe-card .tf-scope { color:var(--muted); font-size:11px; font-weight:700; }
+.timeframe-card p { margin:4px 0 0; color:var(--muted); font-size:11.5px; line-height:1.4; }
+.timeframe-card:focus-visible { outline:2px solid var(--income); outline-offset:-3px; }
+.node.is-violation { background:var(--rose-soft); border:2px solid var(--rose); color:var(--rose); }
+.tf-card-note { margin-top:10px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+.drawer-tf-title { margin-top:16px; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+.drawer-tf-list { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; }
+.drawer-tf-list li { display:flex; justify-content:space-between; gap:10px; padding:7px 9px; border:1px solid var(--line); border-radius:9px; font-size:11.5px; }
+.drawer-tf-list li.active { border-color:var(--income); background:var(--income-soft); }
+.drawer-tf-list strong { text-align:right; }
+.drawer-tf-list small { display:block; color:var(--muted); font-weight:500; }
+.lane { border-radius:20px; padding:12px; border:1px solid var(--line); background:rgba(255,253,248,.62); }
+.lane-title { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding:4px 5px 12px; }
+.lane-title i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+.lane-title small { margin-left:auto; color:var(--muted); font-weight:700; letter-spacing:.04em; }
+.lane.software .lane-title { color:var(--blue); } .lane.software .lane-title i { background:var(--blue); }
+.lane.education .lane-title { color:var(--education); } .lane.education .lane-title i { background:var(--education); }
+.lane.community .lane-title { color:var(--community); } .lane.community .lane-title i { background:var(--community); }
+.lane.income .lane-title { color:var(--income); } .lane.income .lane-title i { background:var(--income); }
+.lane-note { color:var(--muted); font-size:11px; margin:0 5px 12px; }
+.lane-list { display:grid; gap:10px; }
+.node { width:100%; text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px; cursor:pointer; box-shadow:0 6px 16px rgba(50,42,24,.04); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.node:hover { transform:translateY(-2px); box-shadow:var(--shadow); border-color:#c2b8a5; }
+.node .n-top { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+.node .n-name { font-weight:750; font-size:13.5px; }
+.node .n-value { font:600 27px/1 Georgia, serif; margin-top:8px; white-space:nowrap; }
+.node .n-metric { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+.node .n-value-row { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.node .n-value-row .n-value { margin-top:0; }
+.node .n-value-row .n-metric { font-size:10.5px; line-height:1.25; max-width:150px; }
+.node .n-sub { color:var(--muted); font-size:11.5px; margin-top:4px; }
+.node .n-spark { margin-top:10px; height:38px; }
+.node.software .n-spark { color:var(--blue); } .node.education .n-spark { color:var(--education); } .node.community .n-spark { color:var(--community); } .node.income .n-spark { color:var(--income); }
+.node .n-axis { display:flex; justify-content:space-between; color:var(--muted); font:10px ui-monospace, monospace; margin-top:3px; }
+.node .n-note { color:var(--muted); font-size:10.5px; margin-top:5px; }
+/* education sub-types */
+.edu-sub { display:grid; gap:10px; }
+.edu-sub .node { border-left:4px solid var(--education); }
+.edu-sub .node .n-value { font-size:30px; }
+/* income card timeline 2007-present */
+.income-card .n-value { font-size:26px; }
+.node .currency-breakdown { margin-top:4px; color:var(--muted); font-size:10px; font-weight:650; line-height:1.35; font-variant-numeric:tabular-nums; }
+.drawer .drawer-currency-breakdown { margin-top:4px; color:var(--muted); font-size:11px; font-weight:700; line-height:1.4; font-variant-numeric:tabular-nums; }
+.income-card .n-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:10.5px; margin-top:4px; gap:8px; }
+.income-card .n-note { margin-top:6px; }
+.income-card .timeline-note { color:var(--income); font-size:10px; font-weight:700; margin-top:6px; text-transform:uppercase; letter-spacing:.05em; }
+.income-timeline { margin-top:10px; color:var(--income); }
+.income-timeline svg { display:block; width:100%; height:54px; }
+.income-timeline .zero { fill:var(--income); fill-opacity:.18; }
+.income-timeline .bar { fill:var(--income); }
+/* support callout after income */
+.support { padding:52px 0; border-top:2px solid var(--ink); background:linear-gradient(135deg,#e9f2ea 0%,#f6efe2 100%); }
+.support-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:30px; align-items:center; }
+.support p { color:#48534c; margin:10px 0 0; font-size:14px; }
+.support-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.support-card { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow); }
+.support-card h3 { font-size:21px; margin-bottom:8px; }
+.support-card ul { margin:0; padding-left:18px; color:var(--muted); font-size:13px; }
+.support-card li { margin:6px 0; }
+.drawer-back { position:fixed; inset:0; background:rgba(25,30,25,.36); z-index:40; display:none; }
+.drawer { position:fixed; right:0; top:0; bottom:0; width:min(460px, 94vw); background:var(--paper); z-index:41; border-left:1px solid var(--line); box-shadow:-20px 0 60px rgba(0,0,0,.14); transform:translateX(105%); transition:transform .2s ease; padding:24px; overflow:auto; }
+body.drawer-open .drawer-back { display:block; }
+body.drawer-open .drawer { transform:none; }
+.drawer .close { float:right; border:1px solid var(--line); background:transparent; border-radius:50%; width:32px; height:32px; cursor:pointer; }
+.drawer .kicker { color:var(--green); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; }
+.drawer h3 { font-size:28px; margin-top:6px; }
+.drawer .big { font:500 38px/1 Georgia, serif; margin:18px 0 4px; }
+.drawer p { color:var(--muted); font-size:13px; }
+.drawer .chart { margin:16px 0; color:var(--green); }
+.footer { padding:30px 0 52px; color:var(--muted); font-size:12px; }
+@media (max-width:900px) { .hero,.support-grid,.details-grid { grid-template-columns:1fr; } .stats,.insights { grid-template-columns:1fr 1fr; } .topnav { display:none; } }
+@media (max-width:900px) { .income-average-card .avg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:700px) { .timeframe-switch, .timeframe-switch.two-up { grid-template-columns:1fr; } .timeframe-card { border-left:0; border-top:1px solid var(--line); } .timeframe-card:first-child { border-top:0; } .income-average-card .avg-grid { grid-template-columns:1fr; } }
+@media (max-width:600px) { .stats,.insights { grid-template-columns:1fr; } .tl-item { grid-template-columns:1fr; gap:4px; } }
+</style>
 </head>
-<body data-page="home" data-site="balupton">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="/" aria-label="impact home">
-        <span class="brand-mark" aria-hidden="true">B</span>
-        <span><strong>impact</strong><small>Benjamin Lupton</small></span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#experience">Experience</a>
-        <a href="#employee-income">Employee income</a>
-        <a href="#graphs">Graphs</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#funding">Funding</a>
-        <a href="#reach">Reach</a>
-        <a href="#datasets">Datasets</a>
-        <a href="#data">Data</a>
-        <a class="button small primary" href="https://github.com/sponsors/balupton">Sponsor</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
+<body data-page="home" data-host-site="balupton" data-production="true">
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand"><span class="brand-mark">i</span><span>impact</span></div>
+  <nav class="topnav"><a href="#glance">At a glance</a><a href="#details">Details</a><a href="#journey">Experience</a><a href="#bodies">Browse data</a><a href="#income">Income</a><a href="#support">Sponsor</a></nav>
+  <div class="seg currency-seg is-dim" id="currency-toggle" role="group" aria-label="Currency display" title="Historical ECB annual average rates — never modern spot rates">
+    <button type="button" data-currency="original">Original</button>
+    <button type="button" data-currency="USD">USD</button>
+    <button type="button" data-currency="AUD">AUD</button>
+  </div>
+</div></header>
+<main>
+  <div class="wrap">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Benjamin Lupton · all impact · public data · since 2006</p>
-          <h1>All of Benjamin Lupton's impact, measured in the open.</h1>
-          <p class="lede"><strong>Benjamin Lupton</strong> (<a href="https://github.com/balupton">@balupton</a>) builds open-source infrastructure through <strong>Bevry</strong> and under his own name: packages, tools, a public forum, channels, consulting work, and field observations. This is the full public record of that work and reach. For the Bevry-branded view, see <a href="https://impact.bevry.me/">impact.bevry.me</a>.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="https://github.com/sponsors/balupton">Sponsor on GitHub</a>
-            <a class="button secondary" href="https://bevry.me/fund">All funding options</a>
-            <a class="button ghost" href="#evidence">See the evidence ↓</a>
-          </div>
-          <p class="hero-note">Every figure is recorded from public APIs. No estimates. <span id="data-updated">Fetching snapshot metadata…</span></p>
-        </div>
-        <div class="hero-panel" aria-label="Headline impact">
-          <div class="hero-stat">
-            <span class="stat-label">npm downloads · all-time</span>
-            <strong id="hero-alltime-downloads">41.3B</strong>
-            <span class="stat-sub"><span id="hero-monthly-downloads">625.4M</span> downloads in the last 30 days</span>
-          </div>
-          <div class="hero-stat">
-            <span class="stat-label">npm package listings</span>
-            <strong id="hero-packages">322</strong>
-            <span class="stat-sub">across the <code>@bevryme</code> and <code>@balupton</code> maintainer scopes</span>
-          </div>
-          <div class="hero-stat">
-            <span class="stat-label">Owned open-source repositories</span>
-            <strong id="hero-repos">397</strong>
-            <span class="stat-sub"><span id="hero-stars">23,121</span> stars · <span id="hero-contributors">655</span> contributors</span>
-          </div>
-          <div class="hero-stat">
-            <span class="stat-label">Community forum views</span>
-            <strong id="hero-views">1.13M</strong>
-            <span class="stat-sub"><span id="hero-topics">648</span> public topics · <span id="hero-posts">1,392</span> posts</span>
-          </div>
-        </div>
+      <div>
+        <p class="eyebrow">Public impact record · snapshot <span id="snapshot-date">28 Dec 2026</span></p>
+        <h1 id="hero-title">The measurable impact of Benjamin Lupton.</h1>
+        <p class="lede" id="hero-lede">Verified public-API and owner records for packages, repositories, talks, community, reach, and income. Every number links to its source.</p>
+        <div class="hero-actions"><a class="btn primary" href="#details">See the current numbers ↓</a><a class="btn" href="#income">Income &amp; billing</a><span class="hero-note" id="site-caption"></span></div>
       </div>
+      <aside class="hero-card" aria-label="Snapshot at a glance">
+        <div class="label">Snapshot at a glance</div>
+        <div class="hero-mini" id="hero-mini"></div>
+        <p class="hero-note" style="margin-top:12px">No estimates. Private billing details, tax identifiers, and personal references are never published.</p>
+      </aside>
     </section>
 
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">What Benjamin builds</p>
-          <h2>Open-source maintenance, consulting, and community at internet scale.</h2>
-          <p>Benjamin Lupton founded Bevry to accelerate collaborative wisdom through open-source software, writing, and community. That work shows up in the dependency trees of countless applications, in the JavaScript and Rust ecosystems, in consulting and advisory work, and in Bevry's public forum and learning channels.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <p class="card-kicker">Bevry packages · npm</p>
-            <h3>Own packages under <code>@bevryme</code></h3>
-            <p>Focused utilities and tooling maintained by Bevry. Top packages by last-30-day downloads:</p>
-            <ul class="rank-list" id="top-bevry-packages">
-              <li><span>domain-browser</span><strong>51.3M</strong></li>
-              <li><span>binaryextensions</span><strong>24.8M</strong></li>
-              <li><span>textextensions</span><strong>24.6M</strong></li>
-              <li><span>editions</span><strong>23.5M</strong></li>
-              <li class="rank-total"><span>Total · 258 packages</span><strong>176.1M</strong></li>
-            </ul>
-            <p class="card-explore"><a id="explore-bevry-packages" href="#datasets" data-dataset-jump="packages" data-dataset-filter="@bevryme">Explore all 258 @bevryme packages →</a></p>
-          </article>
-          <article class="feature-card">
-            <p class="card-kicker">Associated packages · npm</p>
-            <h3>Packages connected to <code>@balupton</code></h3>
-            <p>Contributions, consulting, and legacy work across the ecosystem. Top packages by last-30-day downloads:</p>
-            <ul class="rank-list" id="top-balupton-packages">
-              <li><span>stream-browserify</span><strong>126.8M</strong></li>
-              <li><span>console-browserify</span><strong>52.2M</strong></li>
-              <li><span>tty-browserify</span><strong>51.4M</strong></li>
-              <li><span>vm-browserify</span><strong>49.5M</strong></li>
-              <li class="rank-total"><span>Total · 64 packages</span><strong>449.4M</strong></li>
-            </ul>
-            <p class="card-explore"><a id="explore-balupton-packages" href="#datasets" data-dataset-jump="packages" data-dataset-filter="@balupton">Explore all 64 @balupton packages →</a></p>
-          </article>
-          <article class="feature-card">
-            <p class="card-kicker">Repositories · GitHub</p>
-            <h3>Public repositories people star and fork</h3>
-            <p>Bevry's creations across its GitHub organisations, plus contributions to widely used repositories:</p>
-            <ul class="rank-list" id="top-repositories">
-              <li><span>browserstate/history.js</span><strong>10,635 ★</strong></li>
-              <li><span>docpad/docpad</span><strong>3,045 ★</strong></li>
-              <li><span>bevry/cson</span><strong>1,339 ★</strong></li>
-              <li><span>browserstate/ajaxify</span><strong>596 ★</strong></li>
-              <li class="rank-total"><span>Total · 397 repositories</span><strong>23,121 ★</strong></li>
-            </ul>
-            <p class="card-explore"><a id="explore-repositories" href="#datasets" data-dataset-jump="repositories-owned">Explore all 397 owned repositories →</a></p>
-          </article>
-        </div>
-      </div>
+    <section class="section" id="glance">
+      <div class="section-head"><div><p class="eyebrow">01 · Headline numbers</p><h2>What the record shows at a glance.</h2></div><p>Recorded totals for the selected view, updated <span id="snapshot-date-2">28 Dec 2026</span>. Open any number for its series and source.</p></div>
+      <div class="stats" id="hero-stats"></div>
+      <div class="insights" id="insights"></div>
     </section>
 
-    <section class="section alt" id="experience">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Experience &amp; backstory</p>
-          <h2>From open-source tooling to consulting, education, and community.</h2>
-          <p>Benjamin Lupton has worked in software since 2005 as an independent contractor, open-source maintainer, and founder of Bevry. This timeline records verified experience from his CV with public repository and link evidence where available; only factual, evidence-backed details are published here.</p>
-        </div>
-        <p class="muted small" id="career-meta">Loading experience…</p>
-        <div class="career-timeline" id="career-timeline">
-          <p class="muted small">Loading experience…</p>
-        </div>
-        <div class="career-grid">
-          <article class="panel">
-            <p class="card-kicker">Education</p>
-            <h3>Study</h3>
-            <ul class="career-list" id="career-education">
-              <li><strong>Curtin University</strong> — Bachelor of Science (Information Technology) <span class="muted small">(owner CV)</span></li>
-              <li><strong>TAFE</strong> — Diploma of Information Technology, Website Development <span class="muted small">(owner CV)</span></li>
-            </ul>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Technical focus</p>
-            <h3>Tools and disciplines</h3>
-            <p class="career-focus" id="career-focus"></p>
-          </article>
-        </div>
-        <p class="muted small"><a href="/v1/career.json">Experience JSON</a></p>
-      </div>
+    <section class="section" id="details">
+      <div class="section-head"><div><p class="eyebrow">02 · Current snapshot details</p><h2>Top packages, repositories, channels, and web traffic.</h2></div><p>Live details for the selected view. Full lists, filters, and JSON downloads are available from every card and the API links below.</p></div>
+      <div class="details-grid" id="details-grid"></div>
     </section>
 
-    <section class="section" id="employee-income">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Employee income · PAYG, not invoices</p>
-          <h2>Salary and wages outside the consulting invoices.</h2>
-          <p>Two employee/PAYG engagements are recorded separately from <code>bevry/billing</code> invoices: Platform Interactive (2008–2009) and News Corp via CXC Corporate Services (2017). Bevry Pty Ltd director salary/drawings are accounting artifacts of billing invoices and are not counted as separate employee income. Personal/tax identifiers and private details are not published.</p>
-        </div>
-        <div class="stat-row">
-          <div><strong id="employee-employers">2</strong><span>employers</span></div>
-          <div><strong id="employee-records">7</strong><span>records</span></div>
-          <div><strong id="employee-gross">$55,616.73</strong><span>recorded gross</span></div>
-          <div><strong id="employee-tax">$16,707</strong><span>tax withheld</span></div>
-          <div><strong id="employee-net">$38,899.73</strong><span>recorded net</span></div>
-        </div>
-        <div class="career-grid">
-          <article class="panel">
-            <p class="card-kicker">Nov 2008 – Jul 2009 · full-time employee</p>
-            <h3>Platform Interactive</h3>
-            <p>IT Specialist in Perth. 5 retained payslips (Nov 2008–Mar 2009): gross $15,507.73, tax withheld $2,371, net $13,126.73, employer super $1,395.69. 8 bank wage credits Dec 2008–Jul 2009 total $17,448.37. Offer letter: $40,000 salary + 9% super + $5,000 shares (forfeited). May 2010 email reports one $1,788 BT Super deposit.</p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">May 2017 – Jul 2017 · PAYG employee</p>
-            <h3>News Corp via CXC Corporate Services</h3>
-            <p>PAYG-employed through CXC Corporate Services for News Corp's TCOG Node.js template rendering service. 2 PAYG payment summaries: FY2016-17 gross $28,931 / tax $10,380; FY2017-18 gross $11,178 / tax $3,956. Total gross $40,109, tax $14,336, net $25,773.</p>
-          </article>
-        </div>
-        <p class="muted small">Bank wage credits observed: <strong id="employee-bank">$24,670.45</strong> · recorded employer super: <strong id="employee-super">$1,395.69</strong> · reported super deposit: <strong id="employee-super-deposit">$1,788</strong>. Owner-verified payslips, PAYG summaries, bank wage credits, and employment offer/contract records; personal/tax identifiers excluded.</p>
-        <p><a href="/v1/employee-income.json">Employee income JSON</a> · <a href="#graphs" data-graph-link="employee-income">Drill into employee income graph →</a> · <a href="#datasets" data-dataset-jump="employee-income">Open employee income dataset →</a></p>
-      </div>
+    <section class="section" id="journey">
+      <div class="section-head"><div><p class="eyebrow">03 · Experience</p><h2>Roles and projects, 2005–present.</h2></div><p>Verified entries from the CV. Unverified or legacy claims stay out of the public record.</p></div>
+      <div class="timeline" id="timeline"></div>
     </section>
 
-    <section class="section" id="graphs">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Interactive graphs</p>
-          <h2>Drill into every ecosystem, platform, package, and post.</h2>
-          <p>Interactive charts for every ecosystem and platform. Hover or focus any point for the exact recorded values, click a bar to drill into the items behind it, then open any package, repository, post, video, article, observation, or zone for its own graph, full metrics, and public source link. Where a platform exposes no public historical series, graphs show the recorded current values and say so explicitly.</p>
-        </div>
-        <div class="graph-explorer" id="graph-explorer">
-          <div class="graph-toolbar">
-            <nav class="graph-breadcrumb" id="graph-breadcrumb" aria-label="Graph drill path"></nav>
-            <span class="graph-status" id="graph-status" aria-live="polite">Loading complete graph data…</span>
-          </div>
-          <div id="graph-view">
-            <p class="muted small">Loading interactive graphs…</p>
-          </div>
-        </div>
-      </div>
+    <section class="section" id="bodies">
+      <div class="section-head"><div><p class="eyebrow">04 · Software, education, community &amp; reach</p><h2>What has been built, taught, and reached.</h2></div><p>Cards are ranked most impressive first within each column. Open any card for its own record, series, and source.</p></div>
+      <div class="territories-wrap"><div class="territories" id="territories-grid"></div></div>
     </section>
 
-    <section class="section alt" id="evidence">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">The evidence</p>
-          <h2>Measured impact, in public.</h2>
-          <p>Each banner is rendered live from the snapshot and links to its source JSON. Hover or focus a graph to inspect individual years.</p>
-        </div>
-        <div class="banner-grid">
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">npm · Bevry</p><h3>Bevry npm ecosystem</h3></div><div class="banner-links"><a href="/v1/npm/bevryme.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/bevryme.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="npm-bevryme">Drill down</a></div></div>
-            <div class="preview" data-scope="npm/bevryme" data-design="aurora" data-json="/v1/npm/bevryme.json"><img src="/v1/npm/bevryme.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Bevry npm ecosystem statistics: packages, monthly downloads, and all-time downloads by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">npm · Benjamin Lupton</p><h3>Associated npm ecosystem</h3></div><div class="banner-links"><a href="/v1/npm/balupton.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/npm/balupton.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="npm-balupton">Drill down</a></div></div>
-            <div class="preview" data-scope="npm/balupton" data-design="aurora" data-json="/v1/npm/balupton.json"><img src="/v1/npm/balupton.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Benjamin Lupton npm ecosystem statistics: packages, monthly downloads, and all-time downloads by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">GitHub · Bevry organisations</p><h3>Bevry creations</h3></div><div class="banner-links"><a href="/v1/repos/bevry-creations.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/bevry-creations.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="repos-bevry-creations">Drill down</a></div></div>
-            <div class="preview" data-scope="repos/bevry-creations" data-design="aurora" data-json="/v1/repos/bevry-creations.json"><img src="/v1/repos/bevry-creations.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Bevry creations statistics: repositories, stars, and contributors by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">GitHub · contributions</p><h3>Benjamin Lupton contributions</h3></div><div class="banner-links"><a href="/v1/repos/balupton-contributions.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/balupton-contributions.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="repos-balupton-contributions">Drill down</a></div></div>
-            <div class="preview" data-scope="repos/balupton-contributions" data-design="aurora" data-json="/v1/repos/balupton-contributions.json"><img src="/v1/repos/balupton-contributions.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Benjamin Lupton contributions statistics: repositories, commits, and issues by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">Funding · GitHub Sponsors</p><h3>GitHub Sponsors revenue</h3></div><div class="banner-links"><a href="/v1/sponsors.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="sponsors-github">Drill down</a></div></div>
-            <div class="preview" data-scope="sponsors" data-design="aurora" data-json="/v1/sponsors.json"><img src="/v1/sponsors.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="GitHub Sponsors revenue statistics: active sponsors, monthly sponsorship, and total sponsorship by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">Funding · Open Collective</p><h3>Open Collective revenue</h3></div><div class="banner-links"><a href="/v1/sponsors/opencollective.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/sponsors/opencollective.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="sponsors-opencollective">Drill down</a></div></div>
-            <div class="preview" data-scope="sponsors/opencollective" data-design="aurora" data-json="/v1/sponsors/opencollective.json"><img src="/v1/sponsors/opencollective.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Open Collective revenue statistics: active sponsors, monthly sponsorship, and total sponsorship by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">Community · Discourse</p><h3>Bevry Discourse community</h3></div><div class="banner-links"><a href="/v1/discourse.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/discourse.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="discourse">Drill down</a></div></div>
-            <div class="preview" data-scope="discourse" data-design="aurora" data-json="/v1/discourse.json"><img src="/v1/discourse.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Bevry Discourse community statistics: public topics, posts, and topic views by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">GitHub · owned repositories</p><h3>Owned repositories (extra scope)</h3></div><div class="banner-links"><a href="/v1/repos/owned.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/repos/owned.json" target="_blank" rel="noreferrer">JSON</a></div></div>
-            <div class="preview" data-scope="repos/owned" data-design="aurora" data-json="/v1/repos/owned.json"><img src="/v1/repos/owned.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Owned GitHub repositories statistics: repositories, stars, and contributors by year"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">Invoices · all projects</p><h3>All project invoices</h3></div><div class="banner-links"><a href="/v1/billing/balupton.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/billing/balupton.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="billing-balupton">Drill down</a></div></div>
-            <div class="preview" data-scope="billing/balupton" data-design="aurora" data-json="/v1/billing/balupton.json"><img src="/v1/billing/balupton.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="All project invoices statistics: all Bevry and non-Bevry projects, invoices, anonymised clients, and career yearly average billing since 2007"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">Invoices · non-Bevry projects</p><h3>Non-Bevry project invoices</h3></div><div class="banner-links"><a href="/v1/billing/consulting.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/billing/consulting.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="billing-consulting">Drill down</a></div></div>
-            <div class="preview" data-scope="billing/consulting" data-design="aurora" data-json="/v1/billing/consulting.json"><img src="/v1/billing/consulting.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Non-Bevry project invoices statistics: non-Bevry projects, invoices, anonymised clients, and career yearly average billing since 2007"></div>
-          </article>
-          <article class="banner-card">
-            <div class="banner-meta"><div><p class="card-kicker">Invoices · Bevry projects</p><h3>Bevry project invoices</h3></div><div class="banner-links"><a href="/v1/billing/bevry.svg?design=aurora" target="_blank" rel="noreferrer">SVG</a><a href="/v1/billing/bevry.json" target="_blank" rel="noreferrer">JSON</a><a href="#graphs" data-graph-link="billing-bevry">Drill down</a></div></div>
-            <div class="preview" data-scope="billing/bevry" data-design="aurora" data-json="/v1/billing/bevry.json"><img src="/v1/billing/bevry.svg?design=aurora&amp;theme=auto" width="1200" height="320" alt="Bevry project invoices statistics: invoices, anonymised clients, and career yearly average billing for Bevry projects since 2007"></div>
-          </article>
+    <section class="section" id="income">
+      <div class="section-head"><div><p class="eyebrow">05 · Income</p><h2>Projects, consulting, employee, and sponsor income.</h2></div><p>Four separate columns so unlike income is never combined. Average per career year is reference data in its own card above; the joined switch below filters every card in this pane between Active, Rolling 12 months, and Lifespan.</p></div>
+      <div class="income-average-card" id="income-average-card" aria-label="Average per career year reference"></div>
+      <div class="timeframe-switch" id="income-timeframes" role="group" aria-label="Income timeframe"></div>
+      <div class="territories-wrap"><div class="income-columns" id="income-columns"></div></div>
+    </section>
+  </div>
+
+  <section class="support" id="support">
+    <div class="wrap support-grid">
+      <div>
+        <p class="eyebrow">06 · Sponsor</p>
+        <h2>Sponsor open-source maintenance.</h2>
+        <p>Direct sponsorship funds ongoing maintenance across packages, repositories, Dorothy, writing, and public community work. Public sponsors are listed; private sponsors count only in totals.</p>
+        <div class="support-actions">
+          <a class="btn primary" href="https://github.com/sponsors/balupton" target="_blank" rel="noreferrer">Sponsor on GitHub</a>
+          <a class="btn" href="https://opencollective.com/bevry" target="_blank" rel="noreferrer">Open Collective</a>
+          <a class="btn" href="https://bevry.me/fund" target="_blank" rel="noreferrer">All funding options</a>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="funding">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Funding</p>
-          <h2>Fund the maintenance behind millions of installs.</h2>
-          <p>Bevry's work is public infrastructure. Sponsorship, grants, and paid partnerships fund maintenance, security triage, releases, documentation, and community work. GitHub Sponsors currently has a $500/month goal; the public numbers below show the gap honestly.</p>
-        </div>
-        <div class="funding-grid">
-          <article class="funding-card">
-            <p class="card-kicker">GitHub Sponsors</p>
-            <div class="funding-total"><strong id="funding-gh-monthly">$9</strong><span>per month</span></div>
-            <p class="muted"><span id="funding-gh-active">3</span> active sponsors · <span id="funding-gh-total">$12,114</span> all-time</p>
-            <div class="goal" aria-label="GitHub Sponsors goal">
-              <div class="goal-bar"><span id="funding-goal-fill" style="width:1%"></span></div>
-              <p class="small" id="funding-goal-text">$9 of $500 monthly goal</p>
-            </div>
-            <p><a class="button primary" href="https://github.com/sponsors/balupton">Sponsor on GitHub</a></p>
-          </article>
-          <article class="funding-card">
-            <p class="card-kicker">Open Collective</p>
-            <div class="funding-total"><strong id="funding-oc-monthly">$0</strong><span>per month</span></div>
-            <p class="muted"><span id="funding-oc-active">0</span> active sponsors · <span id="funding-oc-total">$160</span> all-time</p>
-            <p><a class="button secondary" href="https://opencollective.com/bevry">Contribute on Open Collective</a></p>
-          </article>
-          <article class="funding-card">
-            <p class="card-kicker">ThanksDev</p>
-            <div class="funding-total"><strong id="funding-td-30">$10.07</strong><span>last 30 days</span></div>
-            <p class="muted"><span id="funding-td-365">$219.74</span> last 365 days · <span id="funding-td-donors">11</span> donors in the last year</p>
-            <p class="muted small">Owner-dashboard history since <span id="funding-td-since">2022-12-26</span>: <span id="funding-td-total">$727.92</span> all-time · <span id="funding-td-payouts">$414</span> paid out · <span id="funding-td-balance">$315</span> current balance · Bevry account only.</p>
-            <p><a class="button secondary" href="https://thanks.dev/d/gh/bevry">See ThanksDev</a></p>
-          </article>
-          <article class="funding-card">
-            <p class="card-kicker">Liberapay</p>
-            <div class="funding-total"><strong id="funding-lp-receiving">$0</strong><span>weekly receiving</span></div>
-            <p class="muted"><span id="funding-lp-patrons">0</span> patrons</p>
-            <p><a class="button secondary" href="https://liberapay.com/bevry">Support on Liberapay</a></p>
-          </article>
-        </div>
-
-        <div class="funding-actions">
-          <a class="button primary" href="https://github.com/sponsors/balupton">Become a sponsor</a>
-          <a class="button secondary" href="https://bevry.me/fund">Browse every funding option</a>
-          <a class="button ghost" href="#why-fund">Why fund Bevry?</a>
-        </div>
-
-        <div class="split-grid">
-          <article class="panel">
-            <h3>Active ways to fund</h3>
-            <p class="muted small">Mirrored from <a href="https://bevry.me/fund">bevry.me/fund</a> and the <code>github-backers</code> defaults. Defunct services — including TideLift, whose lifter program ended December 2026 — are recorded on the <a href="https://discourse.bevry.me/t/bevrys-funding-services/649">Bevry funding post</a>, not listed here.</p>
-            <div id="funding-list" class="funding-list">
-              <p class="muted">Loading funding options…</p>
-            </div>
-          </article>
-          <article class="panel">
-            <h3>Public sponsors</h3>
-            <p class="muted small">Public sponsorship records only. Private sponsors count toward the totals above and are never disclosed. <span id="sponsor-total-note"></span></p>
-            <div id="sponsor-lists" class="sponsor-lists">
-              <p class="muted">Loading public sponsors…</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="why-fund">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">For sponsors, grant programs, advertisers, and partners</p>
-          <h2>Use this page as the evidence base.</h2>
-        </div>
-        <div class="feature-grid four">
-          <article class="feature-card">
-            <p class="card-kicker">Sponsorship</p>
-            <h3>Keep maintenance sustainable</h3>
-            <p>Recurring support funds dependency updates, security triage, releases, documentation, and responsive community support across Bevry's packages.</p>
-          </article>
-          <article class="feature-card">
-            <p class="card-kicker">OSS grants &amp; AI lab programs</p>
-            <h3>Evidence for applications</h3>
-            <p>Grant reviewers can verify installs, packages, repositories, commits, contributors, community activity, and current reach from public APIs.</p>
-          </article>
-          <article class="feature-card">
-            <p class="card-kicker">Advertising &amp; partnerships</p>
-            <h3>Reach developers directly</h3>
-            <p>Discuss sponsorship placements or partnerships across Bevry's video channels, Twitch livestreams, Discourse forum, and open-source repositories.</p>
-          </article>
-          <article class="feature-card">
-            <p class="card-kicker">Support &amp; bounties</p>
-            <h3>Fund specific issues</h3>
-            <p>Book paid support or post a bounty for a specific issue or feature through the services listed at <a href="https://bevry.me/fund">bevry.me/fund</a>.</p>
-          </article>
-        </div>
-        <div class="callout">
-          <div>
-            <h3>Ready to sponsor or partner?</h3>
-            <p>Start with <a href="https://github.com/sponsors/balupton">GitHub Sponsors</a>, use any option at <a href="https://bevry.me/fund">bevry.me/fund</a>, or contact <a href="https://github.com/balupton">@balupton</a> on <a href="https://discourse.bevry.me/u/balupton">Bevry Discourse</a>.</p>
-          </div>
-          <a class="button primary" href="https://github.com/sponsors/balupton">Sponsor on GitHub</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="reach">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Reach &amp; more open-source work</p>
-          <h2>Audience, channels, and newer ecosystems.</h2>
-          <p>Current audience data from public platform pages and Cloudflare analytics, plus Rust crates managed by Benjamin Lupton on crates.io. No fabricated history: sources without public series are labelled as current snapshots.</p>
-        </div>
-        <div class="reach-grid">
-          <article class="panel">
-            <p class="card-kicker">Cloudflare web analytics</p>
-            <h3>Web reach across Bevry domains</h3>
-            <div class="stat-row">
-              <div><strong id="cf-requests">—</strong><span>requests</span></div>
-              <div><strong id="cf-pageviews">—</strong><span>page views</span></div>
-              <div><strong id="cf-uniques">—</strong><span>avg daily uniques</span></div>
-            </div>
-            <p class="muted small" id="cf-meta">28-day aggregate across active Bevry domains.</p>
-            <p><a href="/v1/cloudflare.json">Cloudflare JSON</a> · <a href="/v1/billing.json">Billing JSON</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Discourse community</p>
-            <h3>Bevry Discourse forum</h3>
-            <div class="stat-row">
-              <div><strong id="reach-discourse-topics">648</strong><span>public topics</span></div>
-              <div><strong id="reach-discourse-posts">1,392</strong><span>posts</span></div>
-              <div><strong id="reach-discourse-views">1.13M</strong><span>topic views</span></div>
-            </div>
-            <p class="muted small"><span id="reach-discourse-users">163</span> registered users on <a href="https://discourse.bevry.me">discourse.bevry.me</a>.</p>
-            <p><a href="/v1/discourse.json">Discourse JSON</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">YouTube</p>
-            <h3>Bevry &amp; Benjamin Lupton channels</h3>
-            <div class="stat-row">
-              <div><strong id="yt-subscribers">848</strong><span>subscribers</span></div>
-              <div><strong id="yt-videos">204</strong><span>videos</span></div>
-              <div><strong id="yt-views">177,906</strong><span>total views</span></div>
-            </div>
-            <p class="muted small"><strong id="yt-avg-views">872</strong> average views per video across <span id="yt-channel-count">4</span> channels · <span id="yt-videos-listed">203</span> videos listed with per-video views.</p>
-            <p class="muted small">Owner-signed-in YouTube Studio · last 28 days: <strong id="yt-studio-views">243</strong> views · <strong id="yt-studio-watch">5.1</strong> watch hours · <strong id="yt-studio-audience">118</strong> monthly audience · <strong id="yt-studio-net-subs">-3</strong> net subscribers.</p>
-            <div id="youtube-channels" class="link-list">
-              <a href="https://www.youtube.com/user/balupton">Benjamin Lupton <span>421 subscribers · 41 videos</span></a>
-              <a href="https://www.youtube.com/channel/UC0HLq-UQ49GA43aHbxJlXNg">Bevry Backstage <span>5 subscribers · 30 videos</span></a>
-              <a href="https://www.youtube.com/@bevry-study-group">Bevry Study Group <span>398 subscribers · 127 videos</span></a>
-              <a href="https://www.youtube.com/@bevry-readings">Bevry Readings <span>24 subscribers · 6 videos</span></a>
-            </div>
-            <p><a href="/v1/social.json">Social JSON</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Twitch</p>
-            <h3>Livestream community</h3>
-            <div class="stat-row two">
-              <div><strong id="twitch-followers">63</strong><span>followers</span></div>
-              <div><strong id="twitch-created">Aug 2015</strong><span>on Twitch since</span></div>
-            </div>
-            <p class="muted small">Channel: <a href="https://www.twitch.tv/balupton/about">twitch.tv/balupton</a> · audience reach is the current follower count; Twitch exposes no public historical series.</p>
-            <p><a href="/v1/social.json">Social JSON</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Medium</p>
-            <h3>Medium writing &amp; audience</h3>
-            <div class="stat-row two">
-              <div><strong id="medium-followers">1,193</strong><span>followers</span></div>
-              <div><strong id="medium-subscribers">1</strong><span>email subscribers</span></div>
-            </div>
-            <div class="stat-row two">
-              <div><strong id="medium-views">55,164</strong><span>total story views</span></div>
-              <div><strong id="medium-reads">19,850</strong><span>total reads</span></div>
-            </div>
-            <p class="muted small"><span id="medium-articles-count">51</span> stories with lifetime stats · avg <span id="medium-avg-views">1,082</span> views · <span id="medium-export-count">96</span> published posts in the Medium export (including replies) · latest <span id="medium-latest">Dec 2024</span>.</p>
-            <p class="muted small"><a href="https://medium.com/@balupton">medium.com/@balupton</a> · owner-verified creator Stats and Audience data; monthly December 2026: <span id="medium-monthly-views">28</span> views, <span id="medium-monthly-reads">6</span> reads, <span id="medium-monthly-followers">-1</span> followers.</p>
-            <ul class="article-list" id="medium-articles">
-              <li><a href="https://medium.com/@balupton">Read stories on Medium</a></li>
-            </ul>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Bluesky &amp; iNaturalist</p>
-            <h3>Conversation and field observations</h3>
-            <div class="stat-row two">
-              <div><strong id="bsky-followers">30</strong><span>Bluesky followers</span></div>
-              <div><strong id="bsky-posts">19</strong><span>Bluesky posts</span></div>
-            </div>
-            <p class="muted small" id="bsky-engagement">14 engagements across 19 posts · 7 likes · 6 replies · 1 repost · 0 quotes</p>
-            <div class="stat-row two">
-              <div><strong id="inat-observations">887</strong><span>iNaturalist observations</span></div>
-              <div><strong id="inat-species">517</strong><span>species observed</span></div>
-            </div>
-            <p class="muted small" id="inat-engagement">3,212 photos · 12 faves · 43 comments across 887 observations · 606 species in listed observations</p>
-            <p class="muted small"><a href="https://bsky.app/profile/balupton.bsky.social">@balupton.bsky.social</a> · <a href="https://www.inaturalist.org/people/balupton">iNaturalist/balupton</a></p>
-            <p><a href="/v1/social.json">Social JSON</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Rust crates · crates.io</p>
-            <h3>Crates maintained by balupton</h3>
-            <div class="stat-row">
-              <div><strong id="crates-count">3</strong><span>crates</span></div>
-              <div><strong id="crates-alltime">168</strong><span>all-time downloads</span></div>
-              <div><strong id="crates-recent">32</strong><span>last 90 days</span></div>
-            </div>
-            <ul class="article-list" id="crates-list">
-              <li><a href="https://crates.io/crates/aural">aural</a> · 126 downloads</li>
-              <li><a href="https://crates.io/crates/plex-media-location-rename">plex-media-location-rename</a> · 27 downloads</li>
-              <li><a href="https://crates.io/crates/macos-tcc">macos-tcc</a> · 15 downloads</li>
-            </ul>
-            <p><a href="/v1/crates.json">Rust crates JSON</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Talks, training &amp; workshops</p>
-            <h3>Education &amp; speaking record</h3>
-            <div class="stat-row">
-              <div><strong id="edu-delivered">28</strong><span>delivered records</span></div>
-              <div><strong id="edu-talks">18</strong><span>talks</span></div>
-              <div><strong id="edu-workshops">6</strong><span>workshops</span></div>
-            </div>
-            <p class="muted small"><span id="edu-trainings">4</span> trainings/mentoring · <span id="edu-proposals">11</span> proposals · <span id="edu-host-years">32 hosts across 9 active years (2011–2026)</span> · <span id="edu-campjs">6</span> CampJS records · <span id="edu-plug">2</span> PLUG talks · <span id="edu-billing">Education billing: 3 invoice mentions · AUD 832.80</span>.</p>
-            <div class="stat-row">
-              <div><strong id="edu-slides">10</strong><span>Slides.com decks</span></div>
-              <div><strong id="edu-slides-delivered">5</strong><span>delivered talks/workshops</span></div>
-              <div><strong id="edu-slides-proposals">4</strong><span>proposals not given</span></div>
-            </div>
-            <p class="muted small"><span id="edu-slides-resources">1</span> demo/resource deck · <span id="edu-slides-views">34,211</span> current views · <a href="https://slides.com/balupton">slides.com/balupton</a> (decks include proposals that never became talks; proposals are not counted as delivered).</p>
-            <p class="muted small">Recorded from public event/talk records, Slides.com, public gists, owner email archive (CampJS, PLUG, conferences, workshops), videos, and anonymised Education billing aggregates.</p>
-            <p><a href="/v1/education.json">Education JSON</a> · <a href="#graphs" data-graph-link="education">Drill into education graph →</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">GitHub Gists</p>
-            <h3>Code snippets &amp; notes</h3>
-            <div class="stat-row">
-              <div><strong id="gist-count">329</strong><span>public gists</span></div>
-              <div><strong id="gist-files">690</strong><span>files</span></div>
-              <div><strong id="gist-stars">1,052</strong><span>stars</span></div>
-            </div>
-            <p class="muted small"><span id="gist-forks">219</span> forks · <span id="gist-comments">367</span> comments · <span id="gist-talk-training">17</span> talk/training gists · since <span id="gist-since">2010</span>.</p>
-            <p class="muted small"><a href="https://gist.github.com/balupton">gist.github.com/balupton</a> · current counts from the GitHub Gists API and public gist pages.</p>
-            <p><a href="/v1/gists.json">Gists JSON</a> · <a href="#graphs" data-graph-link="gists">Drill into gists graph →</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Stack Exchange</p>
-            <h3>Reputation &amp; answers</h3>
-            <div class="stat-row">
-              <div><strong id="stack-so-rep">49,209</strong><span>Stack Overflow reputation</span></div>
-              <div><strong id="stack-so-answers">326</strong><span>answers</span></div>
-              <div><strong id="stack-so-badges">355</strong><span>badges</span></div>
-            </div>
-            <p class="muted small"><span id="stack-accounts">58</span> network accounts · <span id="stack-total-rep">57,626</span> total reputation · <span id="stack-questions">76</span> Stack Overflow questions · verified via the Stack Exchange API.</p>
-            <p class="muted small"><a href="https://stackoverflow.com/users/130638/balupton">stackoverflow.com/users/130638/balupton</a> · public Stack Exchange API.</p>
-            <p><a href="/v1/stackexchange.json">Stack Exchange JSON</a> · <a href="#graphs" data-graph-link="stackexchange">Drill into Stack Exchange graph →</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">GitLab</p>
-            <h3>Projects &amp; contributions</h3>
-            <div class="stat-row">
-              <div><strong id="gitlab-projects">2</strong><span>personal projects</span></div>
-              <div><strong id="gitlab-contributed">1</strong><span>contributed project</span></div>
-              <div><strong id="gitlab-stars">191</strong><span>stars</span></div>
-            </div>
-            <p class="muted small"><span id="gitlab-followers">0</span> followers · <span id="gitlab-following">1</span> following · member since <span id="gitlab-member">2013-12-12</span> · <span id="gitlab-contributions">2</span> contributions in last 12 months.</p>
-            <p class="muted small"><a href="https://gitlab.com/balupton">gitlab.com/balupton</a> · public GitLab API and profile.</p>
-            <p><a href="/v1/gitlab.json">GitLab JSON</a> · <a href="#graphs" data-graph-link="gitlab">Drill into GitLab graph →</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">ResearchGate</p>
-            <h3>Academic profile</h3>
-            <div class="stat-row">
-              <div><strong id="rg-followers">20</strong><span>followers</span></div>
-              <div><strong id="rg-following">25</strong><span>following</span></div>
-              <div><strong id="rg-citations">0</strong><span>citations</span></div>
-            </div>
-            <p class="muted small">h-index <span id="rg-hindex">0</span> · <span id="rg-disciplines">3</span> disciplines · <span id="rg-affiliations">1</span> present affiliation: Bevry, Founder since July 2011 · <span id="rg-items">0</span> public research items.</p>
-            <p class="muted small"><a href="https://www.researchgate.net/profile/Benjamin-Lupton">researchgate.net/profile/Benjamin-Lupton</a> · owner-signed-in profile page.</p>
-            <p><a href="/v1/researchgate.json">ResearchGate JSON</a> · <a href="#graphs" data-graph-link="researchgate">Drill into ResearchGate graph →</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Coda Packs</p>
-            <h3>Published Coda Packs &amp; sales</h3>
-            <div class="stat-row">
-              <div><strong id="coda-published">6</strong><span>published packs</span></div>
-              <div><strong id="coda-releases">75</strong><span>public releases</span></div>
-              <div><strong id="coda-paid-subs">29</strong><span>paid subscriptions observed</span></div>
-            </div>
-            <p class="muted small"><strong id="coda-mrr">$304</strong> gross MRR · <strong id="coda-net-mrr">$212.80</strong> net after Coda's 30% fee · <span id="coda-sale-notifications">27</span> owner-verified sale notifications observed (2025-04-23; customer names withheld) · <span id="coda-draft-packs">4</span> repository draft packs.</p>
-            <p class="muted small">Stripe Express exports (<span id="coda-stripe-first">2022-12-07</span> to <span id="coda-stripe-last">2026-12-26</span>): <strong id="coda-stripe-payments">1,520</strong> payments, <strong id="coda-stripe-refunds">86</strong> refunds, <strong id="coda-stripe-payout-count">46</strong> payouts · <strong id="coda-stripe-net">AUD 9,439.13</strong> net receipts · <strong id="coda-stripe-payouts">AUD 8,627.18</strong> paid out · <strong id="coda-stripe-balance">AUD 811.95</strong> remaining balance · trailing 12 months <strong id="coda-stripe-trailing">AUD 1,409.59</strong> net. Customer/payer identifiers and bank details withheld.</p>
-            <p class="muted small"><a href="https://coda.io/@balupton/packs">coda.io/@balupton/packs</a> · <a href="https://github.com/bevry/coda-packs">bevry/coda-packs</a> · <span id="coda-repo-stars">14</span> stars.</p>
-            <p><a href="/v1/coda.json">Coda Packs JSON</a> · <a href="#graphs" data-graph-link="coda-packs">Drill into Coda Packs graph →</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Consulting &amp; billing</p>
-            <h3>Consulting &amp; billing, anonymised (bevry + consulting + balupton)</h3>
-            <p class="muted small">Anonymised invoice counts and amounts from <a href="https://github.com/bevry/billing">bevry/billing</a>. Yearly averages divide by every career year since 2007 (20 years), including years with no invoice; all-time totals are not annual income. Three views: <em>bevry</em> (Bevry projects), <em>consulting</em> (non-Bevry projects), and <em>balupton</em> (all projects). Client, project, and invoice details stay private. Classification and methodology live in the <a href="https://github.com/bevry-vibes/impact#data-and-methodology">repository</a>.</p>
-            <div id="billing-providers" class="billing-providers">
-              <p class="muted small">Loading anonymised consulting totals…</p>
-            </div>
-            <p><a href="/v1/billing.json">Billing JSON</a></p>
-          </article>
-          <article class="panel">
-            <p class="card-kicker">Social profiles</p>
-            <h3>Follow and connect</h3>
-            <div id="social-links" class="link-list">
-              <a href="https://github.com/balupton">GitHub · @balupton</a>
-              <a href="https://github.com/bevry">GitHub · @bevry</a>
-              <a href="https://x.com/balupton">X · @balupton</a>
-              <a href="https://x.com/BevryMe">X · @BevryMe</a>
-              <a href="https://bsky.app/profile/balupton.bsky.social">Bluesky · @balupton.bsky.social</a>
-              <a href="https://www.inaturalist.org/people/balupton">iNaturalist · balupton</a>
-              <a href="https://medium.com/@balupton">Medium · @balupton</a>
-              <a href="https://discourse.bevry.me">Discourse · Bevry forum</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="datasets">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Complete public analytics dataset</p>
-          <h2>Every package, repository, post, video, and zone behind the numbers.</h2>
-          <p>Browse the complete public records behind these metrics. Every row links to its public source for verification. This includes both Benjamin Lupton's personal work and Bevry's work. Only billing and sponsorship details that are not marked public stay private: public sponsor records are listed and billing values are anonymised aggregates.</p>
-        </div>
-        <div class="dataset-explorer" id="dataset-explorer">
-          <div class="dataset-tabs" id="dataset-tabs" role="tablist" aria-label="Public datasets"></div>
-          <div class="dataset-toolbar">
-            <label for="dataset-search">Search this dataset <input id="dataset-search" type="search" placeholder="Filter rows…" autocomplete="off"></label>
-            <span class="dataset-count" id="dataset-count" aria-live="polite"></span>
-          </div>
-          <div class="dataset-table-wrap">
-            <table class="dataset-table" id="dataset-table">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="dataset-note muted small" id="dataset-note"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="data">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Open data &amp; methodology</p>
-          <h2>Inspect every number.</h2>
-          <p>The snapshot refreshes daily from public sources. Download totals are recorded values, never estimates. Private sponsor identities stay out of public lists but count in aggregate totals.</p>
-        </div>
-        <div class="docs-grid">
-          <article class="panel">
-            <h3>JSON endpoints</h3>
-            <p>Every banner has a matching JSON endpoint with metrics, yearly series, and source details.</p>
-            <ul class="endpoint-list">
-              <li><a href="/v1/index.json">/v1/index.json</a> — headline metrics and endpoint list</li>
-              <li><a href="/v1/snapshot.json">/v1/snapshot.json</a> — complete snapshot</li>
-              <li><a href="/v1/npm/bevryme.json">/v1/npm/bevryme.json</a> · <a href="/v1/npm/balupton.json">/v1/npm/balupton.json</a></li>
-              <li><a href="/v1/repos/bevry-creations.json">/v1/repos/bevry-creations.json</a> · <a href="/v1/repos/balupton-contributions.json">/v1/repos/balupton-contributions.json</a></li>
-              <li><a href="/v1/sponsors.json">/v1/sponsors.json</a> · <a href="/v1/sponsors/opencollective.json">/v1/sponsors/opencollective.json</a></li>
-              <li><a href="/v1/discourse.json">/v1/discourse.json</a> · <a href="/v1/crates.json">/v1/crates.json</a></li>
-              <li><a href="/v1/social.json">/v1/social.json</a> · <a href="/v1/gists.json">/v1/gists.json</a> · <a href="/v1/education.json">/v1/education.json</a> · <a href="/v1/stackexchange.json">/v1/stackexchange.json</a> · <a href="/v1/gitlab.json">/v1/gitlab.json</a> · <a href="/v1/researchgate.json">/v1/researchgate.json</a> · <a href="/v1/cloudflare.json">/v1/cloudflare.json</a> · <a href="/v1/funding.json">/v1/funding.json</a></li>
-              <li><a href="/v1/billing.json">/v1/billing.json</a> · <a href="/v1/billing/balupton.json">/v1/billing/balupton.json</a> · <a href="/v1/billing/consulting.json">/v1/billing/consulting.json</a> · <a href="/v1/billing/bevry.json">/v1/billing/bevry.json</a> · <a href="/v1/tidelift.json">/v1/tidelift.json</a></li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Sources</h3>
-            <ul class="source-list">
-              <li><a href="https://packages.ecosyste.ms">packages.ecosyste.ms</a>, <a href="https://repos.ecosyste.ms">repos.ecosyste.ms</a>, <a href="https://commits.ecosyste.ms">commits.ecosyste.ms</a>, <a href="https://issues.ecosyste.ms">issues.ecosyste.ms</a></li>
-              <li><a href="https://api.npmjs.org/downloads/point">npm downloads API</a> and <a href="https://api.github.com">GitHub API</a> / GraphQL</li>
-              <li><a href="https://opencollective.com/bevry">Open Collective GraphQL</a>, <a href="https://thanks.dev/d/gh/bevry">ThanksDev</a>, <a href="https://liberapay.com/bevry/public.json">Liberapay</a>, <a href="https://bevry.me/fund">bevry.me/fund</a></li>
-              <li><a href="https://discourse.bevry.me">discourse.bevry.me</a> public JSON, <a href="https://crates.io">crates.io API</a>, <a href="https://slides.com/balupton">slides.com/balupton</a> public talk-slide decks</li>
-              <li><a href="https://www.youtube.com">YouTube</a> public channel pages, <a href="https://www.twitch.tv/balupton">Twitch</a>, <a href="https://medium.com/@balupton">Medium RSS</a>, <a href="https://bsky.app/profile/balupton.bsky.social">Bluesky</a>, <a href="https://www.inaturalist.org/people/balupton">iNaturalist</a></li>
-              <li><a href="https://www.cloudflare.com">Cloudflare</a> zone HTTP analytics (28-day window) and Worker analytics</li>
-              <li><a href="https://github.com/bevry/billing">bevry/billing</a> anonymised consulting aggregates and <a href="https://tidelift.com/lifter/income">TideLift</a> / <a href="https://tidelift.hyperwallet.com/hw2web/receipts/receiptList.xhtml">Hyperwallet</a> historical owner-verified snapshots (TideLift lifter program defunct Dec 2026)</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Method notes</h3>
-            <ul class="source-list">
-              <li>Cloudflare visitor counts are daily uniques summed across zones and days; the headline shows the daily average.</li>
-              <li>YouTube, Twitch, and Medium publish current totals only; no yearly series is invented.</li>
-              <li>Medium's public RSS feed exposes the latest 10 stories; follower and total-story counts need a Medium API token.</li>
-              <li>crates.io download history starts with the first crate publication in 2026.</li>
-              <li>TideLift lifter program is defunct as of December 2026; the owner-verified income and Hyperwallet receipt figures are retained as a historical snapshot in <a href="/v1/tidelift.json">/v1/tidelift.json</a>. Hyperwallet's receipt list has a limited date range.</li>
-              <li>Slides.com decks are classified as delivered talk/workshop slides, proposals not given, or demo/resource decks; proposals are not counted as delivered talks. View counts are current public Slides.com counts.</li>
-              <li>GitHub Sponsors total sponsorship is a calculated replay of public activity events; see the full methodology in the snapshot.</li>
-            </ul>
-            <p class="small">Code: <a href="https://github.com/bevry-vibes/impact">bevry-vibes/impact</a> · <a href="/preview">Owner design preview</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p>Built by <a href="https://github.com/balupton">Benjamin Lupton</a> · Code licensed under RPL-1.5 · Data from public APIs, updated daily.</p>
-      <p><a href="https://impact.bevry.me/">Bevry impact</a> · <a href="https://github.com/bevry-vibes/impact">Source</a> · <a href="/v1/index.json?v=20261228t">API</a> · <a href="/preview">Owner preview</a></p>
+      <aside class="support-card">
+        <h3>Where support goes</h3>
+        <ul>
+          <li>Open-source maintenance across packages, repositories, crates, and Dorothy.</li>
+          <li>Public writing, community, education, and openly documented impact data.</li>
+          <li>No sponsorship is treated as consulting income; every source stays separate in the income timeline.</li>
+        </ul>
+      </aside>
     </div>
-  </footer>
-  <script src="/app.js?v=20261228t"></script>
-  <script src="/graphs.js?v=20261228t"></script>
+    <div class="wrap footer-row"><p class="footer" style="border-top:1px solid var(--line);padding-top:18px;margin-top:26px">Method: public APIs first; owner-verified snapshots clearly labelled; no estimates, client identities, tax identifiers, or personal references; retired or unverifiable legacy claims are omitted. · <a href="https://github.com/bevry-vibes/impact">Source</a> · <a href="/v1/index.json">API</a> · <a href="https://impact.bevry.me/">Bevry impact</a></p><div class="footer-owner"><button type="button" class="owner-access" id="owner-access-button" data-owner-open>Owner sign in</button></div></div>
+  </section>
+
+
+</main>
+<div class="drawer-back" id="drawer-back"></div><aside class="drawer" id="drawer" aria-live="polite"></aside>
+<div class="owner-modal-back" id="owner-modal-back"></div><div class="owner-modal" id="owner-modal" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title"></div>
+<script src="/impact-data.js"></script><script src="/impact-common.js"></script>
+<script>
+(function () {
+  const { esc, num, money, siteData, sparkline, barChart, lineChart } = window.MockupCommon;
+  const M = window.IMPACT_MOCKUP;
+  function detectDefaultCurrency() {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    let region = "";
+    try { region = new Intl.Locale(navigator.language || "en").region || ""; } catch {}
+    if (!region && /[-_](AU|US)$/i.test(navigator.language || "")) region = (navigator.language || "").slice(-2).toUpperCase();
+    if (tz.startsWith("Australia/") || region === "AU") return "AUD";
+    if (tz.startsWith("America/") || region === "US") return "USD";
+    return "original";
+  }
+  const OWNER_EMAILS = ["b@lupton.cc", "b@bevry.me"];
+  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, incomeTimeframe: "active", currency: detectDefaultCurrency(), owner: null };
+  const $ = (id) => document.getElementById(id);
+  const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
+  function incomeTimeline(series, isMoney, label) {
+    const pts = series || [];
+    if (!pts.length) return "";
+    const W = 260, H = 54, left = 4, right = 4, bottom = 14, top = 4;
+    const max = Math.max(...pts.map((p) => Number(p.value) || 0), 1);
+    const step = (W - left - right) / pts.length;
+    const barW = Math.max(4, step - 2);
+    const bars = pts.map((p, i) => {
+      const value = Number(p.value) || 0;
+      const h = value > 0 ? Math.max(4, (value / max) * (H - top - bottom)) : 2;
+      const x = left + i * step + 1;
+      const y = H - bottom - h;
+      return `<rect class="${value > 0 ? "bar" : "zero"}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"><title>${esc(p.label)}: ${isMoney ? money(value) : num(value)}</title></rect>`;
+    }).join("");
+    return `<div class="income-timeline" aria-label="${esc(label)} 2007 to 2026"> <svg viewBox="0 0 ${W} ${H}" width="100%" height="54" role="img">${bars}<text x="${left}" y="${H - 2}" font-size="9" fill="currentColor" fill-opacity=".65">2007</text><text x="${W - right}" y="${H - 2}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity=".65">2026</text></svg></div>`;
+  }
+  const compact = (value) => {
+    const v = Number(value) || 0;
+    if (Math.abs(v) >= 1e9) return (v / 1e9).toFixed(2).replace(/\.?0+$/, "") + "B";
+    if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    if (Math.abs(v) >= 1e3) return (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+    return String(Math.round(v));
+  };
+  const fmtAmount = (amount) => Number(amount).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(Number(amount)) ? 0 : 2, maximumFractionDigits: 2 });
+  const fmtCurrency = (item) => `${item.currency} ${fmtAmount(item.amount)}`;
+  const fmtCurrencyList = (items) => (items || []).map(fmtCurrency).join(" · ");
+  const RATE_RANGES = {
+    "billing-bevry": "2013-2014",
+    "coda-packs-income": "2022-2026",
+    tidelift: "2022-2026",
+    "employee-platform-interactive": "2008-2009",
+    "employee-news-corp-cxc": "2017-2017",
+    "sponsors-github": "2019-2026",
+    "sponsors-opencollective": "2016-2026",
+    "sponsors-thanksdev": "2022-2026",
+    "sponsors-liberapay": "2022-2026",
+  };
+  const DEFAULT_RATE_RANGE = "2007-2026";
+  function rateRangeFor(eco, tfKey) {
+    if (!eco) return DEFAULT_RATE_RANGE;
+    if (tfKey === "active") return eco.id === "coda-packs-income" ? "2025-2025" : "2026-2026";
+    if (tfKey === "rolling12") return ["coda-packs-income", "sponsors-thanksdev"].includes(eco.id) ? "2025-2026" : "2026-2026";
+    return RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE;
+  }
+  function averageHistoricalRate(currency, range) {
+    if (currency === "USD") return 1;
+    const [start, end] = String(range || DEFAULT_RATE_RANGE).split("-").map(Number);
+    let total = 0, count = 0;
+    for (let year = start; year <= end; year += 1) {
+      const row = M.exchangeRates?.byYear?.[String(year)];
+      if (row && row[currency]) { total += row[currency]; count += 1; }
+    }
+    return count ? total / count : 1;
+  }
+  function convertAmount(amount, from, to, range) {
+    const value = Number(amount) || 0;
+    if (!to || to === "original" || from === to) return value;
+    return value * averageHistoricalRate(to, range) / averageHistoricalRate(from, range);
+  }
+  const MONEY_RE = /(AUD|USD|EUR|GBP|CAD)\s?([\d,]+(?:\.\d+)?)|\$([\d,]+(?:\.\d+)?)/g;
+  function formatMoney(amount, currency) {
+    return `${currency} ${(Number(amount) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+  function convertMoneyText(text, target, range) {
+    if (!text || !target || target === "original") return text;
+    return String(text).replace(MONEY_RE, (match, code, number, dollarNumber) => {
+      const from = code || "USD";
+      const value = Number(String(number || dollarNumber).replace(/,/g, ""));
+      return formatMoney(convertAmount(value, from, target, range), target);
+    });
+  }
+  function sumConvertedAmounts(amounts, target, range) {
+    if (!target || target === "original" || !amounts || !amounts.length) return null;
+    return amounts.reduce((sum, item) => sum + convertAmount(item.amount, item.currency, target, range), 0);
+  }
+  function isBillingIncomeEco(eco) {
+    return Boolean(eco && eco.category === "income" && (eco.id.startsWith("billing-") || eco.id.startsWith("consulting-")));
+  }
+  function detailUrlFor(eco) {
+    if (!eco) return "/record.html";
+    if (eco.category === "income") return `/record.html?kind=income&id=${encodeURIComponent(eco.id)}`;
+    if (eco.id === "slides-decks") return "/record.html?kind=education&id=slides";
+    if (eco.id.startsWith("education-")) return `/record.html?kind=education&id=${encodeURIComponent(eco.id)}`;
+    return `/record.html?kind=ecosystem&id=${encodeURIComponent(eco.id)}`;
+  }
+  function displayCurrencyFor(eco, tf) {
+    if (state.currency !== "original") return state.currency;
+    if (isBillingIncomeEco(eco)) return tf?.amounts?.[0]?.currency || "USD";
+    return null;
+  }
+  function convertedCardValue(eco, tfKey, tf) {
+    const target = displayCurrencyFor(eco, tf);
+    if (!target) return tf?.value || "";
+    const converted = sumConvertedAmounts(tf?.amounts, target, rateRangeFor(eco, tfKey));
+    return converted == null ? (tf?.value || "Not recorded") : formatMoney(converted, target);
+  }
+  function cardAmountsBreakdown(tf) {
+    const amounts = tf?.amounts || [];
+    return amounts.length > 1 ? amounts.map((item) => `${item.currency} ${fmtAmount(item.amount)}`).join(" · ") : "";
+  }
+  function convertCardText(text, eco, tfKey) {
+    if (state.currency === "original") return text;
+    return convertMoneyText(text, state.currency, rateRangeFor(eco, tfKey));
+  }
+  function renderOwnerButton() {
+    const button = $("owner-access-button");
+    if (!button) return;
+    button.textContent = state.owner ? `Owner · ${state.owner.email}` : "Owner sign in";
+    button.classList.toggle("is-owner", Boolean(state.owner));
+  }
+  function renderOwnerModal(statusMessage = "", statusClass = "") {
+    const modal = $("owner-modal");
+    if (!modal) return;
+    if (state.owner) {
+      modal.innerHTML = `
+        <div class="om-head"><div><div class="kicker">Owner access</div><h3 id="owner-modal-title">Signed in</h3></div><button type="button" class="om-close" id="owner-modal-close" aria-label="Close">×</button></div>
+        <p>Signed in as <strong>${esc(state.owner.email)}</strong>${state.owner.method === "local-preview" ? " · local mockup preview session" : " · bevry-auth magic-link session"}. Open any billing card to see the billing data that comprises it.</p>
+        <div class="om-actions"><button type="button" class="btn" data-owner-logout>Sign out</button></div>
+        <p class="note">b@lupton.cc and b@bevry.me behave the same.</p>`;
+      return;
+    }
+    modal.innerHTML = `
+      <div class="om-head"><div><div class="kicker">Owner access</div><h3 id="owner-modal-title">Owner sign in</h3></div><button type="button" class="om-close" id="owner-modal-close" aria-label="Close">×</button></div>
+      <p>Sign in with <strong>b@lupton.cc</strong> or <strong>b@bevry.me</strong> — both owner addresses behave the same. Magic-link auth follows <a href="https://github.com/bevry-vibes/bevry-auth" target="_blank" rel="noreferrer">bevry-auth</a>, then billing cards reveal the billing data that comprises them.</p>
+      <form class="om-form" id="owner-login-form">
+        <label for="owner-email-input">Owner email</label>
+        <input id="owner-email-input" name="email" type="email" required autocomplete="email" placeholder="b@lupton.cc or b@bevry.me">
+        <button type="submit" class="btn primary">Email me a sign-in link</button>
+      </form>
+      <p id="owner-login-status" class="om-status ${esc(statusClass)}" role="status" aria-live="polite">${statusMessage}</p>
+      <p class="note">${document.body.dataset.production === "true" ? "A bevry-auth magic link returns you to this page and unlocks owner billing detail." : "On this static mockup preview, either owner address starts a local preview session. When served by the impact Worker, the bevry-auth magic-link endpoints (/api/auth/request, /api/auth/verify, /api/auth/session) handle sign-in."}</p>`;
+  }
+  function openOwnerModal() {
+    renderOwnerModal();
+    document.body.classList.add("owner-modal-open");
+    $("owner-email-input")?.focus();
+  }
+  function closeOwnerModal() {
+    document.body.classList.remove("owner-modal-open");
+  }
+  async function submitOwnerLogin(event) {
+    event.preventDefault();
+    const input = $("owner-email-input");
+    const status = $("owner-login-status");
+    const email = String(input?.value || "").trim().toLowerCase();
+    if (status) { status.className = "om-status"; status.textContent = ""; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (status) { status.className = "om-status error"; status.textContent = "Enter a valid email address."; }
+      return;
+    }
+    if (status) status.textContent = "Requesting sign-in link…";
+    const production = document.body.dataset.production === "true";
+    let endpointHandled = false;
+    if (/^https?:$/.test(location.protocol)) {
+      try {
+        const response = await fetch("/api/auth/request", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, returnTo: location.pathname + location.search }),
+        });
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+          endpointHandled = true;
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            if (status) { status.className = "om-status error"; status.textContent = data.error || `Sign-in request failed (HTTP ${response.status}).`; }
+            return;
+          }
+          if (data.devLink) {
+            if (status) {
+              status.className = "om-status success";
+              status.innerHTML = `Local Worker sign-in link ready: <a href="${esc(data.devLink)}">Open sign-in link ↗</a>`;
+            }
+            return;
+          }
+          if (status) { status.className = "om-status success"; status.textContent = data.message || "If that address is the owner, a sign-in link has been sent."; }
+          return;
+        }
+        if (production) {
+          if (status) { status.className = "om-status error"; status.textContent = `Sign-in service unavailable (HTTP ${response.status}).`; }
+          return;
+        }
+      } catch {
+        if (production) {
+          if (status) { status.className = "om-status error"; status.textContent = "Could not reach the sign-in service. Please try again."; }
+          return;
+        }
+        // Static preview / no Worker origin: fall through to local mock session.
+      }
+    }
+    if (!endpointHandled) {
+      if (OWNER_EMAILS.includes(email)) {
+        const owner = { email, name: "Benjamin Lupton", method: "local-preview" };
+        state.owner = owner;
+        try { sessionStorage.setItem("impact_mockup_owner", JSON.stringify(owner)); } catch {}
+        renderOwnerButton();
+        renderOwnerModal("Signed in with a local mockup preview session.", "success");
+        renderAll();
+        if (state.activeEco) openEco(state.activeEco);
+      } else {
+        if (status) { status.className = "om-status success"; status.textContent = "If that address is the owner, a sign-in link has been sent."; }
+      }
+    }
+  }
+  async function signOutOwner() {
+    if (state.owner?.method === "bevry-auth" && state.owner.logoutFormToken && /^https?:$/.test(location.protocol)) {
+      try {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: state.owner.logoutFormToken }),
+        });
+      } catch {}
+    }
+    try { sessionStorage.removeItem("impact_mockup_owner"); } catch {}
+    state.owner = null;
+    renderOwnerButton();
+    renderOwnerModal("Signed out.", "success");
+    renderAll();
+    if (state.activeEco) openEco(state.activeEco);
+  }
+  async function loadOwnerSession() {
+    if (/^https?:$/.test(location.protocol)) {
+      try {
+        const response = await fetch("/api/auth/session", { credentials: "same-origin", headers: { Accept: "application/json" } });
+        const contentType = response.headers.get("content-type") || "";
+        if (response.ok && contentType.includes("application/json")) {
+          const data = await response.json().catch(() => ({}));
+          if (data.authenticated && data.account) {
+            state.owner = {
+              email: data.account.email,
+              name: data.account.name || "Benjamin Lupton",
+              method: "bevry-auth",
+              logoutFormToken: data.logoutFormToken,
+            };
+            renderOwnerButton();
+            return;
+          }
+        }
+      } catch {}
+    }
+    try {
+      const saved = sessionStorage.getItem("impact_mockup_owner");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && OWNER_EMAILS.includes(parsed.email)) {
+          state.owner = { email: parsed.email, name: parsed.name || "Benjamin Lupton", method: "local-preview" };
+        }
+      }
+    } catch {}
+    renderOwnerButton();
+  }
+  function billingDetailHtml(eco) {
+    const def = M.billingDetails;
+    const map = def?.cardMap?.[eco.id];
+    if (!map) return "";
+    if (!state.owner) {
+      return `<section class="owner-billing-locked"><div class="ob-title">Owner billing data · sign in</div><p>Sign in with b@lupton.cc or b@bevry.me to see the billing data that comprises this card.</p><button type="button" class="btn" data-owner-open>Owner sign in</button></section>`;
+    }
+    const provider = def.providers?.[map.provider];
+    if (!provider) return "";
+    const service = provider.services?.[map.service];
+    const currencyTotals = Object.entries(provider.byCurrency || {}).map(([code, row]) => `<div class="ob-stat"><span>${esc(code)} all-time</span><strong>${esc(code)} ${fmtAmount(row.total)}</strong><span>${num(row.invoices)} invoices</span></div>`).join("");
+    const serviceRows = Object.entries(provider.services || {}).map(([name, row]) => `<tr class="${name === map.service ? "is-selected" : ""}"><td>${esc(name)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
+    const yearRows = (provider.series?.invoicesByYear || []).filter((row) => row.invoices > 0 || Object.keys(row.byCurrency || {}).length).map((row) => `<tr><td>${esc(row.year)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
+    return `<section class="owner-billing-detail">
+      <div class="ob-title">Owner billing data · comprises this card</div>
+      <p class="ob-note">Source: <a href="${esc(def.source.url)}" target="_blank" rel="noreferrer">${esc(def.source.label)}</a> · signed in as ${esc(state.owner.email)}</p>
+      <div class="ob-section"><h4>Provider summary · ${esc(provider.label)}</h4><div class="ob-grid">
+        <div class="ob-stat"><span>Invoices</span><strong>${num(provider.metrics.invoices)}</strong></div>
+        <div class="ob-stat"><span>Anonymised clients</span><strong>${num(provider.metrics.clients)}</strong></div>
+        <div class="ob-stat"><span>Invoice years</span><strong>${esc(provider.metrics.firstInvoiceYear || "—")}–${esc(provider.metrics.lastInvoiceYear || "—")}</strong></div>
+        <div class="ob-stat"><span>Career span</span><strong>${esc(provider.metrics.firstYear || "—")}–${esc(provider.metrics.lastYear || "—")}</strong></div>
+        ${currencyTotals}
+      </div></div>
+      <div class="ob-section"><h4>Card component · ${esc(map.serviceLabel || map.service)}</h4><div class="ob-grid">
+        <div class="ob-stat"><span>Service row</span><strong>${esc(map.service)}</strong></div>
+        <div class="ob-stat"><span>Invoices</span><strong>${num(service?.invoices || 0)}</strong></div>
+        <div class="ob-stat" style="grid-column:1/-1"><span>Recorded currencies</span><strong>${esc(Object.entries(service?.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</strong></div>
+      </div></div>
+      <div class="ob-section"><h4>Provider service rows <small style="text-transform:none;letter-spacing:0;font-weight:600">(source labels; multi-service invoices can overlap)</small></h4><div class="ob-table-wrap"><table><thead><tr><th>Service</th><th>Invoices</th><th>Currencies</th></tr></thead><tbody>${serviceRows}</tbody></table></div></div>
+      <div class="ob-section"><h4>Yearly provider data (${esc(provider.metrics.firstYear)}–${esc(provider.metrics.lastYear)})</h4><div class="ob-table-wrap"><table><thead><tr><th>Year</th><th>Invoices</th><th>Amounts by currency</th></tr></thead><tbody>${yearRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div></div>
+      <p class="ob-note">${esc(def.source.note)} Currencies are shown in their recorded units and never converted or summed in this source view.</p>
+    </section>`;
+  }
+  function cardHtml(eco) {
+    if (eco.category === "income") {
+      const timeframe = (M.incomeTimeframes || []).find((item) => item.id === state.incomeTimeframe) || (M.incomeTimeframes || [])[1];
+      const tf = eco.timeframes?.[state.incomeTimeframe];
+      if (!tf) {
+        return `<button type="button" class="node income income-card is-violation" data-eco="${esc(eco.id)}" data-timeframe="violation">
+          <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">Timeframe violation</span></div>
+          <div class="n-value">Missing</div>
+          <div class="n-sub">This card has no “${esc(timeframe?.label || state.incomeTimeframe)}” value; refusing to mix timespans.</div>
+        </button>`;
+      }
+      const isMoney = !eco.id.startsWith("billing-");
+      const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
+      const chartHtml = state.incomeTimeframe === "lifespan"
+        ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : `<div class="timeline-note">No public yearly series</div>`
+        : `<div class="tf-card-note">${esc(timeframe?.scope || "")}</div>`;
+      const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
+      const disabledClass = eco.status === "defunct" || eco.status === "inactive" ? `is-${eco.status}` : "";
+      const isBilling = isBillingIncomeEco(eco);
+      const displayValue = convertedCardValue(eco, state.incomeTimeframe, tf);
+      const rawSub = isBilling ? tf.sub.replace(/\s*·\s*also\b.*$/i, "") : tf.sub;
+      const displaySub = convertCardText(rawSub, eco, state.incomeTimeframe);
+      const breakdown = isBilling ? cardAmountsBreakdown(tf) : "";
+      return `<button type="button" class="node income income-card ${disabledClass}" data-eco="${esc(eco.id)}" data-timeframe="${esc(state.incomeTimeframe)}">
+        <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">${esc(tf.metric)}</span></div>
+        <div class="n-value">${esc(displayValue)}</div>
+        ${breakdown ? `<div class="currency-breakdown">${esc(breakdown)}</div>` : ""}
+        <div class="n-sub">${esc(displaySub)}</div>
+        ${status}
+        ${chartHtml}
+        ${state.incomeTimeframe === "lifespan" && hasSeries ? `<div class="timeline-note">Lifespan series · 2007–2026 · zero-filled</div>` : ""}
+      </button>`;
+    }
+    const range = eco.id === "coda-packs" ? "2025-2025" : "2026-2026";
+    const displayValue = convertMoneyText(eco.value, state.currency, range);
+    const displaySub = convertMoneyText(eco.sub, state.currency, range);
+    const chartHtml = `<div class="n-spark">${sparkline(eco.series, { label: eco.name + " trend" })}</div>`;
+    return `<button type="button" class="node ${eco.category}" data-eco="${esc(eco.id)}">
+      <div class="n-top"><span class="n-name">${esc(eco.name)}</span></div>
+      <div class="n-value-row"><span class="n-value">${esc(displayValue)}</span><span class="n-metric">${esc(eco.metric)}</span></div>
+      <div class="n-sub">${esc(displaySub)}</div>
+      ${chartHtml}
+      ${eco.seriesNote ? `<div class="n-note">${esc(eco.seriesNote)}</div>` : ""}
+    </button>`;
+  }
+  function auditIncomeTimeframes() {
+    const expected = state.incomeTimeframe;
+    const cards = [...document.querySelectorAll("#income-columns .income-card")];
+    const violations = cards.filter((card) => card.dataset.timeframe !== expected);
+    if (violations.length) {
+      const timeframe = (M.incomeTimeframes || []).find((item) => item.id === expected) || { title: expected, scope: "" };
+      console.error(`Timeframe rule violation: ${violations.length} of ${cards.length} income cards do not use “${timeframe.title}” (${timeframe.scope}).`, violations.map((card) => card.dataset.eco));
+    }
+  }
+  function renderDetails(view) {
+    const d = view.all.siteDetails[state.site];
+    const list = (items) => items.map(([label, value]) => `<li><span>${esc(label)}</span><strong>${esc(value)}</strong></li>`).join("");
+    const pkgRows = d.topPackages.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads) + " / 30d"]);
+    const repoRows = d.topRepositories.map((repo) => [repo.name, `${num(repo.stars)}★ · ${num(repo.forks)} forks · ${num(repo.contributors)} contributors`]);
+    const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [`${channel.name}`, `${num(channel.subscribers)} subs · ${num(channel.videos)} videos · ${compact(channel.views)} views`]);
+    const zoneRows = d.cloudflare.zoneList.slice().sort((a, b) => (b.requests || 0) - (a.requests || 0)).slice(0, 4).map((zone) => [zone.name, `${num(zone.requests)} req · ${num(zone.avgDailyUniques)} daily uniques`]);
+    $("details-grid").innerHTML = `
+      <article class="detail-panel">
+        <h3>Top npm packages</h3>
+        <p class="detail-sub">Last 30 days, highest downloads first.</p>
+        <ul class="detail-list">${list(pkgRows)}</ul>
+        <p class="detail-foot">${num(d.npmTotals.packages)} packages · ${compact(d.npmTotals.monthlyDownloads)} last 30 days · ${compact(d.npmTotals.allTimeDownloads)} all-time</p>
+      </article>
+      <article class="detail-panel">
+        <h3>Top repositories</h3>
+        <p class="detail-sub">Public repositories, most starred first.</p>
+        <ul class="detail-list">${list(repoRows)}</ul>
+        <p class="detail-foot">${num(d.reposTotals.repositories)} repositories · ${num(d.reposTotals.stars)} stars · ${num(d.reposTotals.contributors)} contributors</p>
+      </article>
+      <article class="detail-panel">
+        <h3>YouTube &amp; forum</h3>
+        <p class="detail-sub">Public channels and discourse.bevry.me.</p>
+        <ul class="detail-list">${list(channelRows)}</ul>
+        <p class="detail-foot">${num(d.youtubeTotals.channels)} channels · ${num(d.youtubeTotals.subscribers)} subscribers · ${num(d.youtubeTotals.videos)} videos · ${compact(d.youtubeTotals.views)} views. Forum: ${num(d.discourse.topics)} topics · ${num(d.discourse.posts)} posts · ${compact(d.discourse.views)} views · ${num(d.discourse.users)} users.</p>
+      </article>
+      <article class="detail-panel">
+        <h3>Web reach &amp; open data</h3>
+        <p class="detail-sub">Cloudflare 28-day traffic and public JSON records.</p>
+        <ul class="detail-list">${list(zoneRows)}</ul>
+        <p class="detail-foot">${num(d.cloudflare.requests)} requests · ${num(d.cloudflare.pageViews)} page views · ${num(d.cloudflare.avgDailyUniques)} avg daily uniques across ${num(d.cloudflare.zones)} domains. JSON: ${d.jsonExamples.map((url) => `<a href="${esc(url)}">${esc(url.replace("/v1/", ""))}</a>`).join(" · ")}</p>
+      </article>
+    `;
+  }
+  function renderAll() {
+    const view = siteData(state.site);
+    const dateLabel = M.dateLabel || String(M.generatedAt || "").slice(0, 10);
+    document.querySelectorAll("#snapshot-date, #snapshot-date-2").forEach((el) => { el.textContent = dateLabel; });
+    const all = view.all;
+    if (state.site === "bevry") {
+      $("hero-title").textContent = "The measurable impact of Bevry.";
+      $("hero-lede").textContent = "Verified public-API and owner records for Bevry packages, repositories, Coda Packs, talks, community, web reach, and invoices. Every number links to its source.";
+      $("site-caption").textContent = "Bevry-only view";
+    } else {
+      $("hero-title").textContent = "The measurable impact of Benjamin Lupton.";
+      $("hero-lede").textContent = "Verified public-API and owner records for packages, repositories, talks, community, reach, and income. Every number links to its source.";
+      $("site-caption").textContent = "All Benjamin Lupton impact";
+    }
+    $("hero-mini").innerHTML = view.hero.map((item) => `<div><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`).join("");
+    $("hero-stats").innerHTML = view.hero.map((item) => `<article class="stat"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></article>`).join("");
+    const insightsHtml = state.site === "bevry"
+      ? `<div class="insight"><b>8.07B npm downloads</b>All-time across 258 @bevryme packages, with 176.1M in the last 30 days.</div><div class="insight"><b>22,931 stars</b>364 public Bevry repositories and 649 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>6 Coda Packs published</b>75 releases; 29 paid subscriptions observed and $304 gross MRR before Coda's 30% fee.</div>`
+      : `<div class="insight"><b>41.3B npm downloads</b>All-time across 322 packages, with 625.4M in the last 30 days.</div><div class="insight"><b>23,121 stars</b>397 owned repositories, 655 contributors; top repo browserstate/history.js has 10,635 stars.</div><div class="insight"><b>28 delivered education records</b>12 conferences, 9 meetups, and 7 trainings across 9 active years. Slides.com adds 10 decks: 5 delivered, 4 proposals not given, and 1 demo/resource.</div>`;
+    $("insights").innerHTML = convertMoneyText(insightsHtml, state.currency, "2025-2025");
+    renderDetails(view);
+    $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
+    const cats = all.categories;
+    const ranking = all.siteRanking?.[state.site] || {};
+    const sortFor = (items, order) => items.slice().sort((a, b) => {
+      const ai = order.indexOf(a.id), bi = order.indexOf(b.id);
+      return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+    });
+    const territoryHtml = cats.filter((cat) => cat.id !== "income").map((cat) => {
+      const items = sortFor(view.ecosystems.filter((eco) => eco.category === cat.id), ranking[cat.id] || []);
+      if (!items.length) return "";
+      const note = cat.id === "education"
+        ? "12 conferences · 9 meetups · 7 trainings · 10 Slides.com decks (5 delivered, 4 proposals not given, 1 demo)."
+        : cat.id === "software"
+          ? "Ranked by reach: npm downloads, stars, then gists, packs, and crates."
+          : "Ranked by reach: web traffic, forum, reputation, and audiences.";
+      return `<section class="lane ${cat.id}">
+        <div class="lane-title"><i></i><span>${esc(cat.label)}</span><small>${items.length} cards</small></div>
+        <p class="lane-note">${esc(note)}</p>
+        <div class="lane-list ${cat.id === "education" ? "edu-sub" : ""}">${items.map((eco) => cardHtml(eco)).join("")}</div>
+      </section>`;
+    }).join("");
+    $("territories-grid").innerHTML = territoryHtml;
+    const allTimeframes = all.incomeTimeframes || [];
+    const avgTimeframe = allTimeframes.find((timeframe) => timeframe.id === "yearly") || { kicker: "Yearly · 2007–2026 avg", title: "Average per career year", scope: "20-year career average · 2007–2026", summary: "One shared timespan for every record: recorded total across 2007–2026 divided by 20 career years (zero-filled)." };
+    const incomeGroups = all.incomeGroups || [];
+    const allIncomeItems = view.ecosystems.filter((eco) => eco.category === "income");
+    const totals = (state.site === "bevry" ? M.incomeTotalsBevry : M.incomeTotals) || { columns: [], allColumnsAverage: [], allTime: [], note: "" };
+    const visibleGroups = incomeGroups.filter((group) => allIncomeItems.some((eco) => eco.incomeGroup === group.id));
+    const isConverted = state.currency !== "original";
+    const convertedSum = (items, tfKey) => items.reduce((sum, eco) => {
+      const converted = sumConvertedAmounts(eco.timeframes?.[tfKey]?.amounts, state.currency, rateRangeFor(eco, tfKey));
+      return sum + (converted == null ? 0 : Math.round(converted * 100) / 100);
+    }, 0);
+    const convertedAllAverage = convertedSum(allIncomeItems, "yearly");
+    const convertedAllTime = convertedSum(allIncomeItems, "lifespan");
+    const conversionRateYear = M.exchangeRates?.method || "Historical ECB annual average rates";
+    $("income-average-card").innerHTML = `
+      <div class="avg-header"><div><span class="tf-kicker">${esc(avgTimeframe.kicker)}</span><strong class="avg-title">${esc(avgTimeframe.title)}</strong><span class="avg-scope">${esc(avgTimeframe.scope)}</span></div><span class="avg-note">Reference only · does not filter</span></div>
+      <p>${esc(avgTimeframe.summary)} Every record contributes its recorded total divided by the same 20 career years; unavailable annual ledgers stay labelled “Not recorded”. Column totals show the combined average per career year for each income column.</p>
+      <div class="avg-grid">${visibleGroups.map((group) => {
+        const items = sortFor(allIncomeItems.filter((eco) => eco.incomeGroup === group.id), ranking.income || []);
+        const colTotals = (totals.columns || []).find((col) => col.id === group.id);
+        const colTotal = colTotals?.average || [];
+        const convertedCol = convertedSum(items, "yearly");
+        const totalHtml = isConverted
+          ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(formatMoney(convertedCol, state.currency))}</strong></div>`
+          : (colTotal.length ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(fmtCurrency(colTotal[0]))}</strong>${colTotal.length > 1 ? `<small>+ ${esc(fmtCurrencyList(colTotal.slice(1)))}</small>` : ""}</div>` : "");
+        return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div>${totalHtml}<ul>${items.map((eco) => {
+          const rawVal = eco.timeframes?.yearly?.value || "Not recorded";
+          const displayVal = convertedCardValue(eco, "yearly", eco.timeframes?.yearly) || rawVal;
+          const breakdown = isBillingIncomeEco(eco) ? cardAmountsBreakdown(eco.timeframes?.yearly) : "";
+          return `<li><span>${esc(eco.name)}</span><strong>${esc(displayVal)}${breakdown ? `<small>${esc(breakdown)}</small>` : ""}</strong></li>`;
+        }).join("")}</ul></div>`;
+      }).join("")}</div>
+      <div class="avg-grand">
+        <div class="avg-grand-head"><span class="tf-kicker">All-time total across everything · ${esc(totals.span || "2007–2026")}</span><span class="avg-note">${isConverted ? `Converted to ${esc(state.currency)} · historical rates` : "Per currency · never converted or summed"}</span></div>
+        <div class="avg-grand-values">${isConverted ? `<div><span>${esc(state.currency)}</span><strong>${esc(convertedAllTime.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</strong></div>` : (totals.allTime || []).map((item) => `<div><span>${esc(item.currency)}</span><strong>${esc(fmtAmount(item.amount))}</strong></div>`).join("")}</div>
+        <div class="avg-grand-sub"><span>All columns average total / yr</span><strong>${isConverted ? esc(formatMoney(convertedAllAverage, state.currency)) : esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
+        <small>${esc(totals.note || "")}${isConverted ? ` ${esc(conversionRateYear)}` : ""}</small>
+      </div>`;
+    const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "rolling12" || timeframe.id === "lifespan");
+    $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
+      <span class="tf-kicker">${esc(timeframe.kicker)}</span>
+      <strong class="tf-title">${esc(timeframe.title)}</strong>
+      <span class="tf-scope">${esc(timeframe.scope)}</span>
+      <p>${esc(timeframe.summary)}</p>
+    </button>`).join("");
+    const incomeItems = sortFor(allIncomeItems, ranking.income || []);
+    $("income-columns").innerHTML = incomeGroups.map((group) => {
+      const items = incomeItems.filter((eco) => eco.incomeGroup === group.id);
+      if (!items.length) return "";
+      return `<section class="lane income">
+        <div class="lane-title"><i></i><span>${esc(group.label)}</span><small>${items.length} cards</small></div>
+        <p class="lane-note">${esc(group.note)}</p>
+        <div class="lane-list">${items.map((eco) => cardHtml(eco)).join("")}</div>
+      </section>`;
+    }).join("");
+    auditIncomeTimeframes();
+    document.querySelectorAll("[data-currency]").forEach((button) => button.classList.toggle("active", button.dataset.currency === state.currency));
+    renderOwnerButton();
+    scheduleCurrencyEmphasis();
+  }
+  function openEco(id) {
+    const view = siteData(state.site);
+    const eco = view.ecosystems.find((item) => item.id === id);
+    if (!eco) return;
+    state.activeEco = id;
+    const isIncome = eco.category === "income";
+    const isMoney = isIncome && !eco.id.startsWith("billing-");
+    const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
+    const tf = isIncome ? eco.timeframes?.[state.incomeTimeframe] : null;
+    const range = isIncome ? rateRangeFor(eco, state.incomeTimeframe) : (eco.id === "coda-packs" ? "2025-2025" : "2026-2026");
+    const displayValue = tf ? convertedCardValue(eco, state.incomeTimeframe, tf) : convertMoneyText(eco.value, state.currency, range);
+    const displayMetric = tf?.metric || eco.metric;
+    const drawerSubRaw = isIncome && isBillingIncomeEco(eco) ? (tf?.sub || eco.sub).replace(/\s*·\s*also\b.*$/i, "") : (tf?.sub || eco.sub);
+    const displaySub = convertMoneyText(drawerSubRaw, state.currency, range);
+    const categoryColors = { software: "#1d5fd0", education: "#6929c4", community: "#006d6f", income: "#157347" };
+    const chartColor = categoryColors[eco.category] || "#1d5fd0";
+    const chart = isIncome
+      ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : ""
+      : hasSeries ? (eco.id.startsWith("education") || eco.category === "community" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";
+    const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
+    const breakdown = isIncome && isBillingIncomeEco(eco) ? cardAmountsBreakdown(tf) : "";
+    const timeframeList = isIncome ? `<div class="drawer-tf-title">Same timeframe rule · all cards</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
+      const itemTf = eco.timeframes?.[item.id] || { value: "Not recorded", metric: "Missing" };
+      const displayed = convertedCardValue(eco, item.id, itemTf);
+      return `<li class="${item.id === state.incomeTimeframe ? "active" : ""}"><span>${esc(item.label)}</span><strong>${esc(displayed)}<small>${esc(itemTf.metric)}</small></strong></li>`;
+    }).join("")}</ul>` : "";
+    const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
+    const displayDetail = convertMoneyText(eco.detail, state.currency, detailRange);
+    $("drawer").innerHTML = `<div class="drawer-actions"><a class="more-details" href="${esc(detailUrlFor(eco))}">More details ↗</a><button class="close" type="button" id="drawer-close" aria-label="Close">×</button></div><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    document.body.classList.add("drawer-open");
+    $("drawer-close").onclick = closeDrawer;
+    scheduleCurrencyEmphasis();
+  }
+  function closeDrawer() { document.body.classList.remove("drawer-open"); state.activeEco = null; scheduleCurrencyEmphasis(); }
+  function elementInViewport(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const topbarHeight = document.querySelector(".topbar")?.offsetHeight || 60;
+    return rect.bottom > topbarHeight && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+  }
+  function updateCurrencyToggleEmphasis() {
+    const toggle = $("currency-toggle");
+    if (!toggle) return;
+    const targets = [$("income-average-card"), ...document.querySelectorAll("#income-columns .income-card"), ...document.querySelectorAll('[data-eco="coda-packs"]')];
+    if (document.body.classList.contains("drawer-open")) targets.push($("drawer"));
+    const showingPrices = targets.some(elementInViewport);
+    toggle.classList.toggle("is-visible", showingPrices);
+    toggle.classList.toggle("is-dim", !showingPrices);
+  }
+  function scheduleCurrencyEmphasis() {
+    updateCurrencyToggleEmphasis();
+  }
+  window.addEventListener("scroll", scheduleCurrencyEmphasis, { passive: true });
+  window.addEventListener("resize", scheduleCurrencyEmphasis);
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-owner-open]")) { openOwnerModal(); return; }
+    if (event.target.closest("[data-owner-logout]")) { signOutOwner(); return; }
+    if (event.target.id === "owner-modal-close" || event.target.id === "owner-modal-back") { closeOwnerModal(); return; }
+    const currencyBtn = event.target.closest("[data-currency]");
+    if (currencyBtn) { state.currency = currencyBtn.dataset.currency; renderAll(); if (state.activeEco) openEco(state.activeEco); return; }
+    const siteBtn = event.target.closest("[data-site]");
+    if (siteBtn) { state.site = siteBtn.dataset.site; document.querySelectorAll("[data-site]").forEach((b) => b.classList.toggle("active", b === siteBtn)); renderAll(); return; }
+    const timeframeBtn = event.target.closest("[data-income-timeframe]");
+    if (timeframeBtn) { state.incomeTimeframe = timeframeBtn.dataset.incomeTimeframe; renderAll(); return; }
+    const ecoBtn = event.target.closest("[data-eco]");
+    if (ecoBtn) { openEco(ecoBtn.dataset.eco); return; }
+    if (event.target.id === "drawer-back") closeDrawer();
+  });
+  document.addEventListener("submit", (event) => {
+    if (event.target.id === "owner-login-form") submitOwnerLogin(event);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (document.body.classList.contains("owner-modal-open")) closeOwnerModal();
+      else closeDrawer();
+    }
+  });
+  renderAll();
+  loadOwnerSession();
+})();
+</script>
 </body>
 </html>

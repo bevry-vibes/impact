@@ -129,7 +129,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
   const { esc, num, lineChart, barChart } = window.MockupCommon;
   const M = window.IMPACT_MOCKUP;
   const D = M.detailData;
-  const ecoIds = ["npm-bevryme", "repos-bevry", "discourse", "cloudflare", "youtube", "stackexchange"];
+  const ecoIds = ["npm-bevryme", "repos-bevry", "repos-owned", "discourse", "cloudflare", "youtube", "stackexchange", ...M.ecosystems.filter((e) => e.category !== "income").map((e) => e.id)].filter((id, index, arr) => arr.indexOf(id) === index);
   const incomeIds = M.ecosystems.filter((e) => e.category === "income").map((e) => e.id);
   const state = { kind: "package", id: "domain-browser", metric: "yearly", query: "", incomeTimeframe: "yearly" };
   const $ = (id) => document.getElementById(id);
@@ -236,6 +236,31 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Owner</span><strong>${esc(repo.owner)}</strong></li><li><span>Created</span><strong>${esc(repo.createdAt || "—")}</strong></li><li><span>Language</span><strong>${esc(repo.language || "—")}</strong></li><li><span>Archived</span><strong>${repo.archived ? "Yes" : "No"}</strong></li><li><span>Homepage</span><strong>${esc(repo.homepage || "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(repo.createdAt || "—")}</span><span class="t-title">Repository created</span></li>${relatedPkg ? `<li><span class="t-date">Package series</span><span class="t-title">${esc(relatedPkg.name)}</span><span class="t-note">First release ${esc(relatedPkg.firstRelease || "—")} · latest ${esc(relatedPkg.latestRelease || "—")} · ${num(relatedPkg.versions)} versions</span></li>` : ""}<li><span class="t-date">Current</span><span class="t-title">${num(repo.stars)} stars · ${num(repo.forks)} forks</span><span class="t-note">${num(repo.contributors)} contributors · ${num(repo.commits)} commits</span></li></ul><p class="footer">${esc(repo.url)}</p></aside></div>
       ${relatedHtml(relatedFor("repository", repo))}`;
   }
+  function territoryMetricsHtml(eco, color) {
+    const def = M.territoryMetrics?.[eco.id];
+    if (!def || !def.metrics?.length) return "";
+    const fmtFor = (metric) => {
+      if (metric.id === "stripe") return (v) => "AUD " + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (eco.id === "npm-bevryme") return (v) => compact(v);
+      return (v) => num(v);
+    };
+    const blocks = def.metrics.map((metric) => {
+      const series = metric.series || [];
+      const fmt = fmtFor(metric);
+      const isStripe = metric.id === "stripe";
+      let body = "";
+      if (series.length) {
+        const chart = series.length > 9
+          ? lineChart(series, { width: 720, height: 220, color, label: eco.name + " · " + metric.label, format: fmt })
+          : barChart(series, { width: 720, height: 220, color, label: eco.name + " · " + metric.label, format: fmt, money: isStripe });
+        body = `<div class="chart">${chart}</div><div class="chart-foot"><span>${series.length} data points</span><span>${esc(metric.note || "")}</span></div><table class="data-table"><thead><tr><th>Period</th><th>Value</th></tr></thead><tbody>${series.slice().reverse().map((r) => `<tr><td>${esc(r.label)}</td><td>${esc(fmt(r.value))}</td></tr>`).join("")}</tbody></table>`;
+      } else {
+        body = `<p class="note">${esc(metric.note || "No public yearly series recorded for this metric.")}</p>`;
+      }
+      return `<div class="panel" id="metric-${esc(metric.id)}" style="margin-top:14px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Metric · ${esc(metric.id)}</p><h2>${esc(metric.label)}</h2><p class="sub">${esc(metric.note || "")}</p></div><div class="kpi" style="min-width:150px"><span>${esc(metric.label)}</span><strong>${esc(metric.value)}</strong></div></div>${body}</div>`;
+    }).join("");
+    return `<section style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">All recorded metrics</p><h2>Metric records for ${esc(eco.name)}</h2><p class="sub">Every metric shown in the card sidebar, with its own series and data points.</p></div></div>${blocks}</section>`;
+  }
   function renderEcosystem(eco, isIncome) {
     const series = eco.series || [];
     const hasSeries = series.length > 0;
@@ -251,6 +276,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       <div class="kpis"><div class="kpi"><span>${esc(eco.metric)}</span><strong>${esc(eco.value)}</strong><small>${esc(eco.sub)}</small></div><div class="kpi"><span>Series points</span><strong>${num(series.length)}</strong><small>${hasSeries ? "years recorded" : "no public yearly series"}</small></div><div class="kpi"><span>Peak year</span><strong>${maxPoint ? esc(maxPoint.label) : "—"}</strong><small>${maxPoint ? (isMoneySeries ? fmtMoney(maxPoint.value) : num(maxPoint.value)) : "—"}</small></div><div class="kpi"><span>Latest point</span><strong>${lastPoint ? esc(lastPoint.label) : "—"}</strong><small>${lastPoint ? (isMoneySeries ? fmtMoney(lastPoint.value) : num(lastPoint.value)) : "—"}</small></div><div class="kpi"><span>Total records</span><strong>${num(series.length)}</strong><small>${isIncome ? "currency: " + (eco.id.startsWith("billing-") ? "invoices per year" : "recorded series") : "recorded points"}</small></div></div>
       <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${esc(eco.name)} over time</h2><p class="sub">${esc(eco.seriesNote || "Recorded public series.")}</p></div></div>${hasSeries ? `<div class="chart ${isIncome ? "income" : eco.category === "education" ? "education" : eco.category === "community" ? "community" : "software"}">${chart}</div><div class="chart-foot"><span>${series.length} data points</span><span>${esc(eco.seriesNote || "")}</span></div>${seriesTable(series, isMoneySeries)}` : `<p class="note">${esc(eco.seriesNote || "No public yearly series for this record.")}</p>`}</div>
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Category</span><strong>${esc(eco.category)}</strong></li><li><span>Headline</span><strong>${esc(eco.value)} · ${esc(eco.metric)}</strong></li><li><span>Detail</span><strong>${esc(eco.sub)}</strong></li>${eco.statusLabel ? `<li><span>Status</span><strong>${esc(eco.statusLabel)}</strong></li>` : ""}<li><span>Data source</span><strong>${esc(/^https?:/.test(eco.url||"") ? eco.url : "/v1/…")}</strong></li></ul>${isIncome && eco.timeframes ? `<h3 style="margin-top:18px">Shared timeframe rule</h3><ul class="detail-list">${(M.incomeTimeframes || []).map((item) => `<li><span>${esc(item.label)}</span><strong>${esc(eco.timeframes[item.id]?.value || "—")} · ${esc(eco.timeframes[item.id]?.metric || "—")}</strong></li>`).join("")}</ul><p class="note">All income cards use one timeframe at a time in the A+ pane; cards never mix active rates, career-year averages, and lifespan totals.</p>` : ""}<h3 style="margin-top:18px">Notes</h3><p class="note">${esc(eco.detail || "")}</p></aside></div>
+      ${territoryMetricsHtml(eco, chartColor)}
       ${relatedHtml(relatedFor(isIncome ? "income" : "ecosystem", eco))}`;
   }
   function renderCodaPack(pack) {
@@ -474,6 +500,23 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       return;
     }
   }
+  function applyQueryState() {
+    const params = new URLSearchParams(location.search);
+    const kind = params.get("kind");
+    const id = params.get("id");
+    const metric = params.get("metric");
+    const timeframe = params.get("timeframe");
+    if (metric) { state.metric = metric; state.focusMetric = metric; }
+    if (timeframe) state.incomeTimeframe = timeframe;
+    if (kind && id) {
+      const allowed = new Set(groups.map((g) => g.kind));
+      allowed.add("all");
+      if (allowed.has(kind)) {
+        state.kind = kind;
+        state.id = id;
+      }
+    }
+  }
   function render() {
     renderSidebar();
     const rec = findRecord();
@@ -486,6 +529,11 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     else if (state.kind === "codaPack") renderCodaPack(rec);
     else if (state.kind === "education") renderEducation(rec);
     else if (state.kind === "channel") renderChannel(rec);
+    if (state.focusMetric) {
+      const target = document.getElementById("metric-" + state.focusMetric);
+      if (target) target.scrollIntoView({ block: "start" });
+      state.focusMetric = null;
+    }
   }
   document.addEventListener("click", (event) => {
     const record = event.target.closest("[data-kind][data-id]");
@@ -493,7 +541,9 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       state.kind = record.dataset.kind;
       state.id = record.dataset.id;
       state.metric = "yearly";
+      state.focusMetric = null;
       render();
+      if (state.kind !== "all") history.replaceState(null, "", `?kind=${encodeURIComponent(state.kind)}&id=${encodeURIComponent(state.id)}`);
       $("main").scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -503,6 +553,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     if (metric) { state.metric = metric.dataset.metric; render(); }
   });
   $("record-search").addEventListener("input", (event) => { state.query = event.target.value; renderSidebar(); });
+  applyQueryState();
   render();
 })();
 </script>

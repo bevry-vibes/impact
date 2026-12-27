@@ -294,7 +294,7 @@ test("hides the owner preview behind the login wall", async () => {
   const preview = await get("/preview");
   assert.equal(preview.status, 200);
   const body = await preview.text();
-  assert.ok(body.includes("Design preview sign in"));
+  assert.ok(body.includes("Owner sign in"));
   const direct = await get("/preview.html");
   assert.equal(direct.status, 302);
   assert.equal(direct.headers.get("location"), "/preview");
