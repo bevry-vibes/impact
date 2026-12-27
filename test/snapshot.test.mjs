@@ -370,6 +370,10 @@ test("billing impact is separated by project relation and anonymised", () => {
     assert.equal(provider.series.invoicesByYear[0].year, "2007", id);
     assert.equal(provider.series.invoicesByYear.at(-1).year, "2026", id);
   }
+  assert.equal(billing.providers.consulting.services.Development.series.invoicesByYear.length, 20);
+  assert.equal(billing.providers.consulting.services.Development.series.invoicesByYear.reduce((sum, row) => sum + row.invoices, 0), 82);
+  assert.equal(billing.providers.consulting.services.Education.series.invoicesByYear.reduce((sum, row) => sum + row.invoices, 0), 3);
+  assert.equal(billing.providers.bevry.services.Sponsorship.series.invoicesByYear.reduce((sum, row) => sum + row.invoices, 0), 20);
   assert.equal(billing.providers.bevry.metrics.firstInvoiceYear, "2013");
   assert.equal(billing.providers.bevry.metrics.lastInvoiceYear, "2014");
   assert.equal(billing.providers.bevry.metrics.yearsWithInvoices, 2);

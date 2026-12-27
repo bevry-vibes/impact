@@ -88246,6 +88246,117 @@
               "AUD": 3900,
               "USD": 52000,
               "CAD": 1065.93
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 15,
+                  "byCurrency": {
+                    "AUD": 3000,
+                    "USD": 40000,
+                    "CAD": 1065.93
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 12000,
+                    "AUD": 900
+                  }
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           }
         },
@@ -88672,48 +88783,925 @@
               "AUD": 215978,
               "EUR": 4450,
               "USD": 32259
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 4,
+                  "byCurrency": {
+                    "AUD": 3160
+                  }
+                },
+                {
+                  "year": "2008",
+                  "invoices": 4,
+                  "byCurrency": {
+                    "AUD": 3150
+                  }
+                },
+                {
+                  "year": "2009",
+                  "invoices": 3,
+                  "byCurrency": {
+                    "AUD": 8918
+                  }
+                },
+                {
+                  "year": "2010",
+                  "invoices": 6,
+                  "byCurrency": {
+                    "AUD": 8825
+                  }
+                },
+                {
+                  "year": "2011",
+                  "invoices": 18,
+                  "byCurrency": {
+                    "EUR": 3750,
+                    "AUD": 47800
+                  }
+                },
+                {
+                  "year": "2012",
+                  "invoices": 24,
+                  "byCurrency": {
+                    "AUD": 94925
+                  }
+                },
+                {
+                  "year": "2013",
+                  "invoices": 9,
+                  "byCurrency": {
+                    "AUD": 29400
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 6,
+                  "byCurrency": {
+                    "AUD": 18800
+                  }
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 2,
+                  "byCurrency": {
+                    "EUR": 700
+                  }
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 32259
+                  }
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 1000
+                  }
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Consulting": {
             "invoices": 5,
             "byCurrency": {
               "USD": 32259
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 32259
+                  }
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Advisory": {
             "invoices": 5,
             "byCurrency": {
               "USD": 32259
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 32259
+                  }
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Education": {
             "invoices": 3,
             "byCurrency": {
               "AUD": 832.8
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 140
+                  }
+                },
+                {
+                  "year": "2013",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 142.8
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 550
+                  }
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Dialect Coach": {
             "invoices": 3,
             "byCurrency": {
               "EUR": 1600
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "EUR": 300
+                  }
+                },
+                {
+                  "year": "2023",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "EUR": 300
+                  }
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "EUR": 1000
+                  }
+                }
+              ]
             }
           },
           "Security Analysis": {
             "invoices": 1,
             "byCurrency": {
               "AUD": 1960
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 1960
+                  }
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Reimbursement": {
             "invoices": 1,
             "byCurrency": {
               "AUD": 879.23
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 879.23
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Affiliate": {
             "invoices": 1,
             "byCurrency": {
               "GBP": 180
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "GBP": 180
+                  }
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           }
         },
@@ -89181,6 +90169,133 @@
               "AUD": 215978,
               "EUR": 4450,
               "USD": 32259
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 4,
+                  "byCurrency": {
+                    "AUD": 3160
+                  }
+                },
+                {
+                  "year": "2008",
+                  "invoices": 4,
+                  "byCurrency": {
+                    "AUD": 3150
+                  }
+                },
+                {
+                  "year": "2009",
+                  "invoices": 3,
+                  "byCurrency": {
+                    "AUD": 8918
+                  }
+                },
+                {
+                  "year": "2010",
+                  "invoices": 6,
+                  "byCurrency": {
+                    "AUD": 8825
+                  }
+                },
+                {
+                  "year": "2011",
+                  "invoices": 18,
+                  "byCurrency": {
+                    "EUR": 3750,
+                    "AUD": 47800
+                  }
+                },
+                {
+                  "year": "2012",
+                  "invoices": 24,
+                  "byCurrency": {
+                    "AUD": 94925
+                  }
+                },
+                {
+                  "year": "2013",
+                  "invoices": 9,
+                  "byCurrency": {
+                    "AUD": 29400
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 6,
+                  "byCurrency": {
+                    "AUD": 18800
+                  }
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 2,
+                  "byCurrency": {
+                    "EUR": 700
+                  }
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 32259
+                  }
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 1000
+                  }
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Sponsorship": {
@@ -89189,48 +90304,909 @@
               "AUD": 3900,
               "USD": 52000,
               "CAD": 1065.93
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 15,
+                  "byCurrency": {
+                    "AUD": 3000,
+                    "USD": 40000,
+                    "CAD": 1065.93
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 12000,
+                    "AUD": 900
+                  }
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Consulting": {
             "invoices": 5,
             "byCurrency": {
               "USD": 32259
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 32259
+                  }
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Advisory": {
             "invoices": 5,
             "byCurrency": {
               "USD": 32259
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 5,
+                  "byCurrency": {
+                    "USD": 32259
+                  }
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Education": {
             "invoices": 3,
             "byCurrency": {
               "AUD": 832.8
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 140
+                  }
+                },
+                {
+                  "year": "2013",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 142.8
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 550
+                  }
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Dialect Coach": {
             "invoices": 3,
             "byCurrency": {
               "EUR": 1600
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "EUR": 300
+                  }
+                },
+                {
+                  "year": "2023",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "EUR": 300
+                  }
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "EUR": 1000
+                  }
+                }
+              ]
             }
           },
           "Security Analysis": {
             "invoices": 1,
             "byCurrency": {
               "AUD": 1960
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 1960
+                  }
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Reimbursement": {
             "invoices": 1,
             "byCurrency": {
               "AUD": 879.23
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "AUD": 879.23
+                  }
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           },
           "Affiliate": {
             "invoices": 1,
             "byCurrency": {
               "GBP": 180
+            },
+            "series": {
+              "invoicesByYear": [
+                {
+                  "year": "2007",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2008",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2009",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2010",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2011",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2012",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2013",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2014",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2015",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2016",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2017",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2018",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2019",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2020",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2021",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2022",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2023",
+                  "invoices": 1,
+                  "byCurrency": {
+                    "GBP": 180
+                  }
+                },
+                {
+                  "year": "2024",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2025",
+                  "invoices": 0,
+                  "byCurrency": {}
+                },
+                {
+                  "year": "2026",
+                  "invoices": 0,
+                  "byCurrency": {}
+                }
+              ]
             }
           }
         },
@@ -89690,7 +91666,7 @@
       "classification": "Grouping is by project relation, not by legal entity. Consulting on non-Bevry projects belongs to the Consulting view even when invoiced under Bevry Pty Ltd. Sole-trader invoices are also not all Bevry work; they include non-Bevry client and personal projects. Bevry Pty Ltd shut down on 23 June 2015 (https://medium.com/@balupton/changes-to-bevry-d1e0bd218ccb); ongoing Bevry and Benjamin Lupton work continues under Benjamin Lupton's sole trader (provider ids balupton and balupton-my).",
       "currencies": "Amounts stay in their recorded invoice currency and are never converted or summed across currencies.",
       "clients": "Count of distinct client entity ids per provider; client identities are not published.",
-      "services": "An invoice can name more than one service, so service invoice counts may overlap.",
+      "services": "An invoice can name more than one service, so service invoice counts may overlap. Each service includes anonymised yearly invoice counts and currency totals.",
       "unpaid": "Unpaid invoices are included in total invoice amounts and reported separately.",
       "averages": "Yearly averages divide by every calendar year across the entire billing career since the first invoice (2007 through the latest invoice year), including years with zero income; every year in the career is active. All three views (Bevry, Consulting, balupton) use the same career years so they are comparable. yearsWithInvoices counts only years that had invoices in that view. Yearly averages are the meaningful income measure because all-time totals span many years. Per-currency averages stay in their recorded currency.",
       "series": "Year series include every year from the first to last invoice year, with zero-filled gaps for chart timelines. primaryCurrency is the currency with the most invoices (tie-break by total)."

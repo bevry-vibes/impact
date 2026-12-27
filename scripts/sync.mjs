@@ -2839,6 +2839,7 @@ export function summarizeBillingData({ entities, invoices, services }) {
     const byCurrency = {};
     const byYear = new Map();
     const byService = {};
+    const serviceByYear = new Map();
     const clients = new Set();
     const clientFirstYear = new Map();
     for (const invoice of list) {
@@ -2870,6 +2871,12 @@ export function summarizeBillingData({ entities, invoices, services }) {
         serviceRow.invoices += 1;
         serviceRow.byCurrency[currency] = (serviceRow.byCurrency[currency] || 0) + amount;
         byService[label] = serviceRow;
+        if (!serviceByYear.has(label)) serviceByYear.set(label, new Map());
+        const serviceYearMap = serviceByYear.get(label);
+        const serviceYearRow = serviceYearMap.get(year) || { year, invoices: 0, byCurrency: {} };
+        serviceYearRow.invoices += 1;
+        serviceYearRow.byCurrency[currency] = (serviceYearRow.byCurrency[currency] || 0) + amount;
+        serviceYearMap.set(year, serviceYearRow);
       }
     }
     const years = [...byYear.values()].sort((a, b) => a.year.localeCompare(b.year));
@@ -2928,6 +2935,16 @@ export function summarizeBillingData({ entities, invoices, services }) {
           {
             invoices: row.invoices,
             byCurrency: Object.fromEntries(Object.entries(row.byCurrency).map(([currency, amount]) => [currency, roundMoney(amount)])),
+            series: {
+              invoicesByYear: yearRange.map((yearRow) => {
+                const serviceYear = serviceByYear.get(label)?.get(yearRow.year);
+                return {
+                  year: yearRow.year,
+                  invoices: serviceYear?.invoices || 0,
+                  byCurrency: Object.fromEntries(Object.entries(serviceYear?.byCurrency || {}).map(([currency, amount]) => [currency, roundMoney(amount)])),
+                };
+              }),
+            },
           },
         ]),
     );

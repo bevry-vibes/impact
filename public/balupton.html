@@ -800,10 +800,10 @@ body.drawer-open .drawer { transform:none; }
           <div class="n-sub">This card has no “${esc(timeframe?.label || state.incomeTimeframe)}” value; refusing to mix timespans.</div>
         </button>`;
       }
-      const isMoney = !eco.id.startsWith("billing-");
+      const isMoney = !eco.id.startsWith("billing-") && !eco.id.startsWith("consulting-");
       const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
       const chartHtml = state.incomeTimeframe === "lifespan"
-        ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : `<div class="timeline-note">No public yearly series</div>`
+        ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : `<div class="timeline-note">No yearly series</div>`
         : `<div class="tf-card-note">${esc(timeframe?.scope || "")}</div>`;
       const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
       const disabledClass = eco.status === "defunct" || eco.status === "inactive" ? `is-${eco.status}` : "";
@@ -819,7 +819,7 @@ body.drawer-open .drawer { transform:none; }
         <div class="n-sub">${esc(displaySub)}</div>
         ${status}
         ${chartHtml}
-        ${state.incomeTimeframe === "lifespan" && hasSeries ? `<div class="timeline-note">Lifespan series · 2007–2026 · zero-filled</div>` : ""}
+        ${state.incomeTimeframe === "lifespan" && hasSeries ? `<div class="timeline-note">Lifespan series · 2007–2026</div>` : ""}
       </button>`;
     }
     const range = eco.id === "coda-packs" ? "2025-2025" : "2026-2026";
@@ -917,7 +917,7 @@ body.drawer-open .drawer { transform:none; }
     }).join("");
     $("territories-grid").innerHTML = territoryHtml;
     const allTimeframes = all.incomeTimeframes || [];
-    const avgTimeframe = allTimeframes.find((timeframe) => timeframe.id === "yearly") || { kicker: "Yearly · 2007–2026 avg", title: "Average per career year", scope: "20-year career average · 2007–2026", summary: "One shared timespan for every record: recorded total across 2007–2026 divided by 20 career years (zero-filled)." };
+    const avgTimeframe = allTimeframes.find((timeframe) => timeframe.id === "yearly") || { kicker: "Yearly · 2007–2026 avg", title: "Average per career year", scope: "20-year career average · 2007–2026", summary: "Recorded total across 2007–2026 divided by 20 career years." };
     const incomeGroups = all.incomeGroups || [];
     const allIncomeItems = view.ecosystems.filter((eco) => eco.category === "income");
     const totals = (state.site === "bevry" ? M.incomeTotalsBevry : M.incomeTotals) || { columns: [], allColumnsAverage: [], allTime: [], note: "" };
@@ -986,7 +986,7 @@ body.drawer-open .drawer { transform:none; }
     }
     state.activeEco = id;
     const isIncome = eco.category === "income";
-    const isMoney = isIncome && !eco.id.startsWith("billing-");
+    const isMoney = isIncome && !eco.id.startsWith("billing-") && !eco.id.startsWith("consulting-");
     const hasSeries = Array.isArray(eco.series) && eco.series.length > 0;
     const drawerTimeframe = state.drawerTimeframe || state.incomeTimeframe;
     const drawerCurrency = state.drawerCurrency || state.currency;

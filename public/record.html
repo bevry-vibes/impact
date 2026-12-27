@@ -323,7 +323,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     const selectedTf = eco.timeframes?.[selected] || { value: "Not recorded", metric: "Missing", sub: "Not recorded", amounts: [] };
     const amounts = (selectedTf.amounts || []).map((row) => `${row.currency} ${fmtAmount(row.amount)}`).join(" · ") || "—";
     const cards = filterItems.map((item) => `<button type="button" class="timeframe-card ${item.id === selected ? "active" : ""}" data-income-timeframe="${esc(item.id)}" aria-pressed="${item.id === selected}"><span class="tf-kicker">${esc(item.kicker)}</span><strong class="tf-title">${esc(item.title)}</strong><span class="tf-scope">${esc(item.scope)}</span><p>${esc(item.summary)}</p></button>`).join("");
-    return `<section class="related" id="timeframe-breakdown"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Timeframes</p><h2>Income by timeframe</h2></div></div><div class="timeframe-switch" role="group" aria-label="Income timeframe">${cards}</div><div class="panel" id="selected-timeframe-summary" style="margin-top:12px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">${esc(selectedItem.kicker)}</p><h3 style="margin:0">${esc(selectedItem.title)}</h3><p class="sub">${esc(selectedItem.scope)}</p></div></div><div class="kpis"><div class="kpi"><span>Selected value</span><strong>${esc(selectedTf.value || "Not recorded")}</strong><small>${esc(selectedTf.sub || "")}</small></div><div class="kpi"><span>Recorded amounts</span><strong>${esc(amounts)}</strong><small>currencies stay separate</small></div></div></div></div></section>`;
+    return `<section class="related" id="timeframe-breakdown"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Timeframes</p><h2>Income by timeframe</h2></div></div><div class="timeframe-switch" role="group" aria-label="Income timeframe">${cards}</div><div class="panel" id="selected-timeframe-summary" style="margin-top:12px"><div class="kpis"><div class="kpi"><span>Selected value</span><strong>${esc(selectedTf.value || "Not recorded")}</strong><small>${esc(selectedTf.sub || "")}</small></div><div class="kpi"><span>Recorded amounts</span><strong>${esc(amounts)}</strong><small>currencies stay separate</small></div></div></div></div></section>`;
   }
   function billingCompositionHtml(eco) {
     const def = M.billingDetails;
@@ -371,7 +371,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     const hasSeries = series.length > 0;
     const maxPoint = hasSeries ? series.slice().sort((a, b) => b.value - a.value)[0] : null;
     const lastPoint = hasSeries ? series.at(-1) : null;
-    const isMoneySeries = isIncome && !eco.id.startsWith("billing-");
+    const isMoneySeries = isIncome && !eco.id.startsWith("billing-") && !eco.id.startsWith("consulting-");
     const isDefunct = eco.status === "defunct";
     const chartColor = isIncome ? "#157347" : eco.category === "education" ? "#6929c4" : eco.category === "community" ? "#006d6f" : "#1d5fd0";
     const chart = hasSeries ? (series.length > 12 ? barChart(series, { width: 720, height: 230, color: chartColor, label: eco.name }) : lineChart(series, { width: 720, height: 230, color: chartColor, label: eco.name })) : "";
@@ -518,7 +518,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       const items = ecoIds.map((id) => M.ecosystems.find((x) => x.id === id)).filter(Boolean);
       const cards = items.map((eco) => {
         const color = eco.category === "education" ? "#6929c4" : eco.category === "income" ? "#157347" : eco.category === "software" ? "#1d5fd0" : "#006d6f";
-        const isMoney = eco.category === "income" && !eco.id.startsWith("billing-");
+        const isMoney = eco.category === "income" && !eco.id.startsWith("billing-") && !eco.id.startsWith("consulting-");
         return `<article class="panel"><div class="panel-head"><div><h3 style="margin:0;font:600 18px/1.15 Georgia,serif">${rowButton(eco.category === "income" ? "income" : "ecosystem", eco.id, eco.name)}</h3><p class="sub">${esc(eco.metric)} · ${esc(eco.value)}</p></div><span class="badge">${esc(eco.category)}</span></div>${smallSeriesHtml(eco, color, isMoney)}</article>`;
       }).join("");
       $("main").innerHTML = `
@@ -599,7 +599,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       const switchHtml = `<div class="timeframe-switch" role="group" aria-label="Income timeframe">${filterItems.map((item) => `<button type="button" class="timeframe-card ${item.id === activeTfId ? "active" : ""}" data-income-timeframe="${esc(item.id)}" aria-pressed="${item.id === activeTfId}"><span class="tf-kicker">${esc(item.kicker)}</span><strong class="tf-title">${esc(item.title)}</strong><span class="tf-scope">${esc(item.scope)}</span><p>${esc(item.summary)}</p></button>`).join("")}</div>`;
       const violations = items.filter((e) => !e.timeframes?.[activeTfId]).length;
       const cards = items.map((eco) => {
-        const isMoney = !eco.id.startsWith("billing-");
+        const isMoney = !eco.id.startsWith("billing-") && !eco.id.startsWith("consulting-");
         return `<article class="panel"><div class="panel-head"><div><h3 style="margin:0;font:600 18px/1.15 Georgia,serif">${rowButton("income", eco.id, eco.name)}</h3><p class="sub">${esc(eco.value)} · ${esc(eco.metric)}</p></div><span class="badge ${eco.status === "defunct" ? "defunct" : eco.status === "inactive" ? "inactive" : "green"}">${esc(eco.statusLabel || eco.status || "")}</span></div>${smallSeriesHtml(eco, "#157347", isMoney)}</article>`;
       }).join("");
       $("main").innerHTML = `
