@@ -15,7 +15,7 @@ test("both public sites include the interactive graph explorer", () => {
     assert.ok(html.includes('id="graph-explorer"'), name);
     assert.ok(html.includes('id="graph-breadcrumb"'), name);
     assert.ok(html.includes('id="graph-view"'), name);
-    assert.match(html, /<script src="\/graphs\.js\?v=20261228n"><\/script>/, name);
+    assert.match(html, /<script src="\/graphs\.js\?v=20261228o"><\/script>/, name);
     assert.match(html, /<a href="#graphs">Graphs<\/a>/, name);
   }
 });

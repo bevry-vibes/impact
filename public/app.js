@@ -3,7 +3,7 @@
 // Owner preview: design/theme gallery generated after server-side bevry-auth gating.
 
 const SITE_ORIGIN = "https://impact.bevry.me";
-const ASSET_VERSION = "20261228n";
+const ASSET_VERSION = "20261228o";
 const state = { theme: "auto" };
 const jsonCache = new Map();
 
@@ -1390,7 +1390,7 @@ function buildDatasetDefs(site) {
           audience: `${formatNumber(sm.accounts || 0)} network accounts · ${formatNumber(sm.activeAccounts || 0)} active`,
           content: `${formatNumber(sm.networkAnswers || 0)} answers · ${formatNumber(sm.networkQuestions || 0)} questions · ${formatNumber(sm.networkBadges || 0)} badges`,
           reach: `${formatNumber(sm.reputationTotal || 0)} total reputation · Stack Overflow ${formatNumber(sm.stackoverflowReputation || 0)}`,
-          details: `Stack Overflow: ${formatNumber(sm.stackoverflowAnswers || 0)} answers, ${formatNumber(sm.stackoverflowBadges || 0)} badges; website claim: ${sm.websiteClaim || "—"}`,
+          details: `Stack Overflow: ${formatNumber(sm.stackoverflowAnswers || 0)} answers, ${formatNumber(sm.stackoverflowBadges || 0)} badges (verified Stack Exchange API); archived 2012 website claim (unverified): ${sm.websiteClaim || "—"}`,
           url: "https://stackoverflow.com/users/130638/balupton",
         });
       }

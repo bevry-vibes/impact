@@ -507,6 +507,16 @@ test("gists, education, Stack Exchange, GitLab, ResearchGate, website, and YouTu
   assert.ok(website.items.some((item) => /most watched JavaScript/i.test(item.label)));
   assert.equal(website.metrics.githubFollowers, 1385);
   assert.equal(website.metrics.stackoverflowReputation, 49209);
+  assert.equal(website.metrics.unverifiedClaims, 6);
+  assert.equal(website.metrics.verifiedCurrentComparisons, 6);
+  assert.equal(website.evidencePolicy.length > 20, true);
+  const soClaim = website.items.find((item) => item.id === "website-stackoverflow-ranking");
+  assert.equal(soClaim.verification, "unverified-historical-claim");
+  assert.ok(soClaim.recorded.includes("unverified"));
+  assert.ok(soClaim.sourceUrl.includes("/blob/0980105c6aa552e026c1637fe220892d19136e7f/"));
+  const followersClaim = website.items.find((item) => item.id === "website-github-followers");
+  assert.equal(followersClaim.currentSource, "https://api.github.com/users/balupton");
+  assert.ok(followersClaim.verification.includes("current-api-verified"));
 
   const studios = snapshot.social.youtube.channels.filter((channel) => channel.studio);
   assert.equal(studios.length, 4);

@@ -1614,7 +1614,7 @@
       category: "community",
       label: "Stack Exchange · Reputation & answers",
       kicker: "Developer Q&A network",
-      description: "Stack Overflow and 57 other Stack Exchange network accounts: reputation, answers, questions, badges, and activity. Includes the 2012 website's Stack Overflow ranking claim.",
+      description: "Stack Overflow and 57 other Stack Exchange network accounts: reputation, answers, questions, badges, and activity from the Stack Exchange API. Also records the archived 2012 balupton/website Stack Overflow ranking claim as unverified (no ranking source retained).",
       sourceUrl: data.source?.profileUrl || "https://stackoverflow.com/users/130638/balupton",
       datasetId: "stackexchange",
       itemNoun: "site accounts",
@@ -1786,32 +1786,35 @@
     if (!data) return null;
     const items = (data.items || []).map((item) => {
       const points = [];
-      if (item.recordedValue != null) points.push(point("Recorded on website", item.recordedValue, { detail: item.recorded }));
-      if (item.currentValue != null) points.push(point("Current value", item.currentValue, { detail: item.current || "Current platform value" }));
+      if (item.recordedValue != null) points.push(point("Archived website value", item.recordedValue, { detail: `${item.recorded} — ${item.verification || "archived value"}` }));
+      if (item.currentValue != null) points.push(point("Current API value", item.currentValue, { detail: item.current || "Current API value" }));
       return {
         id: item.id,
         label: `${item.platform} · ${item.label}`,
-        sublabel: `${item.period || "Website"} · ${item.recorded}`,
+        sublabel: `${item.verification || "archived-record"} · ${item.period || "Website"} · ${item.recorded}`,
         kind: "Website highlight",
-        searchText: [item.platform, item.label, item.recorded, item.current, item.period, item.note].join(" "),
+        searchText: [item.platform, item.label, item.recorded, item.current, item.period, item.note, item.verification, item.evidenceNote].join(" "),
         url: item.sourceUrl || data.source?.repoUrl || "https://github.com/balupton/website",
         metrics: [
           metric("Platform", item.platform),
+          metric("Verification", item.verification || "archived-website-record"),
           metric("Recorded", item.recorded),
           metric("Recorded value", item.recordedValue ?? "—"),
           metric("Current", item.current || "—"),
           metric("Current value", item.currentValue ?? "—"),
         ],
         charts: points.length ? [
-          seriesChart("website-record-vs-current", "Recorded website value vs current", points, { layout: "h-bars", note: item.note || "Historical website highlight compared with current platform data where available." }),
+          seriesChart("website-record-vs-current", "Archived website value vs current API value", points, { layout: "h-bars", note: item.evidenceNote || item.note || "Archived website value compared with current API data where available. Archived claims are not treated as current verified facts." }),
         ] : [],
         details: [
           { label: "Platform", value: item.platform },
+          { label: "Verification", value: item.verification || "archived-website-record" },
           { label: "Recorded", value: item.recorded },
           { label: "Period", value: item.period || "—" },
           { label: "Current", value: item.current || "—" },
-          { label: "Note", value: item.note || "—" },
-          { label: "Source", value: item.sourceUrl || "balupton/website" },
+          ...(item.currentSource ? [{ label: "Current source", value: item.currentSource }] : []),
+          { label: "Evidence note", value: item.evidenceNote || item.note || "—" },
+          { label: "Archived source", value: item.sourceUrl || "balupton/website" },
         ],
         datasetId: "website",
       };
@@ -1828,27 +1831,27 @@
         detail: `${ids.length} recorded website highlight${ids.length === 1 ? "" : "s"} for ${platform}`,
         drill: { title: `${platform} website highlights`, itemIds: ids },
       })), { layout: "h-bars" }),
-      seriesChart("recorded-metrics", "Recorded website values", recordedItems.map((item) => point(`${item.platform} · ${item.label}`, item.recordedValue, {
+      seriesChart("recorded-metrics", "Archived website values (claims marked unverified)", recordedItems.map((item) => point(`${item.platform} · ${item.label}`, item.recordedValue, {
         shortLabel: shortText(`${item.platform} · ${item.label}`, 36),
         format: "compact",
         itemId: item.id,
-        detail: `${item.recorded} — click to compare with the current value`,
+        detail: `${item.recorded} — ${item.verification || "archived value"} — click for evidence and current comparison`,
       })), { layout: "h-bars", format: "compact" }),
     ];
     const m = data.metrics || {};
     return {
       id: "website-highlights",
       category: "misc",
-      label: "balupton/website · Rankings & highlights",
-      kicker: "Website metrics",
-      description: "Metrics, rankings, and awards that balupton/website considered important — Stack Overflow ranking claims, GitHub rankings/followers/stars, DocPad and History.js highlights, speaking — compared with current platform values where available.",
+      label: "balupton/website · Archived highlights & claims",
+      kicker: "Website metrics (archived)",
+      description: "Archived metrics, rankings, awards, and claims recorded on balupton/website across all 9 branches (pinned commits). Claims are marked unverified unless a current API supports the value; defunct/retired ranking feeds (old GitHub legacy search, SpeakerRate, Stack Exchange ranking) are not treated as current evidence.",
       sourceUrl: data.source?.repoUrl || "https://github.com/balupton/website",
       datasetId: "website",
       itemNoun: "website highlights",
       metrics: [
-        metric("Highlights", m.highlights),
-        metric("Platforms", m.platforms),
-        metric("Current comparisons", m.currentComparisons),
+        metric("Archived records", m.archivedRecords ?? m.highlights),
+        metric("Unverified archived claims", m.unverifiedClaims ?? 0),
+        metric("Current API comparisons", m.verifiedCurrentComparisons ?? m.currentComparisons),
         metric("GitHub followers", m.githubFollowers),
         metric("GitHub following", m.githubFollowing),
         metric("Public GitHub repos", m.githubPublicRepos),
