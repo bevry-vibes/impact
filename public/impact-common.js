@@ -1,4 +1,4 @@
-// Shared helpers for standalone redesign mockups. Data comes from window.IMPACT_MOCKUP.
+// Shared helpers for the public impact overview and record pages. Data comes from window.IMPACT_MOCKUP.
 (function () {
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (cents) => {

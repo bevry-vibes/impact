@@ -318,6 +318,15 @@ export async function handleRequest(request, env = {}, ctx = {}) {
     return finish(new Response(renderBanner(model, options), { status: 200, headers }));
   }
 
+  if (pathname === "/record") {
+    if (!env?.ASSETS?.fetch) return finish(new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } }));
+    const recordAsset = await env.ASSETS.fetch(new Request(new URL("/record.html", url).toString(), { method: request.method, headers: request.headers }));
+    if (!recordAsset.ok) return finish(new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } }));
+    const headers = new Headers(recordAsset.headers);
+    headers.set("Cache-Control", "no-cache, no-store, must-revalidate");
+    return finish(new Response(recordAsset.body, { status: 200, headers }));
+  }
+
   if (pathname === "/balupton.html" && host !== "impact.balupton.com") {
     return new Response(null, { status: 301, headers: { Location: "https://impact.balupton.com/" } });
   }

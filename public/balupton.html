@@ -429,8 +429,30 @@ body.drawer-open .drawer { transform:none; }
     if (tz.startsWith("America/") || region === "US") return "USD";
     return "original";
   }
+  function normalizeCurrency(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return null;
+    if (raw.toLowerCase() === "original") return "original";
+    const upper = raw.toUpperCase();
+    return upper === "USD" || upper === "AUD" ? upper : null;
+  }
+  function normalizeTimeframe(value) {
+    const raw = String(value || "").trim().toLowerCase();
+    if (raw === "active") return "active";
+    if (raw === "rolling12" || raw === "rolling-12-months" || raw === "rolling") return "rolling12";
+    if (raw === "lifespan") return "lifespan";
+    return null;
+  }
+  function readFilterStateFromUrl() {
+    const params = new URLSearchParams(location.search);
+    return {
+      currency: normalizeCurrency(params.get("currency")) || detectDefaultCurrency(),
+      incomeTimeframe: normalizeTimeframe(params.get("timeframe")) || "active",
+    };
+  }
+  const syntheticFilterState = readFilterStateFromUrl();
   const OWNER_EMAILS = ["b@lupton.cc", "b@bevry.me"];
-  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, incomeTimeframe: "active", currency: detectDefaultCurrency(), owner: null };
+  const state = { site: document.body.dataset.hostSite || "balupton", activeEco: null, incomeTimeframe: syntheticFilterState.incomeTimeframe, currency: syntheticFilterState.currency, owner: null };
   const $ = (id) => document.getElementById(id);
   const fmtSeries = (series, isMoney) => (series || []).map((p) => ({ ...p, valueText: isMoney ? money(p.value) : num(p.value) }));
   function incomeTimeline(series, isMoney, label) {
@@ -512,11 +534,26 @@ body.drawer-open .drawer { transform:none; }
     return Boolean(eco && eco.category === "income" && (eco.id.startsWith("billing-") || eco.id.startsWith("consulting-")));
   }
   function detailUrlFor(eco) {
-    if (!eco) return "/record.html";
-    if (eco.category === "income") return `/record.html?kind=income&id=${encodeURIComponent(eco.id)}`;
-    if (eco.id === "slides-decks") return "/record.html?kind=education&id=slides";
-    if (eco.id.startsWith("education-")) return `/record.html?kind=education&id=${encodeURIComponent(eco.id)}`;
-    return `/record.html?kind=ecosystem&id=${encodeURIComponent(eco.id)}`;
+    if (!eco) return "/record";
+    if (eco.category === "income") return `/record?kind=income&id=${encodeURIComponent(eco.id)}&timeframe=${encodeURIComponent(state.incomeTimeframe)}`;
+    if (eco.id === "slides-decks") return "/record?kind=education&id=slides";
+    if (eco.id.startsWith("education-")) return `/record?kind=education&id=${encodeURIComponent(eco.id)}`;
+    return `/record?kind=ecosystem&id=${encodeURIComponent(eco.id)}`;
+  }
+  function syncFilterHistory(mode = "push") {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("currency", state.currency);
+      url.searchParams.set("timeframe", state.incomeTimeframe);
+      history[mode === "replace" ? "replaceState" : "pushState"]({ currency: state.currency, timeframe: state.incomeTimeframe }, "", url);
+    } catch {}
+  }
+  function applyFiltersFromUrl() {
+    const next = readFilterStateFromUrl();
+    state.currency = next.currency;
+    state.incomeTimeframe = next.incomeTimeframe;
+    renderAll();
+    if (state.activeEco) openEco(state.activeEco);
   }
   function displayCurrencyFor(eco, tf) {
     if (state.currency !== "original") return state.currency;
@@ -961,16 +998,32 @@ body.drawer-open .drawer { transform:none; }
   }
   window.addEventListener("scroll", scheduleCurrencyEmphasis, { passive: true });
   window.addEventListener("resize", scheduleCurrencyEmphasis);
+  window.addEventListener("popstate", applyFiltersFromUrl);
   document.addEventListener("click", (event) => {
     if (event.target.closest("[data-owner-open]")) { openOwnerModal(); return; }
     if (event.target.closest("[data-owner-logout]")) { signOutOwner(); return; }
     if (event.target.id === "owner-modal-close" || event.target.id === "owner-modal-back") { closeOwnerModal(); return; }
     const currencyBtn = event.target.closest("[data-currency]");
-    if (currencyBtn) { state.currency = currencyBtn.dataset.currency; renderAll(); if (state.activeEco) openEco(state.activeEco); return; }
+    if (currencyBtn) {
+      const next = currencyBtn.dataset.currency;
+      const changed = state.currency !== next;
+      state.currency = next;
+      if (changed) syncFilterHistory("push");
+      renderAll();
+      if (state.activeEco) openEco(state.activeEco);
+      return;
+    }
     const siteBtn = event.target.closest("[data-site]");
     if (siteBtn) { state.site = siteBtn.dataset.site; document.querySelectorAll("[data-site]").forEach((b) => b.classList.toggle("active", b === siteBtn)); renderAll(); return; }
     const timeframeBtn = event.target.closest("[data-income-timeframe]");
-    if (timeframeBtn) { state.incomeTimeframe = timeframeBtn.dataset.incomeTimeframe; renderAll(); return; }
+    if (timeframeBtn) {
+      const next = timeframeBtn.dataset.incomeTimeframe;
+      const changed = state.incomeTimeframe !== next;
+      state.incomeTimeframe = next;
+      if (changed) syncFilterHistory("push");
+      renderAll();
+      return;
+    }
     const ecoBtn = event.target.closest("[data-eco]");
     if (ecoBtn) { openEco(ecoBtn.dataset.eco); return; }
     if (event.target.id === "drawer-back") closeDrawer();

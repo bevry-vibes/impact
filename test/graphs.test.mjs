@@ -29,6 +29,11 @@ test("both public sites use the redesigned A+ impact overview", () => {
     assert.ok(html.includes("Mobile & tablet layout"), name);
     assert.ok(html.includes("@media (max-width:600px)"), name);
     assert.ok(html.includes(".territories { grid-template-columns:1fr; min-width:0; }"), name);
+    assert.ok(html.includes("syncFilterHistory"), name);
+    assert.ok(html.includes('history[mode === "replace" ? "replaceState" : "pushState"]'), name);
+    assert.ok(html.includes("window.addEventListener(\"popstate\", applyFiltersFromUrl)"), name);
+    assert.ok(html.includes("readFilterStateFromUrl"), name);
+    assert.ok(!html.includes("/record.html"), name);
   }
   assert.ok(indexHtml.includes("Bevry impact"));
   assert.ok(!indexHtml.includes('data-host-site="balupton"'));
@@ -60,6 +65,22 @@ test("record detail page supports direct links and all metrics", () => {
   assert.ok(recordHtml.includes('href="/"'));
   assert.ok(recordHtml.includes("@media (max-width:760px)"));
   assert.ok(recordHtml.includes("min-width:480px"));
+  assert.ok(recordHtml.includes("timeframeBreakdownHtml"));
+  assert.ok(recordHtml.includes("billingCompositionHtml"));
+  assert.ok(recordHtml.includes("scrollActiveSidebarItem"));
+  assert.ok(recordHtml.includes("history.pushState"));
+  assert.ok(recordHtml.includes('href="/record?kind=all&id=income">Income</a>'));
+  assert.ok(recordHtml.includes("<strong>All income</strong>"));
+  assert.ok(recordHtml.includes('window.addEventListener("popstate"'));
+});
+
+test("Bluesky and iNaturalist are separate community cards", () => {
+  assert.ok(impactDataJs.includes('"name": "Bluesky"'));
+  assert.ok(impactDataJs.includes('"name": "iNaturalist"'));
+  assert.ok(impactDataJs.includes('"metric": "Bluesky followers"'));
+  assert.ok(impactDataJs.includes('"metric": "iNaturalist observations"'));
+  assert.ok(!impactDataJs.includes("Bluesky & iNaturalist"));
+  assert.ok(!impactDataJs.includes("Bluesky followers / iNaturalist observations"));
 });
 
 test("new design data and chart helpers are present", () => {

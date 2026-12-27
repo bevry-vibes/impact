@@ -86,6 +86,8 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .data-table th { text-align:left; color:var(--muted); font-size:9.5px; text-transform:uppercase; letter-spacing:.08em; padding:6px 5px; border-bottom:1px solid var(--line); }
 .data-table td { padding:6px 5px; border-bottom:1px solid #ece5d8; font-variant-numeric:tabular-nums; vertical-align:top; }
 .data-table tr:last-child td { border-bottom:0; }
+.data-table tr.is-selected td { background:var(--green-soft); font-weight:750; }
+.billing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:14px; align-items:start; }
 .side-panel h3 { margin:0 0 10px; font-size:16px; font-family:Georgia,serif; }
 .detail-list { list-style:none; margin:0; padding:0; display:grid; gap:0; }
 .detail-list li { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line); font-size:12px; }
@@ -290,6 +292,55 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     }).join("");
     return `<section style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">All recorded metrics</p><h2>Metric records for ${esc(eco.name)}</h2><p class="sub">Every metric shown in the card sidebar, with its own series and data points.</p></div></div>${blocks}</section>`;
   }
+  function fmtAmount(amount) {
+    const n = Number(amount) || 0;
+    return n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  }
+  function currencyAmounts(byCurrency) {
+    return Object.entries(byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—";
+  }
+  function timeframeBreakdownHtml(eco) {
+    if (!eco?.timeframes) return "";
+    const rows = (M.incomeTimeframes || []).map((item) => {
+      const tf = eco.timeframes?.[item.id];
+      const amounts = (tf?.amounts || []).map((row) => `${row.currency} ${fmtAmount(row.amount)}`).join(" · ") || "—";
+      return `<article class="panel" style="margin-top:12px">
+        <div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">${esc(item.kicker)}</p><h3 style="margin:0">${esc(item.title)}</h3><p class="sub">${esc(item.scope)} · ${esc(item.summary)}</p></div><span class="badge">${esc(tf?.metric || item.label)}</span></div>
+        <table class="data-table"><thead><tr><th>Value</th><th>Descriptor</th><th>Detail</th><th>Recorded currency amounts</th></tr></thead><tbody><tr><td><strong>${esc(tf?.value || "Not recorded")}</strong></td><td>${esc(tf?.metric || "—")}</td><td>${esc(tf?.sub || "—")}</td><td>${esc(amounts)}</td></tr></tbody></table>
+      </article>`;
+    }).join("");
+    return `<section class="related" id="timeframe-breakdown"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Timeframe breakdown</p><h2>Every timeframe value and recorded currency amount</h2><p class="sub">The home card sidebar shows the selected A+ timeframe; here every timeframe value, descriptor, detail, and recorded currency breakdown is listed together. Currencies are never converted or summed here.</p></div></div>${rows}</div></section>`;
+  }
+  function billingCompositionHtml(eco) {
+    const def = M.billingDetails;
+    const map = def?.cardMap?.[eco.id];
+    if (!map) return "";
+    const provider = def.providers?.[map.provider];
+    if (!provider) return "";
+    const service = provider.services?.[map.service];
+    const metric = provider.metrics || {};
+    const currencyRows = Object.entries(provider.byCurrency || {}).map(([code, row]) => `<tr><td><strong>${esc(code)}</strong></td><td>${num(row.invoices)}</td><td>${esc(code)} ${fmtAmount(row.total)}</td><td>${esc(code)} ${fmtAmount(row.paidTotal ?? row.total)}</td><td>${row.unpaidTotal ? `${esc(code)} ${fmtAmount(row.unpaidTotal)} · ${num(row.unpaidInvoices)} invoices` : "—"}</td><td>${esc(code)} ${fmtAmount(row.averagePerCareerYear ?? 0)}</td><td>${esc(code)} ${fmtAmount(row.averagePerInvoice ?? 0)}</td></tr>`).join("");
+    const serviceRows = Object.entries(provider.services || {}).map(([name, row]) => `<tr class="${name === map.service ? "is-selected" : ""}"><td>${esc(name)}${name === map.service ? ' <span class="badge green">This card</span>' : ""}</td><td>${num(row.invoices)}</td><td>${esc(currencyAmounts(row.byCurrency))}</td></tr>`).join("");
+    const yearRows = (provider.series?.invoicesByYear || []).map((row) => `<tr><td>${esc(row.year)}</td><td>${num(row.invoices)}</td><td>${esc(currencyAmounts(row.byCurrency))}</td></tr>`).join("");
+    const annual = provider.annualAverages || {};
+    return `<section class="related" id="billing-composition"><div class="panel">
+      <div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Billing composition</p><h2>Anonymised ${esc(provider.label)} provider data</h2><p class="sub">Public anonymised aggregates from <a href="${esc(def.source.url)}" target="_blank" rel="noreferrer">${esc(def.source.label)}</a>; this is the detailed breakdown behind the ${esc(eco.name)} card. Client, project, contact, and invoice identifiers stay private.</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><span>Provider invoices</span><strong>${num(metric.invoices)}</strong><small>${esc(metric.firstInvoiceYear || "—")}–${esc(metric.lastInvoiceYear || "—")}</small></div>
+        <div class="kpi"><span>Anonymised clients</span><strong>${num(metric.clients)}</strong><small>not named</small></div>
+        <div class="kpi"><span>Years with invoices</span><strong>${num(metric.yearsWithInvoices)}</strong><small>${num(metric.careerYears)} career years</small></div>
+        <div class="kpi"><span>Primary currency</span><strong>${esc(metric.primaryCurrency || "—")}</strong><small>amounts stay separate</small></div>
+        <div class="kpi"><span>Card service row</span><strong>${num(service?.invoices || 0)}</strong><small>${esc(map.serviceLabel || map.service)}</small></div>
+      </div>
+      <div class="billing-grid">
+        <div class="panel"><h3 style="margin:0 0 8px">Currency breakdown</h3><table class="data-table"><thead><tr><th>Currency</th><th>Invoices</th><th>Total</th><th>Paid</th><th>Unpaid</th><th>Avg / career year</th><th>Avg / invoice</th></tr></thead><tbody>${currencyRows || '<tr><td colspan="7">—</td></tr>'}</tbody></table></div>
+        <div class="panel"><h3 style="margin:0 0 8px">Card component · ${esc(map.serviceLabel || map.service)}</h3><ul class="detail-list"><li><span>Source service row</span><strong>${esc(map.service)}</strong></li><li><span>Invoices</span><strong>${num(service?.invoices || 0)}</strong></li><li><span>Recorded currencies</span><strong>${esc(currencyAmounts(service?.byCurrency))}</strong></li>${annual.invoicesPerCareerYear != null ? `<li><span>Invoices / career year</span><strong>${annual.invoicesPerCareerYear}</strong></li>` : ""}${annual.newClientsPerCareerYear != null ? `<li><span>New clients / career year</span><strong>${annual.newClientsPerCareerYear}</strong></li>` : ""}<li><span>Provider project scope</span><strong>${esc(provider.projectScope || "—")}</strong></li></ul></div>
+      </div>
+      <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">Provider service rows</h3><table class="data-table"><thead><tr><th>Service</th><th>Invoices</th><th>Currencies</th></tr></thead><tbody>${serviceRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table><p class="note">Source labels; multi-service invoices can overlap.</p></div>
+      <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">Yearly provider data (${esc(metric.firstYear || "—")}–${esc(metric.lastYear || "—")})</h3><table class="data-table"><thead><tr><th>Year</th><th>Invoices</th><th>Amounts by currency</th></tr></thead><tbody>${yearRows || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div>
+      <p class="note">${esc(def.source.note)} Currencies stay in recorded units and are never converted or summed in this source view.</p>
+    </div></section>`;
+  }
   function renderEcosystem(eco, isIncome) {
     const series = eco.series || [];
     const hasSeries = series.length > 0;
@@ -299,12 +350,14 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
     const isDefunct = eco.status === "defunct";
     const chartColor = isIncome ? "#157347" : eco.category === "education" ? "#6929c4" : eco.category === "community" ? "#006d6f" : "#1d5fd0";
     const chart = hasSeries ? (series.length > 12 ? barChart(series, { width: 720, height: 230, color: chartColor, label: eco.name }) : lineChart(series, { width: 720, height: 230, color: chartColor, label: eco.name })) : "";
-    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><span>${isIncome ? "Income" : "Ecosystem"}</span><span>/</span><strong>${esc(eco.name)}</strong>`;
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${isIncome ? '<a href="/record?kind=all&id=income">Income</a>' : "<span>Ecosystem</span>"}<span>/</span><strong>${esc(eco.name)}</strong>`;
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">${esc(eco.category)} · ${esc(eco.id)}</p><h1>${esc(eco.name)}</h1><p class="desc">${esc(eco.detail || eco.sub || "")}</p><div class="badges"><span class="badge ${isDefunct ? "defunct" : eco.status === "inactive" ? "inactive" : "green"}">${esc(isIncome ? (eco.statusLabel || "Income") : "Record")}</span><span class="badge">${esc(eco.metric)}</span>${eco.pricing ? `<span class="badge">${esc(eco.pricing)}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${/^https?:/.test(eco.url||"") ? esc(eco.url) : "https://impact.balupton.com" + esc(eco.url||"")}" target="_blank" rel="noreferrer">Open source ↗</a></div></div>
       <div class="kpis"><div class="kpi"><span>${esc(eco.metric)}</span><strong>${esc(eco.value)}</strong><small>${esc(eco.sub)}</small></div><div class="kpi"><span>Series points</span><strong>${num(series.length)}</strong><small>${hasSeries ? "years recorded" : "no public yearly series"}</small></div><div class="kpi"><span>Peak year</span><strong>${maxPoint ? esc(maxPoint.label) : "—"}</strong><small>${maxPoint ? (isMoneySeries ? fmtMoney(maxPoint.value) : num(maxPoint.value)) : "—"}</small></div><div class="kpi"><span>Latest point</span><strong>${lastPoint ? esc(lastPoint.label) : "—"}</strong><small>${lastPoint ? (isMoneySeries ? fmtMoney(lastPoint.value) : num(lastPoint.value)) : "—"}</small></div><div class="kpi"><span>Total records</span><strong>${num(series.length)}</strong><small>${isIncome ? "currency: " + (eco.id.startsWith("billing-") ? "invoices per year" : "recorded series") : "recorded points"}</small></div></div>
       <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${esc(eco.name)} over time</h2><p class="sub">${esc(eco.seriesNote || "Recorded public series.")}</p></div></div>${hasSeries ? `<div class="chart ${isIncome ? "income" : eco.category === "education" ? "education" : eco.category === "community" ? "community" : "software"}">${chart}</div><div class="chart-foot"><span>${series.length} data points</span><span>${esc(eco.seriesNote || "")}</span></div>${seriesTable(series, isMoneySeries)}` : `<p class="note">${esc(eco.seriesNote || "No public yearly series for this record.")}</p>`}</div>
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Category</span><strong>${esc(eco.category)}</strong></li><li><span>Headline</span><strong>${esc(eco.value)} · ${esc(eco.metric)}</strong></li><li><span>Detail</span><strong>${esc(eco.sub)}</strong></li>${eco.statusLabel ? `<li><span>Status</span><strong>${esc(eco.statusLabel)}</strong></li>` : ""}<li><span>Data source</span><strong>${esc(/^https?:/.test(eco.url||"") ? eco.url : "/v1/…")}</strong></li></ul>${isIncome && eco.timeframes ? `<h3 style="margin-top:18px">Shared timeframe rule</h3><ul class="detail-list">${(M.incomeTimeframes || []).map((item) => `<li><span>${esc(item.label)}</span><strong>${esc(eco.timeframes[item.id]?.value || "—")} · ${esc(eco.timeframes[item.id]?.metric || "—")}</strong></li>`).join("")}</ul><p class="note">All income cards use one timeframe at a time in the A+ pane; cards never mix active rates, career-year averages, and lifespan totals.</p>` : ""}<h3 style="margin-top:18px">Notes</h3><p class="note">${esc(eco.detail || "")}</p></aside></div>
+      ${isIncome ? timeframeBreakdownHtml(eco) : ""}
+      ${billingCompositionHtml(eco)}
       ${territoryMetricsHtml(eco, chartColor)}
       ${relatedHtml(relatedFor(isIncome ? "income" : "ecosystem", eco))}`;
   }
@@ -380,7 +433,9 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
   }
   function renderAllView(group) {
     const label = (groups.find((g) => g.allId === group)?.allLabel) || "All records";
-    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><strong>${esc(label)}</strong>`;
+    $("crumbs").innerHTML = group === "income"
+      ? `<a href="/">Overview</a><span>/</span><a href="/record?kind=all&id=income">Income</a><span>/</span><strong>All income</strong>`
+      : `<a href="/">Overview</a><span>/</span><strong>${esc(label)}</strong>`;
 
     if (group === "packages") {
       const items = D.packages;
@@ -529,14 +584,31 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       return;
     }
   }
+  function scrollActiveSidebarItem() {
+    const side = document.querySelector(".side");
+    const active = side?.querySelector(".record-btn.active");
+    if (!side || !active) return;
+    const sideRect = side.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    const mobile = window.matchMedia("(max-width:760px)").matches;
+    const outOfView = activeRect.top < sideRect.top + 8 || activeRect.bottom > sideRect.bottom - 8;
+    if (!mobile && !outOfView) return;
+    const targetTop = Math.max(0, side.scrollTop + activeRect.top - sideRect.top - 12);
+    if (Math.abs(targetTop - side.scrollTop) > 1) side.scrollTo({ top: targetTop, behavior: "auto" });
+  }
   function applyQueryState() {
     const params = new URLSearchParams(location.search);
     const kind = params.get("kind");
     const id = params.get("id");
     const metric = params.get("metric");
     const timeframe = params.get("timeframe");
+    state.kind = "package";
+    state.id = "domain-browser";
+    state.metric = "yearly";
+    state.focusMetric = null;
+    state.incomeTimeframe = "yearly";
     if (metric) { state.metric = metric; state.focusMetric = metric; }
-    if (timeframe) state.incomeTimeframe = timeframe;
+    if (timeframe && (M.incomeTimeframes || []).some((item) => item.id === timeframe)) state.incomeTimeframe = timeframe;
     if (kind && id) {
       const allowed = new Set(groups.map((g) => g.kind));
       allowed.add("all");
@@ -546,11 +618,20 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       }
     }
   }
+  function updateRecordUrl(mode = "push") {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("kind", state.kind);
+      url.searchParams.set("id", state.id);
+      url.searchParams.delete("metric");
+      history[mode === "replace" ? "replaceState" : "pushState"](null, "", url);
+    } catch {}
+  }
   function render() {
     renderSidebar();
     const rec = findRecord();
     if (!rec) { $("main").innerHTML = '<p class="note">Select a record.</p>'; return; }
-    if (state.kind === "all") { renderAllView(rec.group); return; }
+    if (state.kind === "all") { renderAllView(rec.group); requestAnimationFrame(scrollActiveSidebarItem); return; }
     if (state.kind === "package") renderPackage(rec);
     else if (state.kind === "repository") renderRepository(rec);
     else if (state.kind === "ecosystem") renderEcosystem(rec, false);
@@ -563,6 +644,7 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       if (target) target.scrollIntoView({ block: "start" });
       state.focusMetric = null;
     }
+    requestAnimationFrame(scrollActiveSidebarItem);
   }
   document.addEventListener("click", (event) => {
     const record = event.target.closest("[data-kind][data-id]");
@@ -571,17 +653,32 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
       state.id = record.dataset.id;
       state.metric = "yearly";
       state.focusMetric = null;
+      updateRecordUrl("push");
       render();
-      if (state.kind !== "all") history.replaceState(null, "", `?kind=${encodeURIComponent(state.kind)}&id=${encodeURIComponent(state.id)}`);
       $("main").scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     const incomeTimeframe = event.target.closest("[data-income-timeframe]");
-    if (incomeTimeframe) { state.incomeTimeframe = incomeTimeframe.dataset.incomeTimeframe; render(); return; }
+    if (incomeTimeframe) {
+      const next = incomeTimeframe.dataset.incomeTimeframe;
+      const changed = state.incomeTimeframe !== next;
+      state.incomeTimeframe = next;
+      if (changed) {
+        try {
+          const url = new URL(location.href);
+          url.searchParams.set("timeframe", state.incomeTimeframe);
+          history.pushState(null, "", url);
+        } catch {}
+      }
+      render();
+      return;
+    }
     const metric = event.target.closest("[data-metric]");
     if (metric) { state.metric = metric.dataset.metric; render(); }
   });
   $("record-search").addEventListener("input", (event) => { state.query = event.target.value; renderSidebar(); });
+  window.addEventListener("popstate", () => { applyQueryState(); render(); });
+  window.addEventListener("resize", scrollActiveSidebarItem);
   applyQueryState();
   render();
 })();

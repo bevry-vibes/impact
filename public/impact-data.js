@@ -916,17 +916,115 @@ window.IMPACT_MOCKUP = {
     },
     {
       "id": "bluesky",
-      "name": "Bluesky & iNaturalist",
+      "name": "Bluesky",
       "category": "community",
       "sites": [
         "balupton"
       ],
-      "metric": "Bluesky followers / iNaturalist observations",
-      "value": "30 / 887",
-      "sub": "19 posts · 517 species · 3,212 photos",
-      "series": [],
-      "detail": "Bluesky @balupton.bsky.social: 30 followers, 19 posts, 14 engagements. iNaturalist: 887 observations, 517 species, 3,212 photos, 12 faves, 43 comments.",
-      "url": "https://bsky.app/profile/balupton.bsky.social"
+      "metric": "Bluesky followers",
+      "value": "30",
+      "sub": "19 posts · 14 engagements · 33 following",
+      "series": [
+        {
+          "label": "2023",
+          "value": 3
+        },
+        {
+          "label": "2024",
+          "value": 6
+        },
+        {
+          "label": "2025",
+          "value": 3
+        },
+        {
+          "label": "2026",
+          "value": 7
+        }
+      ],
+      "detail": "Bluesky @balupton.bsky.social: 30 followers, 33 following, 19 posts, 14 engagements (7 likes, 6 replies, 1 reposts, 0 quotes; 0.74 average per post); joined 2023-07-05.",
+      "url": "https://bsky.app/profile/balupton.bsky.social",
+      "seriesNote": "Public posts per year from the AT Protocol author feed; Bluesky exposes current follower counts only."
+    },
+    {
+      "id": "inaturalist",
+      "name": "iNaturalist",
+      "category": "community",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "iNaturalist observations",
+      "value": "887",
+      "sub": "517 species · 3,212 photos · 12 faves · 43 comments",
+      "series": [
+        {
+          "label": "2005",
+          "value": 1
+        },
+        {
+          "label": "2010",
+          "value": 2
+        },
+        {
+          "label": "2011",
+          "value": 2
+        },
+        {
+          "label": "2012",
+          "value": 4
+        },
+        {
+          "label": "2015",
+          "value": 4
+        },
+        {
+          "label": "2016",
+          "value": 4
+        },
+        {
+          "label": "2017",
+          "value": 2
+        },
+        {
+          "label": "2018",
+          "value": 10
+        },
+        {
+          "label": "2019",
+          "value": 3
+        },
+        {
+          "label": "2020",
+          "value": 38
+        },
+        {
+          "label": "2021",
+          "value": 376
+        },
+        {
+          "label": "2022",
+          "value": 79
+        },
+        {
+          "label": "2023",
+          "value": 111
+        },
+        {
+          "label": "2024",
+          "value": 60
+        },
+        {
+          "label": "2025",
+          "value": 57
+        },
+        {
+          "label": "2026",
+          "value": 134
+        }
+      ],
+      "seriesNote": "Public observations per year from the iNaturalist observations API; current species and engagement totals are grouped from the public profile.",
+      "detail": "iNaturalist @balupton: 887 observations, 517 species (606 species listed in observations), 3,212 photos, 12 faves, 43 comments, 6 identifications; member since 2019-10-10.",
+      "url": "https://www.inaturalist.org/people/balupton"
     },
     {
       "id": "researchgate",
@@ -4238,6 +4336,7 @@ window.IMPACT_MOCKUP = {
         "youtube",
         "medium",
         "bluesky",
+        "inaturalist",
         "researchgate"
       ],
       "income": [
@@ -8599,15 +8698,29 @@ window.IMPACT_MOCKUP = {
         "projectScope": "bevry",
         "metrics": {
           "invoices": 20,
+          "paidInvoices": 19,
+          "unpaidInvoices": 1,
           "clients": 4,
+          "currencies": 3,
+          "services": 1,
           "firstYear": "2007",
           "lastYear": "2026",
           "firstInvoiceYear": "2013",
           "lastInvoiceYear": "2014",
           "activeYears": 20,
+          "spanYears": 20,
           "careerYears": 20,
           "yearsWithInvoices": 2,
-          "primaryCurrency": "USD"
+          "primaryCurrency": "USD",
+          "averageInvoicesPerActiveYear": 1,
+          "averageInvoicesPerSpanYear": 1,
+          "averageInvoicesPerCareerYear": 1,
+          "averageNewClientsPerActiveYear": 0.2,
+          "averageNewClientsPerSpanYear": 0.2,
+          "averageNewClientsPerCareerYear": 0.2,
+          "averagePrimaryCurrencyPerActiveYear": 2600,
+          "averagePrimaryCurrencyPerSpanYear": 2600,
+          "averagePrimaryCurrencyPerCareerYear": 2600
         },
         "byCurrency": {
           "AUD": {
@@ -8763,7 +8876,227 @@ window.IMPACT_MOCKUP = {
               "invoices": 0,
               "byCurrency": {}
             }
+          ],
+          "clientsByYear": [
+            {
+              "year": "2007",
+              "newClients": 0,
+              "count": 0
+            },
+            {
+              "year": "2008",
+              "newClients": 0,
+              "count": 0
+            },
+            {
+              "year": "2009",
+              "newClients": 0,
+              "count": 0
+            },
+            {
+              "year": "2010",
+              "newClients": 0,
+              "count": 0
+            },
+            {
+              "year": "2011",
+              "newClients": 0,
+              "count": 0
+            },
+            {
+              "year": "2012",
+              "newClients": 0,
+              "count": 0
+            },
+            {
+              "year": "2013",
+              "newClients": 3,
+              "count": 3
+            },
+            {
+              "year": "2014",
+              "newClients": 1,
+              "count": 4
+            },
+            {
+              "year": "2015",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2016",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2017",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2018",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2019",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2020",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2021",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2022",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2023",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2024",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2025",
+              "newClients": 0,
+              "count": 4
+            },
+            {
+              "year": "2026",
+              "newClients": 0,
+              "count": 4
+            }
+          ],
+          "primaryCurrencyByYear": [
+            {
+              "year": "2007",
+              "amount": 0
+            },
+            {
+              "year": "2008",
+              "amount": 0
+            },
+            {
+              "year": "2009",
+              "amount": 0
+            },
+            {
+              "year": "2010",
+              "amount": 0
+            },
+            {
+              "year": "2011",
+              "amount": 0
+            },
+            {
+              "year": "2012",
+              "amount": 0
+            },
+            {
+              "year": "2013",
+              "amount": 40000
+            },
+            {
+              "year": "2014",
+              "amount": 12000
+            },
+            {
+              "year": "2015",
+              "amount": 0
+            },
+            {
+              "year": "2016",
+              "amount": 0
+            },
+            {
+              "year": "2017",
+              "amount": 0
+            },
+            {
+              "year": "2018",
+              "amount": 0
+            },
+            {
+              "year": "2019",
+              "amount": 0
+            },
+            {
+              "year": "2020",
+              "amount": 0
+            },
+            {
+              "year": "2021",
+              "amount": 0
+            },
+            {
+              "year": "2022",
+              "amount": 0
+            },
+            {
+              "year": "2023",
+              "amount": 0
+            },
+            {
+              "year": "2024",
+              "amount": 0
+            },
+            {
+              "year": "2025",
+              "amount": 0
+            },
+            {
+              "year": "2026",
+              "amount": 0
+            }
           ]
+        },
+        "annualAverages": {
+          "activeYears": 20,
+          "spanYears": 20,
+          "careerYears": 20,
+          "yearsWithInvoices": 2,
+          "invoicesPerActiveYear": 1,
+          "invoicesPerSpanYear": 1,
+          "invoicesPerCareerYear": 1,
+          "newClientsPerActiveYear": 0.2,
+          "newClientsPerSpanYear": 0.2,
+          "newClientsPerCareerYear": 0.2,
+          "primaryCurrency": "USD",
+          "primaryCurrencyPerActiveYear": 2600,
+          "primaryCurrencyPerSpanYear": 2600,
+          "primaryCurrencyPerCareerYear": 2600,
+          "byCurrency": {
+            "AUD": {
+              "perActiveYear": 195,
+              "perSpanYear": 195,
+              "perCareerYear": 195,
+              "perInvoice": 975
+            },
+            "USD": {
+              "perActiveYear": 2600,
+              "perSpanYear": 2600,
+              "perCareerYear": 2600,
+              "perInvoice": 3466.67
+            },
+            "CAD": {
+              "perActiveYear": 53.3,
+              "perSpanYear": 53.3,
+              "perCareerYear": 53.3,
+              "perInvoice": 1065.93
+            }
+          }
         }
       },
       "consulting": {
@@ -8771,15 +9104,29 @@ window.IMPACT_MOCKUP = {
         "projectScope": "non-bevry",
         "metrics": {
           "invoices": 90,
+          "paidInvoices": 80,
+          "unpaidInvoices": 10,
           "clients": 26,
+          "currencies": 4,
+          "services": 8,
           "firstYear": "2007",
           "lastYear": "2026",
           "firstInvoiceYear": "2007",
           "lastInvoiceYear": "2026",
           "activeYears": 20,
+          "spanYears": 20,
           "careerYears": 20,
           "yearsWithInvoices": 14,
-          "primaryCurrency": "AUD"
+          "primaryCurrency": "AUD",
+          "averageInvoicesPerActiveYear": 4.5,
+          "averageInvoicesPerSpanYear": 4.5,
+          "averageInvoicesPerCareerYear": 4.5,
+          "averageNewClientsPerActiveYear": 1.3,
+          "averageNewClientsPerSpanYear": 1.3,
+          "averageNewClientsPerCareerYear": 1.3,
+          "averagePrimaryCurrencyPerActiveYear": 10884.5,
+          "averagePrimaryCurrencyPerSpanYear": 10884.5,
+          "averagePrimaryCurrencyPerCareerYear": 10884.5
         },
         "byCurrency": {
           "AUD": {
@@ -9012,7 +9359,233 @@ window.IMPACT_MOCKUP = {
                 "EUR": 1000
               }
             }
+          ],
+          "clientsByYear": [
+            {
+              "year": "2007",
+              "newClients": 1,
+              "count": 1
+            },
+            {
+              "year": "2008",
+              "newClients": 2,
+              "count": 3
+            },
+            {
+              "year": "2009",
+              "newClients": 3,
+              "count": 6
+            },
+            {
+              "year": "2010",
+              "newClients": 1,
+              "count": 7
+            },
+            {
+              "year": "2011",
+              "newClients": 5,
+              "count": 12
+            },
+            {
+              "year": "2012",
+              "newClients": 3,
+              "count": 15
+            },
+            {
+              "year": "2013",
+              "newClients": 3,
+              "count": 18
+            },
+            {
+              "year": "2014",
+              "newClients": 2,
+              "count": 20
+            },
+            {
+              "year": "2015",
+              "newClients": 0,
+              "count": 20
+            },
+            {
+              "year": "2016",
+              "newClients": 0,
+              "count": 20
+            },
+            {
+              "year": "2017",
+              "newClients": 1,
+              "count": 21
+            },
+            {
+              "year": "2018",
+              "newClients": 0,
+              "count": 21
+            },
+            {
+              "year": "2019",
+              "newClients": 1,
+              "count": 22
+            },
+            {
+              "year": "2020",
+              "newClients": 0,
+              "count": 22
+            },
+            {
+              "year": "2021",
+              "newClients": 1,
+              "count": 23
+            },
+            {
+              "year": "2022",
+              "newClients": 1,
+              "count": 24
+            },
+            {
+              "year": "2023",
+              "newClients": 2,
+              "count": 26
+            },
+            {
+              "year": "2024",
+              "newClients": 0,
+              "count": 26
+            },
+            {
+              "year": "2025",
+              "newClients": 0,
+              "count": 26
+            },
+            {
+              "year": "2026",
+              "newClients": 0,
+              "count": 26
+            }
+          ],
+          "primaryCurrencyByYear": [
+            {
+              "year": "2007",
+              "amount": 3160
+            },
+            {
+              "year": "2008",
+              "amount": 3150
+            },
+            {
+              "year": "2009",
+              "amount": 8918
+            },
+            {
+              "year": "2010",
+              "amount": 8825
+            },
+            {
+              "year": "2011",
+              "amount": 47800
+            },
+            {
+              "year": "2012",
+              "amount": 95065
+            },
+            {
+              "year": "2013",
+              "amount": 30422.03
+            },
+            {
+              "year": "2014",
+              "amount": 18800
+            },
+            {
+              "year": "2015",
+              "amount": 0
+            },
+            {
+              "year": "2016",
+              "amount": 0
+            },
+            {
+              "year": "2017",
+              "amount": 0
+            },
+            {
+              "year": "2018",
+              "amount": 0
+            },
+            {
+              "year": "2019",
+              "amount": 0
+            },
+            {
+              "year": "2020",
+              "amount": 0
+            },
+            {
+              "year": "2021",
+              "amount": 550
+            },
+            {
+              "year": "2022",
+              "amount": 0
+            },
+            {
+              "year": "2023",
+              "amount": 1000
+            },
+            {
+              "year": "2024",
+              "amount": 0
+            },
+            {
+              "year": "2025",
+              "amount": 0
+            },
+            {
+              "year": "2026",
+              "amount": 0
+            }
           ]
+        },
+        "annualAverages": {
+          "activeYears": 20,
+          "spanYears": 20,
+          "careerYears": 20,
+          "yearsWithInvoices": 14,
+          "invoicesPerActiveYear": 4.5,
+          "invoicesPerSpanYear": 4.5,
+          "invoicesPerCareerYear": 4.5,
+          "newClientsPerActiveYear": 1.3,
+          "newClientsPerSpanYear": 1.3,
+          "newClientsPerCareerYear": 1.3,
+          "primaryCurrency": "AUD",
+          "primaryCurrencyPerActiveYear": 10884.5,
+          "primaryCurrencyPerSpanYear": 10884.5,
+          "primaryCurrencyPerCareerYear": 10884.5,
+          "byCurrency": {
+            "AUD": {
+              "perActiveYear": 10884.5,
+              "perSpanYear": 10884.5,
+              "perCareerYear": 10884.5,
+              "perInvoice": 2902.53
+            },
+            "EUR": {
+              "perActiveYear": 302.5,
+              "perSpanYear": 302.5,
+              "perCareerYear": 302.5,
+              "perInvoice": 672.22
+            },
+            "USD": {
+              "perActiveYear": 1612.95,
+              "perSpanYear": 1612.95,
+              "perCareerYear": 1612.95,
+              "perInvoice": 6451.8
+            },
+            "GBP": {
+              "perActiveYear": 9,
+              "perSpanYear": 9,
+              "perCareerYear": 9,
+              "perInvoice": 180
+            }
+          }
         }
       },
       "balupton": {
@@ -9020,15 +9593,29 @@ window.IMPACT_MOCKUP = {
         "projectScope": "all",
         "metrics": {
           "invoices": 110,
+          "paidInvoices": 99,
+          "unpaidInvoices": 11,
           "clients": 29,
+          "currencies": 5,
+          "services": 9,
           "firstYear": "2007",
           "lastYear": "2026",
           "firstInvoiceYear": "2007",
           "lastInvoiceYear": "2026",
           "activeYears": 20,
+          "spanYears": 20,
           "careerYears": 20,
           "yearsWithInvoices": 14,
-          "primaryCurrency": "AUD"
+          "primaryCurrency": "AUD",
+          "averageInvoicesPerActiveYear": 5.5,
+          "averageInvoicesPerSpanYear": 5.5,
+          "averageInvoicesPerCareerYear": 5.5,
+          "averageNewClientsPerActiveYear": 1.45,
+          "averageNewClientsPerSpanYear": 1.45,
+          "averageNewClientsPerCareerYear": 1.45,
+          "averagePrimaryCurrencyPerActiveYear": 11079.5,
+          "averagePrimaryCurrencyPerSpanYear": 11079.5,
+          "averagePrimaryCurrencyPerCareerYear": 11079.5
         },
         "byCurrency": {
           "AUD": {
@@ -9283,7 +9870,239 @@ window.IMPACT_MOCKUP = {
                 "EUR": 1000
               }
             }
+          ],
+          "clientsByYear": [
+            {
+              "year": "2007",
+              "newClients": 1,
+              "count": 1
+            },
+            {
+              "year": "2008",
+              "newClients": 2,
+              "count": 3
+            },
+            {
+              "year": "2009",
+              "newClients": 3,
+              "count": 6
+            },
+            {
+              "year": "2010",
+              "newClients": 1,
+              "count": 7
+            },
+            {
+              "year": "2011",
+              "newClients": 5,
+              "count": 12
+            },
+            {
+              "year": "2012",
+              "newClients": 3,
+              "count": 15
+            },
+            {
+              "year": "2013",
+              "newClients": 6,
+              "count": 21
+            },
+            {
+              "year": "2014",
+              "newClients": 2,
+              "count": 23
+            },
+            {
+              "year": "2015",
+              "newClients": 0,
+              "count": 23
+            },
+            {
+              "year": "2016",
+              "newClients": 0,
+              "count": 23
+            },
+            {
+              "year": "2017",
+              "newClients": 1,
+              "count": 24
+            },
+            {
+              "year": "2018",
+              "newClients": 0,
+              "count": 24
+            },
+            {
+              "year": "2019",
+              "newClients": 1,
+              "count": 25
+            },
+            {
+              "year": "2020",
+              "newClients": 0,
+              "count": 25
+            },
+            {
+              "year": "2021",
+              "newClients": 1,
+              "count": 26
+            },
+            {
+              "year": "2022",
+              "newClients": 1,
+              "count": 27
+            },
+            {
+              "year": "2023",
+              "newClients": 2,
+              "count": 29
+            },
+            {
+              "year": "2024",
+              "newClients": 0,
+              "count": 29
+            },
+            {
+              "year": "2025",
+              "newClients": 0,
+              "count": 29
+            },
+            {
+              "year": "2026",
+              "newClients": 0,
+              "count": 29
+            }
+          ],
+          "primaryCurrencyByYear": [
+            {
+              "year": "2007",
+              "amount": 3160
+            },
+            {
+              "year": "2008",
+              "amount": 3150
+            },
+            {
+              "year": "2009",
+              "amount": 8918
+            },
+            {
+              "year": "2010",
+              "amount": 8825
+            },
+            {
+              "year": "2011",
+              "amount": 47800
+            },
+            {
+              "year": "2012",
+              "amount": 95065
+            },
+            {
+              "year": "2013",
+              "amount": 33422.03
+            },
+            {
+              "year": "2014",
+              "amount": 19700
+            },
+            {
+              "year": "2015",
+              "amount": 0
+            },
+            {
+              "year": "2016",
+              "amount": 0
+            },
+            {
+              "year": "2017",
+              "amount": 0
+            },
+            {
+              "year": "2018",
+              "amount": 0
+            },
+            {
+              "year": "2019",
+              "amount": 0
+            },
+            {
+              "year": "2020",
+              "amount": 0
+            },
+            {
+              "year": "2021",
+              "amount": 550
+            },
+            {
+              "year": "2022",
+              "amount": 0
+            },
+            {
+              "year": "2023",
+              "amount": 1000
+            },
+            {
+              "year": "2024",
+              "amount": 0
+            },
+            {
+              "year": "2025",
+              "amount": 0
+            },
+            {
+              "year": "2026",
+              "amount": 0
+            }
           ]
+        },
+        "annualAverages": {
+          "activeYears": 20,
+          "spanYears": 20,
+          "careerYears": 20,
+          "yearsWithInvoices": 14,
+          "invoicesPerActiveYear": 5.5,
+          "invoicesPerSpanYear": 5.5,
+          "invoicesPerCareerYear": 5.5,
+          "newClientsPerActiveYear": 1.45,
+          "newClientsPerSpanYear": 1.45,
+          "newClientsPerCareerYear": 1.45,
+          "primaryCurrency": "AUD",
+          "primaryCurrencyPerActiveYear": 11079.5,
+          "primaryCurrencyPerSpanYear": 11079.5,
+          "primaryCurrencyPerCareerYear": 11079.5,
+          "byCurrency": {
+            "AUD": {
+              "perActiveYear": 11079.5,
+              "perSpanYear": 11079.5,
+              "perCareerYear": 11079.5,
+              "perInvoice": 2804.94
+            },
+            "EUR": {
+              "perActiveYear": 302.5,
+              "perSpanYear": 302.5,
+              "perCareerYear": 302.5,
+              "perInvoice": 672.22
+            },
+            "USD": {
+              "perActiveYear": 4212.95,
+              "perSpanYear": 4212.95,
+              "perCareerYear": 4212.95,
+              "perInvoice": 4212.95
+            },
+            "CAD": {
+              "perActiveYear": 53.3,
+              "perSpanYear": 53.3,
+              "perCareerYear": 53.3,
+              "perInvoice": 1065.93
+            },
+            "GBP": {
+              "perActiveYear": 9,
+              "perSpanYear": 9,
+              "perCareerYear": 9,
+              "perInvoice": 180
+            }
+          }
         }
       }
     }

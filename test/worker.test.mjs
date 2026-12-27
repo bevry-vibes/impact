@@ -10,6 +10,7 @@ const env = {
       const path = new URL(request.url).pathname;
       if (path === "/") return new Response("<!doctype html><title>landing</title>", { headers: { "Content-Type": "text/html" } });
       if (path === "/balupton.html") return new Response("<!doctype html><title>balupton landing</title>", { headers: { "Content-Type": "text/html" } });
+      if (path === "/record.html") return new Response("<!doctype html><title>record detail</title>", { headers: { "Content-Type": "text/html" } });
       return new Response("Not found\n", { status: 404 });
     },
   },
@@ -288,6 +289,16 @@ test("splits Bevry and Benjamin Lupton impact by host and redirects balupton.com
   const www = await getHost("www.balupton.com", "/");
   assert.equal(www.status, 302);
   assert.equal(www.headers.get("location"), "https://impact.balupton.com/");
+});
+
+test("serves the record page from /record", async () => {
+  const response = await get("/record?kind=income&id=consulting-development");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /record detail/);
+  assert.match(response.headers.get("cache-control"), /no-cache/);
+  const head = await get("/record", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
 });
 
 test("hides the owner preview behind the login wall", async () => {
