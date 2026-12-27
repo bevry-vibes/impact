@@ -1648,10 +1648,10 @@ window.IMPACT_MOCKUP = {
         }
       ],
       "seriesNote": "Monthly recurring Open Collective sponsorship at each year end (USD), zero-filled 2007–2026.",
-      "detail": "Open Collective for the bevry collective: $160 all-time from 3 public contributors (2016–2023); all historical orders cancelled or errored, so 0 active sponsors and $0/month. Public sponsors only.",
+      "detail": "Open Collective for the bevry collective is an active account currently receiving $0/month and 0 active sponsors; $160 all-time from 3 public contributors (2016–2023). Public sponsors only.",
       "url": "https://opencollective.com/bevry",
-      "status": "inactive",
-      "statusLabel": "Inactive · $0 monthly",
+      "status": "active",
+      "statusLabel": "Active · $0 monthly",
       "incomeGroup": "sponsor"
     },
     {
@@ -1786,10 +1786,10 @@ window.IMPACT_MOCKUP = {
       "sub": "0 patrons · no public historical series",
       "series": [],
       "seriesNote": "No public historical series; Liberapay public.json reports current patron count and receiving only.",
-      "detail": "Liberapay public.json for bevry reports 0 patrons and $0.00 current receiving; no historical ledger is available.",
+      "detail": "Liberapay for bevry is an active account currently receiving $0/week from 0 patrons; no historical ledger is available.",
       "url": "https://liberapay.com/bevry",
-      "status": "inactive",
-      "statusLabel": "Inactive · $0 weekly",
+      "status": "active",
+      "statusLabel": "Active · $0 weekly",
       "incomeGroup": "sponsor"
     }
   ],
@@ -3489,11 +3489,11 @@ window.IMPACT_MOCKUP = {
         "sponsors-github",
         "coda-packs-income",
         "sponsors-thanksdev",
+        "sponsors-opencollective",
+        "sponsors-liberapay",
         "employee-income",
         "billing-bevry",
-        "tidelift",
-        "sponsors-opencollective",
-        "sponsors-liberapay"
+        "tidelift"
       ]
     },
     "bevry": {
@@ -3517,10 +3517,10 @@ window.IMPACT_MOCKUP = {
         "sponsors-github",
         "coda-packs-income",
         "sponsors-thanksdev",
-        "billing-bevry",
-        "tidelift",
         "sponsors-opencollective",
-        "sponsors-liberapay"
+        "sponsors-liberapay",
+        "billing-bevry",
+        "tidelift"
       ]
     }
   },
@@ -4016,6 +4016,2205 @@ window.IMPACT_MOCKUP = {
         "ecosystemId": "repos-bevry",
         "relatedPackage": null,
         "relatedPackageSeries": []
+      }
+    ],
+    "codaPacks": [
+      {
+        "id": "coingecko",
+        "name": "CoinGecko",
+        "packId": 11734,
+        "description": "The featured doc includes abundant examples and a getting started guide.\n\nDemonstration and Getting Started Guide:\nhttps://coda.io/@balupton/coingecko\n\nThree Minute Introduction Video:\nhttps://youtu.be/XDOdaq01k6I\n\nOverview and Walkthrough Video:\nhttps://youtu.be/cWpoJiRBTS8\n\nOther Showcases:\nhttps://coda.io/@balupton/cryptocurrencies\nhttps://coda.io/@balupton/move2earn/price-charts-66",
+        "shortDescription": "Over 13,000 coins and 61 currencies of prices and metadata for your formulas, table columns, and sync tables",
+        "url": "https://coda.io/packs/coingecko-11734",
+        "repoPath": "packs/coingecko",
+        "packVersion": "71",
+        "releasesCount": 53,
+        "releasesRecorded": 30,
+        "lastReleasedAt": "2022-08-19T14:24:19.183Z",
+        "pricing": "$2/month per Doc Maker",
+        "categories": [
+          "Finance"
+        ],
+        "publicDocs": [
+          {
+            "title": "CoinGecko Pack",
+            "url": "https://coda.io/@balupton/coingecko",
+            "slug": "coingecko",
+            "creationTimestamp": 1653226163.325791,
+            "lastModifiedTimestamp": 1667769350.319
+          }
+        ],
+        "sales": {
+          "observedAt": "2025-04-23",
+          "paidSubscriptions": 6,
+          "grossMrrCents": 16800,
+          "netMrrAfterCodaFeeCents": 11760,
+          "saleNotifications": 5,
+          "note": "Owner-verified aggregate from Coda sale notification emails; customer/workspace names withheld."
+        },
+        "releases": [
+          {
+            "version": "71",
+            "releaseId": 53,
+            "notes": "Descriptive rate limits errors.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T14:24:19.183Z"
+          },
+          {
+            "version": "65",
+            "releaseId": 52,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T08:16:23.762Z"
+          },
+          {
+            "version": "64",
+            "releaseId": 51,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T08:13:48.953Z"
+          },
+          {
+            "version": "63",
+            "releaseId": 50,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T08:11:23.621Z"
+          },
+          {
+            "version": "61",
+            "releaseId": 49,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T08:07:14.622Z"
+          },
+          {
+            "version": "60",
+            "releaseId": 48,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T08:04:32.198Z"
+          },
+          {
+            "version": "59",
+            "releaseId": 47,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T08:01:11.186Z"
+          },
+          {
+            "version": "58",
+            "releaseId": 46,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T07:55:03.432Z"
+          },
+          {
+            "version": "57",
+            "releaseId": 45,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T07:46:54.771Z"
+          },
+          {
+            "version": "56",
+            "releaseId": 44,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T07:29:47.185Z"
+          },
+          {
+            "version": "55",
+            "releaseId": 43,
+            "notes": "Workarounds for rate limiting.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-19T07:22:27.696Z"
+          },
+          {
+            "version": "47",
+            "releaseId": 42,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-03T16:05:54.352Z"
+          },
+          {
+            "version": "46",
+            "releaseId": 41,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-03T15:27:25.048Z"
+          },
+          {
+            "version": "45",
+            "releaseId": 40,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-03T03:57:02.033Z"
+          },
+          {
+            "version": "44",
+            "releaseId": 39,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-03T00:51:10.493Z"
+          },
+          {
+            "version": "43",
+            "releaseId": 38,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-03T00:25:19.163Z"
+          },
+          {
+            "version": "42",
+            "releaseId": 37,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-03T00:15:52.227Z"
+          },
+          {
+            "version": "40",
+            "releaseId": 36,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-03T00:10:36.815Z"
+          },
+          {
+            "version": "39",
+            "releaseId": 35,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T23:58:14.257Z"
+          },
+          {
+            "version": "36",
+            "releaseId": 34,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T20:34:49.397Z"
+          },
+          {
+            "version": "35",
+            "releaseId": 33,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T20:21:03.594Z"
+          },
+          {
+            "version": "34",
+            "releaseId": 32,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T16:21:04.616Z"
+          },
+          {
+            "version": "33",
+            "releaseId": 31,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T16:17:35.048Z"
+          },
+          {
+            "version": "32",
+            "releaseId": 30,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T16:11:17.657Z"
+          },
+          {
+            "version": "31",
+            "releaseId": 29,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T15:53:26.346Z"
+          },
+          {
+            "version": "30",
+            "releaseId": 28,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T15:50:18.664Z"
+          },
+          {
+            "version": "29",
+            "releaseId": 27,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T15:47:28.334Z"
+          },
+          {
+            "version": "28",
+            "releaseId": 26,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T15:43:34.095Z"
+          },
+          {
+            "version": "27",
+            "releaseId": 25,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T15:40:57.123Z"
+          },
+          {
+            "version": "26",
+            "releaseId": 24,
+            "notes": "",
+            "sdk": "1.0.2",
+            "createdAt": "2022-08-02T15:38:04.714Z"
+          }
+        ]
+      },
+      {
+        "id": "formatting",
+        "name": "Formatting",
+        "packId": 14448,
+        "description": "Apply h1, h2, h3 headings, bold, underline, italic, as well as anything markdown allows.",
+        "shortDescription": "Style your text the way you want!",
+        "url": "https://coda.io/packs/formatting-14448",
+        "repoPath": "packs/formatting",
+        "packVersion": "29",
+        "releasesCount": 7,
+        "releasesRecorded": 7,
+        "lastReleasedAt": "2023-03-23T01:03:26.090Z",
+        "pricing": "$2/month per Doc Maker",
+        "categories": [
+          "Learn Coda"
+        ],
+        "publicDocs": [
+          {
+            "title": "Formatting Pack",
+            "url": "https://coda.io/@balupton/formatting-pack",
+            "slug": "formatting-pack",
+            "creationTimestamp": 1663111301.114629,
+            "lastModifiedTimestamp": 1679533642.682
+          }
+        ],
+        "sales": {
+          "observedAt": "2025-04-23",
+          "paidSubscriptions": 3,
+          "grossMrrCents": 2000,
+          "netMrrAfterCodaFeeCents": 1400,
+          "saleNotifications": 4,
+          "note": "Owner-verified aggregate from Coda sale notification emails; customer/workspace names withheld."
+        },
+        "releases": [
+          {
+            "version": "29",
+            "releaseId": 7,
+            "notes": "Add HtmlPreformatted",
+            "sdk": "1.3.0",
+            "createdAt": "2023-03-23T01:03:26.090Z"
+          },
+          {
+            "version": "28",
+            "releaseId": 6,
+            "notes": "Added h2-h6 elements to HtmlElements formula",
+            "sdk": "1.3.0",
+            "createdAt": "2023-03-23T01:00:40.899Z"
+          },
+          {
+            "version": "27",
+            "releaseId": 5,
+            "notes": "Add HtmlQuote",
+            "sdk": "1.3.0",
+            "createdAt": "2023-03-23T00:54:41.790Z"
+          },
+          {
+            "version": "25",
+            "releaseId": 4,
+            "notes": "Correct ordering of some formulas",
+            "sdk": "1.3.0",
+            "createdAt": "2023-03-23T00:48:07.076Z"
+          },
+          {
+            "version": "24",
+            "releaseId": 3,
+            "notes": "Add formulas for Headings 5 and 6, HTML Delete and Insert, and HTML Elements. Use `HtmlElements` to see all the HTML elements that Coda supports rendering. Replace unsupported `<sup>` and `<sub>` elements with `<em>` on all HTML methods.",
+            "sdk": "1.3.0",
+            "createdAt": "2023-03-23T00:44:16.698Z"
+          },
+          {
+            "version": "12",
+            "releaseId": 2,
+            "notes": "Add Newline()",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-17T12:46:57.843Z"
+          },
+          {
+            "version": "11",
+            "releaseId": 1,
+            "notes": "",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-17T12:31:39.206Z"
+          }
+        ]
+      },
+      {
+        "id": "middle",
+        "name": "Middle",
+        "packId": 11973,
+        "description": "Get the middle item in an array",
+        "shortDescription": "Get the middle item in an array",
+        "url": "https://coda.io/packs/middle-11973",
+        "repoPath": "packs/middle",
+        "packVersion": "3",
+        "releasesCount": 1,
+        "releasesRecorded": 1,
+        "lastReleasedAt": "2022-06-19T17:05:51.757Z",
+        "pricing": "Free",
+        "categories": [],
+        "publicDocs": [],
+        "sales": null,
+        "releases": [
+          {
+            "version": "3",
+            "releaseId": 1,
+            "notes": "",
+            "sdk": "1.0.0",
+            "createdAt": "2022-06-19T17:05:51.757Z"
+          }
+        ]
+      },
+      {
+        "id": "twitch",
+        "name": "Twitch",
+        "packId": 14122,
+        "description": "Quickly update your stream information from templates. Query channels, categories, and tags.",
+        "shortDescription": "Update your stream information",
+        "url": "https://coda.io/packs/twitch-14122",
+        "repoPath": "packs/twitch",
+        "packVersion": "39",
+        "releasesCount": 3,
+        "releasesRecorded": 3,
+        "lastReleasedAt": "2022-08-09T03:02:30.641Z",
+        "pricing": "$2/month per Doc Maker",
+        "categories": [
+          "Marketing"
+        ],
+        "publicDocs": [
+          {
+            "title": "Twitch Pack",
+            "url": "https://coda.io/@balupton/twitch-pack",
+            "slug": "twitch-pack",
+            "creationTimestamp": 1659944160.871844,
+            "lastModifiedTimestamp": 1698383683.082
+          }
+        ],
+        "sales": null,
+        "releases": [
+          {
+            "version": "39",
+            "releaseId": 3,
+            "notes": "",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-09T03:02:30.641Z"
+          },
+          {
+            "version": "37",
+            "releaseId": 2,
+            "notes": "",
+            "sdk": "1.0.4",
+            "createdAt": "2022-08-08T07:31:36.697Z"
+          },
+          {
+            "version": "18",
+            "releaseId": 1,
+            "notes": "",
+            "sdk": "1.0.4",
+            "createdAt": "2022-08-08T07:31:28.696Z"
+          }
+        ]
+      },
+      {
+        "id": "twitter",
+        "name": "Twitter",
+        "packId": 11837,
+        "description": "Send Tweets, List Tweets, Delete Tweets.",
+        "shortDescription": "Send Tweets, List Tweets, Delete Tweets.",
+        "url": "https://coda.io/packs/twitter-11837",
+        "repoPath": "packs/twitter",
+        "packVersion": "27",
+        "releasesCount": 6,
+        "releasesRecorded": 6,
+        "lastReleasedAt": "2022-08-21T16:53:31.842Z",
+        "pricing": "$2/month per Doc Maker",
+        "categories": [
+          "Communication",
+          "Marketing"
+        ],
+        "publicDocs": [
+          {
+            "title": "Twitter Pack",
+            "url": "https://coda.io/@balupton/twitter-pack",
+            "slug": "twitter-pack",
+            "creationTimestamp": 1661283368.247654,
+            "lastModifiedTimestamp": 1667840712.516
+          }
+        ],
+        "sales": null,
+        "releases": [
+          {
+            "version": "27",
+            "releaseId": 6,
+            "notes": "Fetch extra tweet details.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-21T16:53:31.842Z"
+          },
+          {
+            "version": "25",
+            "releaseId": 5,
+            "notes": "Even better cache handling.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-18T13:58:37.184Z"
+          },
+          {
+            "version": "24",
+            "releaseId": 4,
+            "notes": "Better cache handling.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-18T13:55:37.341Z"
+          },
+          {
+            "version": "23",
+            "releaseId": 3,
+            "notes": "Add formulas for active user, listing tweets, and deleting tweets.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-08-18T13:41:33.366Z"
+          },
+          {
+            "version": "13",
+            "releaseId": 2,
+            "notes": "",
+            "sdk": "0.12.0",
+            "createdAt": "2022-06-09T04:45:00.497Z"
+          },
+          {
+            "version": "11",
+            "releaseId": 1,
+            "notes": "",
+            "sdk": "0.12.0",
+            "createdAt": "2022-06-04T03:20:12.298Z"
+          }
+        ]
+      },
+      {
+        "id": "zapier",
+        "name": "Zapier Hooks",
+        "packId": 11840,
+        "description": "Trigger a Zapier Hook",
+        "shortDescription": "Trigger a Zapier Hook",
+        "url": "https://coda.io/packs/zapier-11840",
+        "repoPath": "packs/zapier",
+        "packVersion": "11",
+        "releasesCount": 5,
+        "releasesRecorded": 5,
+        "lastReleasedAt": "2022-09-16T03:53:44.125Z",
+        "pricing": "$2/month per Doc Maker",
+        "categories": [
+          "Communication",
+          "IT admins"
+        ],
+        "publicDocs": [
+          {
+            "title": "Zapier Hooks Pack",
+            "url": "https://coda.io/@balupton/zapier-hooks-pack",
+            "slug": "zapier-hooks-pack",
+            "creationTimestamp": 1663106243.68248,
+            "lastModifiedTimestamp": 1790041338.478
+          }
+        ],
+        "sales": {
+          "observedAt": "2025-04-23",
+          "paidSubscriptions": 20,
+          "grossMrrCents": 11600,
+          "netMrrAfterCodaFeeCents": 8120,
+          "saleNotifications": 18,
+          "note": "Owner-verified aggregate from Coda sale notification emails; customer/workspace names withheld."
+        },
+        "releases": [
+          {
+            "version": "11",
+            "releaseId": 5,
+            "notes": "Support an invalid/odd amount of bodyParams/queryParams.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-09-16T03:53:44.125Z"
+          },
+          {
+            "version": "8",
+            "releaseId": 4,
+            "notes": "Better invalid usage error message.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-09-15T01:12:44.141Z"
+          },
+          {
+            "version": "7",
+            "releaseId": 3,
+            "notes": "Fixed \"Cannot read property 'length' of undefined\" error.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-09-15T00:17:37.152Z"
+          },
+          {
+            "version": "6",
+            "releaseId": 2,
+            "notes": "Support body and query params.",
+            "sdk": "1.0.5",
+            "createdAt": "2022-09-13T21:54:55.006Z"
+          },
+          {
+            "version": "2",
+            "releaseId": 1,
+            "notes": "",
+            "sdk": "0.12.0",
+            "createdAt": "2022-06-04T21:50:24.251Z"
+          }
+        ]
+      }
+    ],
+    "educationGroups": [
+      {
+        "id": "education-conferences",
+        "name": "Conferences",
+        "kindLabel": "Education group",
+        "count": 11,
+        "hosts": [
+          "Aloha Editor / IKS",
+          "CampJS Feb 2013",
+          "Gyaan Adda · National Institute of Design (NID) Bangalore",
+          "Meta Refresh 2013 · HasGeek",
+          "HasGeek · Meta Refresh 2013",
+          "CampJS III",
+          "JS Remote Conf",
+          "Node.js Interactive Europe 2016",
+          "CampJS XI"
+        ],
+        "kinds": {
+          "talk": 8,
+          "workshop": 3,
+          "training": 0
+        },
+        "yearly": [
+          {
+            "label": "2007",
+            "value": 0
+          },
+          {
+            "label": "2008",
+            "value": 0
+          },
+          {
+            "label": "2009",
+            "value": 0
+          },
+          {
+            "label": "2010",
+            "value": 0
+          },
+          {
+            "label": "2011",
+            "value": 1
+          },
+          {
+            "label": "2012",
+            "value": 0
+          },
+          {
+            "label": "2013",
+            "value": 4
+          },
+          {
+            "label": "2014",
+            "value": 2
+          },
+          {
+            "label": "2015",
+            "value": 1
+          },
+          {
+            "label": "2016",
+            "value": 1
+          },
+          {
+            "label": "2017",
+            "value": 0
+          },
+          {
+            "label": "2018",
+            "value": 0
+          },
+          {
+            "label": "2019",
+            "value": 0
+          },
+          {
+            "label": "2020",
+            "value": 0
+          },
+          {
+            "label": "2021",
+            "value": 0
+          },
+          {
+            "label": "2022",
+            "value": 0
+          },
+          {
+            "label": "2023",
+            "value": 2
+          },
+          {
+            "label": "2024",
+            "value": 0
+          },
+          {
+            "label": "2025",
+            "value": 0
+          },
+          {
+            "label": "2026",
+            "value": 0
+          }
+        ],
+        "records": [
+          {
+            "id": "aloha-edc-2011",
+            "title": "Aloha Editor Developer Conference 2011",
+            "year": "2011",
+            "date": "2011-02",
+            "kind": "talk",
+            "host": "Aloha Editor / IKS",
+            "location": "Vienna, Austria",
+            "topics": [
+              "Aloha Editor",
+              "open source",
+              "IKS"
+            ],
+            "description": "Spoke and participated in the first Aloha Editor Developer Conference and IKS semantic editor hackathon.",
+            "links": []
+          },
+          {
+            "id": "campjs-2013-docpad-workshop",
+            "title": "DocPad Workshop",
+            "year": "2013",
+            "date": "2013-02-16",
+            "kind": "workshop",
+            "host": "CampJS Feb 2013",
+            "location": "Koonjewarre, Springbrook, Queensland, Australia",
+            "topics": [
+              "DocPad",
+              "static sites",
+              "Node.js"
+            ],
+            "description": "DocPad workshop accepted onto the CampJS Feb 2013 schedule (CampJS ran 15–18 Feb 2013).",
+            "links": []
+          },
+          {
+            "id": "nid-gyaan-adda-open-source-2013",
+            "title": "Open-Source will leave you behind",
+            "year": "2013",
+            "date": "2013-02-20",
+            "kind": "talk",
+            "host": "Gyaan Adda · National Institute of Design (NID) Bangalore",
+            "location": "Bangalore, India",
+            "topics": [
+              "open source",
+              "collaboration",
+              "design"
+            ],
+            "description": "Talk on design, technology, and open-source collaboration at NID Bangalore's Gyaan Adda forum.",
+            "links": [
+              {
+                "label": "Talk gist",
+                "url": "https://gist.github.com/balupton/9066099"
+              }
+            ]
+          },
+          {
+            "id": "metarefresh-2013-next-big-thing",
+            "title": "Why the next big thing sucks",
+            "year": "2013",
+            "date": "2013-02-22",
+            "kind": "talk",
+            "host": "Meta Refresh 2013 · HasGeek",
+            "location": "Bangalore, India",
+            "topics": [
+              "open source",
+              "web technology",
+              "hype cycles"
+            ],
+            "description": "Meta Refresh India 2013 conference talk on hype cycles and focusing on durable ideas.",
+            "links": [
+              {
+                "label": "Talk gist",
+                "url": "https://gist.github.com/balupton/9065752"
+              }
+            ]
+          },
+          {
+            "id": "hasgeek-bem-workshop-2013",
+            "title": "BEM: modules, templating and validation",
+            "year": "2013",
+            "date": "2013-02-24",
+            "kind": "workshop",
+            "host": "HasGeek · Meta Refresh 2013",
+            "location": "Bangalore, India",
+            "topics": [
+              "BEM",
+              "front-end",
+              "modules",
+              "templating"
+            ],
+            "description": "HasGeek workshop notes covering BEM, front-end modules, templating, and validation tooling.",
+            "links": [
+              {
+                "label": "Workshop notes gist",
+                "url": "https://gist.github.com/balupton/5147695"
+              }
+            ]
+          },
+          {
+            "id": "campjs-2014-webrtc-talk",
+            "title": "WebRTC & Web Components",
+            "year": "2014",
+            "date": "2014-05-23",
+            "kind": "talk",
+            "host": "CampJS III",
+            "location": "Lord Somers Camp, Melbourne, Victoria, Australia",
+            "topics": [
+              "WebRTC",
+              "Web Components",
+              "InterConnect"
+            ],
+            "description": "CampJS III talk with Damon Oehlman on WebRTC, Web Components, RTC.io, and InterConnect (23–26 May 2014).",
+            "links": [
+              {
+                "label": "Talk + workshop gist",
+                "url": "https://gist.github.com/balupton/9066221"
+              }
+            ]
+          },
+          {
+            "id": "campjs-2014-webrtc-workshop",
+            "title": "Building an open-source Skype with WebRTC & Web Components (workshop)",
+            "year": "2014",
+            "date": "2014-05-24",
+            "kind": "workshop",
+            "host": "CampJS III",
+            "location": "Lord Somers Camp, Melbourne, Victoria, Australia",
+            "topics": [
+              "WebRTC",
+              "Web Components",
+              "InterConnect",
+              "workshop"
+            ],
+            "description": "Hands-on CampJS III workshop building video-calling apps with RTC.io and InterConnect.",
+            "links": [
+              {
+                "label": "Talk + workshop gist",
+                "url": "https://gist.github.com/balupton/9066221"
+              },
+              {
+                "label": "Workshop proposal draft",
+                "url": "https://gist.github.com/balupton/8817654"
+              }
+            ]
+          },
+          {
+            "id": "jsremoteconf-2015",
+            "title": "A road to open-collaboration",
+            "year": "2015",
+            "date": "2015-02-11",
+            "kind": "talk",
+            "host": "JS Remote Conf",
+            "location": "Online",
+            "topics": [
+              "open source",
+              "open collaboration",
+              "career"
+            ],
+            "description": "40-minute remote talk compressing open-source life and collaboration learnings; accepted Jan 2015 and delivered 11 Feb 2015.",
+            "links": []
+          },
+          {
+            "id": "nodejs-interactive-europe-2016",
+            "title": "Elegantly Produce and Consume Compiled Packages (babel, coffee-script, etc)",
+            "year": "2016",
+            "date": "2016-09-16",
+            "kind": "talk",
+            "host": "Node.js Interactive Europe 2016",
+            "location": "Beurs van Berlage, Amsterdam, Netherlands",
+            "topics": [
+              "Node.js",
+              "compiled packages",
+              "Babel",
+              "CoffeeScript"
+            ],
+            "description": "Talk at 9:30–9:50 AM on Friday 16 September 2016 at Node.js Interactive Europe.",
+            "links": [
+              {
+                "label": "Talk repository",
+                "url": "https://github.com/elegant-talk/elegant"
+              }
+            ]
+          },
+          {
+            "id": "campjs-xi-2023-dorothy",
+            "title": "Dorothy, dotfiles for automated devops",
+            "year": "2023",
+            "date": "2023-11-03",
+            "kind": "talk",
+            "host": "CampJS XI",
+            "location": "Koonjewarre, Springbrook / Gold Coast Hinterland, Queensland, Australia",
+            "topics": [
+              "Dorothy",
+              "dotfiles",
+              "devops"
+            ],
+            "description": "Accepted CampJS XI talk (CampJS XI ran 3–6 November 2023).",
+            "links": []
+          },
+          {
+            "id": "campjs-xi-2023-autopublish",
+            "title": "Auto-publish JavaScript/TypeScript/Node.js/Deno packages",
+            "year": "2023",
+            "date": "2023-11-04",
+            "kind": "talk",
+            "host": "CampJS XI",
+            "location": "Koonjewarre, Springbrook / Gold Coast Hinterland, Queensland, Australia",
+            "topics": [
+              "packages",
+              "automation",
+              "Node.js",
+              "Deno"
+            ],
+            "description": "Accepted CampJS XI talk on automated package publishing across JavaScript, TypeScript, Node.js, and Deno.",
+            "links": []
+          }
+        ],
+        "description": "11 delivered records across 9 hosts."
+      },
+      {
+        "id": "education-meetups",
+        "name": "Meetups",
+        "kindLabel": "Education group",
+        "count": 8,
+        "hosts": [
+          "Myplanet Digital · DocPad Toronto meetup",
+          "SydJS",
+          "Myplanet Digital",
+          "Node.js Meetup",
+          "BrisJS",
+          "Perth Linux Users Group (PLUG)"
+        ],
+        "kinds": {
+          "talk": 8,
+          "workshop": 0,
+          "training": 0
+        },
+        "yearly": [
+          {
+            "label": "2007",
+            "value": 0
+          },
+          {
+            "label": "2008",
+            "value": 0
+          },
+          {
+            "label": "2009",
+            "value": 0
+          },
+          {
+            "label": "2010",
+            "value": 0
+          },
+          {
+            "label": "2011",
+            "value": 0
+          },
+          {
+            "label": "2012",
+            "value": 0
+          },
+          {
+            "label": "2013",
+            "value": 3
+          },
+          {
+            "label": "2014",
+            "value": 2
+          },
+          {
+            "label": "2015",
+            "value": 1
+          },
+          {
+            "label": "2016",
+            "value": 0
+          },
+          {
+            "label": "2017",
+            "value": 0
+          },
+          {
+            "label": "2018",
+            "value": 0
+          },
+          {
+            "label": "2019",
+            "value": 0
+          },
+          {
+            "label": "2020",
+            "value": 0
+          },
+          {
+            "label": "2021",
+            "value": 0
+          },
+          {
+            "label": "2022",
+            "value": 1
+          },
+          {
+            "label": "2023",
+            "value": 0
+          },
+          {
+            "label": "2024",
+            "value": 0
+          },
+          {
+            "label": "2025",
+            "value": 0
+          },
+          {
+            "label": "2026",
+            "value": 1
+          }
+        ],
+        "records": [
+          {
+            "id": "myplanet-toronto-docpad-2013",
+            "title": "DocPad & open source at Myplanet",
+            "year": "2013",
+            "date": "2013-07",
+            "kind": "talk",
+            "host": "Myplanet Digital · DocPad Toronto meetup",
+            "location": "Toronto, Canada",
+            "topics": [
+              "DocPad",
+              "open source",
+              "community"
+            ],
+            "description": "DocPad team Q&A and the inaugural DocPad meetup in Toronto while hacking with Myplanet's SaaSy team.",
+            "links": []
+          },
+          {
+            "id": "sydjs-docpad-ecosystem-2013",
+            "title": "DocPad's Ecosystem",
+            "year": "2013",
+            "date": "2013-09-25",
+            "kind": "talk",
+            "host": "SydJS",
+            "location": "Sydney, Australia",
+            "topics": [
+              "DocPad",
+              "ecosystem",
+              "Node.js"
+            ],
+            "description": "SydJS talk on the DocPad ecosystem; the video was published on 27 Sep 2013.",
+            "links": [
+              {
+                "label": "Video",
+                "url": "https://www.youtube.com/watch?v=5PxNY9w7Cj0"
+              }
+            ]
+          },
+          {
+            "id": "sydjs-caterpillar-2013",
+            "title": "Caterpillar: Logging System for Node.js",
+            "year": "2013",
+            "date": "2013-10-23",
+            "kind": "talk",
+            "host": "SydJS",
+            "location": "Sydney, Australia",
+            "topics": [
+              "Caterpillar",
+              "Node.js",
+              "logging"
+            ],
+            "description": "Talk on Bevry's Caterpillar logging system for Node.js; featured in JavaScript Weekly issue #128.",
+            "links": [
+              {
+                "label": "Talk gist",
+                "url": "https://gist.github.com/balupton/7114522"
+              }
+            ]
+          },
+          {
+            "id": "myplanet-planetarium-2014",
+            "title": "Leveraging Open-Source For Much Win! / Ben's Planetarium",
+            "year": "2014",
+            "date": "2014-01",
+            "kind": "talk",
+            "host": "Myplanet Digital",
+            "location": "Toronto, Canada",
+            "topics": [
+              "open source",
+              "evangelism",
+              "DocPad"
+            ],
+            "description": "Myplanet-specific presentation on open-source evangelism and DocPad/InterConnect.",
+            "links": [
+              {
+                "label": "Talk gist",
+                "url": "https://gist.github.com/balupton/8716249"
+              },
+              {
+                "label": "Generic talk gist",
+                "url": "https://gist.github.com/balupton/8817658"
+              }
+            ]
+          },
+          {
+            "id": "chainy-node-meetup-2014",
+            "title": "ChainyJS: chainable data pipelines",
+            "year": "2014",
+            "date": "2014-07-02",
+            "kind": "talk",
+            "host": "Node.js Meetup",
+            "location": "—",
+            "topics": [
+              "ChainyJS",
+              "Node.js",
+              "data pipelines"
+            ],
+            "description": "20-minute demo/talk on ChainyJS and chainable data pipelines at a Node.js meetup.",
+            "links": [
+              {
+                "label": "Chainy repository",
+                "url": "https://github.com/bevry/chainy"
+              }
+            ]
+          },
+          {
+            "id": "brisjs-2015",
+            "title": "What I've been up to (open mic)",
+            "year": "2015",
+            "date": "2015-06",
+            "kind": "talk",
+            "host": "BrisJS",
+            "location": "Brisbane, Australia",
+            "topics": [
+              "open source",
+              "burnout",
+              "moneyless living"
+            ],
+            "description": "BrisJS June 2015 open-mic talk; linked from the website talks list as 'Benjamin Lupton on Burnout'.",
+            "links": [
+              {
+                "label": "Video",
+                "url": "https://www.youtube.com/watch?v=Lt_oKuaFgrg"
+              }
+            ]
+          },
+          {
+            "id": "plug-dorothy-2022",
+            "title": "Dorothy: A Dotfile Ecosystem",
+            "year": "2022",
+            "date": "2022-04-12",
+            "kind": "talk",
+            "host": "Perth Linux Users Group (PLUG)",
+            "location": "The Vault, Riff Spacecubed, Perth, Australia",
+            "topics": [
+              "Dorothy",
+              "dotfiles",
+              "shell",
+              "cross-platform"
+            ],
+            "description": "PLUG presentation on Dorothy, cross-shell and cross-OS dotfiles, streamed and recorded.",
+            "links": [
+              {
+                "label": "Video",
+                "url": "https://youtu.be/gWLana1JmNk"
+              },
+              {
+                "label": "Dorothy",
+                "url": "https://dorothy.bevry.me"
+              }
+            ]
+          },
+          {
+            "id": "plug-dorothy-2026",
+            "title": "Dorothy in 2026",
+            "year": "2026",
+            "date": "2026-01-13",
+            "kind": "talk",
+            "host": "Perth Linux Users Group (PLUG)",
+            "location": "Perth, Australia",
+            "topics": [
+              "Dorothy",
+              "dotfiles",
+              "shell",
+              "2026"
+            ],
+            "description": "PLUG update on Dorothy's 2023–2026 progress; talk notes gist and recording.",
+            "links": [
+              {
+                "label": "Video",
+                "url": "https://youtu.be/rg49qRHWzKg"
+              },
+              {
+                "label": "Talk gist",
+                "url": "https://gist.github.com/balupton/eaf7b778cf9068bfebdbf971180a2431"
+              }
+            ]
+          }
+        ],
+        "description": "8 delivered records across 6 hosts."
+      },
+      {
+        "id": "education-trainings",
+        "name": "Trainings",
+        "kindLabel": "Education group",
+        "count": 7,
+        "hosts": [
+          "General Assembly Sydney",
+          "Hacker Retreat · Microsoft Ventures Berlin",
+          "NodeSchool Berlin · Hacker Retreat",
+          "Hacker Retreat Berlin",
+          "Codemaster Institute"
+        ],
+        "kinds": {
+          "talk": 0,
+          "workshop": 3,
+          "training": 4
+        },
+        "yearly": [
+          {
+            "label": "2007",
+            "value": 0
+          },
+          {
+            "label": "2008",
+            "value": 0
+          },
+          {
+            "label": "2009",
+            "value": 0
+          },
+          {
+            "label": "2010",
+            "value": 0
+          },
+          {
+            "label": "2011",
+            "value": 0
+          },
+          {
+            "label": "2012",
+            "value": 1
+          },
+          {
+            "label": "2013",
+            "value": 2
+          },
+          {
+            "label": "2014",
+            "value": 3
+          },
+          {
+            "label": "2015",
+            "value": 0
+          },
+          {
+            "label": "2016",
+            "value": 1
+          },
+          {
+            "label": "2017",
+            "value": 0
+          },
+          {
+            "label": "2018",
+            "value": 0
+          },
+          {
+            "label": "2019",
+            "value": 0
+          },
+          {
+            "label": "2020",
+            "value": 0
+          },
+          {
+            "label": "2021",
+            "value": 0
+          },
+          {
+            "label": "2022",
+            "value": 0
+          },
+          {
+            "label": "2023",
+            "value": 0
+          },
+          {
+            "label": "2024",
+            "value": 0
+          },
+          {
+            "label": "2025",
+            "value": 0
+          },
+          {
+            "label": "2026",
+            "value": 0
+          }
+        ],
+        "records": [
+          {
+            "id": "ga-hands-on-node-2012",
+            "title": "Hands on with Node",
+            "year": "2012",
+            "date": "2012-11-29",
+            "kind": "workshop",
+            "host": "General Assembly Sydney",
+            "location": "Sydney, Australia",
+            "topics": [
+              "Node.js",
+              "JavaScript"
+            ],
+            "description": "Evening Node.js workshop/class at General Assembly Sydney; recorded in email and as an Education service invoice.",
+            "links": []
+          },
+          {
+            "id": "ga-choosing-right-tech-2013",
+            "title": "Choosing the Right Tech",
+            "year": "2013",
+            "date": "2013-01-24",
+            "kind": "workshop",
+            "host": "General Assembly Sydney",
+            "location": "Sydney, Australia",
+            "topics": [
+              "JavaScript",
+              "technology selection"
+            ],
+            "description": "Workshop on choosing the right technology stack at General Assembly Sydney; recorded in email and as an Education service invoice.",
+            "links": []
+          },
+          {
+            "id": "hacker-retreat-berlin-2013",
+            "title": "Hacker Retreat Berlin — teaching residency",
+            "year": "2013",
+            "date": "2013-11",
+            "kind": "training",
+            "host": "Hacker Retreat · Microsoft Ventures Berlin",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "mentoring",
+              "software engineering"
+            ],
+            "description": "Three-week teaching and mentoring residency at Hacker Retreat Berlin.",
+            "links": []
+          },
+          {
+            "id": "hacker-retreat-berlin-2014",
+            "title": "Hacker Retreat Berlin 2014 — mentor & workshop lead",
+            "year": "2014",
+            "date": "2014-06",
+            "kind": "training",
+            "host": "Hacker Retreat · Microsoft Ventures Berlin",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "mentoring",
+              "workshops"
+            ],
+            "description": "Four-week mentoring residency; ran Node.js debugging, error handling, and flow-control workshop.",
+            "links": []
+          },
+          {
+            "id": "nodeschool-berlin-2014",
+            "title": "NodeSchool Berlin — mentor",
+            "year": "2014",
+            "date": "2014-06",
+            "kind": "training",
+            "host": "NodeSchool Berlin · Hacker Retreat",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "NodeSchool",
+              "mentoring"
+            ],
+            "description": "Mentored students at NodeSchool Berlin and followed up with an additional workshop.",
+            "links": []
+          },
+          {
+            "id": "node-failsafe-workshop-2014",
+            "title": "Write Node.js Apps that Won't Fall Over (Node Failsafe Workshop)",
+            "year": "2014",
+            "date": "2014-07-05",
+            "kind": "workshop",
+            "host": "Hacker Retreat Berlin",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "error handling",
+              "debugging",
+              "flow control"
+            ],
+            "description": "Saturday follow-up to NodeSchool on Node.js debugging, error handling, and flow control.",
+            "links": [
+              {
+                "label": "Workshop gist",
+                "url": "https://gist.github.com/balupton/4721905fe5d51c541660"
+              }
+            ]
+          },
+          {
+            "id": "codemaster-2016",
+            "title": "JavaScript consulting lecture — April Training",
+            "year": "2016",
+            "date": "2016-04-08",
+            "kind": "training",
+            "host": "Codemaster Institute",
+            "location": "Australia",
+            "topics": [
+              "JavaScript",
+              "lecturing",
+              "bootcamp"
+            ],
+            "description": "Guest consulting lecturer for JavaScript topics at the Codemaster Institute bootcamp; students and organisers thanked him for the 8 April lecture.",
+            "links": []
+          }
+        ],
+        "description": "7 delivered records across 5 hosts."
+      }
+    ],
+    "educationEvents": [
+      {
+        "id": "campjs",
+        "name": "CampJS",
+        "kindLabel": "Education event/host",
+        "count": 5,
+        "period": "2013–2023",
+        "hosts": [
+          "CampJS Feb 2013",
+          "CampJS III",
+          "CampJS XI"
+        ],
+        "yearly": [
+          {
+            "label": "2007",
+            "value": 0
+          },
+          {
+            "label": "2008",
+            "value": 0
+          },
+          {
+            "label": "2009",
+            "value": 0
+          },
+          {
+            "label": "2010",
+            "value": 0
+          },
+          {
+            "label": "2011",
+            "value": 0
+          },
+          {
+            "label": "2012",
+            "value": 0
+          },
+          {
+            "label": "2013",
+            "value": 1
+          },
+          {
+            "label": "2014",
+            "value": 2
+          },
+          {
+            "label": "2015",
+            "value": 0
+          },
+          {
+            "label": "2016",
+            "value": 0
+          },
+          {
+            "label": "2017",
+            "value": 0
+          },
+          {
+            "label": "2018",
+            "value": 0
+          },
+          {
+            "label": "2019",
+            "value": 0
+          },
+          {
+            "label": "2020",
+            "value": 0
+          },
+          {
+            "label": "2021",
+            "value": 0
+          },
+          {
+            "label": "2022",
+            "value": 0
+          },
+          {
+            "label": "2023",
+            "value": 2
+          },
+          {
+            "label": "2024",
+            "value": 0
+          },
+          {
+            "label": "2025",
+            "value": 0
+          },
+          {
+            "label": "2026",
+            "value": 0
+          }
+        ],
+        "records": [
+          {
+            "id": "campjs-2013-docpad-workshop",
+            "title": "DocPad Workshop",
+            "year": "2013",
+            "date": "2013-02-16",
+            "kind": "workshop",
+            "host": "CampJS Feb 2013",
+            "location": "Koonjewarre, Springbrook, Queensland, Australia",
+            "topics": [
+              "DocPad",
+              "static sites",
+              "Node.js"
+            ],
+            "description": "DocPad workshop accepted onto the CampJS Feb 2013 schedule (CampJS ran 15–18 Feb 2013).",
+            "links": []
+          },
+          {
+            "id": "campjs-2014-webrtc-talk",
+            "title": "WebRTC & Web Components",
+            "year": "2014",
+            "date": "2014-05-23",
+            "kind": "talk",
+            "host": "CampJS III",
+            "location": "Lord Somers Camp, Melbourne, Victoria, Australia",
+            "topics": [
+              "WebRTC",
+              "Web Components",
+              "InterConnect"
+            ],
+            "description": "CampJS III talk with Damon Oehlman on WebRTC, Web Components, RTC.io, and InterConnect (23–26 May 2014).",
+            "links": [
+              {
+                "label": "Talk + workshop gist",
+                "url": "https://gist.github.com/balupton/9066221"
+              }
+            ]
+          },
+          {
+            "id": "campjs-2014-webrtc-workshop",
+            "title": "Building an open-source Skype with WebRTC & Web Components (workshop)",
+            "year": "2014",
+            "date": "2014-05-24",
+            "kind": "workshop",
+            "host": "CampJS III",
+            "location": "Lord Somers Camp, Melbourne, Victoria, Australia",
+            "topics": [
+              "WebRTC",
+              "Web Components",
+              "InterConnect",
+              "workshop"
+            ],
+            "description": "Hands-on CampJS III workshop building video-calling apps with RTC.io and InterConnect.",
+            "links": [
+              {
+                "label": "Talk + workshop gist",
+                "url": "https://gist.github.com/balupton/9066221"
+              },
+              {
+                "label": "Workshop proposal draft",
+                "url": "https://gist.github.com/balupton/8817654"
+              }
+            ]
+          },
+          {
+            "id": "campjs-xi-2023-dorothy",
+            "title": "Dorothy, dotfiles for automated devops",
+            "year": "2023",
+            "date": "2023-11-03",
+            "kind": "talk",
+            "host": "CampJS XI",
+            "location": "Koonjewarre, Springbrook / Gold Coast Hinterland, Queensland, Australia",
+            "topics": [
+              "Dorothy",
+              "dotfiles",
+              "devops"
+            ],
+            "description": "Accepted CampJS XI talk (CampJS XI ran 3–6 November 2023).",
+            "links": []
+          },
+          {
+            "id": "campjs-xi-2023-autopublish",
+            "title": "Auto-publish JavaScript/TypeScript/Node.js/Deno packages",
+            "year": "2023",
+            "date": "2023-11-04",
+            "kind": "talk",
+            "host": "CampJS XI",
+            "location": "Koonjewarre, Springbrook / Gold Coast Hinterland, Queensland, Australia",
+            "topics": [
+              "packages",
+              "automation",
+              "Node.js",
+              "Deno"
+            ],
+            "description": "Accepted CampJS XI talk on automated package publishing across JavaScript, TypeScript, Node.js, and Deno.",
+            "links": []
+          }
+        ],
+        "description": "5 delivered records across 3 events: DocPad Workshop; WebRTC & Web Components; Building an open-source Skype with WebRTC & Web Components (workshop)…."
+      },
+      {
+        "id": "plug",
+        "name": "Perth Linux Users Group (PLUG)",
+        "kindLabel": "Education event/host",
+        "count": 2,
+        "period": "2022–2026",
+        "hosts": [
+          "Perth Linux Users Group (PLUG)"
+        ],
+        "yearly": [
+          {
+            "label": "2007",
+            "value": 0
+          },
+          {
+            "label": "2008",
+            "value": 0
+          },
+          {
+            "label": "2009",
+            "value": 0
+          },
+          {
+            "label": "2010",
+            "value": 0
+          },
+          {
+            "label": "2011",
+            "value": 0
+          },
+          {
+            "label": "2012",
+            "value": 0
+          },
+          {
+            "label": "2013",
+            "value": 0
+          },
+          {
+            "label": "2014",
+            "value": 0
+          },
+          {
+            "label": "2015",
+            "value": 0
+          },
+          {
+            "label": "2016",
+            "value": 0
+          },
+          {
+            "label": "2017",
+            "value": 0
+          },
+          {
+            "label": "2018",
+            "value": 0
+          },
+          {
+            "label": "2019",
+            "value": 0
+          },
+          {
+            "label": "2020",
+            "value": 0
+          },
+          {
+            "label": "2021",
+            "value": 0
+          },
+          {
+            "label": "2022",
+            "value": 1
+          },
+          {
+            "label": "2023",
+            "value": 0
+          },
+          {
+            "label": "2024",
+            "value": 0
+          },
+          {
+            "label": "2025",
+            "value": 0
+          },
+          {
+            "label": "2026",
+            "value": 1
+          }
+        ],
+        "records": [
+          {
+            "id": "plug-dorothy-2022",
+            "title": "Dorothy: A Dotfile Ecosystem",
+            "year": "2022",
+            "date": "2022-04-12",
+            "kind": "talk",
+            "host": "Perth Linux Users Group (PLUG)",
+            "location": "The Vault, Riff Spacecubed, Perth, Australia",
+            "topics": [
+              "Dorothy",
+              "dotfiles",
+              "shell",
+              "cross-platform"
+            ],
+            "description": "PLUG presentation on Dorothy, cross-shell and cross-OS dotfiles, streamed and recorded.",
+            "links": [
+              {
+                "label": "Video",
+                "url": "https://youtu.be/gWLana1JmNk"
+              },
+              {
+                "label": "Dorothy",
+                "url": "https://dorothy.bevry.me"
+              }
+            ]
+          },
+          {
+            "id": "plug-dorothy-2026",
+            "title": "Dorothy in 2026",
+            "year": "2026",
+            "date": "2026-01-13",
+            "kind": "talk",
+            "host": "Perth Linux Users Group (PLUG)",
+            "location": "Perth, Australia",
+            "topics": [
+              "Dorothy",
+              "dotfiles",
+              "shell",
+              "2026"
+            ],
+            "description": "PLUG update on Dorothy's 2023–2026 progress; talk notes gist and recording.",
+            "links": [
+              {
+                "label": "Video",
+                "url": "https://youtu.be/rg49qRHWzKg"
+              },
+              {
+                "label": "Talk gist",
+                "url": "https://gist.github.com/balupton/eaf7b778cf9068bfebdbf971180a2431"
+              }
+            ]
+          }
+        ],
+        "description": "2 delivered records across 1 event: Dorothy: A Dotfile Ecosystem; Dorothy in 2026."
+      },
+      {
+        "id": "general-assembly",
+        "name": "General Assembly Sydney",
+        "kindLabel": "Education event/host",
+        "count": 2,
+        "period": "2012–2013",
+        "hosts": [
+          "General Assembly Sydney"
+        ],
+        "yearly": [
+          {
+            "label": "2007",
+            "value": 0
+          },
+          {
+            "label": "2008",
+            "value": 0
+          },
+          {
+            "label": "2009",
+            "value": 0
+          },
+          {
+            "label": "2010",
+            "value": 0
+          },
+          {
+            "label": "2011",
+            "value": 0
+          },
+          {
+            "label": "2012",
+            "value": 1
+          },
+          {
+            "label": "2013",
+            "value": 1
+          },
+          {
+            "label": "2014",
+            "value": 0
+          },
+          {
+            "label": "2015",
+            "value": 0
+          },
+          {
+            "label": "2016",
+            "value": 0
+          },
+          {
+            "label": "2017",
+            "value": 0
+          },
+          {
+            "label": "2018",
+            "value": 0
+          },
+          {
+            "label": "2019",
+            "value": 0
+          },
+          {
+            "label": "2020",
+            "value": 0
+          },
+          {
+            "label": "2021",
+            "value": 0
+          },
+          {
+            "label": "2022",
+            "value": 0
+          },
+          {
+            "label": "2023",
+            "value": 0
+          },
+          {
+            "label": "2024",
+            "value": 0
+          },
+          {
+            "label": "2025",
+            "value": 0
+          },
+          {
+            "label": "2026",
+            "value": 0
+          }
+        ],
+        "records": [
+          {
+            "id": "ga-hands-on-node-2012",
+            "title": "Hands on with Node",
+            "year": "2012",
+            "date": "2012-11-29",
+            "kind": "workshop",
+            "host": "General Assembly Sydney",
+            "location": "Sydney, Australia",
+            "topics": [
+              "Node.js",
+              "JavaScript"
+            ],
+            "description": "Evening Node.js workshop/class at General Assembly Sydney; recorded in email and as an Education service invoice.",
+            "links": []
+          },
+          {
+            "id": "ga-choosing-right-tech-2013",
+            "title": "Choosing the Right Tech",
+            "year": "2013",
+            "date": "2013-01-24",
+            "kind": "workshop",
+            "host": "General Assembly Sydney",
+            "location": "Sydney, Australia",
+            "topics": [
+              "JavaScript",
+              "technology selection"
+            ],
+            "description": "Workshop on choosing the right technology stack at General Assembly Sydney; recorded in email and as an Education service invoice.",
+            "links": []
+          }
+        ],
+        "description": "2 delivered records across 1 event: Hands on with Node; Choosing the Right Tech."
+      },
+      {
+        "id": "hacker-retreat",
+        "name": "Hacker Retreat Berlin",
+        "kindLabel": "Education event/host",
+        "count": 4,
+        "period": "2013–2014",
+        "hosts": [
+          "Hacker Retreat · Microsoft Ventures Berlin",
+          "NodeSchool Berlin · Hacker Retreat",
+          "Hacker Retreat Berlin"
+        ],
+        "yearly": [
+          {
+            "label": "2007",
+            "value": 0
+          },
+          {
+            "label": "2008",
+            "value": 0
+          },
+          {
+            "label": "2009",
+            "value": 0
+          },
+          {
+            "label": "2010",
+            "value": 0
+          },
+          {
+            "label": "2011",
+            "value": 0
+          },
+          {
+            "label": "2012",
+            "value": 0
+          },
+          {
+            "label": "2013",
+            "value": 1
+          },
+          {
+            "label": "2014",
+            "value": 3
+          },
+          {
+            "label": "2015",
+            "value": 0
+          },
+          {
+            "label": "2016",
+            "value": 0
+          },
+          {
+            "label": "2017",
+            "value": 0
+          },
+          {
+            "label": "2018",
+            "value": 0
+          },
+          {
+            "label": "2019",
+            "value": 0
+          },
+          {
+            "label": "2020",
+            "value": 0
+          },
+          {
+            "label": "2021",
+            "value": 0
+          },
+          {
+            "label": "2022",
+            "value": 0
+          },
+          {
+            "label": "2023",
+            "value": 0
+          },
+          {
+            "label": "2024",
+            "value": 0
+          },
+          {
+            "label": "2025",
+            "value": 0
+          },
+          {
+            "label": "2026",
+            "value": 0
+          }
+        ],
+        "records": [
+          {
+            "id": "hacker-retreat-berlin-2013",
+            "title": "Hacker Retreat Berlin — teaching residency",
+            "year": "2013",
+            "date": "2013-11",
+            "kind": "training",
+            "host": "Hacker Retreat · Microsoft Ventures Berlin",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "mentoring",
+              "software engineering"
+            ],
+            "description": "Three-week teaching and mentoring residency at Hacker Retreat Berlin.",
+            "links": []
+          },
+          {
+            "id": "hacker-retreat-berlin-2014",
+            "title": "Hacker Retreat Berlin 2014 — mentor & workshop lead",
+            "year": "2014",
+            "date": "2014-06",
+            "kind": "training",
+            "host": "Hacker Retreat · Microsoft Ventures Berlin",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "mentoring",
+              "workshops"
+            ],
+            "description": "Four-week mentoring residency; ran Node.js debugging, error handling, and flow-control workshop.",
+            "links": []
+          },
+          {
+            "id": "nodeschool-berlin-2014",
+            "title": "NodeSchool Berlin — mentor",
+            "year": "2014",
+            "date": "2014-06",
+            "kind": "training",
+            "host": "NodeSchool Berlin · Hacker Retreat",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "NodeSchool",
+              "mentoring"
+            ],
+            "description": "Mentored students at NodeSchool Berlin and followed up with an additional workshop.",
+            "links": []
+          },
+          {
+            "id": "node-failsafe-workshop-2014",
+            "title": "Write Node.js Apps that Won't Fall Over (Node Failsafe Workshop)",
+            "year": "2014",
+            "date": "2014-07-05",
+            "kind": "workshop",
+            "host": "Hacker Retreat Berlin",
+            "location": "Berlin, Germany",
+            "topics": [
+              "Node.js",
+              "error handling",
+              "debugging",
+              "flow control"
+            ],
+            "description": "Saturday follow-up to NodeSchool on Node.js debugging, error handling, and flow control.",
+            "links": [
+              {
+                "label": "Workshop gist",
+                "url": "https://gist.github.com/balupton/4721905fe5d51c541660"
+              }
+            ]
+          }
+        ],
+        "description": "4 delivered records across 3 events: Hacker Retreat Berlin — teaching residency; Hacker Retreat Berlin 2014 — mentor & workshop lead; NodeSchool Berlin — mentor…."
+      }
+    ],
+    "channels": [
+      {
+        "id": "balupton",
+        "name": "Benjamin Lupton",
+        "handle": "@balupton",
+        "description": "Founder of Bevry",
+        "url": "https://www.youtube.com/@balupton",
+        "subscribers": 421,
+        "videos": 41,
+        "views": 142123,
+        "joinedAt": "2006-04-16",
+        "country": "Australia",
+        "studio": {
+          "observedAt": "2026-12-27T19:24:31.869Z",
+          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "period": "Last 28 days",
+          "periodFrom": "2026-11-29",
+          "periodTo": "2026-12-26",
+          "views": 53,
+          "watchTimeHours": 1,
+          "netSubscribers": -1,
+          "views48Hours": 7,
+          "totalSubscribers": 421,
+          "monthlyAudience": 38,
+          "topContent": [
+            {
+              "title": "Dorothy, a dotfile ecosystem [CampJS 2023]",
+              "views": 15
+            },
+            {
+              "title": "Travel: Bali Carrefour Shopping Centre Walkthrough",
+              "views": 8
+            },
+            {
+              "title": "Assembling Framework 13 AMD 7040 Laptop",
+              "views": 6
+            }
+          ],
+          "trafficSources": [
+            {
+              "source": "YouTube search",
+              "percent": 34
+            },
+            {
+              "source": "External",
+              "percent": 26
+            },
+            {
+              "source": "Direct or unknown",
+              "percent": 15
+            }
+          ],
+          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+        }
+      },
+      {
+        "id": "bevry-backstage",
+        "name": "Bevry Backstage",
+        "handle": "@bevry-backstage",
+        "description": "Archived backstage channel of Bevry",
+        "url": "https://www.youtube.com/@bevry-backstage",
+        "subscribers": 5,
+        "videos": 30,
+        "views": 263,
+        "joinedAt": "2014-05-05",
+        "country": "Australia",
+        "studio": {
+          "observedAt": "2026-12-27T19:24:31.869Z",
+          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "period": "Last 28 days",
+          "periodFrom": "2026-11-29",
+          "periodTo": "2026-12-26",
+          "views": 2,
+          "watchTimeHours": 0,
+          "netSubscribers": 0,
+          "views48Hours": 0,
+          "totalSubscribers": 5,
+          "monthlyAudience": 1,
+          "topContent": [
+            {
+              "title": "Bevry Surge.sh Discussion",
+              "views": 2
+            }
+          ],
+          "trafficSources": [],
+          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+        }
+      },
+      {
+        "id": "bevry-study-group",
+        "name": "Bevry Study Group",
+        "handle": "@bevry-study-group",
+        "description": "Podcast channel of Bevry",
+        "url": "https://www.youtube.com/@bevry-study-group",
+        "subscribers": 398,
+        "videos": 127,
+        "views": 34720,
+        "joinedAt": "2017-11-25",
+        "country": "Australia",
+        "studio": {
+          "observedAt": "2026-12-27T19:24:31.869Z",
+          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "period": "Last 28 days",
+          "periodFrom": "2026-11-29",
+          "periodTo": "2026-12-26",
+          "views": 180,
+          "watchTimeHours": 3.9,
+          "netSubscribers": -2,
+          "views48Hours": 17,
+          "totalSubscribers": 398,
+          "monthlyAudience": 77,
+          "topContent": [
+            {
+              "title": "A Natural History of Rape: Biological Bases of Sexual Coercion",
+              "views": 43
+            },
+            {
+              "title": "The Unabomber Manifesto: Industrial Society and Its Future",
+              "views": 27
+            },
+            {
+              "title": "The Christchurch Manifesto: The Great Replacement",
+              "views": 21
+            }
+          ],
+          "trafficSources": [
+            {
+              "source": "YouTube search",
+              "percent": 73
+            },
+            {
+              "source": "External",
+              "percent": 26
+            },
+            {
+              "source": "Direct or unknown",
+              "percent": 0
+            }
+          ],
+          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+        }
+      },
+      {
+        "id": "bevry-readings",
+        "name": "Bevry Readings",
+        "handle": "@bevry-readings",
+        "description": "Archived readings channel of Bevry",
+        "url": "https://www.youtube.com/@bevry-readings",
+        "subscribers": 24,
+        "videos": 6,
+        "views": 800,
+        "joinedAt": "2020-07-08",
+        "country": "Australia",
+        "studio": {
+          "observedAt": "2026-12-27T19:24:31.869Z",
+          "source": "YouTube Studio (owner-signed-in bevryme@gmail.com account; 28-day overview)",
+          "period": "Last 28 days",
+          "periodFrom": "2026-11-29",
+          "periodTo": "2026-12-26",
+          "views": 8,
+          "watchTimeHours": 0.2,
+          "netSubscribers": 0,
+          "views48Hours": 0,
+          "totalSubscribers": 24,
+          "monthlyAudience": 2,
+          "topContent": [
+            {
+              "title": "'God, Obligation, and The Euthyphro Dilemma' By Ed Feser",
+              "views": 5
+            },
+            {
+              "title": "'Is Justified True Belief Knowledge?' By Edmund Gettier",
+              "views": 3
+            }
+          ],
+          "trafficSources": [
+            {
+              "source": "YouTube search",
+              "percent": 87
+            },
+            {
+              "source": "External",
+              "percent": 12
+            }
+          ],
+          "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
+        }
       }
     ]
   },

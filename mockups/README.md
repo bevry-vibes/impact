@@ -21,7 +21,7 @@ Shared files: `mockup-data.js` (snapshot-derived sample data) and `mockup-common
 
 ## Detail drill-down mockups
 
-- [Detail A — Record page](./detail-a-record-page.html): dedicated dossier per package/repository with KPI strip, metric tabs over time (yearly/cumulative/monthly), data table, timeline, source links, and related records. Best for shareable record pages and evidence.
+- [Detail A — Record page](./detail-a-record-page.html): dedicated dossier template expanded across card types: packages, repositories, ecosystems & platforms, Coda Packs, education groups/events, YouTube channels, and income/funding records. Each has KPI strip, time series across its data points, tables, timeline, source links, and related records. Best for shareable record pages and evidence.
 - [Detail B — Context inspector](./detail-b-inspector.html): searchable left list + main chart/data pane + right inspector; selection stays in context. Best for scanning many records quickly.
 - [Detail C — Expandable grid + compare](./detail-c-compare-grid.html): cards expand inline into full data points and charts; compare mode overlays up to three package yearly download series. Best for mobile/scanning and package comparison.
 
