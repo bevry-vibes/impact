@@ -212,14 +212,15 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
   <main class="main" id="main"></main>
 </div>
 <div class="owner-modal-back" id="owner-modal-back"></div><div class="owner-modal" id="owner-modal" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title"></div>
-<script src="/impact-data.js"></script><script src="/impact-common.js"></script>
+<script src="/impact-data.js"></script><script src="/impact-detail-data.js"></script><script src="/impact-common.js"></script>
 <script>
 (function () {
   const { esc, num, lineChart, barChart } = window.MockupCommon;
   const M = window.IMPACT_MOCKUP;
-  const D = M.detailData;
-  const ecoIds = ["npm-bevryme", "repos-bevry", "repos-owned", "discourse", "cloudflare", "youtube", "stackexchange", ...M.ecosystems.filter((e) => e.category !== "income").map((e) => e.id)].filter((id, index, arr) => arr.indexOf(id) === index);
+  const D = Object.assign({}, M.detailData, window.IMPACT_DETAIL_DATA || {});
+  const ecoIds = M.ecosystems.filter((e) => e.category !== "income").map((e) => e.id);
   const incomeIds = M.ecosystems.filter((e) => e.category === "income").map((e) => e.id);
+  const validKinds = new Set(["all", "package", "repository", "crate", "channel", "video", "topic", "post", "educationItem", "slideDeck", "twitchVod", "twitchClip", "twitch", "codaPack", "gist", "mediumArticle", "blueskyPost", "observation", "stackAccount", "gitlabProject", "tideliftPackage", "cloudflareZone", "sponsor", "ecosystem", "income", "education"]);
   const state = { kind: "package", id: "domain-browser", metric: "yearly", seriesView: "yearly", query: "", incomeTimeframe: "yearly", currency: "original", owner: null };
   let ownerBilling = null;
   let directory = { packages: [], repositories: [] };
@@ -372,17 +373,63 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     const view = normalizedSeriesView(state.seriesView);
     return view === "yearly" ? "Yearly values" : view === "cumulative" ? "Cumulative total" : "Monthly average";
   }
-  const groups = [
-    { label: "Packages", kind: "package", allId: "packages", allLabel: "All packages", items: D.packages.map((p) => ({ id: p.id, name: p.name, meta: compact(p.downloads) + "/30d" })) },
-    { label: "Repositories", kind: "repository", allId: "repositories", allLabel: "All repositories", items: D.repositories.map((r) => ({ id: r.id, name: r.name, meta: num(r.stars) + "★" })) },
-    { label: "Rust crates", kind: "crate", allId: "crates", allLabel: "All crates", items: (D.crates || []).map((c) => ({ id: c.id, name: c.name, meta: num(c.downloads) + " downloads" })) },
-    { label: "Ecosystems & platforms", kind: "ecosystem", allId: "ecosystems", allLabel: "All ecosystems", items: ecoIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "" }; }).filter((x) => x.name) },
-    { label: "Coda Packs", kind: "codaPack", allId: "codaPacks", allLabel: "All Coda Packs", items: D.codaPacks.map((p) => ({ id: p.id, name: p.name, meta: "v" + p.packVersion + " · " + p.releasesCount + " releases" })) },
-    { label: "Education", kind: "education", allId: "education", allLabel: "All education", items: [...D.educationGroups.map((e) => ({ id: e.id, name: e.name, meta: e.count + " sessions" })), { id: "slides", name: "Slides.com decks", meta: ((D.slidesDecks || []).length) + " decks" }, ...D.educationEvents.map((e) => ({ id: e.id, name: e.name, meta: e.count + " sessions" }))] },
-    { label: "YouTube channels", kind: "channel", allId: "channels", allLabel: "All channels", items: D.channels.map((c) => ({ id: c.id, name: c.name, meta: num(c.subscribers) + " subs" })) },
-    { label: "YouTube videos", kind: "video", allId: "videos", allLabel: "All videos", items: (D.videos || []).map((v) => ({ id: v.id, name: v.title, meta: compact(v.views) + " views · " + (v.publishedAt ? v.publishedAt.slice(0, 4) : (v.publishedText || "—")) })) },
-    { label: "Income & funding", kind: "income", allId: "income", allLabel: "All income", items: incomeIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "", status: e?.status }; }).filter((x) => x.name) },
-  ];
+  function educationItemsForGroup(groupId) {
+    const group = (D.educationGroups || []).find((item) => item.id === groupId);
+    const ids = new Set((group?.records || []).map((r) => r.id));
+    return (D.educationItems || []).filter((item) => ids.has(item.id)).sort((a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
+  }
+  function buildSidebarGroups() {
+    const pkgItems = (ecoId) => (D.packages || []).filter((p) => (p.ecosystemIds || []).includes(ecoId)).sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0) || String(a.name).localeCompare(String(b.name))).map((p) => ({ id: p.id, kind: "package", name: p.name, meta: compact(p.downloads) + "/30d" }));
+    const repoItems = (ecoId) => (D.repositories || []).filter((r) => (r.ecosystemIds || []).includes(ecoId)).sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0) || String(a.name).localeCompare(String(b.name))).map((r) => ({ id: r.id, kind: "repository", name: r.name, meta: compact(r.stars) + "★" }));
+    const makeDefs = {
+      "npm-creations": { kind: "package", items: () => pkgItems("npm-creations") },
+      "npm-contributions": { kind: "package", items: () => pkgItems("npm-contributions") },
+      "npm-associations": { kind: "package", items: () => pkgItems("npm-associations") },
+      "github-creations": { kind: "repository", items: () => repoItems("github-creations") },
+      "github-contributions": { kind: "repository", items: () => repoItems("github-contributions") },
+      "github-associations": { kind: "repository", items: () => repoItems("github-associations") },
+      crates: { kind: "crate", items: () => (D.crates || []).slice().sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0)).map((c) => ({ id: c.id, kind: "crate", name: c.name, meta: num(c.downloads) + " downloads" })) },
+      "coda-packs": { kind: "codaPack", items: () => (D.codaPacks || []).slice().sort((a, b) => (Number(b.releasesCount) || 0) - (Number(a.releasesCount) || 0)).map((p) => ({ id: p.id, kind: "codaPack", name: p.name, meta: "v" + p.packVersion + " · " + p.releasesCount + " releases" })) },
+      gists: { kind: "gist", items: () => (D.gists || []).slice().sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0) || String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))).map((g) => ({ id: g.id, kind: "gist", name: g.description || "Untitled gist", meta: num(g.stars) + "★ · " + num(g.filesCount) + " files" })) },
+      gitlab: { kind: "gitlabProject", items: () => (D.gitlabProjects || []).slice().sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0)).map((p) => ({ id: p.id, kind: "gitlabProject", name: p.name, meta: num(p.stars) + "★ · " + (p.projectKind || "project") })) },
+      "education-conferences": { kind: "educationItem", items: () => educationItemsForGroup("education-conferences").map((i) => ({ id: i.id, kind: "educationItem", name: i.title, meta: String(i.date || i.year || "") + " · " + i.kind })) },
+      "education-meetups": { kind: "educationItem", items: () => educationItemsForGroup("education-meetups").map((i) => ({ id: i.id, kind: "educationItem", name: i.title, meta: String(i.date || i.year || "") + " · " + i.kind })) },
+      "education-trainings": { kind: "educationItem", items: () => educationItemsForGroup("education-trainings").map((i) => ({ id: i.id, kind: "educationItem", name: i.title, meta: String(i.date || i.year || "") + " · " + i.kind })) },
+      "slides-decks": { kind: "slideDeck", items: () => (D.slidesDecks || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).map((d) => ({ id: d.id, kind: "slideDeck", name: d.title, meta: compact(d.views) + " views · " + String(d.createdAt || "").slice(0, 4) })) },
+      discourse: { kind: "topic", items: () => (D.topics || []).slice().sort((a, b) => (Number(b.viewsCount) || 0) - (Number(a.viewsCount) || 0)).map((t) => ({ id: t.id, kind: "topic", name: t.title, meta: compact(t.viewsCount) + " views · " + num(t.postsCount) + " posts" })) },
+      youtube: { kind: "video", items: () => (D.videos || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).map((v) => ({ id: v.id, kind: "video", name: v.title, meta: compact(v.views) + " views · " + (v.publishedAt ? v.publishedAt.slice(0, 4) : (v.publishedText || "—")) })) },
+      twitch: { kind: "twitchVod", items: () => [...(D.twitchVods || []).map((v) => ({ id: v.id, kind: "twitchVod", name: v.title, meta: compact(v.views) + " views · VOD", views: Number(v.views) || 0 })), ...(D.twitchClips || []).map((c) => ({ id: c.id, kind: "twitchClip", name: c.title, meta: compact(c.views) + " views · clip", views: Number(c.views) || 0 }))].sort((a, b) => b.views - a.views || a.name.localeCompare(b.name)) },
+      medium: { kind: "mediumArticle", items: () => (D.mediumArticles || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).map((a) => ({ id: a.id, kind: "mediumArticle", name: a.title, meta: compact(a.views) + " views · " + num(a.reads) + " reads" })) },
+      stackexchange: { kind: "stackAccount", items: () => (D.stackAccounts || []).slice().sort((a, b) => (Number(b.reputation) || 0) - (Number(a.reputation) || 0)).map((a) => ({ id: a.id, kind: "stackAccount", name: a.site + " · " + a.userId, meta: compact(a.reputation) + " rep · " + num(a.answers) + " answers" })) },
+      bluesky: { kind: "blueskyPost", items: () => (D.blueskyPosts || []).slice().sort((a, b) => (Number(b.likeCount) || 0) - (Number(a.likeCount) || 0) || String(b.createdAt || "").localeCompare(String(a.createdAt || ""))).map((p) => ({ id: p.id, kind: "blueskyPost", name: (p.text || "").replace(/\s+/g, " ").slice(0, 70), meta: num(p.likeCount) + " likes · " + String(p.createdAt || "").slice(0, 4) })) },
+      inaturalist: { kind: "observation", items: () => (D.observations || []).slice().sort((a, b) => (Number(b.faves) || 0) - (Number(a.faves) || 0) || String(b.observedOn || "").localeCompare(String(a.observedOn || ""))).map((o) => ({ id: o.id, kind: "observation", name: o.commonName || o.taxonName || ("Observation " + o.id), meta: String(o.observedOn || "") + (o.placeGuess ? " · " + o.placeGuess : "") })) },
+      cloudflare: { kind: "cloudflareZone", items: () => (D.cloudflareZones || []).slice().sort((a, b) => (Number(b.requests) || 0) - (Number(a.requests) || 0)).map((z) => ({ id: z.id, kind: "cloudflareZone", name: z.name, meta: compact(z.requests) + " requests" })) },
+      researchgate: { kind: "ecosystem", items: () => [{ id: "researchgate", kind: "ecosystem", name: "ResearchGate profile", meta: "20 followers" }] }
+    };
+    const list = [];
+    for (const eco of M.ecosystems.filter((e) => e.category !== "income")) {
+      const def = makeDefs[eco.id];
+      if (!def) continue;
+      list.push({
+        label: eco.name,
+        kind: def.kind,
+        allKind: "ecosystem",
+        allId: eco.id,
+        allLabel: "All " + eco.name,
+        items: def.items()
+      });
+    }
+    list.push({
+      label: "Income & funding",
+      kind: "income",
+      allKind: "all",
+      allId: "income",
+      allLabel: "All income",
+      items: incomeIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, kind: "income", name: e?.name || id, meta: e?.value || "", status: e?.status }; }).filter((x) => x.name)
+    });
+    return list;
+  }
+  const groups = buildSidebarGroups();
   function allPackages() {
     const map = new Map();
     for (const pkg of directory.packages || []) map.set(pkg.name, { ...pkg, kind: "package" });
@@ -438,42 +485,60 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     box.querySelectorAll(".suggestion-item").forEach((item, index) => item.classList.toggle("active", index === suggestionIndex));
     if (suggestionIndex >= 0) box.querySelectorAll(".suggestion-item")[suggestionIndex]?.scrollIntoView({ block: "nearest" });
   }
+  let searchCatalogCache = null;
+  function getSearchCatalog() {
+    if (searchCatalogCache) return searchCatalogCache;
+    const items = [];
+    const add = (kind, kindLabel, arr, labelFn, metaFn) => {
+      for (const item of arr || []) {
+        const label = String(labelFn(item) || "").trim();
+        if (!label) continue;
+        items.push({ kind, id: String(item.id), label, kindLabel, meta: String(metaFn(item) || "") });
+      }
+    };
+    add("package", "npm", D.packages, (p) => p.name, (p) => (p.scopes || []).join(" · ") + " · " + compact(p.downloads) + "/30d");
+    add("repository", "repo", D.repositories, (r) => r.fullName || r.name, (r) => compact(r.stars) + "★ · " + (r.owner || ""));
+    add("crate", "crate", D.crates, (c) => c.name, (c) => num(c.downloads) + " downloads");
+    add("channel", "channel", D.channels, (c) => c.name, (c) => num(c.subscribers) + " subs · " + num(c.videos) + " videos");
+    add("video", "video", D.videos, (v) => v.title, (v) => compact(v.views) + " views · " + (v.channelName || ""));
+    add("topic", "topic", D.topics, (t) => t.title, (t) => compact(t.viewsCount) + " views · " + num(t.postsCount) + " posts");
+    add("post", "post", D.posts, (p) => "#" + p.postNumber + " " + (p.topicTitle || "Post"), (p) => (p.username || "") + " · " + compact(p.reads) + " reads");
+    add("educationItem", "education", D.educationItems, (i) => i.title, (i) => String(i.date || i.year || "") + " · " + i.kind + " · " + (i.host || ""));
+    add("slideDeck", "slides", D.slidesDecks, (d) => d.title, (d) => compact(d.views) + " views · " + d.status);
+    add("twitchVod", "twitch", D.twitchVods, (v) => v.title, (v) => compact(v.views) + " views · VOD");
+    add("twitchClip", "twitch", D.twitchClips, (c) => c.title, (c) => compact(c.views) + " views · clip");
+    add("codaPack", "pack", D.codaPacks, (p) => p.name, (p) => "v" + p.packVersion + " · " + num(p.releasesCount) + " releases");
+    add("gist", "gist", D.gists, (g) => g.description || "Untitled gist", (g) => String(g.createdAt || "").slice(0, 10) + " · " + num(g.filesCount) + " files");
+    add("mediumArticle", "story", D.mediumArticles, (a) => a.title, (a) => compact(a.views) + " views · " + num(a.reads) + " reads");
+    add("blueskyPost", "post", D.blueskyPosts, (p) => String(p.text || "").replace(/\s+/g, " ").slice(0, 80), (p) => num(p.likeCount) + " likes");
+    add("observation", "observation", D.observations, (o) => o.commonName || o.taxonName || ("Observation " + o.id), (o) => String(o.observedOn || "") + (o.placeGuess ? " · " + o.placeGuess : ""));
+    add("stackAccount", "account", D.stackAccounts, (a) => a.site + " · " + a.userId, (a) => compact(a.reputation) + " rep · " + num(a.answers) + " answers");
+    add("gitlabProject", "gitlab", D.gitlabProjects, (p) => p.pathWithNamespace || p.name, (p) => num(p.stars) + "★ · " + (p.projectKind || "project"));
+    add("tideliftPackage", "tidelift", D.tideliftPackages, (p) => p.name, (p) => (p.platform || "") + " · " + fmtMoney(p.estimatedMonthlyIncomeCents) + "/mo");
+    add("cloudflareZone", "domain", D.cloudflareZones, (z) => z.name, (z) => compact(z.requests) + " requests · " + compact(z.pageViews) + " page views");
+    add("sponsor", "sponsor", D.sponsors, (s) => s.name || s.login, (s) => (s.providerLabel || s.provider) + " · " + fmtMoney(s.totalCents));
+    for (const eco of M.ecosystems || []) {
+      items.push({ kind: eco.category === "income" ? "income" : "ecosystem", id: eco.id, label: eco.name, kindLabel: eco.category === "income" ? "income" : "ecosystem", meta: String(eco.value || "") + " · " + String(eco.metric || "") });
+    }
+    for (const g of D.educationGroups || []) items.push({ kind: "education", id: g.id, label: g.name, kindLabel: "education group", meta: g.count + " sessions" });
+    for (const g of D.educationEvents || []) items.push({ kind: "education", id: g.id, label: g.name, kindLabel: "education event", meta: g.count + " sessions" });
+    items.push({ kind: "education", id: "slides", label: "Slides.com decks", kindLabel: "education group", meta: (D.slidesDecks || []).length + " decks" });
+    searchCatalogCache = items.map((item) => ({ ...item, searchText: (item.label + " " + item.meta + " " + item.kindLabel).toLowerCase() }));
+    return searchCatalogCache;
+  }
   function renderSuggestions() {
     const box = $("record-suggestions");
     if (!box) return;
     const query = state.query.trim().toLowerCase();
     if (!query) { hideSuggestions(); return; }
-    loadDirectory();
-    const matches = (value) => String(value || "").toLowerCase().includes(query);
-    const rank = (value) => String(value || "").toLowerCase().startsWith(query) ? 1 : 0;
-    const packages = allPackages()
-      .filter((pkg) => matches(pkg.name) || matches(pkg.scope) || matches(pkg.repository))
-      .sort((a, b) => rank(b.name) - rank(a.name) || (Number(b.downloads) || 0) - (Number(a.downloads) || 0) || String(a.name).localeCompare(String(b.name)))
-      .slice(0, 6)
-      .map((pkg) => ({ kind: "package", id: pkg.name, label: pkg.name, kindLabel: "npm", meta: `${pkg.scope || ""} · ${compact(pkg.downloads || 0)}/30d` }));
-    const repositories = allRepositories()
-      .filter((repo) => matches(repo.name || repo.fullName) || matches(repo.owner) || matches(repo.language))
-      .sort((a, b) => rank(b.name || b.fullName) - rank(a.name || a.fullName) || (Number(b.stars) || 0) - (Number(a.stars) || 0) || String(a.name || a.fullName).localeCompare(String(b.name || b.fullName)))
-      .slice(0, 6)
-      .map((repo) => ({ kind: "repository", id: repo.id || repo.fullName || repo.name, label: repo.name || repo.fullName, kindLabel: "repo", meta: `${num(repo.stars || 0)}★${repo.language ? " · " + repo.language : ""}` }));
-    const kindLabels = { video: "video", channel: "channel", crate: "crate", ecosystem: "ecosystem", income: "income", education: "education", codaPack: "pack" };
-    const seen = new Set([...packages.map((p) => "package:" + p.id), ...repositories.map((r) => "repository:" + r.id)]);
-    const others = [];
-    for (const group of groups) {
-      if (group.kind === "package" || group.kind === "repository") continue;
-      for (const item of group.items) {
-        const key = group.kind + ":" + item.id;
-        if (seen.has(key)) continue;
-        if (!matches(item.name) && !matches(item.meta)) continue;
-        seen.add(key);
-        others.push({ kind: group.kind, id: item.id, label: item.name, kindLabel: kindLabels[group.kind] || group.kind, meta: item.meta || "" });
-      }
-    }
-    others.sort((a, b) => rank(b.label) - rank(a.label) || String(a.label).localeCompare(String(b.label)));
-    suggestionItems = [...packages, ...repositories, ...others.slice(0, 8)];
+    const catalog = getSearchCatalog();
+    const rank = (label) => String(label || "").toLowerCase().startsWith(query) ? 1 : 0;
+    const matches = catalog.filter((item) => item.searchText.includes(query));
+    matches.sort((a, b) => rank(b.label) - rank(a.label) || a.label.length - b.label.length || a.label.localeCompare(b.label));
+    suggestionItems = matches.slice(0, 10);
     if (!suggestionItems.length) {
       box.hidden = false;
-      box.innerHTML = '<div class="suggestion-empty">' + (directoryState === "loading" && !directory.packages.length && !directory.repositories.length ? "Loading packages and repositories…" : "No matching items.") + '</div>';
+      box.innerHTML = '<div class="suggestion-empty">No matching items.</div>';
       $("record-search")?.setAttribute("aria-expanded", "true");
       return;
     }
@@ -497,7 +562,11 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     $("record-groups").innerHTML = groups.map((group) => {
       const items = group.items.filter((item) => !q || (item.name + " " + item.meta).toLowerCase().includes(q));
       if (!items.length) return "";
-      return `<div class="side-section"><h3><span>${esc(group.label)}</span><span>${items.length}</span></h3><button type="button" class="record-btn all ${state.kind === "all" && state.id === group.allId ? "active" : ""}" data-kind="all" data-id="${esc(group.allId)}"><strong>${esc(group.allLabel)}</strong><span>all ${items.length}</span></button>${items.map((item) => `<button type="button" class="record-btn ${state.kind === group.kind && state.id === item.id ? "active" : ""} ${item.status === "defunct" ? "defunct" : item.status === "inactive" ? "inactive" : ""}" data-kind="${group.kind}" data-id="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(item.meta)}</span></button>`).join("")}</div>`;
+      const visible = items.slice(0, 5);
+      const allKind = group.allKind || "all";
+      const allActive = state.kind === allKind && state.id === group.allId;
+      const countLabel = items.length > 5 ? "top 5 of " + items.length : String(items.length);
+      return `<div class="side-section"><h3><span>${esc(group.label)}</span><span>${countLabel}</span></h3><button type="button" class="record-btn all ${allActive ? "active" : ""}" data-kind="${esc(allKind)}" data-id="${esc(group.allId)}"><strong>${esc(group.allLabel)}</strong><span>${allKind === "all" ? "all " + items.length : "open"}</span></button>${visible.map((item) => { const itemKind = item.kind || group.kind; return `<button type="button" class="record-btn ${state.kind === itemKind && state.id === item.id ? "active" : ""} ${item.status === "defunct" ? "defunct" : item.status === "inactive" ? "inactive" : ""}" data-kind="${itemKind}" data-id="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(item.meta)}</span></button>`; }).join("")}</div>`;
     }).join("");
   }
   function findRecord() {
@@ -505,11 +574,26 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     if (state.kind === "package") return allPackages().find((p) => p.name === state.id || p.id === state.id);
     if (state.kind === "repository") return allRepositories().find((r) => r.id === state.id || r.fullName === state.id || r.name === state.id);
     if (state.kind === "ecosystem" || state.kind === "income") return M.ecosystems.find((e) => e.id === state.id);
-    if (state.kind === "codaPack") return D.codaPacks.find((p) => p.id === state.id);
-    if (state.kind === "education") return state.id === "slides" ? { id: "slides" } : (D.educationGroups.find((e) => e.id === state.id) || D.educationEvents.find((e) => e.id === state.id));
-    if (state.kind === "channel") return D.channels.find((c) => c.id === state.id);
+    if (state.kind === "codaPack") return (D.codaPacks || []).find((p) => p.id === state.id);
+    if (state.kind === "education") return state.id === "slides" ? { id: "slides" } : ((D.educationGroups || []).find((e) => e.id === state.id) || (D.educationEvents || []).find((e) => e.id === state.id));
+    if (state.kind === "educationItem") return (D.educationItems || []).find((e) => e.id === state.id);
+    if (state.kind === "slideDeck") return (D.slidesDecks || []).find((d) => d.id === state.id || d.slug === state.id);
+    if (state.kind === "channel") return (D.channels || []).find((c) => c.id === state.id);
     if (state.kind === "crate") return (D.crates || []).find((c) => c.id === state.id || c.name === state.id);
     if (state.kind === "video") return (D.videos || []).find((v) => v.id === state.id);
+    if (state.kind === "topic") return (D.topics || []).find((t) => String(t.id) === String(state.id) || String(t.topicId) === String(state.id));
+    if (state.kind === "post") return (D.posts || []).find((p) => String(p.id) === String(state.id) || String(p.postId) === String(state.id));
+    if (state.kind === "twitchVod") return (D.twitchVods || []).find((v) => String(v.id) === String(state.id));
+    if (state.kind === "twitchClip") return (D.twitchClips || []).find((c) => String(c.id) === String(state.id));
+    if (state.kind === "gist") return (D.gists || []).find((g) => String(g.id) === String(state.id));
+    if (state.kind === "mediumArticle") return (D.mediumArticles || []).find((a) => String(a.id) === String(state.id));
+    if (state.kind === "blueskyPost") return (D.blueskyPosts || []).find((p) => String(p.id) === String(state.id));
+    if (state.kind === "observation") return (D.observations || []).find((o) => String(o.id) === String(state.id));
+    if (state.kind === "stackAccount") return (D.stackAccounts || []).find((a) => String(a.id) === String(state.id));
+    if (state.kind === "gitlabProject") return (D.gitlabProjects || []).find((p) => String(p.id) === String(state.id));
+    if (state.kind === "tideliftPackage") return (D.tideliftPackages || []).find((p) => String(p.id) === String(state.id) || p.name === state.id);
+    if (state.kind === "cloudflareZone") return (D.cloudflareZones || []).find((z) => String(z.id) === String(state.id) || z.name === state.id);
+    if (state.kind === "sponsor") return (D.sponsors || []).find((s) => String(s.id) === String(state.id));
     return null;
   }
   function cratesListHtml() {
@@ -544,8 +628,8 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     const t = D.twitch;
     if (!t) return "";
     const yearRows = (t.byYear || []).slice().reverse().map((row) => `<tr><td>${esc(row.label)}</td><td>${num(row.vodViews)}</td><td>${num(row.clipViews)}</td><td>${num(row.views)}</td><td>${num(row.vods)}</td><td>${num(row.clips)}</td></tr>`).join("");
-    const vodRows = (t.videos || []).slice().sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))).map((vod) => `<tr><td><a href="${esc(vod.url)}" target="_blank" rel="noreferrer">${esc(vod.title)}</a></td><td>${esc(String(vod.publishedAt || "").slice(0, 10))}</td><td>${esc(formatDuration(vod.lengthSeconds))}</td><td>${num(vod.views)}</td></tr>`).join("");
-    const clipRows = (t.clips || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).map((clip) => `<tr><td>${esc(clip.title)}</td><td>${esc(String(clip.createdAt || "").slice(0, 10))}</td><td>${esc(formatDuration(clip.durationSeconds))}</td><td>${num(clip.views)}</td></tr>`).join("");
+    const vodRows = (t.videos || []).slice().sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))).map((vod) => `<tr><td>${rowButton("twitchVod", vod.id, vod.title)}</td><td>${esc(String(vod.publishedAt || "").slice(0, 10))}</td><td>${esc(formatDuration(vod.lengthSeconds))}</td><td>${num(vod.views)}</td></tr>`).join("");
+    const clipRows = (t.clips || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).map((clip) => `<tr><td>${rowButton("twitchClip", clip.id, clip.title)}</td><td>${esc(String(clip.createdAt || "").slice(0, 10))}</td><td>${esc(formatDuration(clip.durationSeconds))}</td><td>${num(clip.views)}</td></tr>`).join("");
     return `<section style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>Twitch recorded views</h2><p class="sub">${esc(t.note || "")}</p></div></div><table class="data-table"><thead><tr><th>Year</th><th>VOD views</th><th>Clip views</th><th>Recorded views</th><th>VODs</th><th>Clips</th></tr></thead><tbody>${yearRows}</tbody></table></div><div class="grid" style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By VOD</p><h2>Public VODs</h2><p class="sub">${num(t.vodCount)} remaining public VODs · ${num(t.vodViews)} views · ${esc(formatDuration(t.vodDurationSeconds))} total duration.</p></div></div><table class="data-table"><thead><tr><th>VOD</th><th>Published</th><th>Duration</th><th>Views</th></tr></thead><tbody>${vodRows}</tbody></table></div><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By clip</p><h2>Public clips</h2><p class="sub">${num(t.clipCount)} public clips · ${num(t.clipViews)} views · sorted by views.</p></div></div><table class="data-table"><thead><tr><th>Clip</th><th>Created</th><th>Duration</th><th>Views</th></tr></thead><tbody>${clipRows}</tbody></table></div></div></section>`;
   }
   function formatDuration(seconds) {
@@ -578,21 +662,28 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     ];
     return defs.filter(([, series]) => series.length).map(([label, series, format, note]) => `<article class="panel"><div class="panel-head"><div><p class="kicker">History</p><h3 style="margin:0;font:600 18px/1.15 Georgia,serif">${esc(label)}</h3></div></div><div class="chart community">${lineChart(series, { width: 380, height: 160, color: "#006d6f", label: channel.name + " " + label, format })}</div><div class="chart-foot"><span>${esc(series[0].label)}–${esc(series.at(-1).label)}</span><span>${esc(note)}</span></div></article>`).join("");
   }
-  function renderVideo(video) {
-    const channel = (D.channels || []).find((item) => item.id === video.channelId);
-    const channelVideos = (D.videos || []).filter((item) => item.channelId === video.channelId);
-    const avgViews = channelVideos.length ? Math.round(channelVideos.reduce((sum, item) => sum + (Number(item.views) || 0), 0) / channelVideos.length) : 0;
-    const topVideo = channelVideos.slice().sort((a, b) => (b.views || 0) - (a.views || 0))[0];
-    const published = video.publishedAt || video.publishedText || "—";
-    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><a href="/record?kind=ecosystem&id=youtube">YouTube</a><span>/</span>${channel ? `<a href="/record?kind=channel&id=${esc(channel.id)}">${esc(channel.name)}</a><span>/</span>` : ""}<strong>${esc(video.title)}</strong>`;
-    $("main").innerHTML = `
-      <div class="hero"><div><p class="kicker">YouTube · ${esc(video.tab || "video")}</p><h1>${esc(video.title)}</h1><p class="desc">${channel ? `Public video on <a href="/record?kind=channel&id=${esc(channel.id)}">${esc(channel.name)}</a>.` : "Public YouTube video."}</p><div class="badges"><span class="badge green">Video</span><span class="badge">${esc(video.tab || "videos")}</span><span class="badge">Published ${esc(published)}</span>${video.durationSeconds != null ? `<span class="badge">${esc(formatDuration(video.durationSeconds))}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(video.url)}" target="_blank" rel="noreferrer">YouTube ↗</a>${channel ? `<a class="btn" href="/record?kind=channel&id=${esc(channel.id)}">Channel ↗</a>` : ""}</div></div>
-      <div class="kpis"><div class="kpi"><span>Views</span><strong>${num(video.views)}</strong><small>current public count</small></div><div class="kpi"><span>Published</span><strong>${esc(String(published).slice(0, 4) || "—")}</strong><small>${esc(published)}</small></div><div class="kpi"><span>Duration</span><strong>${video.durationSeconds != null ? esc(formatDuration(video.durationSeconds)) : "—"}</strong><small>${video.durationSeconds != null ? esc(num(video.durationSeconds) + " seconds") : "not available"}</small></div><div class="kpi"><span>Channel subscribers</span><strong>${channel ? num(channel.subscribers) : "—"}</strong><small>${channel ? esc(channel.name) : "—"}</small></div><div class="kpi"><span>Channel average</span><strong>${num(avgViews)}</strong><small>views per listed video</small></div></div>
-      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>Video details</h2></div></div><table class="data-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Channel</td><td>${channel ? `<a href="/record?kind=channel&id=${esc(channel.id)}">${esc(channel.name)}</a>` : "—"}</td></tr><tr><td>Published</td><td>${esc(published)}</td></tr><tr><td>Tab</td><td>${esc(video.tab || "videos")}</td></tr><tr><td>Duration</td><td>${video.durationSeconds != null ? esc(formatDuration(video.durationSeconds)) : "—"}</td></tr><tr><td>Views</td><td>${num(video.views)}</td></tr><tr><td>Channel subscribers</td><td>${channel ? num(channel.subscribers) : "—"}</td></tr><tr><td>Channel videos</td><td>${channel ? num(channel.videos) : "—"}</td></tr><tr><td>Channel total views</td><td>${channel ? num(channel.views) : "—"}</td></tr><tr><td>Top video on channel</td><td>${topVideo ? `${rowButton("video", topVideo.id, topVideo.title)} · ${num(topVideo.views)} views` : "—"}</td></tr></tbody></table></div></div>`;
-  }
   function seriesTable(series, moneyFlag, valueLabel = "Value", moneyFormatter = null, valueFormatter = null) {
     if (!series || !series.length) return "";
     return `<table class="data-table"><thead><tr><th>Year</th><th>${esc(valueLabel)}</th></tr></thead><tbody>${series.slice().reverse().map((r) => `<tr><td>${esc(r.label)}</td><td>${moneyFlag ? (moneyFormatter ? moneyFormatter(r.value) : fmtMoney(r.value)) : (valueFormatter ? valueFormatter(r.value) : num(r.value))}</td></tr>`).join("")}</tbody></table>`;
+  }
+  function detailHref(kind, id) { return `/record?kind=${encodeURIComponent(kind)}&id=${encodeURIComponent(id)}`; }
+  function detailAnchor(kind, id, label) { return `<a href="${detailHref(kind, id)}">${esc(label ?? id)}</a>`; }
+  function ecoName(id) { return M.ecosystems.find((e) => e.id === id)?.name || id; }
+  function ecoLink(id, label) {
+    const eco = M.ecosystems.find((e) => e.id === id);
+    if (!eco) return esc(label || id);
+    const kind = eco.category === "income" ? "income" : "ecosystem";
+    return `<a href="${detailHref(kind, id)}">${esc(label || eco.name)}</a>`;
+  }
+  function kpiBox(label, value, small = "") {
+    return `<div class="kpi"><span>${esc(label)}</span><strong>${esc(value)}</strong>${small ? `<small>${esc(small)}</small>` : ""}</div>`;
+  }
+  function dataTable(headers, rows, emptyText = "No items.") {
+    if (!rows.length) return `<p class="note">${esc(emptyText)}</p>`;
+    return `<table class="data-table"><thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  function detailPanel(title, rows, sub = "") {
+    return `<div class="panel"><div class="panel-head"><div><h2>${esc(title)}</h2>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}</div></div><table class="data-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")}</tbody></table></div>`;
   }
   function renderPackage(pkg) {
     const yearly = Array.isArray(pkg.yearly) ? pkg.yearly : [];
@@ -604,37 +695,90 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     const tableLabel = view === "monthly" ? "Average monthly downloads" : view === "cumulative" ? "Cumulative downloads" : "Downloads";
     const valueFormatter = view === "monthly" ? (value) => Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 }) : null;
     const allTimeText = pkg.allTimeDownloads != null ? compact(pkg.allTimeDownloads) : "—";
-    const starsText = pkg.stars != null ? num(pkg.stars) : "—";
-    const forksText = pkg.forks != null ? num(pkg.forks) : "—";
-    const contributorsText = pkg.contributors != null ? num(pkg.contributors) : "—";
-    const commitsText = pkg.commits != null ? num(pkg.commits) : "—";
-    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><span>Software</span><span>/</span><span>npm ${esc(pkg.scope)}</span><span>/</span><strong>${esc(pkg.name)}</strong>`;
+    const scopes = pkg.scopes || (pkg.scope ? [pkg.scope] : []);
+    const memberships = pkg.ecosystemIds || (pkg.ecosystemId ? [pkg.ecosystemId] : []);
+    const siblings = (D.packages || []).filter((p) => p.id !== pkg.id && (p.ecosystemIds || []).some((id) => memberships.includes(id))).length;
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${memberships[0] ? ecoLink(memberships[0], ecoName(memberships[0])) : "<span>npm</span>"}<span>/</span><strong>${esc(pkg.name)}</strong>`;
     $("main").innerHTML = `
-      <div class="hero"><div><p class="kicker">npm package · ${esc(pkg.scope)}</p><h1>${esc(pkg.name)}</h1><p class="desc">${esc(pkg.description || "")}</p><div class="badges"><span class="badge green">Package</span><span class="badge">First release ${esc(pkg.firstRelease || "—")}</span><span class="badge">Latest release ${esc(pkg.latestRelease || "—")}</span><span class="badge">${num(pkg.versions)} versions</span></div></div><div class="hero-actions"><a class="btn primary" href="https://www.npmjs.com/package/${esc(pkg.name)}" target="_blank" rel="noreferrer">npm ↗</a><a class="btn" href="${esc(pkg.repository || "#")}" target="_blank" rel="noreferrer">GitHub repo ↗</a></div></div>
-      <div class="kpis"><div class="kpi"><span>Downloads · 30 days</span><strong>${compact(pkg.downloads)}</strong><small>last 30 days</small></div><div class="kpi"><span>2015–2026 downloads</span><strong>${allTimeText}</strong><small>${pkg.allTimeDownloads != null ? "sum of yearly values" : "not available"}</small></div><div class="kpi"><span>Latest year · 2026</span><strong>${maxYear != null ? compact(maxYear) : "—"}</strong><small>${maxYear != null ? "year-to-date" : "not available"}</small></div><div class="kpi"><span>Dependent repos</span><strong>${num(pkg.dependentRepos)}</strong><small>${num(pkg.dependentPackages)} dependent packages</small></div><div class="kpi"><span>Versions</span><strong>${num(pkg.versions)}</strong><small>${starsText} repo stars · ${commitsText} commits</small></div></div>
-      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${esc(pkg.name)} over time</h2></div></div>${hasYearly ? `${seriesViewCardsHtml()}<div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>Source: npm</span></div>${seriesTable(viewSeries, false, tableLabel, null, valueFormatter)}` : `<p class="note">No yearly download series available for this package.</p>`}</div>
-    </div>`;
+      <div class="hero"><div><p class="kicker">npm package · ${esc(scopes.join(" · ") || "npm")}</p><h1>${esc(pkg.name)}</h1><p class="desc">${esc(pkg.description || "")}</p><div class="badges"><span class="badge green">Package</span>${scopes.map((s) => `<span class="badge">${esc(s)}</span>`).join("")}<span class="badge">First release ${esc(pkg.firstRelease || "—")}</span><span class="badge">Latest release ${esc(pkg.latestRelease || "—")}</span><span class="badge">${num(pkg.versions)} versions</span></div></div><div class="hero-actions"><a class="btn primary" href="https://www.npmjs.com/package/${encodeURIComponent(pkg.name)}" target="_blank" rel="noreferrer">npm ↗</a>${pkg.repository ? `<a class="btn" href="${esc(pkg.repository)}" target="_blank" rel="noreferrer">GitHub repo ↗</a>` : ""}</div></div>
+      <div class="kpis">${kpiBox("Downloads · 30 days", compact(pkg.downloads), "last 30 days")}${kpiBox("2015–2026 downloads", allTimeText, hasYearly ? "sum of recorded years" : "not available")}${kpiBox("Latest year · 2026", maxYear != null ? compact(maxYear) : "—", maxYear != null ? "year-to-date" : "not available")}${kpiBox("Dependent repos", num(pkg.dependentRepos), num(pkg.dependentPackages) + " dependent packages")}${kpiBox("Versions", num(pkg.versions), pkg.stars != null ? num(pkg.stars) + " repo stars" : "npm package")}</div>
+      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${esc(pkg.name)} downloads over time</h2><p class="sub">Recorded yearly npm downloads, 2015–2026.</p></div></div>${hasYearly ? `${seriesViewCardsHtml()}<div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>Source: npm</span></div>${seriesTable(viewSeries, false, tableLabel, null, valueFormatter)}` : `<p class="note">No yearly download series available for this package.</p>`}</div></div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Package details", [
+        ["Package", esc(pkg.name)],
+        ["Scopes", esc(scopes.join(", ") || "—")],
+        ["Ecosystems", memberships.map((id) => ecoLink(id, ecoName(id))).join(" · ") || "—"],
+        ["Description", esc(pkg.description || "—")],
+        ["30-day downloads", num(pkg.downloads)],
+        ["2015–2026 downloads", allTimeText],
+        ["First release", esc(pkg.firstRelease || "—")],
+        ["Latest release", esc(pkg.latestRelease || "—")],
+        ["Versions", num(pkg.versions)],
+        ["Dependent repos", num(pkg.dependentRepos)],
+        ["Dependent packages", num(pkg.dependentPackages)],
+        ["Repository", (pkg.repoId || pkg.repoName) ? detailAnchor("repository", pkg.repoId || pkg.repoName, pkg.repoId || pkg.repoName) : (pkg.repository ? `<a href="${esc(pkg.repository)}" target="_blank" rel="noreferrer">${esc(pkg.repository)}</a>` : "—")],
+        ["Repository stars", pkg.stars != null ? num(pkg.stars) : "—"],
+        ["Repository contributors", pkg.contributors != null ? num(pkg.contributors) : "—"],
+        ["Repository commits", pkg.commits != null ? num(pkg.commits) : "—"],
+        ["Repository language", esc(pkg.language || "—")],
+        ["Homepage", pkg.homepage ? `<a href="${esc(pkg.homepage)}" target="_blank" rel="noreferrer">${esc(pkg.homepage)}</a>` : "—"]
+      ])}<div class="panel"><div class="panel-head"><div><h2>Related scopes</h2><p class="sub">Where this package is counted.</p></div></div><ul class="detail-list">${memberships.map((id) => `<li><span>${esc(ecoName(id))}</span><strong>${ecoLink(id, "Open")}</strong></li>`).join("") || '<li><span>Scopes</span><strong>—</strong></li>'}<li><span>Other packages in scope</span><strong>${num(siblings)}</strong></li></ul></div></div>`;
+  }
+  function renderVideo(video) {
+    const channel = (D.channels || []).find((item) => item.id === video.channelId);
+    const channelVideos = (D.videos || []).filter((item) => item.channelId === video.channelId);
+    const avgViews = channelVideos.length ? Math.round(channelVideos.reduce((sum, item) => sum + (Number(item.views) || 0), 0) / channelVideos.length) : 0;
+    const topVideo = channelVideos.slice().sort((a, b) => (b.views || 0) - (a.views || 0))[0];
+    const published = video.publishedAt || video.publishedText || "—";
+    const byYear = {};
+    for (const item of channelVideos) { const year = String(item.publishedAt || "").slice(0, 4); if (year) byYear[year] = byYear[year] || { count: 0, views: 0 }; if (year) { byYear[year].count += 1; byYear[year].views += Number(item.views) || 0; } }
+    const years = Object.keys(byYear).sort();
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("youtube", "YouTube")}<span>/</span>${channel ? `<a href="${detailHref("channel", channel.id)}">${esc(channel.name)}</a><span>/</span>` : ""}<strong>${esc(video.title)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">YouTube · ${esc(video.tab || "video")}</p><h1>${esc(video.title)}</h1><p class="desc">${channel ? `Public video on <a href="${detailHref("channel", channel.id)}">${esc(channel.name)}</a>.` : "Public YouTube video."}</p><div class="badges"><span class="badge green">Video</span><span class="badge">${esc(video.tab || "videos")}</span><span class="badge">Published ${esc(published)}</span>${video.durationSeconds != null ? `<span class="badge">${esc(formatDuration(video.durationSeconds))}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(video.url)}" target="_blank" rel="noreferrer">YouTube ↗</a>${channel ? `<a class="btn" href="${detailHref("channel", channel.id)}">Channel ↗</a>` : ""}</div></div>
+      <div class="kpis">${kpiBox("Views", num(video.views), "current public count")}${kpiBox("Published", String(published).slice(0, 4) || "—", published)}${kpiBox("Duration", video.durationSeconds != null ? formatDuration(video.durationSeconds) : "—", video.durationSeconds != null ? num(video.durationSeconds) + " seconds" : "not available")}${kpiBox("Channel subscribers", channel ? num(channel.subscribers) : "—", channel ? channel.name : "—")}${kpiBox("Channel average", num(avgViews), "views per listed video")}</div>
+      <div class="grid" style="margin-top:16px"><div class="panel"><div class="panel-head"><div><h2>Video details</h2><p class="sub">Public metadata and current view count; YouTube does not publish per-video daily view history.</p></div></div><table class="data-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Channel</td><td>${channel ? `<a href="${detailHref("channel", channel.id)}">${esc(channel.name)}</a>` : "—"}</td></tr><tr><td>Published</td><td>${esc(published)}</td></tr><tr><td>Tab</td><td>${esc(video.tab || "videos")}</td></tr><tr><td>Category</td><td>${esc(video.category || "—")}</td></tr><tr><td>Duration</td><td>${video.durationSeconds != null ? esc(formatDuration(video.durationSeconds)) : "—"}</td></tr><tr><td>Views</td><td>${num(video.views)}</td></tr><tr><td>Channel subscribers</td><td>${channel ? num(channel.subscribers) : "—"}</td></tr><tr><td>Channel videos</td><td>${channel ? num(channel.videos) : "—"}</td></tr><tr><td>Channel total views</td><td>${channel ? num(channel.views) : "—"}</td></tr><tr><td>Top video on channel</td><td>${topVideo ? `${rowButton("video", topVideo.id, topVideo.title)} · ${num(topVideo.views)} views` : "—"}</td></tr><tr><td>YouTube</td><td><a href="${esc(video.url)}" target="_blank" rel="noreferrer">Watch ↗</a></td></tr></tbody></table></div>${channel ? `<aside class="panel side-panel"><h3>Channel history</h3>${(channel.subscriberSeries || []).length ? `<div class="chart community">${lineChart(channel.subscriberSeries, { width: 360, height: 160, color: "#006d6f", label: channel.name + " subscribers" })}</div>` : '<p class="note">No archived subscriber snapshots.</p>'}<h3 style="margin-top:18px">Videos by publish year</h3>${years.length ? `<div class="chart community">${lineChart(years.map((y) => ({ label: y, value: byYear[y].count })), { width: 360, height: 150, color: "#006d6f", label: "Channel videos by year" })}</div>` : ""}<p class="note" style="margin-top:10px">${channel.name} has ${num(channelVideos.length)} listed of ${num(channel.videos)} channel videos.</p></aside>` : ""}</div>
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><h2>More videos from ${channel ? esc(channel.name) : "this channel"}</h2><p class="sub">Sorted by current views.</p></div></div>${videosTableHtml(channelVideos.filter((v) => v.id !== video.id).slice(0, 10))}</div>`;
   }
   function renderRepository(repo) {
     const relatedPkg = repo.relatedPackage ? allPackages().find((p) => p.name === repo.relatedPackage) : null;
-    const relatedSeries = relatedPkg && Array.isArray(relatedPkg.yearly) && relatedPkg.yearly.length ? relatedPkg.yearly : [];
+    const relatedSeries = relatedPkg && Array.isArray(relatedPkg.yearly) && relatedPkg.yearly.length ? relatedPkg.yearly : (repo.relatedPackageSeries || []);
     const hasRelatedSeries = relatedSeries.length > 0;
     const view = normalizedSeriesView(state.seriesView);
     const viewSeries = hasRelatedSeries ? seriesForView(relatedSeries) : [];
-    const chart = hasRelatedSeries ? lineChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: relatedPkg.name }) : barChart([{ label: "Stars", value: repo.stars }, { label: "Forks", value: repo.forks }, { label: "Contributors", value: repo.contributors }, { label: "Commits", value: repo.commits }], { width: 720, height: 230, color: "#1d5fd0", label: repo.name });
-    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><span>Software</span><span>/</span><span>Repositories</span><span>/</span><strong>${esc(repo.name)}</strong>`;
+    const chart = hasRelatedSeries ? lineChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: relatedPkg?.name || repo.relatedPackage }) : barChart([{ label: "Stars", value: repo.stars }, { label: "Forks", value: repo.forks }, { label: "Contributors", value: repo.contributors }, { label: "Commits", value: repo.commits }], { width: 720, height: 230, color: "#1d5fd0", label: repo.name });
+    const memberships = repo.ecosystemIds || (repo.ecosystemId ? [repo.ecosystemId] : []);
+    const owner = repo.owner || String(repo.fullName || repo.name || "").split("/")[0];
+    const createdYear = String(repo.createdAt || "").slice(0, 4);
+    const createdInYear = (D.repositories || []).filter((r) => String(r.createdAt || "").slice(0, 4) === createdYear).length;
+    const relatedRepos = (D.repositories || []).filter((r) => r.owner === owner && r.id !== repo.id).sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0)).slice(0, 5);
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${memberships[0] ? ecoLink(memberships[0], ecoName(memberships[0])) : "<span>GitHub</span>"}<span>/</span><strong>${esc(repo.name)}</strong>`;
     $("main").innerHTML = `
-      <div class="hero"><div><p class="kicker">GitHub repository · ${esc(repo.owner)}</p><h1>${esc(repo.name)}</h1><p class="desc">${esc(repo.description || "")}</p><div class="badges"><span class="badge green">Repository</span><span class="badge">${esc(repo.language || "—")}</span><span class="badge">Created ${esc(repo.createdAt || "—")}</span><span class="badge">${repo.archived ? "Archived" : "Public"}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(repo.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>${repo.homepage ? `<a class="btn" href="${esc(repo.homepage)}" target="_blank" rel="noreferrer">Homepage ↗</a>` : ""}</div></div>
-      <div class="kpis"><div class="kpi"><span>Stars</span><strong>${num(repo.stars)}</strong><small>current public count</small></div><div class="kpi"><span>Forks</span><strong>${num(repo.forks)}</strong><small>current public count</small></div><div class="kpi"><span>Contributors</span><strong>${num(repo.contributors)}</strong><small>unique human committers</small></div><div class="kpi"><span>Commits</span><strong>${num(repo.commits)}</strong><small>contributed commits</small></div><div class="kpi"><span>Created</span><strong>${esc(String(repo.createdAt || "").slice(0, 4))}</strong><small>${esc(repo.createdAt || "—")}</small></div></div>
-      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${hasRelatedSeries ? `${esc(relatedPkg.name)} package downloads over time` : "Current repository metrics"}</h2><p class="sub">${hasRelatedSeries ? "Package downloads for this repository's package." : "Current repository metrics. GitHub does not publish per-year history."}</p></div></div>${hasRelatedSeries ? seriesViewCardsHtml() : ""}<div class="chart">${chart}</div><div class="chart-foot"><span>${hasRelatedSeries ? "2015–2026 · npm downloads" : "Current"}</span><span>${esc(repo.url)}</span></div><table class="data-table"><thead><tr><th>Data point</th><th>Value</th></tr></thead><tbody><tr><td>Stars</td><td>${num(repo.stars)}</td></tr><tr><td>Forks</td><td>${num(repo.forks)}</td></tr><tr><td>Contributors</td><td>${num(repo.contributors)}</td></tr><tr><td>Commits</td><td>${num(repo.commits)}</td></tr><tr><td>Created</td><td>${esc(repo.createdAt || "—")}</td></tr><tr><td>Language</td><td>${esc(repo.language || "—")}</td></tr></tbody></table></div>
-    </div>`;
+      <div class="hero"><div><p class="kicker">GitHub repository · ${esc(owner)}</p><h1>${esc(repo.name)}</h1><p class="desc">${esc(repo.description || "")}</p><div class="badges"><span class="badge green">Repository</span>${memberships.map((id) => `<span class="badge">${esc(ecoName(id))}</span>`).join("")}<span class="badge">${esc(repo.language || "—")}</span><span class="badge">Created ${esc(repo.createdAt || "—")}</span>${repo.archived ? '<span class="badge inactive">Archived</span>' : '<span class="badge">Public</span>'}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(repo.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>${repo.homepage ? `<a class="btn" href="${esc(repo.homepage)}" target="_blank" rel="noreferrer">Homepage ↗</a>` : ""}</div></div>
+      <div class="kpis">${kpiBox("Stars", num(repo.stars), "current public count")}${kpiBox("Forks", num(repo.forks), "current public count")}${kpiBox("Contributors", num(repo.contributors), "public contributor count")}${kpiBox("Commits", num(repo.commits), repo.baluptonRecordedCommits != null ? num(repo.baluptonRecordedCommits) + " by Benjamin Lupton" : "public commit count")}${kpiBox("Created", createdYear || "—", repo.createdAt || "—")}</div>
+      ${hasRelatedSeries ? `<div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${esc(relatedPkg?.name || repo.relatedPackage)} package downloads over time</h2><p class="sub">Yearly npm downloads for this repository's linked package.</p></div></div>${seriesViewCardsHtml()}<div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>${relatedPkg ? detailAnchor("package", relatedPkg.id, relatedPkg.name) : esc(repo.relatedPackage)}</span></div>${seriesTable(viewSeries, false, view === "monthly" ? "Average monthly downloads" : view === "cumulative" ? "Cumulative downloads" : "Downloads")}</div></div>` : `<div class="grid single"><div class="panel"><div class="panel-head"><div><h2>Repository metrics</h2><p class="sub">Current public GitHub counts; GitHub does not publish per-repository daily history.</p></div></div><div class="chart">${chart}</div><div class="chart-foot"><span>Current</span><span>${esc(repo.url)}</span></div></div></div>`}
+      <div class="grid" style="margin-top:16px">${detailPanel("Repository details", [
+        ["Repository", detailAnchor("repository", repo.id || repo.fullName || repo.name, repo.fullName || repo.name)],
+        ["Owner", esc(owner)],
+        ["Description", esc(repo.description || "—")],
+        ["GitHub", `<a href="${esc(repo.url)}" target="_blank" rel="noreferrer">${esc(repo.url)}</a>`],
+        ["Homepage", repo.homepage ? `<a href="${esc(repo.homepage)}" target="_blank" rel="noreferrer">${esc(repo.homepage)}</a>` : "—"],
+        ["Created", esc(repo.createdAt || "—")],
+        ["Language", esc(repo.language || "—")],
+        ["Archived", repo.archived ? "Yes" : "No"],
+        ["Stars", num(repo.stars)],
+        ["Forks", num(repo.forks)],
+        ["Contributors", num(repo.contributors)],
+        ["Commits", num(repo.commits)],
+        ["Benjamin Lupton commits", repo.baluptonRecordedCommits != null ? num(repo.baluptonRecordedCommits) : "—"],
+        ["Linked package", relatedPkg ? detailAnchor("package", relatedPkg.id, relatedPkg.name) : esc(repo.relatedPackage || "—")]
+      ])}<div class="panel"><div class="panel-head"><div><h2>Tracked scopes</h2><p class="sub">Where this repository is counted.</p></div></div><ul class="detail-list">${memberships.map((id) => `<li><span>${esc(ecoName(id))}</span><strong>${ecoLink(id, "Open")}</strong></li>`).join("") || '<li><span>Scopes</span><strong>—</strong></li>'}</ul><h3 style="margin-top:18px">Context</h3><p class="note">${num(createdInYear)} tracked repositories were created in ${esc(createdYear || "—")}.</p>${relatedRepos.length ? `<h3 style="margin-top:16px">More from ${esc(owner)}</h3><ul class="detail-list">${relatedRepos.map((r) => `<li><span>${detailAnchor("repository", r.id, r.name)}</span><strong>${num(r.stars)}★</strong></li>`).join("")}</ul>` : ""}</div></div>`;
   }
   function territoryMetricsHtml(eco, color) {
     const def = M.territoryMetrics?.[eco.id];
     if (!def || !def.metrics?.length) return "";
     const fmtFor = (metric) => {
       if (metric.id === "stripe") return (v) => "AUD " + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (eco.id === "npm-bevryme") return (v) => compact(v);
+      if (["npm-creations", "npm-contributions", "npm-associations"].includes(eco.id) && metric.id !== "packages") return (v) => compact(v);
       return (v) => num(v);
     };
     const blocks = def.metrics.map((metric) => {
@@ -746,7 +890,87 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       ${clientSection}
     </div></section>`;
   }
-  function renderEcosystem(eco, isIncome) {
+  function ecoNodeTableHtml(title, sub, headers, rows, emptyText = "No items.") {
+    return `<div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">All items</p><h2>${esc(title)}</h2><p class="sub">${sub}</p></div></div>${dataTable(headers, rows, emptyText)}</div>`;
+  }
+  function ecosystemNodesHtml(eco) {
+    const id = eco.id;
+    if (["npm-creations", "npm-contributions", "npm-associations"].includes(id)) {
+      const items = (D.packages || []).filter((p) => (p.ecosystemIds || []).includes(id)).sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0) || String(a.name).localeCompare(String(b.name)));
+      return ecoNodeTableHtml(`Packages in ${eco.name}`, `${num(items.length)} npm packages · select a package for yearly downloads, release history and repository details.`, ["Package", "Scopes", "30 days", "2015–2026", "First release", "Latest release", "Versions", "Dependents"], items.map((p) => [rowButton("package", p.id, p.name), esc((p.scopes || []).join(", ")), num(p.downloads), compact(p.allTimeDownloads), esc(p.firstRelease || "—"), esc(p.latestRelease || "—"), num(p.versions), num(p.dependentRepos)]), "No packages in this scope.");
+    }
+    if (["github-creations", "github-contributions", "github-associations"].includes(id)) {
+      const items = (D.repositories || []).filter((r) => (r.ecosystemIds || []).includes(id)).sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0) || String(a.name).localeCompare(String(b.name)));
+      const headers = ["Repository", "Owner", "Stars", "Forks", "Contributors", "Commits", "Created", "Language"];
+      if (id === "github-contributions") headers.splice(6, 0, "Balupton commits");
+      const rows = items.map((r) => {
+        const row = [rowButton("repository", r.id, r.name), esc(r.owner || ""), num(r.stars), num(r.forks), num(r.contributors), num(r.commits)];
+        if (id === "github-contributions") row.push(num(r.baluptonRecordedCommits || 0));
+        row.push(esc(String(r.createdAt || "—").slice(0, 10)), esc(r.language || "—"));
+        return row;
+      });
+      return ecoNodeTableHtml(`Repositories in ${eco.name}`, `${num(items.length)} repositories · select a repository for its GitHub metrics and linked package history.`, headers, rows, "No repositories in this scope.");
+    }
+    if (id === "discourse") {
+      const topics = (D.topics || []).slice().sort((a, b) => (Number(b.viewsCount) || 0) - (Number(a.viewsCount) || 0));
+      const posts = (D.posts || []).slice().sort((a, b) => (Number(b.reads) || 0) - (Number(a.reads) || 0));
+      const topicsTable = ecoNodeTableHtml(`Forum topics (${topics.length})`, "Every public forum topic sorted by lifetime views. Select a topic for posts and activity history.", ["Topic", "Created", "Posts", "Views", "Likes"], topics.map((t) => [rowButton("topic", t.id, t.title), esc(String(t.createdAt || "").slice(0, 10)), num(t.postsCount), compact(t.viewsCount), num(t.likesCount)]));
+      const postsTable = ecoNodeTableHtml(`Forum posts (${posts.length})`, "Every public forum post sorted by reads. Select a post for author, topic and engagement details.", ["Post", "Author", "Created", "Reads", "Replies"], posts.map((p) => [rowButton("post", p.id, "#" + p.postNumber + " " + (p.topicTitle || p.topicSlug || "Post")), esc(p.username || "—"), esc(String(p.createdAt || "").slice(0, 10)), num(p.reads), num(p.replyCount)]));
+      return topicsTable + postsTable;
+    }
+    if (id === "gists") {
+      const items = (D.gists || []).slice().sort((a, b) => String(b.updatedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.createdAt || "")));
+      return ecoNodeTableHtml(`GitHub Gists (${items.length})`, "Every gist in the public profile snapshot, newest first. Select a gist for files, dates and engagement.", ["Gist", "Created", "Updated", "Files", "Stars", "Forks", "Comments"], items.map((g) => [rowButton("gist", g.id, g.description || "Untitled gist"), esc(String(g.createdAt || "").slice(0, 10)), esc(String(g.updatedAt || "").slice(0, 10)), num(g.filesCount), num(g.stars), num(g.forks), num(g.comments)]));
+    }
+    if (id === "coda-packs") {
+      const items = (D.codaPacks || []).slice().sort((a, b) => (Number(b.releasesCount) || 0) - (Number(a.releasesCount) || 0));
+      return ecoNodeTableHtml(`Coda Packs (${items.length})`, "Published Coda Packs with versions, releases, pricing and observed sales.", ["Pack", "Version", "Releases", "Pricing", "Paid subs", "Gross MRR"], items.map((p) => [rowButton("codaPack", p.id, p.name), "v" + esc(p.packVersion), num(p.releasesCount), esc(p.pricing), p.sales ? num(p.sales.paidSubscriptions) : "—", p.sales ? fmtMoney(p.sales.grossMrrCents) : "—"]));
+    }
+    if (id === "gitlab") {
+      const items = (D.gitlabProjects || []).slice().sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0));
+      return ecoNodeTableHtml(`GitLab projects (${items.length})`, "Public GitLab projects, select a project for activity and repository details.", ["Project", "Kind", "Stars", "Forks", "Created", "Last activity"], items.map((p) => [rowButton("gitlabProject", p.id, p.name), esc(p.projectKind || "project"), num(p.stars), num(p.forks), esc(String(p.createdAt || "").slice(0, 10)), esc(String(p.lastActivityAt || "").slice(0, 10))]));
+    }
+    if (id === "slides-decks") {
+      const items = (D.slidesDecks || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+      return ecoNodeTableHtml(`Slides.com decks (${items.length})`, "Every Slides.com deck with current views, status and linked talks.", ["Deck", "Created", "Status", "Kind", "Views", "Kudos"], items.map((d) => [rowButton("slideDeck", d.id, d.title), esc(String(d.createdAt || "").slice(0, 10)), esc(d.status === "proposal" ? "proposal not given" : d.status), esc(d.kind), num(d.views), num(d.kudos)]));
+    }
+    if (id.startsWith("education-")) {
+      const group = (D.educationGroups || []).find((g) => g.id === id);
+      const ids = new Set((group?.records || []).map((r) => r.id));
+      const items = (D.educationItems || []).filter((i) => ids.has(i.id)).sort((a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
+      return ecoNodeTableHtml(`Sessions in ${eco.name}`, `${num(items.length)} sessions · select a session for host, links, slides and history.`, ["Date", "Session", "Kind", "Status", "Host"], items.map((i) => [esc(String(i.date || i.year || "")), rowButton("educationItem", i.id, i.title), esc(i.kind || "—"), esc(i.status || "—"), esc(i.host || "—")]));
+    }
+    if (id === "medium") {
+      const items = (D.mediumArticles || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+      return ecoNodeTableHtml(`Medium stories (${items.length})`, "Every Medium story in the stats export, sorted by views.", ["Story", "Published", "Views", "Reads", "Reading time"], items.map((a) => [rowButton("mediumArticle", a.id, a.title), esc(String(a.publishedAt || "").slice(0, 10)), num(a.views), num(a.reads), num(a.readingTimeMinutes) + " min"]));
+    }
+    if (id === "stackexchange") {
+      const items = (D.stackAccounts || []).slice().sort((a, b) => (Number(b.reputation) || 0) - (Number(a.reputation) || 0));
+      return ecoNodeTableHtml(`Stack Exchange accounts (${items.length})`, "Every Stack Exchange network account, sorted by reputation.", ["Account", "Reputation", "Answers", "Questions", "Badges", "Member since"], items.map((a) => [rowButton("stackAccount", a.id, a.site), compact(a.reputation), num(a.answers), num(a.questions), num(a.badges?.total), esc(String(a.createdAt || "").slice(0, 10))]));
+    }
+    if (id === "bluesky") {
+      const items = (D.blueskyPosts || []).slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+      return ecoNodeTableHtml(`Bluesky posts (${items.length})`, "Public Bluesky posts with engagement counts.", ["Post", "Created", "Likes", "Replies", "Reposts", "Quotes"], items.map((p) => [rowButton("blueskyPost", p.id, String(p.text || "").replace(/\s+/g, " ").slice(0, 90)), esc(String(p.createdAt || "").slice(0, 10)), num(p.likeCount), num(p.replyCount), num(p.repostCount), num(p.quoteCount)]));
+    }
+    if (id === "inaturalist") {
+      const items = (D.observations || []).slice().sort((a, b) => String(b.observedOn || "").localeCompare(String(a.observedOn || "")));
+      return ecoNodeTableHtml(`iNaturalist observations (${items.length})`, "Every recorded observation, newest first. Select an observation for taxon, place and engagement.", ["Observation", "Observed", "Taxon", "Place", "Photos", "Faves", "Comments"], items.map((o) => [rowButton("observation", o.id, o.commonName || o.taxonName || ("Observation " + o.id)), esc(String(o.observedOn || "")), esc(o.taxonName || o.speciesGuess || "—"), esc(o.placeGuess || "—"), num(o.photos), num(o.faves), num(o.comments)]));
+    }
+    if (id === "cloudflare") {
+      const items = (D.cloudflareZones || []).slice().sort((a, b) => (Number(b.requests) || 0) - (Number(a.requests) || 0));
+      return ecoNodeTableHtml(`Tracked domains (${items.length})`, "Cloudflare analytics by domain.", ["Domain", "Requests", "Page views", "Bytes", "Unique visitor days"], items.map((z) => [rowButton("cloudflareZone", z.id, z.name), compact(z.requests), compact(z.pageViews), compact(z.bytes), compact(z.uniqueVisitorDays)]));
+    }
+    if (id === "sponsors-github" || id === "sponsors-opencollective") {
+      const provider = id === "sponsors-github" ? "github" : "opencollective";
+      const items = (D.sponsors || []).filter((s) => s.provider === provider).sort((a, b) => (Number(b.totalCents) || 0) - (Number(a.totalCents) || 0));
+      return ecoNodeTableHtml(`Public sponsors (${items.length})`, "Public sponsorship records only; private sponsorship stays aggregated.", ["Sponsor", "Status", "Started", "Ended", "Monthly", "One-time", "Total"], items.map((s) => [rowButton("sponsor", s.id, s.name || s.login), s.active ? "Active" : "Inactive", esc(s.startedAt || "—"), esc(s.endedAt || "—"), fmtMoney(s.monthlyCents), fmtMoney(s.oneTimeCents), fmtMoney(s.totalCents)]));
+    }
+    if (id === "tidelift") {
+      const items = (D.tideliftPackages || []).slice().sort((a, b) => (Number(b.estimatedMonthlyIncomeCents) || 0) - (Number(a.estimatedMonthlyIncomeCents) || 0));
+      return ecoNodeTableHtml(`TideLift packages (${items.length})`, "Historical TideLift package income snapshot.", ["Package", "Platform", "Estimated monthly income"], items.map((p) => [rowButton("tideliftPackage", p.id, p.name), esc(p.platform || "—"), fmtMoney(p.estimatedMonthlyIncomeCents)]));
+    }
+    return "";
+  }  function renderEcosystem(eco, isIncome) {
     const series = eco.series || [];
     const hasSeries = series.length > 0;
     const view = normalizedSeriesView(state.seriesView);
@@ -782,10 +1006,317 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       ${eco.id === "crates" ? cratesListHtml() : ""}
       ${eco.id === "youtube" ? `<section style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By channel</p><h2>YouTube channels</h2><p class="sub">${(D.channels || []).length} public channels and their current totals.</p></div></div><table class="data-table"><thead><tr><th>Channel</th><th>Subscribers</th><th>Videos</th><th>Views</th><th>Joined</th></tr></thead><tbody>${(D.channels || []).map((channel) => `<tr><td>${rowButton("channel", channel.id, channel.name)}</td><td>${num(channel.subscribers)}</td><td>${num(channel.videos)}</td><td>${num(channel.views)}</td><td>${esc(channel.joinedAt || "—")}</td></tr>`).join("")}</tbody></table></div><div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By video</p><h2>Every YouTube video</h2><p class="sub">${(D.videos || []).length} listed public videos across ${(D.channels || []).length} channels, with exact publish dates, durations and current views. Channel totals report ${num((D.channels || []).reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0))} videos; unlisted or unavailable videos are not listed.</p></div></div>${videosTableHtml(D.videos)}</div></section>` : ""}
       ${eco.id === "twitch" ? twitchDetailHtml() : ""}
-      ${eco.id === "repos-contributions" ? contributionsDetailHtml() : ""}
+      ${eco.id === "github-contributions" ? contributionsDetailHtml() : ""}
+      ${ecosystemNodesHtml(eco)}
       ${territoryMetricsHtml(eco, chartColor)}`;
   }
-  function renderCodaPack(pack) {
+  function renderTopic(topic) {
+    const posts = (D.posts || []).filter((p) => String(p.topicId) === String(topic.id)).sort((a, b) => (a.postNumber || 0) - (b.postNumber || 0));
+    const topicsByYear = {};
+    for (const t of D.topics || []) { const y = String(t.createdYear || String(t.createdAt || "").slice(0, 4)); if (y) topicsByYear[y] = (topicsByYear[y] || 0) + 1; }
+    const yearSeries = Object.entries(topicsByYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("discourse", "Discourse community")}<span>/</span><strong>${esc(topic.title)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Discourse community · Topic</p><h1>${esc(topic.title)}</h1><p class="desc">Public forum topic created ${esc(String(topic.createdAt || "").slice(0, 10) || "—")}${topic.tags?.length ? ` · tagged ${esc(topic.tags.join(", "))}` : ""}.</p><div class="badges"><span class="badge green">Topic</span><span class="badge">${num(topic.postsCount)} posts</span><span class="badge">${compact(topic.viewsCount)} views</span>${topic.closed ? '<span class="badge inactive">Closed</span>' : ""}${topic.archived ? '<span class="badge inactive">Archived</span>' : ""}${topic.pinned ? '<span class="badge">Pinned</span>' : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(topic.url)}" target="_blank" rel="noreferrer">Discourse ↗</a>${ecoLink("discourse", "All topics")}</div></div>
+      <div class="kpis">${kpiBox("Views", compact(topic.viewsCount), "lifetime topic views")}${kpiBox("Posts", num(topic.postsCount), "replies in topic")}${kpiBox("Likes", num(topic.likesCount), "topic likes")}${kpiBox("Created", String(topic.createdYear || String(topic.createdAt || "").slice(0, 4)) || "—", String(topic.createdAt || "").slice(0, 10))}${kpiBox("Last posted", String(topic.lastPostedAt || "").slice(0, 4) || "—", String(topic.lastPostedAt || "").slice(0, 10))}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Topic details", [
+        ["Topic ID", esc(topic.id)],
+        ["Title", esc(topic.title)],
+        ["Slug", esc(topic.slug || "—")],
+        ["Category", esc(topic.categoryId != null ? "Category " + topic.categoryId : "—")],
+        ["Created", esc(String(topic.createdAt || "—"))],
+        ["Last posted", esc(String(topic.lastPostedAt || "—"))],
+        ["Views", num(topic.viewsCount)],
+        ["Posts", num(topic.postsCount)],
+        ["Likes", num(topic.likesCount)],
+        ["Tags", esc((topic.tags || []).join(", ") || "—")],
+        ["Flags", esc([topic.closed ? "closed" : null, topic.archived ? "archived" : null, topic.pinned ? "pinned" : null].filter(Boolean).join(", ") || "none")],
+        ["Discourse", `<a href="${esc(topic.url)}" target="_blank" rel="noreferrer">${esc(topic.url)}</a>`]
+      ])}<aside class="panel side-panel"><h3>Forum history</h3><p class="note">Topics created per year across the public forum.</p>${yearSeries.length ? `<div class="chart community">${lineChart(yearSeries, { width: 360, height: 170, color: "#006d6f", label: "Topics created per year" })}</div>` : ""}<p class="note" style="margin-top:12px">This topic was created in ${esc(topic.createdYear || "—")} and has ${num(topic.postsCount)} recorded post${topic.postsCount === 1 ? "" : "s"}.</p></aside></div>
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By post</p><h2>Posts in this topic</h2><p class="sub">${num(posts.length)} recorded posts; select a post for its detail page.</p></div></div>${dataTable(["#", "Post", "Author", "Created", "Reads", "Replies"], posts.map((p) => [esc(p.postNumber), rowButton("post", p.id, "#" + p.postNumber + " " + (p.topicTitle || topic.title) + (p.excerpt ? " — " + p.excerpt.slice(0, 80) : "")), esc(p.username), esc(String(p.createdAt || "").slice(0, 10)), num(p.reads), num(p.replyCount)]), "No posts recorded in this topic.")}</div>`;
+  }
+  function renderPost(post) {
+    const topic = (D.topics || []).find((t) => String(t.id) === String(post.topicId));
+    const siblings = (D.posts || []).filter((p) => String(p.topicId) === String(post.topicId)).sort((a, b) => (a.postNumber || 0) - (b.postNumber || 0));
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("discourse", "Discourse community")}<span>/</span>${topic ? `<a href="${detailHref("topic", topic.id)}">${esc(topic.title)}</a><span>/</span>` : ""}<strong>Post #${esc(post.postNumber)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Discourse community · Post #${esc(post.postNumber)}</p><h1>${esc(post.topicTitle || (topic?.title || "Forum post"))}</h1><p class="desc">${esc(post.excerpt || "Public forum post.")}</p><div class="badges"><span class="badge green">Post #${esc(post.postNumber)}</span><span class="badge">${esc(post.username || "unknown")}</span><span class="badge">${esc(String(post.createdAt || "").slice(0, 10))}</span></div></div><div class="hero-actions">${post.url ? `<a class="btn primary" href="${esc(post.url)}" target="_blank" rel="noreferrer">Discourse ↗</a>` : ""}${topic ? `<a class="btn" href="${detailHref("topic", topic.id)}">Topic ↗</a>` : ""}</div></div>
+      <div class="kpis">${kpiBox("Reads", num(post.reads), "recorded post reads")}${kpiBox("Replies", num(post.replyCount), "recorded replies")}${kpiBox("Post number", "#" + num(post.postNumber), "within topic")}${kpiBox("Topic posts", topic ? num(topic.postsCount) : "—", "in this topic")}${kpiBox("Topic views", topic ? compact(topic.viewsCount) : "—", topic ? topic.title : "—")}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Post details", [
+        ["Post ID", esc(post.id)],
+        ["Topic", topic ? `<a href="${detailHref("topic", topic.id)}">${esc(topic.title)}</a>` : esc(post.topicTitle || "—")],
+        ["Post number", "#" + num(post.postNumber)],
+        ["Author", esc(post.username || "—")],
+        ["Created", esc(String(post.createdAt || "—"))],
+        ["Reads", num(post.reads)],
+        ["Replies", num(post.replyCount)],
+        ["Excerpt", esc(post.excerpt || "—")],
+        ["Discourse", post.url ? `<a href="${esc(post.url)}" target="_blank" rel="noreferrer">${esc(post.url)}</a>` : "—"]
+      ])}<aside class="panel side-panel"><h3>Topic context</h3>${topic ? `<ul class="detail-list"><li><span>Topic</span><strong><a href="${detailHref("topic", topic.id)}">${esc(topic.title)}</a></strong></li><li><span>Created</span><strong>${esc(String(topic.createdAt || "").slice(0, 10))}</strong></li><li><span>Posts</span><strong>${num(topic.postsCount)}</strong></li><li><span>Views</span><strong>${compact(topic.viewsCount)}</strong></li><li><span>Likes</span><strong>${num(topic.likesCount)}</strong></li></ul>` : '<p class="note">Topic details unavailable.</p>'}<h3 style="margin-top:18px">Posts in topic</h3><ul class="detail-list">${siblings.slice(0, 12).map((p) => `<li><span>#${esc(p.postNumber)} · ${esc(p.username)}</span><strong><a href="${detailHref("post", p.id)}">${p.id === post.id ? "Current post" : p.postNumber === 1 ? "Opening post" : "Post #" + p.postNumber}</a></strong></li>`).join("") || "<li><span>—</span><strong>—</strong></li>"}</ul></aside></div>`;
+  }
+  function renderEducationItem(item) {
+    const group = (D.educationGroups || []).find((g) => (g.records || []).some((r) => r.id === item.id));
+    const event = (D.educationEvents || []).find((g) => (g.records || []).some((r) => r.id === item.id));
+    const decks = (D.slidesDecks || []).filter((d) => (d.linkedEducationIds || []).includes(item.id));
+    const sameHost = (D.educationItems || []).filter((i) => i.id !== item.id && item.host && i.host === item.host).sort((a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
+    const deliveredByYear = {};
+    for (const i of D.educationItems || []) { if (i.status !== "delivered") continue; const y = String(i.year || String(i.date || "").slice(0, 4)); if (y) deliveredByYear[y] = (deliveredByYear[y] || 0) + 1; }
+    const historySeries = Object.entries(deliveredByYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><span>Education</span><span>/</span>${group ? `<a href="${detailHref("education", group.id)}">${esc(group.name)}</a><span>/</span>` : ""}<strong>${esc(item.title)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Education · ${esc(item.kind || "session")}</p><h1>${esc(item.title)}</h1><p class="desc">${esc(item.description || "")}</p><div class="badges"><span class="badge green">${esc(item.status === "delivered" ? "Delivered" : item.status || "Session")}</span><span class="badge">${esc(item.kind || "session")}</span><span class="badge">${esc(String(item.date || item.year || "—"))}</span>${item.bevryRelated ? '<span class="badge">Bevry</span>' : ""}</div></div><div class="hero-actions">${group ? `<a class="btn" href="${detailHref("education", group.id)}">${esc(group.name)} ↗</a>` : ""}${event ? `<a class="btn" href="${detailHref("education", event.id)}">${esc(event.name)} ↗</a>` : ""}</div></div>
+      <div class="kpis">${kpiBox("Year", String(item.year || String(item.date || "").slice(0, 4)) || "—", String(item.date || "—"))}${kpiBox("Kind", item.kind || "—", "session type")}${kpiBox("Status", item.status || "—", item.bevryRelated ? "Bevry related" : "education")}${kpiBox("Host", item.host || "—", item.location || "—")}${kpiBox("Linked slides", num(decks.length), "Slides.com decks")}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Session details", [
+        ["Title", esc(item.title)],
+        ["Kind", esc(item.kind || "—")],
+        ["Status", esc(item.status || "—")],
+        ["Date", esc(item.date || "—")],
+        ["Year", esc(item.year || "—")],
+        ["Host", esc(item.host || "—")],
+        ["Location", esc(item.location || "—")],
+        ["Description", esc(item.description || "—")],
+        ["Topics", esc((item.topics || []).join(", ") || "—")],
+        ["Bevry related", item.bevryRelated ? "Yes" : "No"],
+        ["Education group", group ? `<a href="${detailHref("education", group.id)}">${esc(group.name)}</a>` : "—"],
+        ["Education event", event ? `<a href="${detailHref("education", event.id)}">${esc(event.name)}</a>` : "—"],
+        ["Links", (item.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noreferrer">${esc(l.label || l.url)}</a>`).join(" · ") || "—"],
+        ["Sources", esc((item.sources || []).map((s) => s.label || s.url || "").filter(Boolean).join(" · ") || "—")]
+      ])}<aside class="panel side-panel"><h3>Education history</h3><p class="note">Delivered sessions per year across all education.</p>${historySeries.length ? `<div class="chart education">${lineChart(historySeries, { width: 360, height: 170, color: "#6929c4", label: "Delivered sessions by year" })}</div>` : ""}<h3 style="margin-top:18px">Linked slides</h3><ul class="detail-list">${decks.map((d) => `<li><span><a href="${detailHref("slideDeck", d.id)}">${esc(d.title)}</a></span><strong>${compact(d.views)} views</strong></li>`).join("") || "<li><span>Slides</span><strong>—</strong></li>"}</ul></aside></div>
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Related</p><h2>Other sessions at ${esc(item.host || "this host")}</h2><p class="sub">${num(sameHost.length)} other recorded session${sameHost.length === 1 ? "" : "s"} at this host.</p></div></div>${dataTable(["Date", "Session", "Kind", "Status"], sameHost.map((i) => [esc(String(i.date || i.year || "")), rowButton("educationItem", i.id, i.title), esc(i.kind || "—"), esc(i.status || "—")]), "No other sessions recorded at this host.")}</div>`;
+  }
+  function renderSlideDeck(deck) {
+    const linked = (D.educationItems || []).filter((i) => (deck.linkedEducationIds || []).includes(i.id));
+    const totalDecks = (D.slidesDecks || []).length;
+    const totalViews = (D.slidesDecks || []).reduce((sum, d) => sum + (Number(d.views) || 0), 0);
+    const viewsByYear = {};
+    for (const d of D.slidesDecks || []) { const y = String(d.createdAt || "").slice(0, 4); if (y) viewsByYear[y] = (viewsByYear[y] || 0) + (Number(d.views) || 0); }
+    const viewSeries = Object.entries(viewsByYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("slides-decks", "Slides.com decks")}<span>/</span><strong>${esc(deck.title)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Education · Slides.com deck</p><h1>${esc(deck.title)}</h1><p class="desc">${esc(deck.description || "")}</p><div class="badges"><span class="badge green">Slide deck</span><span class="badge">${esc(deck.kind || "deck")}</span><span class="badge">${esc(deck.status === "proposal" ? "proposal not given" : deck.status || "—")}</span><span class="badge">Created ${esc(String(deck.createdAt || "—"))}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(deck.url)}" target="_blank" rel="noreferrer">Slides.com ↗</a><a class="btn" href="${detailHref("education", "slides")}">All decks ↗</a></div></div>
+      <div class="kpis">${kpiBox("Views", num(deck.views), "current public count")}${kpiBox("Kudos", num(deck.kudos), "Slides.com kudos")}${kpiBox("Created", String(deck.createdAt || "").slice(0, 4) || "—", deck.createdAt || "—")}${kpiBox("Status", deck.status === "proposal" ? "Proposal" : deck.status || "—", deck.kind || "deck")}${kpiBox("Linked sessions", num(linked.length), "delivered sessions")}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Deck details", [
+        ["Title", esc(deck.title)],
+        ["Slug", esc(deck.slug || "—")],
+        ["Description", esc(deck.description || "—")],
+        ["Status", esc(deck.status === "proposal" ? "proposal not given" : deck.status || "—")],
+        ["Kind", esc(deck.kind || "—")],
+        ["Created", esc(deck.createdAt || "—")],
+        ["Views", num(deck.views)],
+        ["Kudos", num(deck.kudos)],
+        ["Notes", esc(deck.note || "—")],
+        ["Slides.com", `<a href="${esc(deck.url)}" target="_blank" rel="noreferrer">${esc(deck.url)}</a>`]
+      ])}<aside class="panel side-panel"><h3>Deck history</h3><p class="note">Current views by deck creation year across ${num(totalDecks)} decks.</p>${viewSeries.length ? `<div class="chart education">${lineChart(viewSeries, { width: 360, height: 170, color: "#6929c4", label: "Deck views by creation year" })}</div>` : ""}<ul class="detail-list" style="margin-top:12px"><li><span>Share of deck views</span><strong>${totalViews ? Math.round((Number(deck.views) / totalViews) * 1000) / 10 + "%" : "—"}</strong></li><li><span>Total deck views</span><strong>${num(totalViews)}</strong></li></ul></aside></div>
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Linked talks</p><h2>Sessions using this deck</h2><p class="sub">${num(linked.length)} linked education session${linked.length === 1 ? "" : "s"}.</p></div></div>${dataTable(["Date", "Session", "Kind", "Status", "Host"], linked.map((i) => [esc(String(i.date || i.year || "")), rowButton("educationItem", i.id, i.title), esc(i.kind || "—"), esc(i.status || "—"), esc(i.host || "—")]), "No linked sessions.")}</div>`;
+  }
+  function twitchHistoryPanelHtml() {
+    const t = D.twitch;
+    if (!t) return "";
+    const series = (t.byYear || []).map((row) => ({ label: row.label, value: row.views }));
+    const rows = (t.byYear || []).slice().reverse().map((row) => `<tr><td>${esc(row.label)}</td><td>${num(row.vodViews)}</td><td>${num(row.clipViews)}</td><td>${num(row.views)}</td></tr>`).join("");
+    return `<div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Channel history</p><h2>Twitch recorded views by year</h2><p class="sub">Current views on remaining public VODs and clips; expired streams and watch time are not public.</p></div></div>${series.length ? `<div class="chart community">${lineChart(series, { width: 720, height: 210, color: "#006d6f", label: "Twitch recorded views" })}</div>` : ""}<table class="data-table"><thead><tr><th>Year</th><th>VOD views</th><th>Clip views</th><th>Recorded views</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  function renderTwitchVod(vod) {
+    const t = D.twitch;
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("twitch", "Twitch")}<span>/</span><strong>${esc(vod.title)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Twitch · VOD</p><h1>${esc(vod.title)}</h1><p class="desc">Public Twitch VOD from ${esc(vod.channelName || "balupton")}.</p><div class="badges"><span class="badge green">VOD</span><span class="badge">Published ${esc(String(vod.publishedAt || "").slice(0, 10))}</span><span class="badge">${esc(formatDuration(vod.lengthSeconds))}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(vod.url)}" target="_blank" rel="noreferrer">Twitch ↗</a><a class="btn" href="${detailHref("ecosystem", "twitch")}">Channel ↗</a></div></div>
+      <div class="kpis">${kpiBox("Views", num(vod.views), "current public count")}${kpiBox("Published", String(vod.publishedAt || "").slice(0, 4) || "—", String(vod.publishedAt || "").slice(0, 10))}${kpiBox("Duration", formatDuration(vod.lengthSeconds), num(vod.lengthSeconds) + " seconds")}${kpiBox("Channel followers", t ? num(t.followers) : "—", t ? t.name : "balupton")}${kpiBox("Recorded views", t ? num(t.recordedViews) : "—", "VODs + clips")}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("VOD details", [
+        ["Title", esc(vod.title)],
+        ["VOD ID", esc(vod.id)],
+        ["Published", esc(String(vod.publishedAt || "—"))],
+        ["Duration", esc(formatDuration(vod.lengthSeconds))],
+        ["Views", num(vod.views)],
+        ["Channel", `<a href="${detailHref("ecosystem", "twitch")}">${esc(t?.name || "balupton")}</a>`],
+        ["Twitch", vod.url ? `<a href="${esc(vod.url)}" target="_blank" rel="noreferrer">${esc(vod.url)}</a>` : "—"]
+      ])}<aside class="panel side-panel"><h3>Channel summary</h3><ul class="detail-list"><li><span>Followers</span><strong>${t ? num(t.followers) : "—"}</strong></li><li><span>Recorded views</span><strong>${t ? num(t.recordedViews) : "—"}</strong></li><li><span>VOD views</span><strong>${t ? num(t.vodViews) : "—"}</strong></li><li><span>Clip views</span><strong>${t ? num(t.clipViews) : "—"}</strong></li><li><span>Public VODs</span><strong>${t ? num(t.vodCount) : "—"}</strong></li></ul></aside></div>
+      ${twitchHistoryPanelHtml()}`;
+  }
+  function renderTwitchClip(clip) {
+    const t = D.twitch;
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("twitch", "Twitch")}<span>/</span><strong>${esc(clip.title)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Twitch · Clip</p><h1>${esc(clip.title)}</h1><p class="desc">Public Twitch clip from ${esc(clip.channelName || "balupton")}.</p><div class="badges"><span class="badge green">Clip</span><span class="badge">Created ${esc(String(clip.createdAt || "").slice(0, 10))}</span><span class="badge">${esc(formatDuration(clip.durationSeconds))}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(clip.url || "https://www.twitch.tv/balupton/clips")}" target="_blank" rel="noreferrer">Twitch clips ↗</a><a class="btn" href="${detailHref("ecosystem", "twitch")}">Channel ↗</a></div></div>
+      <div class="kpis">${kpiBox("Views", num(clip.views), "current public count")}${kpiBox("Created", String(clip.createdAt || "").slice(0, 4) || "—", String(clip.createdAt || "").slice(0, 10))}${kpiBox("Duration", formatDuration(clip.durationSeconds), num(clip.durationSeconds) + " seconds")}${kpiBox("Channel followers", t ? num(t.followers) : "—", t ? t.name : "balupton")}${kpiBox("Recorded views", t ? num(t.recordedViews) : "—", "VODs + clips")}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Clip details", [
+        ["Title", esc(clip.title)],
+        ["Clip ID", esc(clip.id)],
+        ["Created", esc(String(clip.createdAt || "—"))],
+        ["Duration", esc(formatDuration(clip.durationSeconds))],
+        ["Views", num(clip.views)],
+        ["Channel", `<a href="${detailHref("ecosystem", "twitch")}">${esc(t?.name || "balupton")}</a>`],
+        ["Twitch clips", clip.url ? `<a href="${esc(clip.url)}" target="_blank" rel="noreferrer">${esc(clip.url)}</a>` : "—"]
+      ])}<aside class="panel side-panel"><h3>Channel summary</h3><ul class="detail-list"><li><span>Followers</span><strong>${t ? num(t.followers) : "—"}</strong></li><li><span>Recorded views</span><strong>${t ? num(t.recordedViews) : "—"}</strong></li><li><span>VOD views</span><strong>${t ? num(t.vodViews) : "—"}</strong></li><li><span>Clip views</span><strong>${t ? num(t.clipViews) : "—"}</strong></li><li><span>Public clips</span><strong>${t ? num(t.clipCount) : "—"}</strong></li></ul></aside></div>
+      ${twitchHistoryPanelHtml()}`;
+  }
+  function renderGist(gist) {
+    const gistsByYear = {};
+    for (const g of D.gists || []) { const y = String(g.createdAt || "").slice(0, 4); if (y) gistsByYear[y] = (gistsByYear[y] || 0) + 1; }
+    const yearSeries = Object.entries(gistsByYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("gists", "GitHub Gists")}<span>/</span><strong>${esc(gist.description || "Untitled gist")}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">GitHub Gist</p><h1>${esc(gist.description || "Untitled gist")}</h1><p class="desc">Public gist ${gist.public ? "visible on GitHub" : "listed in the public profile snapshot"}.</p><div class="badges"><span class="badge green">Gist</span><span class="badge">${num(gist.filesCount)} files</span><span class="badge">Created ${esc(String(gist.createdAt || "").slice(0, 10))}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(gist.url)}" target="_blank" rel="noreferrer">GitHub Gist ↗</a><a class="btn" href="${detailHref("ecosystem", "gists")}">All gists ↗</a></div></div>
+      <div class="kpis">${kpiBox("Stars", num(gist.stars), "current count")}${kpiBox("Forks", num(gist.forks), "current count")}${kpiBox("Comments", num(gist.comments), "current count")}${kpiBox("Files", num(gist.filesCount), "files in gist")}${kpiBox("Created", String(gist.createdAt || "").slice(0, 4) || "—", String(gist.createdAt || "").slice(0, 10))}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Gist details", [
+        ["Description", esc(gist.description || "—")],
+        ["Gist ID", esc(gist.id)],
+        ["Created", esc(String(gist.createdAt || "—"))],
+        ["Updated", esc(String(gist.updatedAt || "—"))],
+        ["Visibility", gist.public ? "Public" : "Not public in snapshot"],
+        ["Files", num(gist.filesCount)],
+        ["Stars", num(gist.stars)],
+        ["Forks", num(gist.forks)],
+        ["Comments", num(gist.comments)],
+        ["GitHub", `<a href="${esc(gist.url)}" target="_blank" rel="noreferrer">${esc(gist.url)}</a>`]
+      ])}<aside class="panel side-panel"><h3>Gist history</h3><p class="note">Gists created per year across the profile.</p>${yearSeries.length ? `<div class="chart software">${lineChart(yearSeries, { width: 360, height: 170, color: "#1d5fd0", label: "Gists created per year" })}</div>` : ""}<h3 style="margin-top:18px">Files</h3><ul class="detail-list">${(gist.filesList || []).map((f) => `<li><span>${esc(f.name)}</span><strong>${esc(f.language || "text")} · ${num(Math.round((Number(f.size) || 0) / 1024 * 10) / 10)} KB</strong></li>`).join("") || "<li><span>Files</span><strong>—</strong></li>"}</ul></aside></div>`;
+  }
+  function renderMediumArticle(article) {
+    const byYear = {};
+    for (const a of D.mediumArticles || []) { const y = String(a.publishedAt || "").slice(0, 4); if (y) byYear[y] = (byYear[y] || 0) + 1; }
+    const yearSeries = Object.entries(byYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+    const rate = article.views ? Math.round((article.reads / article.views) * 1000) / 10 : 0;
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("medium", "Medium")}<span>/</span><strong>${esc(article.title)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Medium · Story</p><h1>${esc(article.title)}</h1><p class="desc">Published on Medium ${esc(String(article.publishedAt || "").slice(0, 10) || "—")}.</p><div class="badges"><span class="badge green">Story</span><span class="badge">${num(article.readingTimeMinutes)} min read</span><span class="badge">${esc(String(article.publishedAt || "").slice(0, 4))}</span></div></div><div class="hero-actions">${article.url ? `<a class="btn primary" href="${esc(article.url)}" target="_blank" rel="noreferrer">Medium ↗</a>` : ""}<a class="btn" href="${detailHref("ecosystem", "medium")}">All stories ↗</a></div></div>
+      <div class="kpis">${kpiBox("Views", num(article.views), "current public count")}${kpiBox("Reads", num(article.reads), "current reads")}${kpiBox("Read rate", rate + "%", "reads ÷ views")}${kpiBox("Reading time", num(article.readingTimeMinutes) + " min", "reading time")}${kpiBox("Published", String(article.publishedAt || "").slice(0, 4) || "—", String(article.publishedAt || "").slice(0, 10))}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Story details", [
+        ["Title", esc(article.title)],
+        ["Published", esc(String(article.publishedAt || "—"))],
+        ["Latest published", esc(String(article.latestPublishedAt || "—"))],
+        ["Views", num(article.views)],
+        ["Reads", num(article.reads)],
+        ["Read rate", rate + "%"],
+        ["Reading time", num(article.readingTimeMinutes) + " minutes"],
+        ["Visibility", esc(article.visibility || "—")],
+        ["Medium", article.url ? `<a href="${esc(article.url)}" target="_blank" rel="noreferrer">${esc(article.url)}</a>` : "—"]
+      ])}<aside class="panel side-panel"><h3>Writing history</h3><p class="note">Medium stories published per year.</p>${yearSeries.length ? `<div class="chart community">${lineChart(yearSeries, { width: 360, height: 170, color: "#006d6f", label: "Medium stories per year" })}</div>` : ""}</aside></div>`;
+  }
+  function renderBlueskyPost(post) {
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("bluesky", "Bluesky")}<span>/</span><strong>Post ${esc(String(post.createdAt || "").slice(0, 10))}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Bluesky · Post</p><h1>${esc(String(post.text || "").replace(/\s+/g, " ").slice(0, 120) || "Bluesky post")}</h1><p class="desc">${esc(String(post.text || "").replace(/\n/g, " "))}</p><div class="badges"><span class="badge green">Post</span><span class="badge">${esc(String(post.createdAt || "").slice(0, 10))}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(post.url)}" target="_blank" rel="noreferrer">Bluesky ↗</a><a class="btn" href="${detailHref("ecosystem", "bluesky")}">All posts ↗</a></div></div>
+      <div class="kpis">${kpiBox("Likes", num(post.likeCount), "current count")}${kpiBox("Replies", num(post.replyCount), "current count")}${kpiBox("Reposts", num(post.repostCount), "current count")}${kpiBox("Quotes", num(post.quoteCount), "current count")}${kpiBox("Created", String(post.createdAt || "").slice(0, 4) || "—", String(post.createdAt || "").slice(0, 10))}</div>
+      <div class="grid single" style="margin-top:16px">${detailPanel("Post details", [
+        ["Text", esc(post.text || "—")],
+        ["Created", esc(String(post.createdAt || "—"))],
+        ["Likes", num(post.likeCount)],
+        ["Replies", num(post.replyCount)],
+        ["Reposts", num(post.repostCount)],
+        ["Quotes", num(post.quoteCount)],
+        ["Bluesky", `<a href="${esc(post.url)}" target="_blank" rel="noreferrer">${esc(post.url)}</a>`]
+      ])}</div>`;
+  }
+  function renderObservation(obs) {
+    const byYear = {};
+    for (const o of D.observations || []) { const y = String(o.observedOn || "").slice(0, 4); if (y) byYear[y] = (byYear[y] || 0) + 1; }
+    const yearSeries = Object.entries(byYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("inaturalist", "iNaturalist")}<span>/</span><strong>${esc(obs.commonName || obs.taxonName || "Observation " + obs.id)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">iNaturalist · Observation</p><h1>${esc(obs.commonName || obs.taxonName || "Observation " + obs.id)}</h1><p class="desc">${esc(obs.taxonName || obs.speciesGuess || "Wild observation")}${obs.placeGuess ? ` · ${esc(obs.placeGuess)}` : ""}</p><div class="badges"><span class="badge green">Observation</span><span class="badge">${esc(obs.observedOn || "—")}</span><span class="badge">${esc(obs.qualityGrade || "unrated")}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(obs.url || "https://www.inaturalist.org/people/balupton")}" target="_blank" rel="noreferrer">iNaturalist ↗</a><a class="btn" href="${detailHref("ecosystem", "inaturalist")}">All observations ↗</a></div></div>
+      <div class="kpis">${kpiBox("Photos", num(obs.photos), "photos attached")}${kpiBox("Faves", num(obs.faves), "community faves")}${kpiBox("Comments", num(obs.comments), "community comments")}${kpiBox("Observed", String(obs.observedOn || "").slice(0, 4) || "—", obs.observedOn || "—")}${kpiBox("Quality", obs.qualityGrade || "—", "iNaturalist grade")}</div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Observation details", [
+        ["Common name", esc(obs.commonName || "—")],
+        ["Taxon", esc(obs.taxonName || obs.speciesGuess || "—")],
+        ["Iconic taxon", esc(obs.iconicTaxon || "—")],
+        ["Observed", esc(obs.observedOn || "—")],
+        ["Place", esc(obs.placeGuess || "—")],
+        ["Quality grade", esc(obs.qualityGrade || "—")],
+        ["Photos", num(obs.photos)],
+        ["Faves", num(obs.faves)],
+        ["Comments", num(obs.comments)],
+        ["iNaturalist", obs.url ? `<a href="${esc(obs.url)}" target="_blank" rel="noreferrer">${esc(obs.url)}</a>` : "—"]
+      ])}<aside class="panel side-panel"><h3>Observation history</h3><p class="note">Observations recorded per year.</p>${yearSeries.length ? `<div class="chart community">${lineChart(yearSeries, { width: 360, height: 170, color: "#006d6f", label: "Observations per year" })}</div>` : ""}</aside></div>`;
+  }
+  function renderStackAccount(acct) {
+    const badges = acct.badges || {};
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("stackexchange", "Stack Exchange")}<span>/</span><strong>${esc(acct.site)} account</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Stack Exchange · ${esc(acct.site)}</p><h1>${esc(acct.site)} · ${esc(acct.userId)}</h1><p class="desc">Public Stack Exchange network account.</p><div class="badges"><span class="badge green">Account</span><span class="badge">${compact(acct.reputation)} reputation</span><span class="badge">${num(acct.answers)} answers</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(acct.url)}" target="_blank" rel="noreferrer">${esc(acct.site)} ↗</a><a class="btn" href="${detailHref("ecosystem", "stackexchange")}">All accounts ↗</a></div></div>
+      <div class="kpis">${kpiBox("Reputation", num(acct.reputation), "current reputation")}${kpiBox("Answers", num(acct.answers), "posted answers")}${kpiBox("Questions", num(acct.questions), "posted questions")}${kpiBox("Badges", num(badges.total), "gold " + num(badges.gold) + " · silver " + num(badges.silver) + " · bronze " + num(badges.bronze))}${kpiBox("Member since", String(acct.createdAt || "").slice(0, 4) || "—", String(acct.createdAt || "").slice(0, 10))}</div>
+      <div class="grid single" style="margin-top:16px">${detailPanel("Account details", [
+        ["Site", esc(acct.site)],
+        ["User ID", esc(String(acct.userId))],
+        ["Account ID", esc(String(acct.accountId || "—"))],
+        ["Reputation", num(acct.reputation)],
+        ["Answers", num(acct.answers)],
+        ["Questions", num(acct.questions)],
+        ["Gold badges", num(badges.gold)],
+        ["Silver badges", num(badges.silver)],
+        ["Bronze badges", num(badges.bronze)],
+        ["Total badges", num(badges.total)],
+        ["Created", esc(String(acct.createdAt || "—"))],
+        ["Last access", esc(String(acct.lastAccessAt || "—"))],
+        ["Profile", `<a href="${esc(acct.url)}" target="_blank" rel="noreferrer">${esc(acct.url)}</a>`]
+      ])}</div>`;
+  }
+  function renderGitlabProject(project) {
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("gitlab", "GitLab")}<span>/</span><strong>${esc(project.name)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">GitLab · Project</p><h1>${esc(project.name)}</h1><p class="desc">${esc(project.description || "")}</p><div class="badges"><span class="badge green">${esc(project.projectKind || "Project")}</span><span class="badge">${esc(project.visibility || "public")}</span><span class="badge">Created ${esc(String(project.createdAt || "").slice(0, 10))}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(project.url)}" target="_blank" rel="noreferrer">GitLab ↗</a><a class="btn" href="${detailHref("ecosystem", "gitlab")}">All projects ↗</a></div></div>
+      <div class="kpis">${kpiBox("Stars", num(project.stars), "current count")}${kpiBox("Forks", num(project.forks), "current count")}${kpiBox("Created", String(project.createdAt || "").slice(0, 4) || "—", String(project.createdAt || "").slice(0, 10))}${kpiBox("Last activity", String(project.lastActivityAt || "").slice(0, 4) || "—", String(project.lastActivityAt || "").slice(0, 10))}${kpiBox("Kind", project.projectKind || "—", "project scope")}</div>
+      <div class="grid single" style="margin-top:16px">${detailPanel("Project details", [
+        ["Name", esc(project.name)],
+        ["Path", esc(project.pathWithNamespace || "—")],
+        ["Description", esc(project.description || "—")],
+        ["Kind", esc(project.projectKind || "—")],
+        ["Visibility", esc(project.visibility || "—")],
+        ["Stars", num(project.stars)],
+        ["Forks", num(project.forks)],
+        ["Created", esc(String(project.createdAt || "—"))],
+        ["Last activity", esc(String(project.lastActivityAt || "—"))],
+        ["Topics", esc((project.topics || []).join(", ") || "—")],
+        ["GitLab", `<a href="${esc(project.url)}" target="_blank" rel="noreferrer">${esc(project.url)}</a>`]
+      ])}</div>`;
+  }
+  function renderTideliftPackage(pkg) {
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><span>TideLift</span><span>/</span><strong>${esc(pkg.name)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">TideLift · Package</p><h1>${esc(pkg.name)}</h1><p class="desc">Historical TideLift lifter income snapshot for ${esc(pkg.name)}.</p><div class="badges"><span class="badge green">TideLift package</span><span class="badge">${esc(pkg.platform || "npm")}</span></div></div><div class="hero-actions"><a class="btn" href="${detailHref("income", "tidelift")}">TideLift details ↗</a></div></div>
+      <div class="kpis">${kpiBox("Estimated monthly income", fmtMoney(pkg.estimatedMonthlyIncomeCents), "TideLift estimate")}${kpiBox("Platform", pkg.platform || "—", "package registry")}</div>
+      <div class="grid single" style="margin-top:16px">${detailPanel("Package details", [
+        ["Package", esc(pkg.name)],
+        ["Platform", esc(pkg.platform || "—")],
+        ["Estimated monthly income", fmtMoney(pkg.estimatedMonthlyIncomeCents)],
+        ["Status", "Historical snapshot"]
+      ])}</div>`;
+  }
+  function renderCloudflareZone(zone) {
+    const totalRequests = (D.cloudflareZones || []).reduce((sum, z) => sum + (Number(z.requests) || 0), 0);
+    const share = totalRequests ? Math.round((Number(zone.requests) / totalRequests) * 1000) / 10 : 0;
+    const bytesGb = (Number(zone.bytes) || 0) / 1e9;
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("cloudflare", "Cloudflare web analytics")}<span>/</span><strong>${esc(zone.name)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">Cloudflare web analytics · Domain</p><h1>${esc(zone.name)}</h1><p class="desc">Recorded Cloudflare web analytics traffic for ${esc(zone.name)}.</p><div class="badges"><span class="badge green">Domain</span><span class="badge">${compact(zone.requests)} requests</span></div></div><div class="hero-actions"><a class="btn" href="${detailHref("ecosystem", "cloudflare")}">All domains ↗</a></div></div>
+      <div class="kpis">${kpiBox("Requests", compact(zone.requests), num(zone.requests) + " total")}${kpiBox("Page views", compact(zone.pageViews), num(zone.pageViews) + " total")}${kpiBox("Bytes", bytesGb.toFixed(2) + " GB", compact(zone.bytes) + " bytes")}${kpiBox("Unique visitor days", compact(zone.uniqueVisitorDays), num(zone.uniqueVisitorDays) + " total")}${kpiBox("Share of requests", share + "%", "across tracked domains")}</div>
+      <div class="grid single" style="margin-top:16px">${detailPanel("Domain details", [
+        ["Domain", esc(zone.name)],
+        ["Requests", num(zone.requests)],
+        ["Page views", num(zone.pageViews)],
+        ["Bytes", num(zone.bytes)],
+        ["Unique visitor days", num(zone.uniqueVisitorDays)],
+        ["Share of requests", share + "%"]
+      ])}</div>`;
+  }
+  function renderSponsor(sponsor) {
+    $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink(sponsor.provider === "github" ? "sponsors-github" : "sponsors-opencollective", sponsor.providerLabel)}<span>/</span><strong>${esc(sponsor.name || sponsor.login)}</strong>`;
+    $("main").innerHTML = `
+      <div class="hero"><div><p class="kicker">${esc(sponsor.providerLabel)} · Public sponsor</p><h1>${esc(sponsor.name || sponsor.login)}</h1><p class="desc">Public sponsorship record for ${esc(sponsor.login)}.</p><div class="badges"><span class="badge ${sponsor.active ? "green" : "inactive"}">${sponsor.active ? "Active" : "Inactive"}</span><span class="badge">${esc(sponsor.providerLabel)}</span>${sponsor.startedAt ? `<span class="badge">Since ${esc(sponsor.startedAt)}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(sponsor.url)}" target="_blank" rel="noreferrer">Profile ↗</a><a class="btn" href="${detailHref("income", sponsor.provider === "github" ? "sponsors-github" : "sponsors-opencollective")}">All sponsors ↗</a></div></div>
+      <div class="kpis">${kpiBox("Total sponsorship", fmtMoney(sponsor.totalCents), "public total recorded")}${kpiBox("Monthly", fmtMoney(sponsor.monthlyCents), "current monthly amount")}${kpiBox("One-time", fmtMoney(sponsor.oneTimeCents), "one-time total")}${kpiBox("Started", String(sponsor.startedAt || "").slice(0, 4) || "—", sponsor.startedAt || "—")}${kpiBox("Ended", String(sponsor.endedAt || "").slice(0, 4) || (sponsor.active ? "Active" : "—"), sponsor.endedAt || (sponsor.active ? "ongoing" : "—"))}</div>
+      <div class="grid single" style="margin-top:16px">${detailPanel("Sponsorship details", [
+        ["Name", esc(sponsor.name || sponsor.login)],
+        ["Login", esc(sponsor.login)],
+        ["Provider", esc(sponsor.providerLabel)],
+        ["Status", sponsor.active ? "Active" : "Inactive"],
+        ["Privacy", esc(sponsor.privacy || "PUBLIC")],
+        ["Monthly", fmtMoney(sponsor.monthlyCents)],
+        ["One-time", fmtMoney(sponsor.oneTimeCents)],
+        ["Total", fmtMoney(sponsor.totalCents)],
+        ["Started", esc(sponsor.startedAt || "—")],
+        ["Ended", esc(sponsor.endedAt || "—")],
+        ["Profile", `<a href="${esc(sponsor.url)}" target="_blank" rel="noreferrer">${esc(sponsor.url)}</a>`]
+      ])}</div>`;
+  }  function renderCodaPack(pack) {
     const yearsMap = {};
     for (const r of pack.releases || []) { const y = String(r.createdAt || "").slice(0, 4); if (y) yearsMap[y] = (yearsMap[y] || 0) + 1; }
     const series = Object.entries(yearsMap).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
@@ -809,7 +1340,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">Education · ${esc(rec.kindLabel)}</p><h1>${esc(rec.name)}</h1><p class="desc">${esc(rec.description || "")}</p><div class="badges"><span class="badge green">${num(rec.count)} delivered sessions</span><span class="badge">${num(rec.hosts.length)} hosts</span>${rec.period ? `<span class="badge">${esc(rec.period)}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="https://impact.balupton.com/v1/education.json" target="_blank" rel="noreferrer">Education JSON ↗</a></div></div>
       <div class="kpis"><div class="kpi"><span>Delivered sessions</span><strong>${num(rec.count)}</strong><small>talks + workshops + trainings</small></div><div class="kpi"><span>Talks</span><strong>${num(kinds.talk || 0)}</strong><small>delivered talks</small></div><div class="kpi"><span>Workshops</span><strong>${num(kinds.workshop || 0)}</strong><small>delivered workshops</small></div><div class="kpi"><span>Trainings</span><strong>${num(kinds.training || 0)}</strong><small>training/mentoring</small></div><div class="kpi"><span>Active years</span><strong>${num(activeYears)}</strong><small>2007–2026</small></div></div>
-      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${esc(rec.name)} over time</h2><p class="sub">Delivered sessions by year, 2007–2026.</p></div></div>${seriesViewCardsHtml()}<div class="chart education">${lineChart(viewSeries, { width: 720, height: 220, color: "#6929c4", label: rec.name + " sessions" })}</div><div class="chart-foot"><span>2007–2026 · ${esc(seriesViewTitle())}</span><span>${num(activeYears)} active years · ${num(rec.count)} delivered</span></div><table class="data-table"><thead><tr><th>Year</th><th>Kind</th><th>Title</th><th>Host</th></tr></thead><tbody>${rec.records.map((r) => `<tr><td>${esc(String(r.date || r.year || ""))}</td><td>${esc(r.kind)}</td><td>${esc(r.title)}</td><td>${esc(r.host || "—")}</td></tr>`).join("")}</tbody></table></div>
+      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${esc(rec.name)} over time</h2><p class="sub">Delivered sessions by year, 2007–2026.</p></div></div>${seriesViewCardsHtml()}<div class="chart education">${lineChart(viewSeries, { width: 720, height: 220, color: "#6929c4", label: rec.name + " sessions" })}</div><div class="chart-foot"><span>2007–2026 · ${esc(seriesViewTitle())}</span><span>${num(activeYears)} active years · ${num(rec.count)} delivered</span></div><table class="data-table"><thead><tr><th>Date</th><th>Kind</th><th>Title</th><th>Host</th></tr></thead><tbody>${rec.records.map((r) => `<tr><td>${esc(String(r.date || r.year || ""))}</td><td>${esc(r.kind)}</td><td>${rowButton("educationItem", r.id, r.title)}</td><td>${esc(r.host || "—")}</td></tr>`).join("")}</tbody></table></div>
     </div>`;
   }
   function renderSlidesDecks() {
@@ -831,7 +1362,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">Education · Slide decks</p><h1>Slides.com decks</h1><p class="desc">Delivered talk and workshop slides, proposals, and one demo deck.</p><div class="badges"><span class="badge green">${num(delivered.length)} delivered</span><span class="badge inactive">${num(proposals.length)} proposals not given</span><span class="badge">${num(resources.length)} demo/resource</span><span class="badge">${num(decks.length)} total decks</span></div></div><div class="hero-actions"><a class="btn primary" href="https://slides.com/balupton" target="_blank" rel="noreferrer">Slides.com profile ↗</a><a class="btn" href="https://impact.balupton.com/v1/education.json" target="_blank" rel="noreferrer">Education JSON ↗</a></div></div>
       <div class="kpis"><div class="kpi"><span>Decks</span><strong>${num(decks.length)}</strong><small>public Slides.com profile</small></div><div class="kpi"><span>Delivered</span><strong>${num(delivered.length)}</strong><small>talks / workshops</small></div><div class="kpi"><span>Proposals not given</span><strong>${num(proposals.length)}</strong><small>never counted as delivered</small></div><div class="kpi"><span>Demo / resource</span><strong>${num(resources.length)}</strong><small>not a talk</small></div><div class="kpi"><span>Current views</span><strong>${num(totalViews)}</strong><small>public profile count</small></div></div>
-      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>Views by deck creation year</h2><p class="sub">Current views by deck creation year; historical view counts are not available.</p></div></div>${seriesViewCardsHtml()}<div class="chart education">${lineChart(viewSeries, { width: 720, height: 220, color: "#6929c4", label: "Slides.com views" })}</div><div class="chart-foot"><span>2013–2022 deck creation</span><span>${num(totalViews)} current views · ${num(decks.reduce((a, d) => a + d.kudos, 0))} kudos</span></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Kind</th><th>Views</th><th>Linked talks</th></tr></thead><tbody>${sorted.map((d) => `<tr><td>${esc(d.createdAt)}</td><td><a href="${esc(d.url)}" target="_blank" rel="noreferrer">${esc(d.title)}</a></td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${esc(d.kind)}</td><td>${num(d.views)}</td><td>${esc((d.linkedEducationIds || []).map((id) => linkedTitles.get(id) || id).join(" · ") || "—")}</td></tr>`).join("")}</tbody></table></div>
+      <div class="grid single"><div class="panel"><div class="panel-head"><div><h2>Views by deck creation year</h2><p class="sub">Current views by deck creation year; historical view counts are not available.</p></div></div>${seriesViewCardsHtml()}<div class="chart education">${lineChart(viewSeries, { width: 720, height: 220, color: "#6929c4", label: "Slides.com views" })}</div><div class="chart-foot"><span>2013–2022 deck creation</span><span>${num(totalViews)} current views · ${num(decks.reduce((a, d) => a + d.kudos, 0))} kudos</span></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Kind</th><th>Views</th><th>Linked talks</th></tr></thead><tbody>${sorted.map((d) => `<tr><td>${esc(d.createdAt)}</td><td>${rowButton("slideDeck", d.id, d.title)}</td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${esc(d.kind)}</td><td>${num(d.views)}</td><td>${(d.linkedEducationIds || []).map((id) => linkedTitles.has(id) ? rowButton("educationItem", id, linkedTitles.get(id)) : esc(id)).join(" · ") || "—"}</td></tr>`).join("")}</tbody></table></div>
     </div>`;
   }
   function renderChannel(channel) {
@@ -861,17 +1392,18 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     return `<div class="chart">${chart}</div><div class="chart-foot"><span>Peak ${esc(maxPoint.label)} · ${moneyFlag ? fmtMoney(maxPoint.value) : num(maxPoint.value)}</span><span>Latest ${esc(lastPoint.label)} · ${moneyFlag ? fmtMoney(lastPoint.value) : num(lastPoint.value)}</span></div><p class="note">${esc(eco.seriesNote || "")}</p>`;
   }
   function renderAllView(group) {
-    const label = (groups.find((g) => g.allId === group)?.allLabel) || "All items";
+    const allLabelMap = { packages: "All packages", repositories: "All repositories", crates: "All crates", ecosystems: "All ecosystems & platforms", codaPacks: "All Coda Packs", education: "All education", channels: "All channels", videos: "All videos", income: "All income" };
+    const label = allLabelMap[group] || (groups.find((g) => g.allId === group)?.allLabel) || "All items";
     $("crumbs").innerHTML = group === "income"
       ? `<a href="/">Overview</a><span>/</span><a href="/record?kind=all&id=income">Income</a><span>/</span><strong>All income</strong>`
       : `<a href="/">Overview</a><span>/</span><strong>${esc(label)}</strong>`;
 
     if (group === "packages") {
-      const items = D.packages;
-      const total30 = items.reduce((a, p) => a + p.downloads, 0);
-      const totalAll = items.reduce((a, p) => a + p.allTimeDownloads, 0);
-      const years = items[0]?.yearly.map((row) => row.label) || [];
-      const yearly = years.map((year) => ({ label: year, value: items.reduce((sum, p) => sum + (p.yearly.find((row) => row.label === year)?.value || 0), 0) }));
+      const items = (D.packages || []).slice().sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0) || String(a.name).localeCompare(String(b.name)));
+      const total30 = items.reduce((a, p) => a + (Number(p.downloads) || 0), 0);
+      const totalAll = items.reduce((a, p) => a + (Number(p.allTimeDownloads) || 0), 0);
+      const years = Array.from({ length: 12 }, (_, i) => String(2015 + i));
+      const yearly = years.map((year) => ({ label: year, value: items.reduce((sum, p) => sum + (Number((p.yearly || []).find((row) => row.label === year)?.value) || 0), 0) }));
       const metric = ["yearly", "cumulative", "monthly"].includes(state.metric) ? state.metric : "yearly";
       let series = yearly;
       if (metric === "cumulative") { let run = 0; series = yearly.map((row) => ({ label: row.label, value: (run += row.value) })); }
@@ -879,31 +1411,34 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       const chart = lineChart(series, { width: 720, height: 230, color: "#1d5fd0", label: "All packages downloads" });
       const firstRelease = items.map((p) => p.firstRelease).filter(Boolean).sort()[0];
       const latestRelease = items.map((p) => p.latestRelease).filter(Boolean).sort().at(-1);
+      const scopes = [...new Set(items.flatMap((p) => p.scopes || [p.scope]).filter(Boolean))];
+      const top = items.slice(0, 15);
       $("main").innerHTML = `
-        <div class="hero"><div><p class="kicker">All packages</p><h1>${items.length} npm packages</h1><p class="desc">All npm packages with their 30-day downloads and combined download history.</p></div></div>
-        <div class="kpis"><div class="kpi"><span>Packages</span><strong>${items.length}</strong></div><div class="kpi"><span>30-day downloads</span><strong>${compact(total30)}</strong></div><div class="kpi"><span>2015–2026 downloads</span><strong>${compact(totalAll)}</strong></div><div class="kpi"><span>Total versions</span><strong>${num(items.reduce((a, p) => a + p.versions, 0))}</strong></div><div class="kpi"><span>Dependent repos</span><strong>${compact(items.reduce((a, p) => a + p.dependentRepos, 0))}</strong></div></div>
-        <div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By package</p><h2>Packages by 30-day downloads</h2><p class="sub">Select a package to open its details.</p></div></div><div class="chart">${barChart(items.map((p) => ({ label: p.name, value: p.downloads })), { width: 720, height: 220, color: "#1d5fd0", label: "Packages comparison" })}</div><table class="data-table"><thead><tr><th>Package</th><th>Scope</th><th>30-day downloads</th><th>2015–2026</th><th>Versions</th><th>Dependents</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("package", p.id, p.name)}</td><td>${esc(p.scope)}</td><td>${num(p.downloads)}</td><td>${compact(p.allTimeDownloads)}</td><td>${num(p.versions)}</td><td>${num(p.dependentRepos)}</td></tr>`).join("")}</tbody></table></div>
-        <div class="grid" style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Over time</p><h2>All packages downloads over time</h2><p class="sub">Downloads over time for all ${items.length} packages combined.</p></div><div class="tabs"><button type="button" data-metric="yearly" class="${metric === "yearly" ? "active" : ""}">Yearly downloads</button><button type="button" data-metric="cumulative" class="${metric === "cumulative" ? "active" : ""}">Cumulative</button><button type="button" data-metric="monthly" class="${metric === "monthly" ? "active" : ""}">Monthly average</button></div></div><div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>Source: npm</span></div>${seriesTable(series, false, metric === "monthly" ? "Average monthly downloads" : "Downloads")}</div><aside class="panel side-panel"><h3>View summary</h3><ul class="detail-list"><li><span>Packages</span><strong>${items.length}</strong></li><li><span>Scopes</span><strong>${esc([...new Set(items.map((p) => p.scope))].join(", "))}</strong></li><li><span>Total versions</span><strong>${num(items.reduce((a, p) => a + p.versions, 0))}</strong></li><li><span>Dependent repos</span><strong>${compact(items.reduce((a, p) => a + p.dependentRepos, 0))}</strong></li><li><span>First release</span><strong>${esc(firstRelease || "—")}</strong></li><li><span>Latest release</span><strong>${esc(latestRelease || "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(firstRelease || "—")}</span><span class="t-title">First package release</span></li><li><span class="t-date">${esc(latestRelease || "—")}</span><span class="t-title">Latest package release</span></li></ul></aside></div>`;
+        <div class="hero"><div><p class="kicker">All packages</p><h1>${items.length} npm packages</h1><p class="desc">All npm packages with their 30-day downloads, recorded yearly download history and repository metadata.</p></div></div>
+        <div class="kpis"><div class="kpi"><span>Packages</span><strong>${items.length}</strong></div><div class="kpi"><span>30-day downloads</span><strong>${compact(total30)}</strong></div><div class="kpi"><span>2015–2026 downloads</span><strong>${compact(totalAll)}</strong></div><div class="kpi"><span>Total versions</span><strong>${num(items.reduce((a, p) => a + (Number(p.versions) || 0), 0))}</strong></div><div class="kpi"><span>Dependent repos</span><strong>${compact(items.reduce((a, p) => a + (Number(p.dependentRepos) || 0), 0))}</strong></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By package</p><h2>Top 15 packages by 30-day downloads</h2><p class="sub">Select any table row to open its detail page.</p></div></div><div class="chart">${barChart(top.map((p) => ({ label: p.name, value: Number(p.downloads) || 0 })), { width: 720, height: 220, color: "#1d5fd0", label: "Top packages by 30-day downloads" })}</div><table class="data-table"><thead><tr><th>Package</th><th>Scope</th><th>30-day downloads</th><th>2015–2026</th><th>Versions</th><th>Dependents</th></tr></thead><tbody>${items.map((p) => `<tr><td>${rowButton("package", p.id, p.name)}</td><td>${esc((p.scopes || [p.scope]).join(", "))}</td><td>${num(p.downloads)}</td><td>${compact(p.allTimeDownloads)}</td><td>${num(p.versions)}</td><td>${num(p.dependentRepos)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="grid" style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Over time</p><h2>All packages downloads over time</h2><p class="sub">Downloads over time for all ${items.length} packages combined.</p></div><div class="tabs"><button type="button" data-metric="yearly" class="${metric === "yearly" ? "active" : ""}">Yearly downloads</button><button type="button" data-metric="cumulative" class="${metric === "cumulative" ? "active" : ""}">Cumulative</button><button type="button" data-metric="monthly" class="${metric === "monthly" ? "active" : ""}">Monthly average</button></div></div><div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>Source: npm</span></div>${seriesTable(series, false, metric === "monthly" ? "Average monthly downloads" : "Downloads")}</div><aside class="panel side-panel"><h3>View summary</h3><ul class="detail-list"><li><span>Packages</span><strong>${items.length}</strong></li><li><span>Scopes</span><strong>${esc(scopes.join(", "))}</strong></li><li><span>Total versions</span><strong>${num(items.reduce((a, p) => a + (Number(p.versions) || 0), 0))}</strong></li><li><span>Dependent repos</span><strong>${compact(items.reduce((a, p) => a + (Number(p.dependentRepos) || 0), 0))}</strong></li><li><span>First release</span><strong>${esc(firstRelease || "—")}</strong></li><li><span>Latest release</span><strong>${esc(latestRelease || "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(firstRelease || "—")}</span><span class="t-title">First package release</span></li><li><span class="t-date">${esc(latestRelease || "—")}</span><span class="t-title">Latest package release</span></li></ul></aside></div>`;
       return;
     }
 
     if (group === "repositories") {
-      const items = D.repositories;
+      const items = (D.repositories || []).slice().sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0) || String(a.name).localeCompare(String(b.name)));
       const years = Array.from({ length: 20 }, (_, i) => String(2007 + i));
       const metric = ["yearly", "cumulative", "stars"].includes(state.metric) ? state.metric : "yearly";
       const createdByYear = items.filter((r) => String(r.createdAt || "").slice(0, 4));
       let series = years.map((year) => ({ label: year, value: createdByYear.filter((r) => String(r.createdAt || "").slice(0, 4) === year).length }));
       let valueLabel = "Repositories created";
       if (metric === "cumulative") { let run = 0; series = series.map((row) => ({ label: row.label, value: (run += row.value) })); valueLabel = "Cumulative repositories"; }
-      else if (metric === "stars") { series = years.map((year) => ({ label: year, value: items.filter((r) => String(r.createdAt || "").slice(0, 4) === year).reduce((a, r) => a + r.stars, 0) })); valueLabel = "Current stars"; }
+      else if (metric === "stars") { series = years.map((year) => ({ label: year, value: items.filter((r) => String(r.createdAt || "").slice(0, 4) === year).reduce((a, r) => a + (Number(r.stars) || 0), 0) })); valueLabel = "Current stars"; }
       const chart = lineChart(series, { width: 720, height: 230, color: "#1d5fd0", label: "Repositories over time" });
       const firstCreated = items.map((r) => r.createdAt).filter(Boolean).sort()[0];
       const latestCreated = items.map((r) => r.createdAt).filter(Boolean).sort().at(-1);
-      const topRepo = items.slice().sort((a, b) => b.stars - a.stars)[0];
+      const topRepo = items.slice().sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))[0];
+      const top = items.slice(0, 15);
       $("main").innerHTML = `
-        <div class="hero"><div><p class="kicker">All repositories</p><h1>${items.length} repositories</h1><p class="desc">All repositories with current stars and creation-year totals. Stars are current counts grouped by each repository's creation year.</p></div></div>
-        <div class="kpis"><div class="kpi"><span>Repositories</span><strong>${items.length}</strong></div><div class="kpi"><span>Stars</span><strong>${num(items.reduce((a, r) => a + r.stars, 0))}</strong></div><div class="kpi"><span>Forks</span><strong>${num(items.reduce((a, r) => a + r.forks, 0))}</strong></div><div class="kpi"><span>Contributors</span><strong>${num(items.reduce((a, r) => a + r.contributors, 0))}</strong></div><div class="kpi"><span>Commits</span><strong>${compact(items.reduce((a, r) => a + r.commits, 0))}</strong></div></div>
-        <div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By repository</p><h2>Repositories by stars</h2><p class="sub">Current public GitHub counts.</p></div></div><div class="chart software">${barChart(items.map((r) => ({ label: r.name.split("/")[1], value: r.stars })), { width: 720, height: 220, color: "#1d5fd0", label: "Repositories" })}</div><table class="data-table"><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Contributors</th><th>Commits</th><th>Created</th></tr></thead><tbody>${items.map((r) => `<tr><td>${rowButton("repository", r.id, r.name)}</td><td>${num(r.stars)}</td><td>${num(r.forks)}</td><td>${num(r.contributors)}</td><td>${num(r.commits)}</td><td>${esc(r.createdAt)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="hero"><div><p class="kicker">All repositories</p><h1>${items.length} repositories</h1><p class="desc">All public repositories with current stars and forks, creation-year totals and linked package history. Select any row for its detail page.</p></div></div>
+        <div class="kpis"><div class="kpi"><span>Repositories</span><strong>${items.length}</strong></div><div class="kpi"><span>Stars</span><strong>${num(items.reduce((a, r) => a + (Number(r.stars) || 0), 0))}</strong></div><div class="kpi"><span>Forks</span><strong>${num(items.reduce((a, r) => a + (Number(r.forks) || 0), 0))}</strong></div><div class="kpi"><span>Contributors</span><strong>${compact(items.reduce((a, r) => a + (Number(r.contributors) || 0), 0))}</strong></div><div class="kpi"><span>Commits</span><strong>${compact(items.reduce((a, r) => a + (Number(r.commits) || 0), 0))}</strong></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By repository</p><h2>Top 15 repositories by stars</h2><p class="sub">Current public GitHub counts; every repository is listed in the table below.</p></div></div><div class="chart software">${barChart(top.map((r) => ({ label: r.name.split("/")[1] || r.name, value: Number(r.stars) || 0 })), { width: 720, height: 220, color: "#1d5fd0", label: "Top repositories" })}</div><table class="data-table"><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Contributors</th><th>Commits</th><th>Created</th></tr></thead><tbody>${items.map((r) => `<tr><td>${rowButton("repository", r.id, r.name)}</td><td>${num(r.stars)}</td><td>${num(r.forks)}</td><td>${num(r.contributors)}</td><td>${num(r.commits)}</td><td>${esc(r.createdAt)}</td></tr>`).join("")}</tbody></table></div>
         <div class="grid" style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Over time</p><h2>Repositories over time</h2><p class="sub">Repositories by creation year; current stars are grouped by creation year.</p></div><div class="tabs"><button type="button" data-metric="yearly" class="${metric === "yearly" ? "active" : ""}">Repos created</button><button type="button" data-metric="cumulative" class="${metric === "cumulative" ? "active" : ""}">Cumulative</button><button type="button" data-metric="stars" class="${metric === "stars" ? "active" : ""}">Current stars</button></div></div><div class="chart software">${chart}</div><div class="chart-foot"><span>2007–2026 · creation years</span><span>Source: GitHub</span></div>${seriesTable(series, false, valueLabel)}</div><aside class="panel side-panel"><h3>View summary</h3><ul class="detail-list"><li><span>Repositories</span><strong>${items.length}</strong></li><li><span>Owners</span><strong>${num(new Set(items.map((r) => r.owner)).size)}</strong></li><li><span>Languages</span><strong>${num(new Set(items.map((r) => r.language).filter(Boolean)).size)}</strong></li><li><span>Earliest created</span><strong>${esc(firstCreated || "—")}</strong></li><li><span>Latest created</span><strong>${esc(latestCreated || "—")}</strong></li><li><span>Most starred</span><strong>${esc(topRepo ? topRepo.name + " · " + num(topRepo.stars) + "★" : "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(firstCreated || "—")}</span><span class="t-title">Earliest repository created</span></li><li><span class="t-date">${esc(latestCreated || "—")}</span><span class="t-title">Latest repository created</span></li></ul></aside></div>`;
       return;
     }
@@ -946,7 +1481,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       }).join("");
       $("main").innerHTML = `
         <div class="hero"><div><p class="kicker">All ecosystems &amp; platforms</p><h1>${items.length} ecosystems and platforms</h1><p class="desc">Every ecosystem and platform with its current headline and history. Different units stay separate.</p></div></div>
-        <div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By ecosystem</p><h2>Ecosystem and platform summary</h2><p class="sub">Select an item to open its full page.</p></div></div><table class="data-table"><thead><tr><th>Name</th><th>Category</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("ecosystem", e.id, e.name)}</td><td>${esc(e.category)}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By ecosystem</p><h2>Ecosystem and platform summary</h2><p class="sub">Select an item to open its full page.</p></div></div><table class="data-table"><thead><tr><th>Name</th><th>Category</th><th>Headline</th><th>Metric</th><th>Detail</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton(e.category === "income" ? "income" : "ecosystem", e.id, e.name)}</td><td>${esc(e.category)}</td><td><strong>${esc(e.value)}</strong></td><td>${esc(e.metric)}</td><td>${esc(e.sub)}</td></tr>`).join("")}</tbody></table></div>
         <h2 style="margin:22px 0 10px;font-size:22px">Over time</h2><div class="cards-grid">${cards}</div>`;
       return;
     }
@@ -974,7 +1509,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       const totals = {};
       for (const g of D.educationGroups) for (const y of g.yearly) totals[y.label] = (totals[y.label] || 0) + y.value;
       const yearlySeries = Object.entries(totals).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
-      const records = D.educationGroups.flatMap((g) => (g.records || []).map((r) => ({ ...r, group: g.name }))).sort((a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
+      const records = (D.educationItems || []).slice().sort((a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
       const kinds = records.reduce((acc, r) => { acc[r.kind] = (acc[r.kind] || 0) + 1; return acc; }, {});
       const activeYears = yearlySeries.filter((row) => row.value > 0).length;
       const deliveredDecks = decks.filter((d) => d.status === "delivered" || d.status === "workshop");
@@ -988,8 +1523,8 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         <div class="hero"><div><p class="kicker">All education</p><h1>${items.length} education groups and events + Slides.com decks</h1><p class="desc">${num(totalDelivered)} delivered talks, workshops and trainings across conferences, meetups and training programs, plus ${num(decks.length)} Slides.com decks.</p></div></div>
         <div class="kpis"><div class="kpi"><span>Delivered sessions</span><strong>${num(totalDelivered)}</strong></div><div class="kpi"><span>Talks</span><strong>${num(kinds.talk || 0)}</strong></div><div class="kpi"><span>Workshops</span><strong>${num(kinds.workshop || 0)}</strong></div><div class="kpi"><span>Trainings</span><strong>${num(kinds.training || 0)}</strong></div><div class="kpi"><span>Slides.com decks</span><strong>${num(decks.length)}</strong><small>${num(deliveredDecks.length)} delivered · ${num(proposalDecks.length)} proposals · ${num(resourceDecks.length)} demo</small></div></div>
         <div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By group &amp; event</p><h2>Education groups and events</h2><p class="sub">Select a group or event to open its details.</p></div></div><table class="data-table"><thead><tr><th>Name</th><th>Type</th><th>Delivered</th><th>Hosts</th></tr></thead><tbody>${items.map((e) => `<tr><td>${rowButton("education", e.id, e.name)}</td><td>${esc(e.kindLabel)}</td><td>${num(e.count)}</td><td>${e.hosts.length}</td></tr>`).join("")}<tr><td>${rowButton("education", "slides", "Slides.com decks")}</td><td>Slide decks</td><td>${num(deliveredDecks.length)}</td><td>—</td></tr></tbody></table></div>
-        <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Over time</p><h2>All education over time</h2><p class="sub">Delivered sessions per year from 2007 to 2026, with every delivered session listed below.</p></div></div><div class="chart education">${lineChart(yearlySeries, { width: 720, height: 220, color: "#6929c4", label: "All education" })}</div><div class="chart-foot"><span>2007–2026</span><span>${num(activeYears)} active years · ${num(totalDelivered)} delivered</span></div><table class="data-table"><thead><tr><th>Date</th><th>Kind</th><th>Title</th><th>Host</th><th>Group</th></tr></thead><tbody>${records.map((r) => `<tr><td>${esc(String(r.date || r.year || ""))}</td><td>${esc(r.kind)}</td><td>${esc(r.title)}</td><td>${esc(r.host || "—")}</td><td>${esc(r.group)}</td></tr>`).join("")}</tbody></table></div>
-        <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Slides.com decks</p><h2>Views by deck creation year</h2><p class="sub">Current views grouped by deck creation year; historical view counts are not available.</p></div></div><div class="chart education">${lineChart(slidesSeries, { width: 720, height: 220, color: "#6929c4", label: "Slides.com views by deck year" })}</div><div class="chart-foot"><span>2013–2022 deck creation</span><span>${num(totalViews)} current views · ${num(decks.reduce((a, d) => a + d.kudos, 0))} kudos</span></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Views</th></tr></thead><tbody>${decks.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((d) => `<tr><td>${esc(d.createdAt)}</td><td><a href="${esc(d.url)}" target="_blank" rel="noreferrer">${esc(d.title)}</a></td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${num(d.views)}</td></tr>`).join("")}</tbody></table></div>`;
+        <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Over time</p><h2>All education sessions</h2><p class="sub">Delivered, proposed and resource sessions from 2011 to 2026; select any row for its detail page.</p></div></div><div class="chart education">${lineChart(yearlySeries, { width: 720, height: 220, color: "#6929c4", label: "All education" })}</div><div class="chart-foot"><span>2007–2026</span><span>${num(activeYears)} active years · ${num(totalDelivered)} delivered</span></div><table class="data-table"><thead><tr><th>Date</th><th>Kind</th><th>Title</th><th>Host</th><th>Status</th></tr></thead><tbody>${records.map((r) => `<tr><td>${esc(String(r.date || r.year || ""))}</td><td>${esc(r.kind)}</td><td>${rowButton("educationItem", r.id, r.title)}</td><td>${esc(r.host || "—")}</td><td>${esc(r.status || "—")}</td></tr>`).join("")}</tbody></table></div>
+        <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Slides.com decks</p><h2>Views by deck creation year</h2><p class="sub">Current views grouped by deck creation year; historical view counts are not available.</p></div></div><div class="chart education">${lineChart(slidesSeries, { width: 720, height: 220, color: "#6929c4", label: "Slides.com views by deck year" })}</div><div class="chart-foot"><span>2013–2022 deck creation</span><span>${num(totalViews)} current views · ${num(decks.reduce((a, d) => a + d.kudos, 0))} kudos</span></div><table class="data-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Views</th></tr></thead><tbody>${decks.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((d) => `<tr><td>${esc(d.createdAt)}</td><td>${rowButton("slideDeck", d.id, d.title)}</td><td>${esc(d.status === "proposal" ? "proposal not given" : d.status)}</td><td>${num(d.views)}</td></tr>`).join("")}</tbody></table></div>`;
       return;
     }
 
@@ -1188,9 +1723,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     if (metric) { state.metric = metric; state.focusMetric = metric; }
     if (timeframe && (M.incomeTimeframes || []).some((item) => item.id === timeframe)) state.incomeTimeframe = timeframe;
     if (kind && id) {
-      const allowed = new Set(groups.map((g) => g.kind));
-      allowed.add("all");
-      if (allowed.has(kind)) {
+      if (validKinds.has(kind)) {
         state.kind = kind;
         state.id = id;
       }
@@ -1220,9 +1753,24 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     else if (state.kind === "income") renderEcosystem(rec, true);
     else if (state.kind === "codaPack") renderCodaPack(rec);
     else if (state.kind === "education") renderEducation(rec);
+    else if (state.kind === "educationItem") renderEducationItem(rec);
+    else if (state.kind === "slideDeck") renderSlideDeck(rec);
     else if (state.kind === "channel") renderChannel(rec);
     else if (state.kind === "crate") renderCrate(rec);
     else if (state.kind === "video") renderVideo(rec);
+    else if (state.kind === "topic") renderTopic(rec);
+    else if (state.kind === "post") renderPost(rec);
+    else if (state.kind === "twitchVod") renderTwitchVod(rec);
+    else if (state.kind === "twitchClip") renderTwitchClip(rec);
+    else if (state.kind === "gist") renderGist(rec);
+    else if (state.kind === "mediumArticle") renderMediumArticle(rec);
+    else if (state.kind === "blueskyPost") renderBlueskyPost(rec);
+    else if (state.kind === "observation") renderObservation(rec);
+    else if (state.kind === "stackAccount") renderStackAccount(rec);
+    else if (state.kind === "gitlabProject") renderGitlabProject(rec);
+    else if (state.kind === "tideliftPackage") renderTideliftPackage(rec);
+    else if (state.kind === "cloudflareZone") renderCloudflareZone(rec);
+    else if (state.kind === "sponsor") renderSponsor(rec);
     if (state.focusMetric) {
       const target = document.getElementById("metric-" + state.focusMetric);
       if (target) target.scrollIntoView({ block: "start" });

@@ -7,6 +7,7 @@ const indexHtml = read("public/index.html");
 const baluptonHtml = read("public/balupton.html");
 const recordHtml = read("public/record.html");
 const impactDataJs = read("public/impact-data.js");
+const impactDetailDataJs = read("public/impact-detail-data.js");
 const impactCommonJs = read("public/impact-common.js");
 const impactCss = read("public/impact.css");
 const impactJs = read("public/impact.js");
@@ -142,21 +143,49 @@ test("new design data and chart helpers are present", () => {
   assert.ok(!impactJs.includes("ic-tooltip"));
 });
 
-test("repository scope cards lead with repository counts and ordered submetrics", () => {
+test("GitHub and npm scope cards use creations, contributions and associations", () => {
   for (const marker of [
-    '"metric": "repositories"',
-    '"value": "397"',
+    '"id": "npm-creations"',
+    '"id": "npm-contributions"',
+    '"id": "npm-associations"',
+    '"id": "github-creations"',
+    '"id": "github-contributions"',
+    '"id": "github-associations"',
+    '"sub": "270 packages · 8.23B all-time"',
+    '"sub": "164 packages · 8.9B all-time"',
+    '"sub": "43 packages · 32.96B all-time"',
     '"sub": "29,367 contributed commits · 1,115 participated issues · 655 contributors · 23,121 stars"',
-    '"value": "364"',
-    '"sub": "26,535 contributed commits · 1,071 participated issues · 649 contributors · 22,931 stars"',
-    '"id": "repos-contributions"',
     '"sub": "43,903 contributed commits · 969 participated issues · 46,204 contributors · 680,888 stars"',
-    '"seriesNote": "Contributed repositories by creation year, 2009–2026."',
+    '"sub": "4,999 contributed commits · 32 participated issues · 510 contributors · 13,461 stars"',
+    '"name": "npm creations"',
+    '"name": "npm contributions"',
+    '"name": "npm associations"',
+    '"name": "GitHub creations"',
+    '"name": "GitHub contributions"',
+    '"name": "GitHub associations"',
   ]) {
     assert.ok(impactDataJs.includes(marker), marker);
   }
-  const dataMatch = impactDataJs.match(/"id": "repos-owned"[\s\S]*?"seriesNote"/);
-  assert.ok(!dataMatch || !dataMatch[0].includes('"metric": "GitHub stars"'));
+  for (const oldId of ['"id": "npm-bevryme"', '"id": "npm-balupton"', '"id": "repos-owned"', '"id": "repos-bevry"', '"id": "repos-contributions"']) {
+    assert.ok(!impactDataJs.includes(oldId), oldId);
+  }
+});
+
+test("sidebar groups are per ecosystem, capped at five items, and backed by full node data", () => {
+  assert.ok(recordHtml.includes('<script src="/impact-detail-data.js"></script>'));
+  assert.ok(recordHtml.includes("const visible = items.slice(0, 5);"));
+  assert.ok(recordHtml.includes('"top 5 of " + items.length'));
+  assert.ok(!recordHtml.includes("Ecosystems &amp; platforms"));
+  assert.ok(!recordHtml.includes('label: "Ecosystems & platforms"'));
+  for (const marker of ['"npm-creations"', '"npm-contributions"', '"npm-associations"', '"github-creations"', '"github-contributions"', '"github-associations"']) {
+    assert.ok(recordHtml.includes(marker), marker);
+  }
+  for (const marker of ['"kind":"package"', '"kind":"repository"', '"kind":"topic"', '"kind":"post"', '"slideDeckIds"', '"linkedEducationIds"', '"kind":"twitchVod"', '"kind":"twitchClip"', '"kind":"gist"', '"kind":"mediumArticle"', '"kind":"blueskyPost"', '"kind":"observation"', '"kind":"stackAccount"', '"kind":"gitlabProject"', '"kind":"cloudflareZone"', '"kind":"sponsor"']) {
+    assert.ok(impactDetailDataJs.includes(marker), marker);
+  }
+  for (const marker of ["ecosystemNodesHtml", "renderTopic", "renderPost", "renderEducationItem", "renderSlideDeck", "renderTwitchVod", "renderTwitchClip", "renderGist", "renderMediumArticle", "renderBlueskyPost", "renderObservation", "renderStackAccount", "renderGitlabProject", "renderTideliftPackage", "renderCloudflareZone", "renderSponsor"]) {
+    assert.ok(recordHtml.includes(marker), marker);
+  }
 });
 
 test("Rust crates expose metrics, every-crate table and detail data", () => {

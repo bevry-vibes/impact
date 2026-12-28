@@ -11,7 +11,10 @@
     return {
       site: all.sites[site] || all.sites.balupton,
       hero: all.hero[site] || all.hero.balupton,
-      ecosystems: all.ecosystems.filter((eco) => eco.sites.includes(site)),
+      ecosystems: all.ecosystems.filter((eco) => eco.sites.includes(site)).map((eco) => {
+        const override = eco.siteOverrides?.[site];
+        return override ? { ...eco, ...override } : eco;
+      }),
       all,
     };
   };

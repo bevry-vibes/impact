@@ -23,7 +23,7 @@ window.IMPACT_MOCKUP = {
         "sub": "625.4M in last 30 days · 322 packages"
       },
       {
-        "label": "Owned GitHub repositories",
+        "label": "GitHub creations",
         "value": "397",
         "sub": "29,367 contributed commits · 1,115 participated issues · 655 contributors · 23,121 stars"
       },
@@ -45,7 +45,7 @@ window.IMPACT_MOCKUP = {
         "sub": "176.1M in last 30 days · 258 packages"
       },
       {
-        "label": "Bevry repositories",
+        "label": "Bevry GitHub creations",
         "value": "364",
         "sub": "26,535 contributed commits · 1,071 participated issues · 649 contributors · 22,931 stars"
       },
@@ -63,8 +63,8 @@ window.IMPACT_MOCKUP = {
   },
   "ecosystems": [
     {
-      "id": "npm-bevryme",
-      "name": "Bevry npm",
+      "id": "npm-creations",
+      "name": "npm creations",
       "category": "software",
       "sites": [
         "balupton",
@@ -72,129 +72,252 @@ window.IMPACT_MOCKUP = {
       ],
       "metric": "downloads in last 30 days",
       "value": "176.1M",
-      "sub": "258 packages · 8.1B all-time",
+      "sub": "270 packages · 8.23B all-time",
       "series": [
         {
           "label": "2015",
-          "value": 2083156
+          "value": 2088134
         },
         {
           "label": "2016",
-          "value": 7436036
+          "value": 7439030
         },
         {
           "label": "2017",
-          "value": 14864775
+          "value": 14866625
         },
         {
           "label": "2018",
-          "value": 31007195
+          "value": 31012205
         },
         {
           "label": "2019",
-          "value": 47628044
+          "value": 47631356
         },
         {
           "label": "2020",
-          "value": 64717121
+          "value": 64717966
         },
         {
           "label": "2021",
-          "value": 86049520
+          "value": 86050344
         },
         {
           "label": "2022",
-          "value": 80882714
+          "value": 80883606
         },
         {
           "label": "2023",
-          "value": 68834438
+          "value": 68835007
         },
         {
           "label": "2024",
-          "value": 66056918
+          "value": 66057314
         },
         {
           "label": "2025",
-          "value": 81234771
+          "value": 81235181
         },
         {
           "label": "2026",
-          "value": 132778517
+          "value": 134657340
         }
       ],
-      "detail": "Packages maintained by Bevry under @bevryme.",
-      "url": "https://www.npmjs.com/~bevryme"
+      "detail": "npm packages created or maintained by Benjamin Lupton and Bevry.",
+      "url": "https://www.npmjs.com/~bevryme",
+      "siteOverrides": {
+        "bevry": {
+          "value": "176.1M",
+          "sub": "258 packages · 8.1B all-time",
+          "series": [
+            {
+              "label": "2015",
+              "value": 2083156
+            },
+            {
+              "label": "2016",
+              "value": 7436036
+            },
+            {
+              "label": "2017",
+              "value": 14864775
+            },
+            {
+              "label": "2018",
+              "value": 31007195
+            },
+            {
+              "label": "2019",
+              "value": 47628044
+            },
+            {
+              "label": "2020",
+              "value": 64717121
+            },
+            {
+              "label": "2021",
+              "value": 86049520
+            },
+            {
+              "label": "2022",
+              "value": 80882714
+            },
+            {
+              "label": "2023",
+              "value": 68834438
+            },
+            {
+              "label": "2024",
+              "value": 66056918
+            },
+            {
+              "label": "2025",
+              "value": 81234771
+            },
+            {
+              "label": "2026",
+              "value": 132778517
+            }
+          ],
+          "detail": "Packages maintained by Bevry under @bevryme.",
+          "url": "https://www.npmjs.com/~bevryme",
+          "metric": "downloads in last 30 days"
+        }
+      }
     },
     {
-      "id": "npm-balupton",
-      "name": "Associated npm",
+      "id": "npm-contributions",
+      "name": "npm contributions",
       "category": "software",
       "sites": [
         "balupton"
       ],
       "metric": "downloads in last 30 days",
-      "value": "449.4M",
-      "sub": "64 packages · 33.3B all-time",
+      "value": "182.6M",
+      "sub": "164 packages · 8.9B all-time",
       "series": [
         {
           "label": "2015",
-          "value": 14992309
+          "value": 3700332
         },
         {
           "label": "2016",
-          "value": 32961071
+          "value": 9372203
         },
         {
           "label": "2017",
-          "value": 57571130
+          "value": 17124248
         },
         {
           "label": "2018",
-          "value": 105157415
+          "value": 33238802
         },
         {
           "label": "2019",
-          "value": 178012245
+          "value": 49747295
         },
         {
           "label": "2020",
-          "value": 280272096
+          "value": 68026868
         },
         {
           "label": "2021",
-          "value": 364770887
+          "value": 91784658
         },
         {
           "label": "2022",
-          "value": 399662611
+          "value": 89619332
         },
         {
           "label": "2023",
-          "value": 356329706
+          "value": 77094217
         },
         {
           "label": "2024",
-          "value": 293405957
+          "value": 72121273
         },
         {
           "label": "2025",
-          "value": 326267014
+          "value": 88085821
         },
         {
           "label": "2026",
-          "value": 396023568
+          "value": 141558823
         }
       ],
-      "detail": "Associated packages connected to Benjamin Lupton and legacy projects.",
-      "url": "https://www.npmjs.com/~balupton"
+      "detail": "npm packages whose repositories include commits by Benjamin Lupton.",
+      "url": "https://github.com/balupton"
     },
     {
-      "id": "repos-owned",
-      "name": "Owned repositories",
+      "id": "npm-associations",
+      "name": "npm associations",
       "category": "software",
       "sites": [
         "balupton"
+      ],
+      "metric": "downloads in last 30 days",
+      "value": "442.6M",
+      "sub": "43 packages · 32.96B all-time",
+      "series": [
+        {
+          "label": "2015",
+          "value": 13284319
+        },
+        {
+          "label": "2016",
+          "value": 30795093
+        },
+        {
+          "label": "2017",
+          "value": 54999378
+        },
+        {
+          "label": "2018",
+          "value": 102415178
+        },
+        {
+          "label": "2019",
+          "value": 175216441
+        },
+        {
+          "label": "2020",
+          "value": 276400936
+        },
+        {
+          "label": "2021",
+          "value": 358561775
+        },
+        {
+          "label": "2022",
+          "value": 390574585
+        },
+        {
+          "label": "2023",
+          "value": 347849500
+        },
+        {
+          "label": "2024",
+          "value": 287140769
+        },
+        {
+          "label": "2025",
+          "value": 319160102
+        },
+        {
+          "label": "2026",
+          "value": 389872538
+        }
+      ],
+      "detail": "npm packages associated with Benjamin Lupton through shared package ecosystems such as Browserify.",
+      "url": "https://www.npmjs.com/~balupton"
+    },
+    {
+      "id": "github-creations",
+      "name": "GitHub creations",
+      "category": "software",
+      "sites": [
+        "balupton",
+        "bevry"
       ],
       "metric": "repositories",
       "value": "397",
@@ -273,100 +396,95 @@ window.IMPACT_MOCKUP = {
           "value": 397
         }
       ],
-      "detail": "Public repositories owned by Benjamin Lupton and Bevry organisations.",
-      "url": "https://github.com/balupton"
-    },
-    {
-      "id": "repos-bevry",
-      "name": "Bevry creations",
-      "category": "software",
-      "sites": [
-        "balupton",
-        "bevry"
-      ],
-      "metric": "repositories",
-      "value": "364",
-      "sub": "26,535 contributed commits · 1,071 participated issues · 649 contributors · 22,931 stars",
-      "series": [
-        {
-          "label": "2009",
-          "value": 2
-        },
-        {
-          "label": "2010",
-          "value": 18
-        },
-        {
-          "label": "2011",
-          "value": 39
-        },
-        {
-          "label": "2012",
-          "value": 90
-        },
-        {
-          "label": "2013",
-          "value": 179
-        },
-        {
-          "label": "2014",
-          "value": 221
-        },
-        {
-          "label": "2015",
-          "value": 236
-        },
-        {
-          "label": "2016",
-          "value": 249
-        },
-        {
-          "label": "2017",
-          "value": 254
-        },
-        {
-          "label": "2018",
-          "value": 279
-        },
-        {
-          "label": "2019",
-          "value": 292
-        },
-        {
-          "label": "2020",
-          "value": 316
-        },
-        {
-          "label": "2021",
-          "value": 323
-        },
-        {
-          "label": "2022",
-          "value": 325
-        },
-        {
-          "label": "2023",
-          "value": 348
-        },
-        {
-          "label": "2024",
-          "value": 351
-        },
-        {
-          "label": "2025",
-          "value": 353
-        },
-        {
-          "label": "2026",
-          "value": 364
+      "detail": "Non-fork public repositories created across Benjamin Lupton's and Bevry's GitHub organisations.",
+      "url": "https://github.com/balupton",
+      "siteOverrides": {
+        "bevry": {
+          "value": "364",
+          "sub": "26,535 contributed commits · 1,071 participated issues · 649 contributors · 22,931 stars",
+          "series": [
+            {
+              "label": "2009",
+              "value": 2
+            },
+            {
+              "label": "2010",
+              "value": 18
+            },
+            {
+              "label": "2011",
+              "value": 39
+            },
+            {
+              "label": "2012",
+              "value": 90
+            },
+            {
+              "label": "2013",
+              "value": 179
+            },
+            {
+              "label": "2014",
+              "value": 221
+            },
+            {
+              "label": "2015",
+              "value": 236
+            },
+            {
+              "label": "2016",
+              "value": 249
+            },
+            {
+              "label": "2017",
+              "value": 254
+            },
+            {
+              "label": "2018",
+              "value": 279
+            },
+            {
+              "label": "2019",
+              "value": 292
+            },
+            {
+              "label": "2020",
+              "value": 316
+            },
+            {
+              "label": "2021",
+              "value": 323
+            },
+            {
+              "label": "2022",
+              "value": 325
+            },
+            {
+              "label": "2023",
+              "value": 348
+            },
+            {
+              "label": "2024",
+              "value": 351
+            },
+            {
+              "label": "2025",
+              "value": 353
+            },
+            {
+              "label": "2026",
+              "value": 364
+            }
+          ],
+          "detail": "Non-fork public repositories across Bevry's GitHub organisations.",
+          "url": "https://github.com/bevry",
+          "metric": "repositories"
         }
-      ],
-      "detail": "Non-fork public repositories across Bevry's GitHub organisations.",
-      "url": "https://github.com/bevry"
+      }
     },
     {
-      "id": "repos-contributions",
-      "name": "Contributions",
+      "id": "github-contributions",
+      "name": "GitHub contributions",
       "category": "software",
       "sites": [
         "balupton"
@@ -448,8 +566,94 @@ window.IMPACT_MOCKUP = {
           "value": 940
         }
       ],
-      "seriesNote": "Contributed repositories by creation year, 2009–2026.",
-      "detail": "Public repositories with Benjamin Lupton's commits and issues, plus their current contributors and stars.",
+      "detail": "Repositories with Benjamin Lupton's commits and issues, plus their current contributors and stars.",
+      "url": "https://github.com/balupton"
+    },
+    {
+      "id": "github-associations",
+      "name": "GitHub associations",
+      "category": "software",
+      "sites": [
+        "balupton"
+      ],
+      "metric": "repositories",
+      "value": "37",
+      "sub": "4,999 contributed commits · 32 participated issues · 510 contributors · 13,461 stars",
+      "series": [
+        {
+          "label": "2009",
+          "value": 0
+        },
+        {
+          "label": "2010",
+          "value": 0
+        },
+        {
+          "label": "2011",
+          "value": 4
+        },
+        {
+          "label": "2012",
+          "value": 7
+        },
+        {
+          "label": "2013",
+          "value": 22
+        },
+        {
+          "label": "2014",
+          "value": 29
+        },
+        {
+          "label": "2015",
+          "value": 29
+        },
+        {
+          "label": "2016",
+          "value": 30
+        },
+        {
+          "label": "2017",
+          "value": 33
+        },
+        {
+          "label": "2018",
+          "value": 35
+        },
+        {
+          "label": "2019",
+          "value": 36
+        },
+        {
+          "label": "2020",
+          "value": 36
+        },
+        {
+          "label": "2021",
+          "value": 36
+        },
+        {
+          "label": "2022",
+          "value": 37
+        },
+        {
+          "label": "2023",
+          "value": 37
+        },
+        {
+          "label": "2024",
+          "value": 37
+        },
+        {
+          "label": "2025",
+          "value": 37
+        },
+        {
+          "label": "2026",
+          "value": 37
+        }
+      ],
+      "detail": "Repositories associated with Benjamin Lupton through shared package ecosystems such as Browserify, without owned repositories or recorded commits.",
       "url": "https://github.com/balupton"
     },
     {
@@ -5210,11 +5414,12 @@ window.IMPACT_MOCKUP = {
   "siteRanking": {
     "balupton": {
       "software": [
-        "npm-balupton",
-        "npm-bevryme",
-        "repos-owned",
-        "repos-bevry",
-        "repos-contributions",
+        "npm-creations",
+        "npm-contributions",
+        "npm-associations",
+        "github-creations",
+        "github-contributions",
+        "github-associations",
         "gists",
         "coda-packs",
         "gitlab",
@@ -5256,8 +5461,8 @@ window.IMPACT_MOCKUP = {
     },
     "bevry": {
       "software": [
-        "npm-bevryme",
-        "repos-bevry",
+        "npm-creations",
+        "github-creations",
         "coda-packs",
         "crates"
       ],
@@ -12091,7 +12296,7 @@ window.IMPACT_MOCKUP = {
       "note": "Current follower total from Twitch public channel GraphQL; recorded views are current views on remaining public VODs and clips (expired streams and watch time are not public)."
     },
     "contributions": {
-      "id": "repos-contributions",
+      "id": "github-contributions",
       "metrics": {
         "repositories": 940,
         "commitsByBalupton": 43903,
@@ -12965,440 +13170,6 @@ window.IMPACT_MOCKUP = {
     }
   },
   "territoryMetrics": {
-    "npm-bevryme": {
-      "primary": "monthly",
-      "metrics": [
-        {
-          "id": "monthly",
-          "label": "downloads in last 30 days",
-          "value": "176.1M",
-          "note": "Average monthly downloads by year; headline is the latest 30 days.",
-          "series": [
-            {
-              "label": "2015",
-              "value": 2083156
-            },
-            {
-              "label": "2016",
-              "value": 7436036
-            },
-            {
-              "label": "2017",
-              "value": 14864775
-            },
-            {
-              "label": "2018",
-              "value": 31007195
-            },
-            {
-              "label": "2019",
-              "value": 47628044
-            },
-            {
-              "label": "2020",
-              "value": 64717121
-            },
-            {
-              "label": "2021",
-              "value": 86049520
-            },
-            {
-              "label": "2022",
-              "value": 80882714
-            },
-            {
-              "label": "2023",
-              "value": 68834438
-            },
-            {
-              "label": "2024",
-              "value": 66056918
-            },
-            {
-              "label": "2025",
-              "value": 81234771
-            },
-            {
-              "label": "2026",
-              "value": 132778517
-            }
-          ]
-        },
-        {
-          "id": "alltime",
-          "label": "all-time downloads",
-          "value": "8.1B",
-          "note": "Cumulative downloads by year.",
-          "series": [
-            {
-              "label": "2015",
-              "value": 24997877
-            },
-            {
-              "label": "2016",
-              "value": 114230309
-            },
-            {
-              "label": "2017",
-              "value": 292607603
-            },
-            {
-              "label": "2018",
-              "value": 664693938
-            },
-            {
-              "label": "2019",
-              "value": 1236230461
-            },
-            {
-              "label": "2020",
-              "value": 2012835914
-            },
-            {
-              "label": "2021",
-              "value": 3045430154
-            },
-            {
-              "label": "2022",
-              "value": 4016022726
-            },
-            {
-              "label": "2023",
-              "value": 4842035977
-            },
-            {
-              "label": "2024",
-              "value": 5634718991
-            },
-            {
-              "label": "2025",
-              "value": 6609536246
-            },
-            {
-              "label": "2026",
-              "value": 8070099937
-            }
-          ]
-        },
-        {
-          "id": "packages",
-          "label": "packages",
-          "value": "258",
-          "note": "Package count by year.",
-          "series": [
-            {
-              "label": "2011",
-              "value": 14
-            },
-            {
-              "label": "2012",
-              "value": 54
-            },
-            {
-              "label": "2013",
-              "value": 114
-            },
-            {
-              "label": "2014",
-              "value": 145
-            },
-            {
-              "label": "2015",
-              "value": 157
-            },
-            {
-              "label": "2016",
-              "value": 164
-            },
-            {
-              "label": "2017",
-              "value": 167
-            },
-            {
-              "label": "2018",
-              "value": 192
-            },
-            {
-              "label": "2019",
-              "value": 202
-            },
-            {
-              "label": "2020",
-              "value": 219
-            },
-            {
-              "label": "2021",
-              "value": 232
-            },
-            {
-              "label": "2022",
-              "value": 234
-            },
-            {
-              "label": "2023",
-              "value": 256
-            },
-            {
-              "label": "2024",
-              "value": 258
-            },
-            {
-              "label": "2025",
-              "value": 258
-            },
-            {
-              "label": "2026",
-              "value": 258
-            }
-          ]
-        }
-      ]
-    },
-    "repos-owned": {
-      "primary": "stars",
-      "metrics": [
-        {
-          "id": "stars",
-          "label": "GitHub stars",
-          "value": "23,121",
-          "note": "Current stars grouped by repository creation year.",
-          "series": [
-            {
-              "label": "2009",
-              "value": 106
-            },
-            {
-              "label": "2010",
-              "value": 993
-            },
-            {
-              "label": "2011",
-              "value": 17809
-            },
-            {
-              "label": "2012",
-              "value": 18382
-            },
-            {
-              "label": "2013",
-              "value": 21787
-            },
-            {
-              "label": "2014",
-              "value": 22002
-            },
-            {
-              "label": "2015",
-              "value": 22203
-            },
-            {
-              "label": "2016",
-              "value": 22313
-            },
-            {
-              "label": "2017",
-              "value": 22725
-            },
-            {
-              "label": "2018",
-              "value": 22853
-            },
-            {
-              "label": "2019",
-              "value": 22910
-            },
-            {
-              "label": "2020",
-              "value": 23034
-            },
-            {
-              "label": "2021",
-              "value": 23067
-            },
-            {
-              "label": "2022",
-              "value": 23082
-            },
-            {
-              "label": "2023",
-              "value": 23111
-            },
-            {
-              "label": "2024",
-              "value": 23112
-            },
-            {
-              "label": "2025",
-              "value": 23113
-            },
-            {
-              "label": "2026",
-              "value": 23121
-            }
-          ]
-        },
-        {
-          "id": "repositories",
-          "label": "repositories",
-          "value": "397",
-          "note": "Repositories by creation year.",
-          "series": [
-            {
-              "label": "2009",
-              "value": 2
-            },
-            {
-              "label": "2010",
-              "value": 18
-            },
-            {
-              "label": "2011",
-              "value": 41
-            },
-            {
-              "label": "2012",
-              "value": 94
-            },
-            {
-              "label": "2013",
-              "value": 187
-            },
-            {
-              "label": "2014",
-              "value": 234
-            },
-            {
-              "label": "2015",
-              "value": 250
-            },
-            {
-              "label": "2016",
-              "value": 267
-            },
-            {
-              "label": "2017",
-              "value": 273
-            },
-            {
-              "label": "2018",
-              "value": 304
-            },
-            {
-              "label": "2019",
-              "value": 317
-            },
-            {
-              "label": "2020",
-              "value": 343
-            },
-            {
-              "label": "2021",
-              "value": 353
-            },
-            {
-              "label": "2022",
-              "value": 356
-            },
-            {
-              "label": "2023",
-              "value": 380
-            },
-            {
-              "label": "2024",
-              "value": 383
-            },
-            {
-              "label": "2025",
-              "value": 386
-            },
-            {
-              "label": "2026",
-              "value": 397
-            }
-          ]
-        },
-        {
-          "id": "contributors",
-          "label": "contributors",
-          "value": "655",
-          "note": "Contributors grouped by repository creation year.",
-          "series": [
-            {
-              "label": "2009",
-              "value": 1
-            },
-            {
-              "label": "2010",
-              "value": 10
-            },
-            {
-              "label": "2011",
-              "value": 123
-            },
-            {
-              "label": "2012",
-              "value": 255
-            },
-            {
-              "label": "2013",
-              "value": 616
-            },
-            {
-              "label": "2014",
-              "value": 622
-            },
-            {
-              "label": "2015",
-              "value": 631
-            },
-            {
-              "label": "2016",
-              "value": 631
-            },
-            {
-              "label": "2017",
-              "value": 632
-            },
-            {
-              "label": "2018",
-              "value": 636
-            },
-            {
-              "label": "2019",
-              "value": 636
-            },
-            {
-              "label": "2020",
-              "value": 641
-            },
-            {
-              "label": "2021",
-              "value": 641
-            },
-            {
-              "label": "2022",
-              "value": 642
-            },
-            {
-              "label": "2023",
-              "value": 654
-            },
-            {
-              "label": "2024",
-              "value": 654
-            },
-            {
-              "label": "2025",
-              "value": 655
-            },
-            {
-              "label": "2026",
-              "value": 655
-            }
-          ]
-        }
-      ]
-    },
     "coda-packs": {
       "primary": "releases",
       "metrics": [
@@ -13843,6 +13614,770 @@ window.IMPACT_MOCKUP = {
             {
               "label": "2021",
               "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "npm-creations": {
+      "primary": "monthly",
+      "metrics": [
+        {
+          "id": "monthly",
+          "label": "downloads in last 30 days",
+          "value": "176.1M",
+          "note": "Average monthly downloads by year; headline is the latest 30 days.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 2088134
+            },
+            {
+              "label": "2016",
+              "value": 7439030
+            },
+            {
+              "label": "2017",
+              "value": 14866625
+            },
+            {
+              "label": "2018",
+              "value": 31012205
+            },
+            {
+              "label": "2019",
+              "value": 47631356
+            },
+            {
+              "label": "2020",
+              "value": 64717966
+            },
+            {
+              "label": "2021",
+              "value": 86050344
+            },
+            {
+              "label": "2022",
+              "value": 80883606
+            },
+            {
+              "label": "2023",
+              "value": 68835007
+            },
+            {
+              "label": "2024",
+              "value": 66057314
+            },
+            {
+              "label": "2025",
+              "value": 81235181
+            },
+            {
+              "label": "2026",
+              "value": 134657340
+            }
+          ]
+        },
+        {
+          "id": "alltime",
+          "label": "all-time downloads",
+          "value": "8.23B",
+          "note": "Cumulative downloads by year.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 25057610
+            },
+            {
+              "label": "2016",
+              "value": 114325965
+            },
+            {
+              "label": "2017",
+              "value": 292725465
+            },
+            {
+              "label": "2018",
+              "value": 664871929
+            },
+            {
+              "label": "2019",
+              "value": 1236448203
+            },
+            {
+              "label": "2020",
+              "value": 2013063791
+            },
+            {
+              "label": "2021",
+              "value": 3045667920
+            },
+            {
+              "label": "2022",
+              "value": 4016271197
+            },
+            {
+              "label": "2023",
+              "value": 4842291275
+            },
+            {
+              "label": "2024",
+              "value": 5634979043
+            },
+            {
+              "label": "2025",
+              "value": 6609801213
+            },
+            {
+              "label": "2026",
+              "value": 8225689290
+            }
+          ]
+        },
+        {
+          "id": "packages",
+          "label": "packages",
+          "value": "270",
+          "note": "Package count by first release year.",
+          "series": [
+            {
+              "label": "2011",
+              "value": 16
+            },
+            {
+              "label": "2012",
+              "value": 60
+            },
+            {
+              "label": "2013",
+              "value": 123
+            },
+            {
+              "label": "2014",
+              "value": 154
+            },
+            {
+              "label": "2015",
+              "value": 167
+            },
+            {
+              "label": "2016",
+              "value": 176
+            },
+            {
+              "label": "2017",
+              "value": 179
+            },
+            {
+              "label": "2018",
+              "value": 204
+            },
+            {
+              "label": "2019",
+              "value": 214
+            },
+            {
+              "label": "2020",
+              "value": 231
+            },
+            {
+              "label": "2021",
+              "value": 244
+            },
+            {
+              "label": "2022",
+              "value": 246
+            },
+            {
+              "label": "2023",
+              "value": 268
+            },
+            {
+              "label": "2024",
+              "value": 270
+            }
+          ]
+        }
+      ]
+    },
+    "npm-contributions": {
+      "primary": "monthly",
+      "metrics": [
+        {
+          "id": "monthly",
+          "label": "downloads in last 30 days",
+          "value": "182.6M",
+          "note": "Average monthly downloads by year; headline is the latest 30 days.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 3700332
+            },
+            {
+              "label": "2016",
+              "value": 9372203
+            },
+            {
+              "label": "2017",
+              "value": 17124248
+            },
+            {
+              "label": "2018",
+              "value": 33238802
+            },
+            {
+              "label": "2019",
+              "value": 49747295
+            },
+            {
+              "label": "2020",
+              "value": 68026868
+            },
+            {
+              "label": "2021",
+              "value": 91784658
+            },
+            {
+              "label": "2022",
+              "value": 89619332
+            },
+            {
+              "label": "2023",
+              "value": 77094217
+            },
+            {
+              "label": "2024",
+              "value": 72121273
+            },
+            {
+              "label": "2025",
+              "value": 88085821
+            },
+            {
+              "label": "2026",
+              "value": 141558823
+            }
+          ]
+        },
+        {
+          "id": "alltime",
+          "label": "all-time downloads",
+          "value": "8.9B",
+          "note": "Cumulative downloads by year.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 44403989
+            },
+            {
+              "label": "2016",
+              "value": 156870423
+            },
+            {
+              "label": "2017",
+              "value": 362361401
+            },
+            {
+              "label": "2018",
+              "value": 761227021
+            },
+            {
+              "label": "2019",
+              "value": 1358194555
+            },
+            {
+              "label": "2020",
+              "value": 2174516972
+            },
+            {
+              "label": "2021",
+              "value": 3275932866
+            },
+            {
+              "label": "2022",
+              "value": 4351364847
+            },
+            {
+              "label": "2023",
+              "value": 5276495453
+            },
+            {
+              "label": "2024",
+              "value": 6141950730
+            },
+            {
+              "label": "2025",
+              "value": 7198980579
+            },
+            {
+              "label": "2026",
+              "value": 8897686456
+            }
+          ]
+        },
+        {
+          "id": "packages",
+          "label": "packages",
+          "value": "164",
+          "note": "Package count by first release year.",
+          "series": [
+            {
+              "label": "2011",
+              "value": 8
+            },
+            {
+              "label": "2012",
+              "value": 35
+            },
+            {
+              "label": "2013",
+              "value": 70
+            },
+            {
+              "label": "2014",
+              "value": 80
+            },
+            {
+              "label": "2015",
+              "value": 88
+            },
+            {
+              "label": "2016",
+              "value": 91
+            },
+            {
+              "label": "2017",
+              "value": 92
+            },
+            {
+              "label": "2018",
+              "value": 114
+            },
+            {
+              "label": "2019",
+              "value": 123
+            },
+            {
+              "label": "2020",
+              "value": 132
+            },
+            {
+              "label": "2021",
+              "value": 141
+            },
+            {
+              "label": "2023",
+              "value": 163
+            },
+            {
+              "label": "2024",
+              "value": 164
+            }
+          ]
+        }
+      ]
+    },
+    "npm-associations": {
+      "primary": "monthly",
+      "metrics": [
+        {
+          "id": "monthly",
+          "label": "downloads in last 30 days",
+          "value": "442.6M",
+          "note": "Average monthly downloads by year; headline is the latest 30 days.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 13284319
+            },
+            {
+              "label": "2016",
+              "value": 30795093
+            },
+            {
+              "label": "2017",
+              "value": 54999378
+            },
+            {
+              "label": "2018",
+              "value": 102415178
+            },
+            {
+              "label": "2019",
+              "value": 175216441
+            },
+            {
+              "label": "2020",
+              "value": 276400936
+            },
+            {
+              "label": "2021",
+              "value": 358561775
+            },
+            {
+              "label": "2022",
+              "value": 390574585
+            },
+            {
+              "label": "2023",
+              "value": 347849500
+            },
+            {
+              "label": "2024",
+              "value": 287140769
+            },
+            {
+              "label": "2025",
+              "value": 319160102
+            },
+            {
+              "label": "2026",
+              "value": 389872538
+            }
+          ]
+        },
+        {
+          "id": "alltime",
+          "label": "all-time downloads",
+          "value": "32.96B",
+          "note": "Cumulative downloads by year.",
+          "series": [
+            {
+              "label": "2015",
+              "value": 159411828
+            },
+            {
+              "label": "2016",
+              "value": 528952941
+            },
+            {
+              "label": "2017",
+              "value": 1188945482
+            },
+            {
+              "label": "2018",
+              "value": 2417927614
+            },
+            {
+              "label": "2019",
+              "value": 4520524906
+            },
+            {
+              "label": "2020",
+              "value": 7837336137
+            },
+            {
+              "label": "2021",
+              "value": 12140077432
+            },
+            {
+              "label": "2022",
+              "value": 16826972452
+            },
+            {
+              "label": "2023",
+              "value": 21001166456
+            },
+            {
+              "label": "2024",
+              "value": 24446855683
+            },
+            {
+              "label": "2025",
+              "value": 28276776910
+            },
+            {
+              "label": "2026",
+              "value": 32955247369
+            }
+          ]
+        },
+        {
+          "id": "packages",
+          "label": "packages",
+          "value": "43",
+          "note": "Package count by first release year.",
+          "series": [
+            {
+              "label": "2011",
+              "value": 4
+            },
+            {
+              "label": "2012",
+              "value": 8
+            },
+            {
+              "label": "2013",
+              "value": 22
+            },
+            {
+              "label": "2014",
+              "value": 34
+            },
+            {
+              "label": "2016",
+              "value": 35
+            },
+            {
+              "label": "2017",
+              "value": 38
+            },
+            {
+              "label": "2018",
+              "value": 40
+            },
+            {
+              "label": "2019",
+              "value": 41
+            },
+            {
+              "label": "2022",
+              "value": 43
+            }
+          ]
+        }
+      ]
+    },
+    "github-creations": {
+      "primary": "stars",
+      "metrics": [
+        {
+          "id": "stars",
+          "label": "GitHub stars",
+          "value": "23,121",
+          "note": "Current stars grouped by repository creation year.",
+          "series": [
+            {
+              "label": "2009",
+              "value": 106
+            },
+            {
+              "label": "2010",
+              "value": 993
+            },
+            {
+              "label": "2011",
+              "value": 17809
+            },
+            {
+              "label": "2012",
+              "value": 18382
+            },
+            {
+              "label": "2013",
+              "value": 21787
+            },
+            {
+              "label": "2014",
+              "value": 22002
+            },
+            {
+              "label": "2015",
+              "value": 22203
+            },
+            {
+              "label": "2016",
+              "value": 22313
+            },
+            {
+              "label": "2017",
+              "value": 22725
+            },
+            {
+              "label": "2018",
+              "value": 22853
+            },
+            {
+              "label": "2019",
+              "value": 22910
+            },
+            {
+              "label": "2020",
+              "value": 23034
+            },
+            {
+              "label": "2021",
+              "value": 23067
+            },
+            {
+              "label": "2022",
+              "value": 23082
+            },
+            {
+              "label": "2023",
+              "value": 23111
+            },
+            {
+              "label": "2024",
+              "value": 23112
+            },
+            {
+              "label": "2025",
+              "value": 23113
+            },
+            {
+              "label": "2026",
+              "value": 23121
+            }
+          ]
+        },
+        {
+          "id": "repositories",
+          "label": "repositories",
+          "value": "397",
+          "note": "Repositories by creation year.",
+          "series": [
+            {
+              "label": "2009",
+              "value": 2
+            },
+            {
+              "label": "2010",
+              "value": 18
+            },
+            {
+              "label": "2011",
+              "value": 41
+            },
+            {
+              "label": "2012",
+              "value": 94
+            },
+            {
+              "label": "2013",
+              "value": 187
+            },
+            {
+              "label": "2014",
+              "value": 234
+            },
+            {
+              "label": "2015",
+              "value": 250
+            },
+            {
+              "label": "2016",
+              "value": 267
+            },
+            {
+              "label": "2017",
+              "value": 273
+            },
+            {
+              "label": "2018",
+              "value": 304
+            },
+            {
+              "label": "2019",
+              "value": 317
+            },
+            {
+              "label": "2020",
+              "value": 343
+            },
+            {
+              "label": "2021",
+              "value": 353
+            },
+            {
+              "label": "2022",
+              "value": 356
+            },
+            {
+              "label": "2023",
+              "value": 380
+            },
+            {
+              "label": "2024",
+              "value": 383
+            },
+            {
+              "label": "2025",
+              "value": 386
+            },
+            {
+              "label": "2026",
+              "value": 397
+            }
+          ]
+        },
+        {
+          "id": "contributors",
+          "label": "contributors",
+          "value": "655",
+          "note": "Contributors grouped by repository creation year.",
+          "series": [
+            {
+              "label": "2009",
+              "value": 1
+            },
+            {
+              "label": "2010",
+              "value": 10
+            },
+            {
+              "label": "2011",
+              "value": 123
+            },
+            {
+              "label": "2012",
+              "value": 255
+            },
+            {
+              "label": "2013",
+              "value": 616
+            },
+            {
+              "label": "2014",
+              "value": 622
+            },
+            {
+              "label": "2015",
+              "value": 631
+            },
+            {
+              "label": "2016",
+              "value": 631
+            },
+            {
+              "label": "2017",
+              "value": 632
+            },
+            {
+              "label": "2018",
+              "value": 636
+            },
+            {
+              "label": "2019",
+              "value": 636
+            },
+            {
+              "label": "2020",
+              "value": 641
+            },
+            {
+              "label": "2021",
+              "value": 641
+            },
+            {
+              "label": "2022",
+              "value": 642
+            },
+            {
+              "label": "2023",
+              "value": 654
+            },
+            {
+              "label": "2024",
+              "value": 654
+            },
+            {
+              "label": "2025",
+              "value": 655
+            },
+            {
+              "label": "2026",
+              "value": 655
             }
           ]
         }

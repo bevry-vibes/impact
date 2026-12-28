@@ -427,8 +427,8 @@
     const forumRows = (d.discourse.topTopics || []).slice(0, 5).map((topic) => [topic.title, num(topic.posts), compact(topic.views), num(topic.likes)]);
     const zoneRows = d.cloudflare.zoneList.slice().sort((a, b) => (b.requests || 0) - (a.requests || 0)).slice(0, 4).map((zone) => [zone.name, num(zone.requests), num(zone.pageViews), num(zone.avgDailyUniques)]);
     const links = {
-      npm: `/record?kind=ecosystem&id=${state.site === "bevry" ? "npm-bevryme" : "npm-balupton"}`,
-      repos: `/record?kind=ecosystem&id=${state.site === "bevry" ? "repos-bevry" : "repos-owned"}`,
+      npm: state.site === "bevry" ? "/record?kind=ecosystem&id=npm-creations" : "/record?kind=all&id=packages",
+      repos: state.site === "bevry" ? "/record?kind=ecosystem&id=github-creations" : "/record?kind=all&id=repositories",
       youtube: "/record?kind=all&id=channels",
       forum: "/record?kind=ecosystem&id=discourse",
       cloudflare: "/record?kind=ecosystem&id=cloudflare",
@@ -479,8 +479,8 @@
       $("hero-lede").textContent = "Verified public data for packages, repositories, talks, community, reach and income.";
     }
     const statLinks = state.site === "bevry"
-      ? ["/record?kind=ecosystem&id=npm-bevryme", "/record?kind=ecosystem&id=repos-bevry", "/record?kind=ecosystem&id=discourse", "/record?kind=ecosystem&id=youtube"]
-      : ["/record?kind=ecosystem&id=npm-balupton", "/record?kind=ecosystem&id=repos-owned", "/record?kind=ecosystem&id=discourse", "/record?kind=all&id=education"];
+      ? ["/record?kind=ecosystem&id=npm-creations", "/record?kind=ecosystem&id=github-creations", "/record?kind=ecosystem&id=discourse", "/record?kind=ecosystem&id=youtube"]
+      : ["/record?kind=all&id=packages", "/record?kind=ecosystem&id=github-creations", "/record?kind=ecosystem&id=discourse", "/record?kind=all&id=education"];
     $("hero-stats").innerHTML = view.hero.map((item, index) => `<a class="stat" href="${esc(statLinks[index] || "/record")}"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></a>`).join("");
     renderDetails(view);
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
