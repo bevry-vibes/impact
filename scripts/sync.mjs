@@ -2695,6 +2695,7 @@ export async function syncCloudflare(now = new Date(), previous = null) {
     const toDate = end.toISOString().slice(0, 10);
     const fromDate = start.toISOString().slice(0, 10);
     const days = 28;
+    const dateMs = (value) => Date.parse(`${value}T00:00:00Z`);
     const graphql = async (cacheKey, query, variables) => {
       const { data } = await fetchJson(`${CLOUDFLARE_API}/graphql`, {
         method: "POST",
@@ -2705,34 +2706,147 @@ export async function syncCloudflare(now = new Date(), previous = null) {
       if (data?.errors?.length) throw new Error(`Cloudflare GraphQL error: ${String(data.errors[0]?.message || "unknown").slice(0, 180)}`);
       return data?.data?.viewer;
     };
+    const zoneQuery = "query($zoneTag:String!,$from:Date!,$to:Date!){viewer{zones(filter:{zoneTag:$zoneTag}){httpRequests1dGroups(limit:1000,filter:{date_geq:$from,date_leq:$to}){dimensions{date} sum{requests pageViews bytes} uniq{uniques}}}}}";
+    const fillSeriesGaps = (series) => {
+      if (!series.length) return [];
+      const byDate = new Map(series.map((day) => [day.date, day]));
+      const out = [];
+      const first = dateMs(series[0].date);
+      const last = dateMs(series.at(-1).date);
+      for (let time = first; time <= last; time += DAY_MS) {
+        const date = new Date(time).toISOString().slice(0, 10);
+        out.push(byDate.get(date) || { date, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 });
+      }
+      return out;
+    };
+    const parseGroups = (groups) => {
+      const byDate = new Map();
+      for (const group of groups || []) {
+        const date = group.dimensions?.date;
+        if (!date) continue;
+        byDate.set(date, {
+          date,
+          requests: Number(group.sum?.requests) || 0,
+          pageViews: Number(group.sum?.pageViews) || 0,
+          bytes: Number(group.sum?.bytes) || 0,
+          uniqueVisitorDays: Number(group.uniq?.uniques) || 0,
+        });
+      }
+      return fillSeriesGaps([...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)));
+    };
+    const fetchZoneHistory = async (zone) => {
+      const candidates = [363, 360, 357, 350, 343, 336, 329];
+      let lastError = null;
+      for (const backDays of candidates) {
+        const historyStart = new Date(end.getTime() - backDays * DAY_MS).toISOString().slice(0, 10);
+        try {
+          const viewer = await graphql(
+            `zone:${zone.id}:history:${historyStart}:${toDate}`,
+            zoneQuery,
+            { zoneTag: zone.id, from: historyStart, to: toDate },
+          );
+          const series = parseGroups(viewer?.zones?.[0]?.httpRequests1dGroups || []);
+          if (series.length) return { series, from: historyStart, to: toDate, requestedDays: backDays + 1 };
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      if (lastError) throw lastError;
+      return { series: [], from: toDate, to: toDate, requestedDays: 1 };
+    };
 
+    const newZoneSeries = new Map();
+    for (const zone of zones) {
+      const fetched = await fetchZoneHistory(zone);
+      newZoneSeries.set(zone.name, fetched.series);
+    }
+
+    // Merge previous stored history with freshly fetched days so days that roll out of
+    // Cloudflare's free retention window remain preserved in the snapshot.
+    const previousHistory = previous?.cloudflare?.history || null;
+    const previousDaily = new Map((previousHistory?.series?.daily || []).map((day) => [day.date, day]));
+    const previousZoneByName = new Map((previousHistory?.zones || []).map((zone) => [zone.name, zone]));
+    const mergedZoneSeries = new Map();
+    for (const zone of zones) {
+      const byDate = new Map();
+      for (const day of previousZoneByName.get(zone.name)?.series || []) if (day?.date) byDate.set(day.date, { ...day });
+      for (const day of newZoneSeries.get(zone.name) || []) if (day?.date) byDate.set(day.date, { ...day });
+      mergedZoneSeries.set(zone.name, fillSeriesGaps([...byDate.values()].sort((a, b) => a.date.localeCompare(b.date))));
+    }
+    const allHistoryDates = new Set([...previousDaily.keys()]);
+    for (const series of newZoneSeries.values()) for (const day of series) allHistoryDates.add(day.date);
+    const historyDaily = [];
+    for (const date of [...allHistoryDates].sort()) {
+      if (newZoneSeries.size && [...newZoneSeries.values()].some((series) => series.some((day) => day.date === date))) {
+        const day = { date, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
+        for (const zone of zones) {
+          const match = (newZoneSeries.get(zone.name) || []).find((entry) => entry.date === date);
+          if (match) {
+            day.requests += match.requests;
+            day.pageViews += match.pageViews;
+            day.bytes += match.bytes;
+            day.uniqueVisitorDays += match.uniqueVisitorDays;
+          }
+        }
+        historyDaily.push(day);
+      } else if (previousDaily.has(date)) {
+        historyDaily.push(previousDaily.get(date));
+      }
+    }
+    const historyFrom = historyDaily[0]?.date || fromDate;
+    const historyTo = historyDaily.at(-1)?.date || toDate;
+    const historyDays = Math.max(1, Math.round((dateMs(historyTo) - dateMs(historyFrom)) / DAY_MS) + 1);
+    const historyTotals = {
+      zones: zones.length,
+      requests: historyDaily.reduce((sum, day) => sum + (Number(day.requests) || 0), 0),
+      pageViews: historyDaily.reduce((sum, day) => sum + (Number(day.pageViews) || 0), 0),
+      bytes: historyDaily.reduce((sum, day) => sum + (Number(day.bytes) || 0), 0),
+      uniqueVisitorDays: historyDaily.reduce((sum, day) => sum + (Number(day.uniqueVisitorDays) || 0), 0),
+    };
+    const zoneHistory = zones.map((zone) => {
+      const series = mergedZoneSeries.get(zone.name) || [];
+      const totals = {
+        requests: series.reduce((sum, day) => sum + (Number(day.requests) || 0), 0),
+        pageViews: series.reduce((sum, day) => sum + (Number(day.pageViews) || 0), 0),
+        bytes: series.reduce((sum, day) => sum + (Number(day.bytes) || 0), 0),
+        uniqueVisitorDays: series.reduce((sum, day) => sum + (Number(day.uniqueVisitorDays) || 0), 0),
+      };
+      const peakDay = series.reduce((best, day) => (!best || (Number(day.requests) || 0) > (Number(best.requests) || 0) ? day : best), null);
+      const zoneFrom = series[0]?.date || historyFrom;
+      const zoneTo = series.at(-1)?.date || historyTo;
+      const zoneDays = Math.max(1, Math.round((dateMs(zoneTo) - dateMs(zoneFrom)) / DAY_MS) + 1);
+      return {
+        name: zone.name,
+        id: zone.id,
+        from: zoneFrom,
+        to: zoneTo,
+        days: zoneDays,
+        recordedDays: series.length,
+        activeDays: series.filter((day) => (Number(day.requests) || 0) > 0).length,
+        ...totals,
+        averageDailyUniqueVisitors: Math.round(totals.uniqueVisitorDays / zoneDays),
+        peakDay: peakDay ? { date: peakDay.date, requests: Number(peakDay.requests) || 0, pageViews: Number(peakDay.pageViews) || 0 } : null,
+        series,
+      };
+    }).sort((a, b) => b.requests - a.requests);
+
+    // Existing 28-day window metrics are derived from the same fetched series.
     const dailyMap = new Map();
     const zoneSummaries = [];
     for (const zone of zones) {
-      const viewer = await graphql(
-        `zone:${zone.id}:${fromDate}:${toDate}`,
-        "query($zoneTag:String!,$from:Date!,$to:Date!){viewer{zones(filter:{zoneTag:$zoneTag}){httpRequests1dGroups(limit:100,filter:{date_geq:$from,date_leq:$to}){dimensions{date} sum{requests pageViews bytes} uniq{uniques}}}}}",
-        { zoneTag: zone.id, from: fromDate, to: toDate },
-      );
-      const groups = viewer?.zones?.[0]?.httpRequests1dGroups || [];
+      const groups = (newZoneSeries.get(zone.name) || []).filter((day) => day.date >= fromDate && day.date <= toDate);
       const summary = { name: zone.name, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
-      for (const group of groups) {
-        const date = group.dimensions?.date;
-        if (!date) continue;
-        const requests = Number(group.sum?.requests) || 0;
-        const pageViews = Number(group.sum?.pageViews) || 0;
-        const bytes = Number(group.sum?.bytes) || 0;
-        const uniques = Number(group.uniq?.uniques) || 0;
-        summary.requests += requests;
-        summary.pageViews += pageViews;
-        summary.bytes += bytes;
-        summary.uniqueVisitorDays += uniques;
-        const day = dailyMap.get(date) || { date, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
-        day.requests += requests;
-        day.pageViews += pageViews;
-        day.bytes += bytes;
-        day.uniqueVisitorDays += uniques;
-        dailyMap.set(date, day);
+      for (const day of groups) {
+        summary.requests += day.requests;
+        summary.pageViews += day.pageViews;
+        summary.bytes += day.bytes;
+        summary.uniqueVisitorDays += day.uniqueVisitorDays;
+        const aggregate = dailyMap.get(day.date) || { date: day.date, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
+        aggregate.requests += day.requests;
+        aggregate.pageViews += day.pageViews;
+        aggregate.bytes += day.bytes;
+        aggregate.uniqueVisitorDays += day.uniqueVisitorDays;
+        dailyMap.set(day.date, aggregate);
       }
       zoneSummaries.push(summary);
     }
@@ -2784,24 +2898,31 @@ export async function syncCloudflare(now = new Date(), previous = null) {
       series: { daily },
       zones: zoneSummaries.sort((a, b) => b.requests - a.requests),
       worker,
+      history: {
+        period: { from: historyFrom, to: historyTo, days: historyDays },
+        metrics: {
+          ...historyTotals,
+          averageDailyUniqueVisitors: Math.round(historyTotals.uniqueVisitorDays / historyDays),
+        },
+        series: { daily: historyDaily },
+        zones: zoneHistory,
+      },
       methodology: {
         requests: "Sum of Cloudflare zone HTTP requests across active zones for the 28-day window.",
         pageViews: "Sum of Cloudflare zone page views across active zones for the 28-day window.",
         uniques: "Cloudflare reports one uniq count per zone per day. uniqueVisitorDays sums those daily counts across zones; averageDailyUniqueVisitors divides by the 28 days.",
+        history: "Cloudflare httpRequests1dGroups daily zone analytics over the maximum available retention window (up to 52 weeks), merged with previously stored days so older history persists as the retention window rolls forward.",
         worker: "Workers analytics for the impact script across the same 28-day window, when the token can read account analytics.",
       },
     };
-    console.log(`  cloudflare: zones=${totals.zones} requests=${totals.requests} pageViews=${totals.pageViews} avgDailyUniques=${result.metrics.averageDailyUniqueVisitors}`);
+    console.log(`  cloudflare: zones=${totals.zones} requests=${totals.requests} pageViews=${totals.pageViews} avgDailyUniques=${result.metrics.averageDailyUniqueVisitors} historyDays=${historyDays} historyRequests=${historyTotals.requests}`);
     return result;
   } catch (error) {
     console.warn(`  cloudflare sync failed: ${error?.message || error}`);
     if (previous?.cloudflare) return { ...previous.cloudflare, reusedPreviousSnapshot: true };
     return null;
   }
-}
-
-
-function roundMoney(value) {
+}function roundMoney(value) {
   return Math.round((Number(value) || 0) * 100) / 100;
 }
 
@@ -3550,7 +3671,7 @@ export async function buildSnapshot(now = new Date(), options = {}) {
       {
         id: "cloudflare.com",
         url: "https://www.cloudflare.com",
-        note: "Cloudflare zone HTTP analytics across active Bevry domains and impact Worker invocations over the latest 28 days",
+        note: "Cloudflare zone HTTP analytics across active Bevry domains and impact Worker invocations over the latest 28 days, plus up to 52 weeks of historical daily domain analytics merged across syncs",
       },
       {
         id: "bevry.me/fund",

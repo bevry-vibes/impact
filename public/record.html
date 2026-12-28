@@ -1026,7 +1026,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     }
     if (id === "cloudflare") {
       const items = (D.cloudflareZones || []).slice().sort((a, b) => (Number(b.requests) || 0) - (Number(a.requests) || 0));
-      return ecoNodeTableHtml(`Tracked domains (${items.length})`, "Cloudflare analytics by domain.", ["Domain", "Requests", "Page views", "Bytes", "Unique visitor days"], items.map((z) => [rowButton("cloudflareZone", z.id, z.name), compact(z.requests), compact(z.pageViews), compact(z.bytes), compact(z.uniqueVisitorDays)]));
+      return ecoNodeTableHtml(`Tracked domains (${items.length})`, "Cloudflare analytics across every recorded day, including history and 28-day context. Select a domain for its daily history.", ["Domain", "Days", "Requests", "Page views", "Avg daily uniques", "Bytes", "Peak day"], items.map((z) => [rowButton("cloudflareZone", z.id, z.name), num(z.days), compact(z.requests), compact(z.pageViews), num(z.averageDailyUniqueVisitors), compact(z.bytes), z.peakDay ? esc(z.peakDay.date) : "—"]));
     }
     if (id === "sponsors-github" || id === "sponsors-opencollective") {
       const provider = id === "sponsors-github" ? "github" : "opencollective";
@@ -1038,7 +1038,34 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       return ecoNodeTableHtml(`TideLift packages (${items.length})`, "Historical TideLift package income snapshot.", ["Package", "Platform", "Estimated monthly income"], items.map((p) => [rowButton("tideliftPackage", p.id, p.name), esc(p.platform || "—"), fmtMoney(p.estimatedMonthlyIncomeCents)]));
     }
     return "";
-  }  function renderEcosystem(eco, isIncome) {
+  }  function cloudflareMonthlyRows(series) {
+    const byMonth = new Map();
+    for (const day of series || []) {
+      const month = String(day.date || "").slice(0, 7);
+      if (!month) continue;
+      const current = byMonth.get(month) || { month, days: 0, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
+      current.days += 1;
+      current.requests += Number(day.requests) || 0;
+      current.pageViews += Number(day.pageViews) || 0;
+      current.bytes += Number(day.bytes) || 0;
+      current.uniqueVisitorDays += Number(day.uniqueVisitorDays) || 0;
+      byMonth.set(month, current);
+    }
+    return [...byMonth.values()].sort((a, b) => a.month.localeCompare(b.month));
+  }
+  function cloudflareHistoryHtml() {
+    const h = D.cloudflareHistory;
+    if (!h) return "";
+    const daily = h.daily || h.series?.daily || [];
+    if (!daily.length) return "";
+    const period = h.period || {};
+    const metrics = h.metrics || {};
+    const requests = daily.map((day) => ({ label: String(day.date || "").slice(2), value: Number(day.requests) || 0 }));
+    const pageViews = daily.map((day) => ({ label: String(day.date || "").slice(2), value: Number(day.pageViews) || 0 }));
+    const rows = daily.slice().reverse().map((day) => [esc(day.date), num(day.requests), num(day.pageViews), compact(day.bytes), num(day.uniqueVisitorDays)]);
+    return `<section style="margin-top:16px"><div class="grid"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>Daily requests</h2><p class="sub">${esc(period.from || "")} to ${esc(period.to || "")} · ${num(period.days)} days · ${num(metrics.requests)} total requests.</p></div></div><div class="chart community">${lineChart(requests, { width: 720, height: 220, color: "#006d6f", label: "Cloudflare daily requests" })}</div><div class="chart-foot"><span>${esc(period.from || "")}–${esc(period.to || "")}</span><span>Daily requests</span></div></div><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>Daily page views</h2><p class="sub">${num(metrics.pageViews)} page views across ${num(metrics.zones)} domains.</p></div></div><div class="chart community">${lineChart(pageViews, { width: 720, height: 220, color: "#006d6f", label: "Cloudflare daily page views" })}</div><div class="chart-foot"><span>${esc(period.from || "")}–${esc(period.to || "")}</span><span>Daily page views</span></div></div></div><div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By day</p><h2>Cloudflare daily history</h2><p class="sub">Every recorded day across active domains, newest first; ${num(period.days)} days from ${esc(period.from || "")} to ${esc(period.to || "")}.</p></div></div>${dataTable(["Date", "Requests", "Page views", "Bytes", "Unique visitor days"], rows)}</div></section>`;
+  }
+  function renderEcosystem(eco, isIncome) {
     const series = eco.series || [];
     const hasSeries = series.length > 0;
     const view = normalizedSeriesView(state.seriesView);
@@ -1074,6 +1101,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       ${eco.id === "crates" ? cratesListHtml() : ""}
       ${eco.id === "youtube" ? `<section style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By channel</p><h2>YouTube channels</h2><p class="sub">${(D.channels || []).length} public channels and their current totals.</p></div></div><table class="data-table"><thead><tr><th>Channel</th><th>Subscribers</th><th>Videos</th><th>Views</th><th>Joined</th></tr></thead><tbody>${(D.channels || []).map((channel) => `<tr><td>${rowButton("channel", channel.id, channel.name)}</td><td>${num(channel.subscribers)}</td><td>${num(channel.videos)}</td><td>${num(channel.views)}</td><td>${esc(channel.joinedAt || "—")}</td></tr>`).join("")}</tbody></table></div><div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By video</p><h2>Every YouTube video</h2><p class="sub">${(D.videos || []).length} listed public videos across ${(D.channels || []).length} channels, with exact publish dates, durations and current views. Channel totals report ${num((D.channels || []).reduce((sum, channel) => sum + (Number(channel.videos) || 0), 0))} videos; unlisted or unavailable videos are not listed.</p></div></div>${videosTableHtml(D.videos)}</div></section>` : ""}
       ${eco.id === "twitch" ? twitchDetailHtml() : ""}
+      ${eco.id === "cloudflare" ? cloudflareHistoryHtml() : ""}
       ${eco.id === "github-contributions" ? contributionsDetailHtml() : ""}
       ${ecosystemNodesHtml(eco)}
       ${territoryMetricsHtml(eco, chartColor)}`;
@@ -1349,24 +1377,67 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         ["Status", "Historical snapshot"]
       ])}</div>`;
   }
+  function cloudflareMonthlyRows(series) {
+    const byMonth = new Map();
+    for (const day of series || []) {
+      const month = String(day.date || "").slice(0, 7);
+      if (!month) continue;
+      const current = byMonth.get(month) || { month, days: 0, requests: 0, pageViews: 0, bytes: 0, uniqueVisitorDays: 0 };
+      current.days += 1;
+      current.requests += Number(day.requests) || 0;
+      current.pageViews += Number(day.pageViews) || 0;
+      current.bytes += Number(day.bytes) || 0;
+      current.uniqueVisitorDays += Number(day.uniqueVisitorDays) || 0;
+      byMonth.set(month, current);
+    }
+    return [...byMonth.values()].sort((a, b) => a.month.localeCompare(b.month));
+  }
+  function cloudflareHistoryHtml() {
+    const h = D.cloudflareHistory;
+    if (!h) return "";
+    const daily = h.daily || h.series?.daily || [];
+    if (!daily.length) return "";
+    const period = h.period || {};
+    const metrics = h.metrics || {};
+    const requests = daily.map((day) => ({ label: String(day.date || "").slice(2), value: Number(day.requests) || 0 }));
+    const pageViews = daily.map((day) => ({ label: String(day.date || "").slice(2), value: Number(day.pageViews) || 0 }));
+    const rows = daily.slice().reverse().map((day) => [esc(day.date), num(day.requests), num(day.pageViews), compact(day.bytes), num(day.uniqueVisitorDays)]);
+    return `<section style="margin-top:16px"><div class="grid"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>Daily requests</h2><p class="sub">${esc(period.from || "")} to ${esc(period.to || "")} · ${num(period.days)} days · ${num(metrics.requests)} total requests.</p></div></div><div class="chart community">${lineChart(requests, { width: 720, height: 220, color: "#006d6f", label: "Cloudflare daily requests" })}</div><div class="chart-foot"><span>${esc(period.from || "")}–${esc(period.to || "")}</span><span>Daily requests</span></div></div><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>Daily page views</h2><p class="sub">${num(metrics.pageViews)} page views across ${num(metrics.zones)} domains.</p></div></div><div class="chart community">${lineChart(pageViews, { width: 720, height: 220, color: "#006d6f", label: "Cloudflare daily page views" })}</div><div class="chart-foot"><span>${esc(period.from || "")}–${esc(period.to || "")}</span><span>Daily page views</span></div></div></div><div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By day</p><h2>Cloudflare daily history</h2><p class="sub">Every recorded day across active domains, newest first; ${num(period.days)} days from ${esc(period.from || "")} to ${esc(period.to || "")}.</p></div></div>${dataTable(["Date", "Requests", "Page views", "Bytes", "Unique visitor days"], rows)}</div></section>`;
+  }
   function renderCloudflareZone(zone) {
-    const totalRequests = (D.cloudflareZones || []).reduce((sum, z) => sum + (Number(z.requests) || 0), 0);
-    const share = totalRequests ? Math.round((Number(zone.requests) / totalRequests) * 1000) / 10 : 0;
+    const zones = D.cloudflareZones || [];
+    const totalRequests = zones.reduce((sum, item) => sum + (Number(item.requests) || 0), 0);
+    const share = totalRequests ? Math.round(((Number(zone.requests) || 0) / totalRequests) * 1000) / 10 : 0;
     const bytesGb = (Number(zone.bytes) || 0) / 1e9;
+    const series = zone.series || [];
+    const requests = series.map((day) => ({ label: String(day.date || "").slice(2), value: Number(day.requests) || 0 }));
+    const pageViews = series.map((day) => ({ label: String(day.date || "").slice(2), value: Number(day.pageViews) || 0 }));
+    const monthly = cloudflareMonthlyRows(series).slice().reverse();
+    const monthlyRows = monthly.map((row) => [esc(row.month), num(row.requests), num(row.pageViews), compact(row.bytes), num(row.days ? Math.round(row.uniqueVisitorDays / row.days) : 0)]);
+    const dailyRows = series.slice().reverse().map((day) => [esc(day.date), num(day.requests), num(day.pageViews), compact(day.bytes), num(day.uniqueVisitorDays)]);
+    const peak = zone.peakDay ? `${zone.peakDay.date} · ${num(zone.peakDay.requests)} requests` : "—";
+    const recent = zone.recent28;
     $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink("cloudflare", "Cloudflare web analytics")}<span>/</span><strong>${esc(zone.name)}</strong>`;
     $("main").innerHTML = `
-      <div class="hero"><div><p class="kicker">Cloudflare web analytics · Domain</p><h1>${esc(zone.name)}</h1><p class="desc">Recorded Cloudflare web analytics traffic for ${esc(zone.name)}.</p><div class="badges"><span class="badge green">Domain</span><span class="badge">${compact(zone.requests)} requests</span></div></div><div class="hero-actions"><a class="btn" href="${detailHref("ecosystem", "cloudflare")}">All domains ↗</a></div></div>
-      <div class="kpis">${kpiBox("Requests", compact(zone.requests), num(zone.requests) + " total")}${kpiBox("Page views", compact(zone.pageViews), num(zone.pageViews) + " total")}${kpiBox("Bytes", bytesGb.toFixed(2) + " GB", compact(zone.bytes) + " bytes")}${kpiBox("Unique visitor days", compact(zone.uniqueVisitorDays), num(zone.uniqueVisitorDays) + " total")}${kpiBox("Share of requests", share + "%", "across tracked domains")}</div>
-      <div class="grid single" style="margin-top:16px">${detailPanel("Domain details", [
+      <div class="hero"><div><p class="kicker">Cloudflare web analytics · Domain</p><h1>${esc(zone.name)}</h1><p class="desc">Recorded Cloudflare web analytics traffic for ${esc(zone.name)} from ${esc(zone.from || "—")} to ${esc(zone.to || "—")}.</p><div class="badges"><span class="badge green">Domain</span><span class="badge">${num(zone.days)} days recorded</span><span class="badge">${compact(zone.requests)} requests</span></div></div><div class="hero-actions"><a class="btn" href="${detailHref("ecosystem", "cloudflare")}">All domains ↗</a></div></div>
+      <div class="kpis">${kpiBox("Requests", compact(zone.requests), num(zone.requests) + " recorded")}${kpiBox("Page views", compact(zone.pageViews), num(zone.pageViews) + " recorded")}${kpiBox("Avg daily uniques", num(zone.averageDailyUniqueVisitors), num(zone.uniqueVisitorDays) + " unique visitor days")}${kpiBox("Bytes", bytesGb.toFixed(2) + " GB", compact(zone.bytes) + " bytes")}${kpiBox("Share of requests", share + "%", "across tracked domains")}</div>
+      <div class="grid" style="margin-top:16px"><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>Requests over time</h2><p class="sub">Daily requests for ${esc(zone.name)} from ${esc(zone.from || "—")} to ${esc(zone.to || "—")}.</p></div></div><div class="chart community">${lineChart(requests, { width: 720, height: 220, color: "#006d6f", label: zone.name + " daily requests" })}</div><div class="chart-foot"><span>${esc(zone.from || "—")}–${esc(zone.to || "—")}</span><span>${num(zone.activeDays)} active days · peak ${esc(peak)}</span></div></div><div class="panel"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>Page views over time</h2><p class="sub">Daily page views for ${esc(zone.name)}.</p></div></div><div class="chart community">${lineChart(pageViews, { width: 720, height: 220, color: "#006d6f", label: zone.name + " daily page views" })}</div><div class="chart-foot"><span>${esc(zone.from || "—")}–${esc(zone.to || "—")}</span><span>${num(zone.pageViews)} page views</span></div></div></div>
+      <div class="grid" style="margin-top:16px">${detailPanel("Domain details", [
         ["Domain", esc(zone.name)],
+        ["Recorded period", esc((zone.from || "—") + " to " + (zone.to || "—"))],
+        ["Recorded days", num(zone.days)],
+        ["Active days", num(zone.activeDays)],
         ["Requests", num(zone.requests)],
         ["Page views", num(zone.pageViews)],
         ["Bytes", num(zone.bytes)],
         ["Unique visitor days", num(zone.uniqueVisitorDays)],
-        ["Share of requests", share + "%"]
-      ])}</div>`;
-  }
-  function renderSponsor(sponsor) {
+        ["Avg daily unique visitors", num(zone.averageDailyUniqueVisitors)],
+        ["Peak day", esc(peak)],
+        ["Share of requests", share + "%"],
+        ["Last 28 days", recent ? `${num(recent.requests)} requests · ${num(recent.pageViews)} page views` : "—"]
+      ])}<aside class="panel side-panel"><h3>Monthly summary</h3>${dataTable(["Month", "Requests", "Page views", "Bytes", "Avg daily uniques"], monthlyRows)}</aside></div>
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By day</p><h2>Daily history for ${esc(zone.name)}</h2><p class="sub">Every recorded day for this domain, newest first.</p></div></div>${dataTable(["Date", "Requests", "Page views", "Bytes", "Unique visitor days"], dailyRows)}</div>`;
+  }  function renderSponsor(sponsor) {
     $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span>${ecoLink(sponsor.provider === "github" ? "sponsors-github" : "sponsors-opencollective", sponsor.providerLabel)}<span>/</span><strong>${esc(sponsor.name || sponsor.login)}</strong>`;
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">${esc(sponsor.providerLabel)} · Public sponsor</p><h1>${esc(sponsor.name || sponsor.login)}</h1><p class="desc">Public sponsorship record for ${esc(sponsor.login)}.</p><div class="badges"><span class="badge ${sponsor.active ? "green" : "inactive"}">${sponsor.active ? "Active" : "Inactive"}</span><span class="badge">${esc(sponsor.providerLabel)}</span>${sponsor.startedAt ? `<span class="badge">Since ${esc(sponsor.startedAt)}</span>` : ""}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(sponsor.url)}" target="_blank" rel="noreferrer">Profile ↗</a><a class="btn" href="${detailHref("income", sponsor.provider === "github" ? "sponsors-github" : "sponsors-opencollective")}">All sponsors ↗</a></div></div>

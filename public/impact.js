@@ -456,7 +456,7 @@
       </a>
       <a class="detail-panel detail-cloudflare" href="${esc(links.cloudflare)}">
         <h3>Web reach</h3>
-        <p class="detail-sub">Cloudflare 28-day traffic.</p>
+        <p class="detail-sub">Cloudflare traffic · ${esc(d.cloudflare.from)} to ${esc(d.cloudflare.to)}.</p>
         <ul class="detail-list">${head(["Zone", "Requests", "Page views", "Avg daily uniques"])}${zoneRows.map(row).join("")}</ul>
         ${total([[num(d.cloudflare.zones), "domains"], num(d.cloudflare.requests), num(d.cloudflare.pageViews), num(d.cloudflare.avgDailyUniques)])}
       </a>

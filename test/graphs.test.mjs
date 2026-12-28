@@ -120,7 +120,7 @@ test("record page detail copy stays visitor-focused", () => {
   for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge", "seriesViewCardsHtml", "data-series-view", "SERIES_VIEWS", "record-suggestions", "renderSuggestions", "loadDirectory", "directory.json"]) {
     assert.ok(recordHtml.includes(marker), marker);
   }
-  for (const marker of ["Archived reputation history, 2009–2020", "Public videos by publish year, 2010–2026", "Current story views by publish year", "Daily page views across active domains"]) {
+  for (const marker of ["Archived reputation history, 2009–2020", "Public videos by publish year, 2010–2026", "Current story views by publish year", "Monthly page views across active domains"]) {
     assert.ok(impactDataJs.includes(marker), marker);
   }
 });
@@ -268,4 +268,14 @@ test("large tables lazy load 100 rows at a time and forum posts list only author
   assert.ok(recordHtml.includes("Aggregate forum totals include all"));
   assert.ok(recordHtml.includes("-webkit-text-size-adjust:100%"));
   assert.ok(recordHtml.includes(".data-table .link-btn"));
+});
+
+test("Cloudflare pages expose historic daily domain analytics", () => {
+  assert.ok(impactDataJs.includes('"seriesNote": "Monthly page views across active domains'));
+  assert.ok(impactDataJs.includes('"detail": "Cloudflare web analytics across active domains, 2025-12-29 to 2026-12-27."'));
+  assert.ok(impactDetailDataJs.includes('"cloudflareHistory"'));
+  assert.ok(recordHtml.includes("cloudflareHistoryHtml"));
+  assert.ok(recordHtml.includes("Cloudflare daily history"));
+  assert.ok(recordHtml.includes("Daily history for"));
+  assert.ok(recordHtml.includes("Requests over time"));
 });

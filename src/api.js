@@ -320,6 +320,7 @@ export function buildCloudflarePayload(snapshot) {
     metrics: data.metrics,
     series: data.series,
     zones: data.zones || [],
+    history: data.history || null,
     worker: data.worker || null,
     methodology: data.methodology || {},
   };

@@ -1506,126 +1506,66 @@ window.IMPACT_MOCKUP = {
         "balupton",
         "bevry"
       ],
-      "metric": "requests · last 28 days",
-      "value": "1.4M",
-      "sub": "168.8K page views · 5,208 avg daily uniques",
+      "metric": "requests · last 364 days",
+      "value": "16M",
+      "sub": "1.5M page views · 3,766 avg daily uniques",
       "series": [
         {
-          "label": "11-29",
-          "value": 3828
+          "label": "2025-12",
+          "value": 8374
         },
         {
-          "label": "11-30",
-          "value": 3969
+          "label": "2026-01",
+          "value": 66559
         },
         {
-          "label": "12-01",
-          "value": 3916
+          "label": "2026-02",
+          "value": 73013
         },
         {
-          "label": "12-02",
-          "value": 3543
+          "label": "2026-03",
+          "value": 71568
         },
         {
-          "label": "12-03",
-          "value": 3701
+          "label": "2026-04",
+          "value": 59022
         },
         {
-          "label": "12-04",
-          "value": 4446
+          "label": "2026-05",
+          "value": 70484
         },
         {
-          "label": "12-05",
-          "value": 3657
+          "label": "2026-06",
+          "value": 109660
         },
         {
-          "label": "12-06",
-          "value": 3595
+          "label": "2026-07",
+          "value": 118787
         },
         {
-          "label": "12-07",
-          "value": 4560
+          "label": "2026-08",
+          "value": 114354
         },
         {
-          "label": "12-08",
-          "value": 3473
+          "label": "2026-09",
+          "value": 70639
         },
         {
-          "label": "12-09",
-          "value": 4294
+          "label": "2026-10",
+          "value": 426608
         },
         {
-          "label": "12-10",
-          "value": 5765
+          "label": "2026-11",
+          "value": 175846
         },
         {
-          "label": "12-11",
-          "value": 5055
-        },
-        {
-          "label": "12-12",
-          "value": 4478
-        },
-        {
-          "label": "12-13",
-          "value": 4661
-        },
-        {
-          "label": "12-14",
-          "value": 5561
-        },
-        {
-          "label": "12-15",
-          "value": 9200
-        },
-        {
-          "label": "12-16",
-          "value": 7735
-        },
-        {
-          "label": "12-17",
-          "value": 5337
-        },
-        {
-          "label": "12-18",
-          "value": 8620
-        },
-        {
-          "label": "12-19",
-          "value": 7647
-        },
-        {
-          "label": "12-20",
-          "value": 7865
-        },
-        {
-          "label": "12-21",
-          "value": 9450
-        },
-        {
-          "label": "12-22",
-          "value": 11418
-        },
-        {
-          "label": "12-23",
-          "value": 11344
-        },
-        {
-          "label": "12-24",
-          "value": 7667
-        },
-        {
-          "label": "12-25",
-          "value": 7298
-        },
-        {
-          "label": "12-26",
-          "value": 6729
+          "label": "2026-12",
+          "value": 169573
         }
       ],
-      "detail": "Cloudflare web analytics across active domains.",
+      "detail": "Cloudflare web analytics across active domains, 2025-12-29 to 2026-12-27.",
       "url": "https://www.cloudflare.com",
-      "seriesNote": "Daily page views across active domains, last 28 days."
+      "seriesNote": "Monthly page views across active domains, 2025-12 to 2026-12."
     },
     {
       "id": "billing-bevry",
@@ -5017,53 +4957,77 @@ window.IMPACT_MOCKUP = {
         ]
       },
       "cloudflare": {
+        "days": 364,
+        "from": "2025-12-29",
+        "to": "2026-12-27",
         "zones": 7,
-        "requests": 1367947,
-        "pageViews": 168812,
-        "uniqueVisitorDays": 145822,
-        "avgDailyUniques": 5208,
+        "requests": 15999062,
+        "pageViews": 1534487,
+        "uniqueVisitorDays": 1370679,
+        "avgDailyUniques": 3766,
         "zoneList": [
           {
             "name": "bevry.me",
-            "requests": 924386,
-            "pageViews": 141032,
-            "avgDailyUniques": 3484
-          },
-          {
-            "name": "peaceplacepati.org",
-            "requests": 255008,
-            "pageViews": 26182,
-            "avgDailyUniques": 952
+            "requests": 11265610,
+            "pageViews": 1390231,
+            "bytes": 137115128572,
+            "uniqueVisitorDays": 972905,
+            "avgDailyUniques": 2673,
+            "days": 364
           },
           {
             "name": "balupton.com",
-            "requests": 105085,
-            "pageViews": 1353,
-            "avgDailyUniques": 574
+            "requests": 2450925,
+            "pageViews": 65540,
+            "bytes": 15152361141,
+            "uniqueVisitorDays": 256673,
+            "avgDailyUniques": 705,
+            "days": 364
           },
           {
-            "name": "bevry.stream",
-            "requests": 37364,
-            "pageViews": 28,
-            "avgDailyUniques": 65
+            "name": "peaceplacepati.org",
+            "requests": 846655,
+            "pageViews": 78200,
+            "bytes": 14147098087,
+            "uniqueVisitorDays": 80402,
+            "avgDailyUniques": 829,
+            "days": 97
           },
           {
             "name": "lupton.cc",
-            "requests": 27719,
-            "pageViews": 0,
-            "avgDailyUniques": 87
+            "requests": 810380,
+            "pageViews": 1,
+            "bytes": 2201218393,
+            "uniqueVisitorDays": 29438,
+            "avgDailyUniques": 81,
+            "days": 364
+          },
+          {
+            "name": "bevry.stream",
+            "requests": 427578,
+            "pageViews": 272,
+            "bytes": 96848879726,
+            "uniqueVisitorDays": 17338,
+            "avgDailyUniques": 51,
+            "days": 340
           },
           {
             "name": "bevry.dev",
-            "requests": 12557,
-            "pageViews": 0,
-            "avgDailyUniques": 38
+            "requests": 191939,
+            "pageViews": 6,
+            "bytes": 436149226,
+            "uniqueVisitorDays": 13677,
+            "avgDailyUniques": 38,
+            "days": 364
           },
           {
             "name": "peacerevolution.news",
-            "requests": 5828,
-            "pageViews": 217,
-            "avgDailyUniques": 8
+            "requests": 5975,
+            "pageViews": 237,
+            "bytes": 177857396,
+            "uniqueVisitorDays": 246,
+            "avgDailyUniques": 49,
+            "days": 5
           }
         ]
       },
@@ -5546,29 +5510,77 @@ window.IMPACT_MOCKUP = {
         ]
       },
       "cloudflare": {
-        "zones": 3,
-        "requests": 974307,
-        "pageViews": 141060,
-        "uniqueVisitorDays": 100417,
-        "avgDailyUniques": 3586,
+        "days": 364,
+        "from": "2025-12-29",
+        "to": "2026-12-27",
+        "zones": 7,
+        "requests": 15999062,
+        "pageViews": 1534487,
+        "uniqueVisitorDays": 1370679,
+        "avgDailyUniques": 3766,
         "zoneList": [
           {
             "name": "bevry.me",
-            "requests": 924386,
-            "pageViews": 141032,
-            "avgDailyUniques": 3484
+            "requests": 11265610,
+            "pageViews": 1390231,
+            "bytes": 137115128572,
+            "uniqueVisitorDays": 972905,
+            "avgDailyUniques": 2673,
+            "days": 364
+          },
+          {
+            "name": "balupton.com",
+            "requests": 2450925,
+            "pageViews": 65540,
+            "bytes": 15152361141,
+            "uniqueVisitorDays": 256673,
+            "avgDailyUniques": 705,
+            "days": 364
+          },
+          {
+            "name": "peaceplacepati.org",
+            "requests": 846655,
+            "pageViews": 78200,
+            "bytes": 14147098087,
+            "uniqueVisitorDays": 80402,
+            "avgDailyUniques": 829,
+            "days": 97
+          },
+          {
+            "name": "lupton.cc",
+            "requests": 810380,
+            "pageViews": 1,
+            "bytes": 2201218393,
+            "uniqueVisitorDays": 29438,
+            "avgDailyUniques": 81,
+            "days": 364
           },
           {
             "name": "bevry.stream",
-            "requests": 37364,
-            "pageViews": 28,
-            "avgDailyUniques": 65
+            "requests": 427578,
+            "pageViews": 272,
+            "bytes": 96848879726,
+            "uniqueVisitorDays": 17338,
+            "avgDailyUniques": 51,
+            "days": 340
           },
           {
             "name": "bevry.dev",
-            "requests": 12557,
-            "pageViews": 0,
-            "avgDailyUniques": 38
+            "requests": 191939,
+            "pageViews": 6,
+            "bytes": 436149226,
+            "uniqueVisitorDays": 13677,
+            "avgDailyUniques": 38,
+            "days": 364
+          },
+          {
+            "name": "peacerevolution.news",
+            "requests": 5975,
+            "pageViews": 237,
+            "bytes": 177857396,
+            "uniqueVisitorDays": 246,
+            "avgDailyUniques": 49,
+            "days": 5
           }
         ]
       },

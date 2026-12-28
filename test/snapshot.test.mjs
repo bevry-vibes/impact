@@ -300,6 +300,14 @@ test("Cloudflare analytics metrics and series agree", () => {
   assert.equal(data.metrics.averageDailyUniqueVisitors, Math.round(data.metrics.uniqueVisitorDays / data.period.days));
   assert.ok(data.metrics.requests > 0);
   assert.ok(data.zones.every((zone) => typeof zone.name === "string"));
+  assert.ok(data.history, "cloudflare history is present");
+  assert.ok(data.history.period.days >= 300, "cloudflare history covers available retention window");
+  assert.equal(data.history.series.daily.length, data.history.period.days);
+  assert.equal(data.history.metrics.requests, data.history.series.daily.reduce((sum, day) => sum + day.requests, 0));
+  assert.equal(data.history.metrics.pageViews, data.history.series.daily.reduce((sum, day) => sum + day.pageViews, 0));
+  assert.equal(data.history.zones.length, data.history.metrics.zones);
+  assert.ok(data.history.zones.every((zone) => zone.series.length === zone.days));
+  assert.ok(data.history.zones.some((zone) => zone.requests > 0 && zone.peakDay?.date));
 });
 
 test("funding registry lists active services only and records owner-verified TideLift", () => {
