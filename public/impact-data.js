@@ -4378,6 +4378,7 @@ window.IMPACT_MOCKUP = {
       "reposTotals": {
         "repositories": 397,
         "stars": 23121,
+        "forks": 3581,
         "contributors": 655,
         "commits": 29367,
         "archived": 12,
@@ -4611,7 +4612,44 @@ window.IMPACT_MOCKUP = {
         "aboutUsersCount": 165,
         "aboutTopicsCount": 675,
         "aboutPostsCount": 2332,
-        "aboutLikesCount": 295
+        "aboutLikesCount": 295,
+        "topTopics": [
+          {
+            "title": "Welcome to Bevry!",
+            "url": "https://discourse.bevry.me/t/welcome-to-bevry/8",
+            "posts": 1,
+            "views": 140209,
+            "likes": 0
+          },
+          {
+            "title": "Please unsubscribe from the Calendar Subscription",
+            "url": "https://discourse.bevry.me/t/please-unsubscribe-from-the-calendar-subscription/474",
+            "posts": 1,
+            "views": 134099,
+            "likes": 1
+          },
+          {
+            "title": "Bevry's Funding Services",
+            "url": "https://discourse.bevry.me/t/bevrys-funding-services/649",
+            "posts": 1,
+            "views": 25778,
+            "likes": 0
+          },
+          {
+            "title": "Move from CoffeeScript to ES6",
+            "url": "https://discourse.bevry.me/t/move-from-coffeescript-to-es6/581",
+            "posts": 30,
+            "views": 13450,
+            "likes": 0
+          },
+          {
+            "title": "Bevry's Support Channels",
+            "url": "https://discourse.bevry.me/t/bevrys-support-channels/606",
+            "posts": 5,
+            "views": 10816,
+            "likes": 0
+          }
+        ]
       },
       "cloudflare": {
         "zones": 7,
@@ -4746,6 +4784,7 @@ window.IMPACT_MOCKUP = {
       "reposTotals": {
         "repositories": 364,
         "stars": 22931,
+        "forks": 3482,
         "contributors": 649,
         "commits": 26535,
         "archived": 11,
@@ -4921,7 +4960,44 @@ window.IMPACT_MOCKUP = {
         "aboutUsersCount": 165,
         "aboutTopicsCount": 675,
         "aboutPostsCount": 2332,
-        "aboutLikesCount": 295
+        "aboutLikesCount": 295,
+        "topTopics": [
+          {
+            "title": "Welcome to Bevry!",
+            "url": "https://discourse.bevry.me/t/welcome-to-bevry/8",
+            "posts": 1,
+            "views": 140209,
+            "likes": 0
+          },
+          {
+            "title": "Please unsubscribe from the Calendar Subscription",
+            "url": "https://discourse.bevry.me/t/please-unsubscribe-from-the-calendar-subscription/474",
+            "posts": 1,
+            "views": 134099,
+            "likes": 1
+          },
+          {
+            "title": "Bevry's Funding Services",
+            "url": "https://discourse.bevry.me/t/bevrys-funding-services/649",
+            "posts": 1,
+            "views": 25778,
+            "likes": 0
+          },
+          {
+            "title": "Move from CoffeeScript to ES6",
+            "url": "https://discourse.bevry.me/t/move-from-coffeescript-to-es6/581",
+            "posts": 30,
+            "views": 13450,
+            "likes": 0
+          },
+          {
+            "title": "Bevry's Support Channels",
+            "url": "https://discourse.bevry.me/t/bevrys-support-channels/606",
+            "posts": 5,
+            "views": 10816,
+            "likes": 0
+          }
+        ]
       },
       "cloudflare": {
         "zones": 3,

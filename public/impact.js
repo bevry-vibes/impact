@@ -421,42 +421,51 @@
   }
   function renderDetails(view) {
     const d = view.all.siteDetails[state.site];
-    const list = (items) => items.map(([label, value]) => `<li><span>${esc(label)}</span><strong>${esc(value)}</strong></li>`).join("");
-    const totals = (items) => items.map(([value, label]) => `<span><strong>${esc(value)}</strong> ${esc(label)}</span>`).join("");
+    const head = (cols) => `<li class="detail-columns">${cols.map((col) => `<span>${esc(col)}</span>`).join("")}</li>`;
+    const row = (cells) => `<li>${cells.map((cell, index) => index === 0 ? `<span>${esc(cell)}</span>` : `<strong>${esc(cell)}</strong>`).join("")}</li>`;
+    const total = (cells) => `<p class="detail-foot">${cells.map((cell, index) => index === 0 ? `<span><strong>${esc(cell[0])}</strong> ${esc(cell[1])}</span>` : `<span><strong>${esc(cell)}</strong></span>`).join("")}</p>`;
     const pkgRows = d.topPackages.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads) + " / 30d"]);
-    const repoRows = d.topRepositories.map((repo) => [repo.name, `${num(repo.stars)}★ · ${num(repo.forks)} forks · ${num(repo.contributors)} contributors`]);
-    const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [`${channel.name}`, `${num(channel.subscribers)} subs · ${num(channel.videos)} videos · ${compact(channel.views)} views`]);
-    const zoneRows = d.cloudflare.zoneList.slice().sort((a, b) => (b.requests || 0) - (a.requests || 0)).slice(0, 4).map((zone) => [zone.name, `${num(zone.requests)} req · ${num(zone.avgDailyUniques)} daily uniques`]);
+    const repoRows = d.topRepositories.map((repo) => [repo.name, num(repo.stars) + "★", num(repo.forks), num(repo.contributors)]);
+    const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [channel.name, num(channel.subscribers), num(channel.videos), compact(channel.views)]);
+    const forumRows = (d.discourse.topTopics || []).slice(0, 5).map((topic) => [topic.title, num(topic.posts), compact(topic.views), num(topic.likes)]);
+    const zoneRows = d.cloudflare.zoneList.slice().sort((a, b) => (b.requests || 0) - (a.requests || 0)).slice(0, 4).map((zone) => [zone.name, num(zone.requests), num(zone.pageViews), num(zone.avgDailyUniques)]);
     const links = {
       npm: `/record?kind=ecosystem&id=${state.site === "bevry" ? "npm-bevryme" : "npm-balupton"}`,
       repos: `/record?kind=ecosystem&id=${state.site === "bevry" ? "repos-bevry" : "repos-owned"}`,
       youtube: "/record?kind=all&id=channels",
+      forum: "/record?kind=ecosystem&id=discourse",
       cloudflare: "/record?kind=ecosystem&id=cloudflare",
     };
     $("details-grid").innerHTML = `
-      <a class="detail-panel" href="${esc(links.npm)}">
+      <a class="detail-panel detail-npm" href="${esc(links.npm)}">
         <h3>Top npm packages</h3>
         <p class="detail-sub">Last 30 days, highest downloads first.</p>
-        <ul class="detail-list">${list(pkgRows)}</ul>
-        <p class="detail-foot">${totals([[num(d.npmTotals.packages), "packages"], [compact(d.npmTotals.monthlyDownloads), "last 30 days"], [compact(d.npmTotals.allTimeDownloads), "all-time"]])}</p>
+        <ul class="detail-list">${head(["Package", "Downloads"])}${pkgRows.map(row).join("")}</ul>
+        <p class="detail-foot"><span><strong>${num(d.npmTotals.packages)}</strong> packages</span><span class="detail-total-stack"><span><strong>${compact(d.npmTotals.monthlyDownloads)}</strong> last 30 days</span><span><strong>${compact(d.npmTotals.allTimeDownloads)}</strong> all-time</span></span></p>
       </a>
-      <a class="detail-panel" href="${esc(links.repos)}">
+      <a class="detail-panel detail-repos" href="${esc(links.repos)}">
         <h3>Top repositories</h3>
         <p class="detail-sub">Public repositories, most starred first.</p>
-        <ul class="detail-list">${list(repoRows)}</ul>
-        <p class="detail-foot">${totals([[num(d.reposTotals.repositories), "repositories"], [num(d.reposTotals.stars), "stars"], [num(d.reposTotals.contributors), "contributors"]])}</p>
+        <ul class="detail-list">${head(["Repository", "Stars", "Forks", "Contributors"])}${repoRows.map(row).join("")}</ul>
+        ${total([[num(d.reposTotals.repositories), "repositories"], num(d.reposTotals.stars), num(d.reposTotals.forks), num(d.reposTotals.contributors)])}
       </a>
-      <a class="detail-panel" href="${esc(links.youtube)}">
-        <h3>YouTube &amp; forum</h3>
-        <p class="detail-sub">Public channels and discourse.bevry.me.</p>
-        <ul class="detail-list">${list(channelRows)}</ul>
-        <p class="detail-foot">${totals([[num(d.youtubeTotals.channels), "channels"], [num(d.youtubeTotals.subscribers), "subscribers"], [num(d.youtubeTotals.videos), "videos"], [compact(d.youtubeTotals.views), "views"], [num(d.discourse.topics), "forum topics"], [num(d.discourse.posts), "forum posts"], [compact(d.discourse.views), "forum views"], [num(d.discourse.users), "forum users"]])}</p>
+      <a class="detail-panel detail-youtube" href="${esc(links.youtube)}">
+        <h3>YouTube</h3>
+        <p class="detail-sub">Public channels, highest subscribers first.</p>
+        <ul class="detail-list">${head(["Channel", "Subscribers", "Videos", "Views"])}${channelRows.map(row).join("")}</ul>
+        ${total([[num(d.youtubeTotals.channels), "channels"], num(d.youtubeTotals.subscribers), num(d.youtubeTotals.videos), compact(d.youtubeTotals.views)])}
       </a>
-      <a class="detail-panel" href="${esc(links.cloudflare)}">
-        <h3>Web reach &amp; open data</h3>
+      <a class="detail-panel detail-forum" href="${esc(links.forum)}">
+        <h3>Forum</h3>
+        <p class="detail-sub">Public activity on discourse.bevry.me · ${num(d.discourse.users)} users · ${num(d.discourse.activeUsers30Days)} active in 30 days.</p>
+        <ul class="detail-list">${head(["Topic", "Posts", "Views", "Likes"])}${forumRows.map(row).join("")}</ul>
+        ${total([[num(d.discourse.topics), "topics"], num(d.discourse.posts), compact(d.discourse.views), num(d.discourse.likes)])}
+      </a>
+      <a class="detail-panel detail-cloudflare" href="${esc(links.cloudflare)}">
+        <h3>Web reach</h3>
         <p class="detail-sub">Cloudflare 28-day traffic.</p>
-        <ul class="detail-list">${list(zoneRows)}</ul>
-        <p class="detail-foot">${totals([[num(d.cloudflare.requests), "requests"], [num(d.cloudflare.pageViews), "page views"], [num(d.cloudflare.avgDailyUniques), "avg daily uniques"], [num(d.cloudflare.zones), "domains"]])}</p>
+        <ul class="detail-list">${head(["Zone", "Requests", "Page views", "Avg daily uniques"])}${zoneRows.map(row).join("")}</ul>
+        ${total([[num(d.cloudflare.zones), "domains"], num(d.cloudflare.requests), num(d.cloudflare.pageViews), num(d.cloudflare.avgDailyUniques)])}
       </a>
     `;
   }
@@ -468,11 +477,9 @@
     if (state.site === "bevry") {
       $("hero-title").textContent = "The measurable impact of Bevry.";
       $("hero-lede").textContent = "Verified public records for Bevry packages, repositories, Coda Packs, talks, community, reach and invoices.";
-      $("site-caption").textContent = "Bevry-only view";
     } else {
       $("hero-title").textContent = "The measurable impact of Benjamin Lupton.";
       $("hero-lede").textContent = "Verified public records for packages, repositories, talks, community, reach and income.";
-      $("site-caption").textContent = "All Benjamin Lupton impact";
     }
     const statLinks = state.site === "bevry"
       ? ["/record?kind=ecosystem&id=npm-bevryme", "/record?kind=ecosystem&id=repos-bevry", "/record?kind=ecosystem&id=discourse", "/record?kind=ecosystem&id=youtube"]
@@ -514,7 +521,6 @@
     }, 0);
     const convertedAllAverage = convertedSum(allIncomeItems, "yearly");
     const convertedAllTime = convertedSum(allIncomeItems, "lifespan");
-    const conversionRateYear = M.exchangeRates?.method || "Historical ECB annual average rates";
     const currencyOrder = ["AUD", "USD", "EUR", "GBP", "CAD"];
     const timeframeTotals = (tfId) => {
       const sums = {};
