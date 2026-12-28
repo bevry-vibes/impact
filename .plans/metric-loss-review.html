@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric loss review · Current vs Recommended</title>
+<link rel="stylesheet" href="../public/impact.css">
+<style>
+html { scroll-behavior:auto; }
+body { background:var(--bg); }
+.review-top { background:#2b2620; color:#fffdf8; padding:14px 24px; }
+.review-top strong { display:block; font:600 22px/1.2 Georgia,serif; }
+.review-top span { display:block; color:#d8d0c2; font-size:12px; margin-top:3px; }
+.review-wrap { max-width:1280px; margin:0 auto; padding:22px 24px 60px; }
+.review-nav { position:sticky; top:0; z-index:5; background:rgba(244,238,226,.96); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0; margin:0 0 20px; }
+.review-nav-inner { max-width:1280px; margin:0 auto; padding:0 24px; display:flex; gap:6px; flex-wrap:wrap; }
+.review-nav a { text-decoration:none; border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:4px 8px; font-size:10px; font-weight:700; color:var(--muted); }
+.review-nav a:hover { border-color:var(--green); color:var(--green); }
+.case { border:1px solid var(--line); border-radius:18px; background:rgba(255,253,248,.72); padding:16px; margin:0 0 16px; scroll-margin-top:64px; }
+.case-head { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; flex-wrap:wrap; margin-bottom:4px; }
+.case-head h2 { font:600 22px/1.1 Georgia,serif; }
+.case-num { color:var(--muted); font:700 11px/1 ui-monospace,monospace; margin-right:6px; }
+.case-why { color:var(--muted); font-size:12px; margin:0 0 12px; }
+.action { display:inline-block; border-radius:999px; padding:3px 8px; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.06em; border:1px solid var(--line); background:var(--paper); color:var(--muted); white-space:nowrap; }
+.action.restore { color:var(--green); border-color:#a8cdb8; background:var(--green-soft); }
+.action.partial { color:#6b4a00; border-color:#dfc58f; background:#fbf1db; }
+.action.api { color:var(--muted); }
+.compare { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:start; }
+.vp-panel { border:1px solid var(--line); border-radius:14px; padding:12px; background:var(--paper); min-width:0; }
+.vp-panel.current { border-top:3px solid #c7b9a2; }
+.vp-panel.recommended { border-top:3px solid var(--green); background:linear-gradient(180deg,#f8fcf8 0%,#fffdf8 100%); }
+.vp-label { display:flex; align-items:center; gap:6px; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:9px; }
+.vp-panel.recommended .vp-label { color:var(--green); }
+.vp-panel .node { width:100%; cursor:default; margin:0 0 8px; }
+.vp-panel .node:last-child { margin-bottom:0; }
+.vp-panel .node:hover { transform:none; box-shadow:0 6px 16px rgba(50,42,24,.04); border-color:var(--line); }
+.vp-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 8px; }
+.vp-stat { border:1px solid var(--line); border-radius:10px; padding:7px 8px; background:#fffdf8; min-width:0; }
+.vp-stat span { display:block; color:var(--muted); font-size:8.5px; font-weight:850; text-transform:uppercase; letter-spacing:.05em; }
+.vp-stat strong { display:block; margin-top:2px; font:600 15px/1.1 Georgia,serif; color:var(--blue); font-variant-numeric:tabular-nums; }
+.vp-stat small { display:block; margin-top:2px; color:var(--muted); font-size:9px; line-height:1.25; }
+.vp-record { border:1px solid var(--line); border-radius:12px; padding:10px; background:#fffdf8; margin:8px 0 0; }
+.vp-record:first-child { margin-top:0; }
+.vp-record-head { display:flex; justify-content:space-between; gap:8px; align-items:baseline; margin-bottom:7px; }
+.vp-record-head strong { font-size:13px; }
+.vp-record-head span { color:var(--muted); font-size:10.5px; }
+.vp-table { width:100%; border-collapse:collapse; margin:8px 0 0; font-size:10.5px; }
+.vp-table th { text-align:left; color:var(--muted); font-size:8.5px; text-transform:uppercase; letter-spacing:.06em; padding:5px 4px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.vp-table td { padding:5px 4px; border-bottom:1px solid #ece5d8; vertical-align:top; font-variant-numeric:tabular-nums; }
+.vp-table tr:last-child td { border-bottom:0; }
+.vp-chips { display:flex; gap:5px; flex-wrap:wrap; margin:8px 0 0; }
+.vp-chips span { border:1px solid var(--line); border-radius:999px; padding:3px 7px; background:#fffdf8; font-size:9.5px; color:var(--muted); font-weight:650; }
+.vp-chips.added span { border-color:#a8cdb8; color:var(--green); background:var(--green-soft); }
+.vp-line { margin:8px 0 0; color:var(--muted); font-size:10.5px; line-height:1.4; }
+.vp-line strong { color:var(--ink); font-variant-numeric:tabular-nums; }
+.vp-line.added { color:var(--green); background:var(--green-soft); border:1px solid #c4d9c9; border-radius:9px; padding:7px 9px; }
+.vp-line.added strong { color:var(--ink); }
+.vp-empty { border:1px dashed var(--line); border-radius:10px; padding:12px; color:var(--muted); font-size:10.5px; background:#fbf7ef; }
+.new-tag { font-style:normal; display:inline-block; margin-left:4px; padding:1px 5px; border-radius:999px; background:var(--green); color:#fff; font-size:7.5px; font-weight:850; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; }
+@media print {
+  html, body { -webkit-print-color-adjust:exact; print-color-adjust:exact; background:#fff; }
+  .review-nav { display:none; }
+  .review-wrap { max-width:none; padding:0; }
+  .case { break-inside:avoid; page-break-inside:avoid; background:#fff; }
+}
+@media (max-width:880px) {
+  .compare { grid-template-columns:1fr; }
+  .vp-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .review-wrap { padding:16px; }
+  .review-nav-inner { padding:0 16px; }
+}
+</style>
+</head>
+<body>
+<div class="review-top"><strong>Metric loss review · current vs recommended mockups</strong><span>Case-by-case review of every metric family from the comparison table · mockup only, no production changes</span></div>
+<div class="review-nav"><div class="review-nav-inner"><a href="#repositories-totals">1. Repositories</a><a href="#contributed-repo-detail">2. Contributed repository detail</a><a href="#package-detail">3. Package detail metadata</a><a href="#discourse">4. Discourse</a><a href="#youtube">5. YouTube</a><a href="#medium">6. Medium</a><a href="#bluesky">7. Bluesky</a><a href="#inaturalist">8. iNaturalist</a><a href="#stackexchange">9. Stack Exchange</a><a href="#gitlab">10. GitLab</a><a href="#researchgate">11. ResearchGate</a><a href="#crates">12. Rust crates</a><a href="#gists">13. GitHub Gists</a><a href="#education">14. Education</a><a href="#slides">15. Slides.com</a><a href="#sponsors">16. Sponsors</a><a href="#funding-registry">17. Funding registry and ThanksDev windows</a><a href="#tidelift">18. TideLift</a><a href="#billing">19. Billing</a><a href="#coda">20. Coda Packs</a><a href="#cloudflare">21. Cloudflare</a><a href="#career">22. Career</a><a href="#employee">23. Employee/PAYG</a><a href="#npm-metadata">24. npm download coverage metadata</a><a href="#profile-links">25. Social profile links</a></div></div>
+<div class="review-wrap">
+
+<section class="case" id="repositories-totals">
+  <div class="case-head"><h2><span class="case-num">01</span>Repositories · totals</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore commits and owners alongside repos, stars and contributors; skip internal forks-excluded/public-repo counts.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node software"><div class="n-top"><span class="n-name">Owned repositories</span></div><div class="n-value-row"><span class="n-value">23,121</span><span class="n-metric">GitHub stars</span></div><div class="n-sub">397 repos · 655 contributors</div></article><article class="node software"><div class="n-top"><span class="n-name">Bevry creations</span></div><div class="n-value-row"><span class="n-value">22,931</span><span class="n-metric">GitHub stars</span></div><div class="n-sub">364 repos · 649 contributors</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node software"><div class="n-top"><span class="n-name">Owned repositories</span></div><div class="n-value-row"><span class="n-value">23,121</span><span class="n-metric">GitHub stars</span></div><div class="n-sub">397 repos · 655 contributors</div></article><p class="vp-line added">29,367 commits · 14 owners · 12 archived</p><article class="node software"><div class="n-top"><span class="n-name">Bevry creations</span></div><div class="n-value-row"><span class="n-value">22,931</span><span class="n-metric">GitHub stars</span></div><div class="n-sub">364 repos · 649 contributors</div></article><p class="vp-line added">26,535 commits · 13 owners · 11 archived</p></div>
+  </div>
+</section>
+<section class="case" id="contributed-repo-detail">
+  <div class="case-head"><h2><span class="case-num">02</span>Contributed repository detail</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Render the existing baluptonRecordedCommits field on repositories in the contribution scope.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-record-head"><strong>denoland/deno</strong><span>Rust · created 2018-05-15</span></div><div class="vp-stats"><div class="vp-stat"><span>Stars</span><strong>109,172</strong></div><div class="vp-stat"><span>Forks</span><strong>6,812</strong></div><div class="vp-stat"><span>Contributors</span><strong>1,236</strong></div><div class="vp-stat"><span>Commits</span><strong>17,397</strong></div><div class="vp-stat"><span>Created</span><strong>2018</strong></div></div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-record-head"><strong>denoland/deno</strong><span>Rust · created 2018-05-15</span></div><div class="vp-stats"><div class="vp-stat"><span>Stars</span><strong>109,172</strong></div><div class="vp-stat"><span>Forks</span><strong>6,812</strong></div><div class="vp-stat"><span>Contributors</span><strong>1,236</strong></div><div class="vp-stat"><span>Commits</span><strong>17,397</strong></div><div class="vp-stat"><span>Balupton commits</span><strong>7 &lt;em class=&quot;new-tag&quot;&gt;New&lt;/em&gt;</strong></div></div></div><p class="vp-line added">7 balupton recorded commits in the repository summary.</p></div>
+  </div>
+</section>
+<section class="case" id="package-detail">
+  <div class="case-head"><h2><span class="case-num">03</span>Package detail metadata</h2><span class="action restore">Restore compactly</span></div>
+  <p class="case-why">Fold forks, contributors, language, created date and repo name into existing badges/KPIs rather than restoring a Record data sidebar.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node software"><div class="n-top"><span class="n-name">domain-browser</span></div><div class="n-value-row"><span class="n-value">51.3M</span><span class="n-metric">downloads in last 30 days</span></div><div class="n-sub">258 packages · 4.2B all-time</div></article><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Downloads · 30d</span><strong>51.3M</strong></div><div class="vp-stat"><span>All-time downloads</span><strong>4.2B</strong></div><div class="vp-stat"><span>Versions</span><strong>91</strong><small>32 repo stars · 69 commits</small></div></div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node software"><div class="n-top"><span class="n-name">domain-browser</span></div><div class="n-value-row"><span class="n-value">51.3M</span><span class="n-metric">downloads in last 30 days</span></div><div class="n-sub">258 packages · 4.2B all-time</div></article><div class="vp-chips added"><span>JavaScript</span><span>Created 2013-09-18</span><span>13 forks</span><span>6 contributors</span><span>bevry/domain-browser</span></div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Downloads · 30d</span><strong>51.3M</strong></div><div class="vp-stat"><span>All-time downloads</span><strong>4.2B</strong></div><div class="vp-stat"><span>Versions</span><strong>91</strong><small>32 repo stars · 69 commits</small></div></div></div></div>
+  </div>
+</section>
+<section class="case" id="discourse">
+  <div class="case-head"><h2><span class="case-num">04</span>Discourse · likes and active users</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore Likes and Active users · 30 days; keep the 649 topics and 1,393 posts in JSON only unless a drilldown is wanted.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">Discourse community</span></div><div class="n-value-row"><span class="n-value">1.13M</span><span class="n-metric">topic views</span></div><div class="n-sub">649 topics · 1,393 posts · 165 users</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">Discourse community</span></div><div class="n-value-row"><span class="n-value">1.13M</span><span class="n-metric">topic views</span></div><div class="n-sub">649 topics · 1,393 posts · 165 users</div></article><p class="vp-line added">Likes <strong>262</strong> · Active users · 30 days <strong>6</strong></p></div>
+  </div>
+</section>
+<section class="case" id="youtube">
+  <div class="case-head"><h2><span class="case-num">05</span>YouTube · 48-hour views and videos</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore 48-hour views and average views/video; add a per-channel video table with recorded view/date/tab.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">YouTube</span></div><div class="n-value-row"><span class="n-value">848</span><span class="n-metric">YouTube subscribers</span></div><div class="n-sub">204 videos · 177,906 views</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">YouTube</span></div><div class="n-value-row"><span class="n-value">848</span><span class="n-metric">YouTube subscribers</span></div><div class="n-sub">204 videos · 177,906 views</div></article><p class="vp-line added">Avg views / video <strong>872</strong> · 48-hour Studio views <strong>24</strong></p><table class="vp-table"><thead><tr><th>Video</th><th>Channel</th><th>Views</th><th>Published</th><th>Tab</th></tr></thead><tbody><tr><td>Talk: Rapid Web Development with DocPad</td><td>Benjamin Lupton</td><td>46,000</td><td>14 yr ago</td><td>videos</td></tr><tr><td>Talk: Hands on with Node.js</td><td>Benjamin Lupton</td><td>33,000</td><td>14 yr ago</td><td>videos</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="medium">
+  <div class="case-head"><h2><span class="case-num">06</span>Medium · audience and stories</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore email subscribers, reads, average views/story and latest-month stats; add per-story table on the record page; skip export file counts.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">Medium</span></div><div class="n-value-row"><span class="n-value">1,193</span><span class="n-metric">Medium followers</span></div><div class="n-sub">55,164 views · 51 stories</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">Medium</span></div><div class="n-value-row"><span class="n-value">1,193</span><span class="n-metric">Medium followers</span></div><div class="n-sub">55,164 views · 51 stories</div></article><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Email subscribers</span><strong>1</strong></div><div class="vp-stat"><span>Total reads</span><strong>19,850</strong></div><div class="vp-stat"><span>Avg views / story</span><strong>1,082</strong></div><div class="vp-stat"><span>Dec 2026 views</span><strong>28</strong><small>6 reads · -1 followers</small></div></div></div><table class="vp-table"><thead><tr><th>Story</th><th>Views</th><th>Reads</th><th>Reading time</th></tr></thead><tbody><tr><td>Why N26 Black is a Scam</td><td>38,694</td><td>12,170</td><td>10 min</td></tr><tr><td>2017’s Generation of Static Site Generators</td><td>2,197</td><td>1,261</td><td>5 min</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="bluesky">
+  <div class="case-head"><h2><span class="case-num">07</span>Bluesky · engagement breakdown</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore likes/replies/reposts/quotes split and average engagements per post; keep the 19 post rows API-only.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">Bluesky</span></div><div class="n-value-row"><span class="n-value">30</span><span class="n-metric">Bluesky followers</span></div><div class="n-sub">19 posts · 14 engagements · 33 following</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">Bluesky</span></div><div class="n-value-row"><span class="n-value">30</span><span class="n-metric">Bluesky followers</span></div><div class="n-sub">19 posts · 14 engagements · 33 following</div></article><p class="vp-line added">7 likes · 6 replies · 1 repost · 0 quotes · <strong>0.74</strong> avg / post</p></div>
+  </div>
+</section>
+<section class="case" id="inaturalist">
+  <div class="case-head"><h2><span class="case-num">08</span>iNaturalist · identifications and scope</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore identifications, activity and species-in-listed-observations counts; keep observation rows API-only.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">iNaturalist</span></div><div class="n-value-row"><span class="n-value">887</span><span class="n-metric">iNaturalist observations</span></div><div class="n-sub">517 species · 3,212 photos · 12 faves · 43 comments</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">iNaturalist</span></div><div class="n-value-row"><span class="n-value">887</span><span class="n-metric">iNaturalist observations</span></div><div class="n-sub">517 species · 3,212 photos · 12 faves · 43 comments</div></article><p class="vp-line added">Identifications <strong>6</strong> · Activity <strong>893</strong> · Species in listed observations <strong>606</strong></p></div>
+  </div>
+</section>
+<section class="case" id="stackexchange">
+  <div class="case-head"><h2><span class="case-num">09</span>Stack Exchange · network and badge detail</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore questions, active accounts, network totals and badge tier split; per-site accounts can remain an optional table.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">Stack Exchange</span></div><div class="n-value-row"><span class="n-value">49,209</span><span class="n-metric">Stack Overflow reputation</span></div><div class="n-sub">326 answers · 355 badges · 58 accounts</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">Stack Exchange</span></div><div class="n-value-row"><span class="n-value">49,209</span><span class="n-metric">Stack Overflow reputation</span></div><div class="n-sub">326 answers · 355 badges · 58 accounts</div></article><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>SO questions</span><strong>76</strong></div><div class="vp-stat"><span>Active accounts</span><strong>15</strong></div><div class="vp-stat"><span>Network reputation</span><strong>57,626</strong></div><div class="vp-stat"><span>Network answers</span><strong>362</strong></div><div class="vp-stat"><span>Network badges</span><strong>606</strong></div><div class="vp-stat"><span>Badge split</span><strong>32 / 138 / 185</strong><small>gold / silver / bronze</small></div></div></div></div>
+  </div>
+</section>
+<section class="case" id="gitlab">
+  <div class="case-head"><h2><span class="case-num">10</span>GitLab · projects and contribution metrics</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore personal/contributed split, forks, following, member since and 12-month contributions; add the 3 project rows.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">GitLab</span></div><div class="n-value-row"><span class="n-value">191</span><span class="n-metric">GitLab stars</span></div><div class="n-sub">3 projects · 0 followers</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">GitLab</span></div><div class="n-value-row"><span class="n-value">191</span><span class="n-metric">GitLab stars</span></div><div class="n-sub">2 personal · 1 contributed · 0 followers</div></article><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Forks</span><strong>89</strong></div><div class="vp-stat"><span>Following</span><strong>1</strong></div><div class="vp-stat"><span>Member since</span><strong>2013-12-12</strong></div><div class="vp-stat"><span>Contributions · 12m</span><strong>2</strong></div></div></div><table class="vp-table"><thead><tr><th>Project</th><th>Relation</th><th>Stars</th><th>Forks</th><th>Created</th></tr></thead><tbody><tr><td>CardBook</td><td>Contributed</td><td>190</td><td>89</td><td>2018-06-06</td></tr><tr><td>sydney-to-london-moneyless</td><td>Personal</td><td>1</td><td>0</td><td>2014-11-11</td></tr><tr><td>virtual-dom-explained</td><td>Personal</td><td>0</td><td>0</td><td>2015-04-06</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="researchgate">
+  <div class="case-head"><h2><span class="case-num">11</span>ResearchGate · profile counters</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore following, disciplines, research items and questions; skip profile prose fields.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">ResearchGate</span></div><div class="n-value-row"><span class="n-value">20</span><span class="n-metric">ResearchGate followers</span></div><div class="n-sub">0 citations · h-index 0 · Bevry affiliation</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">ResearchGate</span></div><div class="n-value-row"><span class="n-value">20</span><span class="n-metric">ResearchGate followers</span></div><div class="n-sub">0 citations · h-index 0 · Bevry affiliation</div></article><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Following</span><strong>25</strong></div><div class="vp-stat"><span>Disciplines</span><strong>3</strong></div><div class="vp-stat"><span>Research items</span><strong>0</strong></div><div class="vp-stat"><span>Questions</span><strong>0</strong></div></div></div></div>
+  </div>
+</section>
+<section class="case" id="crates">
+  <div class="case-head"><h2><span class="case-num">12</span>Rust crates · versions and package table</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore total versions and the crate table with downloads, recent 90-day downloads, versions and repository.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">Rust crates</span></div><div class="n-value-row"><span class="n-value">3</span><span class="n-metric">Rust crates</span></div><div class="n-sub">168 all-time · 32 last 90d</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">Rust crates</span></div><div class="n-value-row"><span class="n-value">3</span><span class="n-metric">Rust crates</span></div><div class="n-sub">168 all-time · 32 last 90d · 15 versions</div></article><table class="vp-table"><thead><tr><th>Crate</th><th>Downloads</th><th>Last 90d</th><th>Versions</th><th>Created</th></tr></thead><tbody><tr><td>aural</td><td>126</td><td>15</td><td>9</td><td>2026-08-04</td></tr><tr><td>plex-media-location-rename</td><td>27</td><td>2</td><td>2</td><td>2026-09-12</td></tr><tr><td>macos-tcc</td><td>15</td><td>15</td><td>4</td><td>2026-12-11</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="gists">
+  <div class="case-head"><h2><span class="case-num">13</span>GitHub Gists · summary and gist table</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore forks/comments/language/talk-training counts and since date; add the gist table.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node community"><div class="n-top"><span class="n-name">GitHub Gists</span></div><div class="n-value-row"><span class="n-value">329</span><span class="n-metric">public gists</span></div><div class="n-sub">1,052 stars · 690 files</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node community"><div class="n-top"><span class="n-name">GitHub Gists</span></div><div class="n-value-row"><span class="n-value">329</span><span class="n-metric">public gists</span></div><div class="n-sub">1,052 stars · 690 files</div></article><p class="vp-line added">219 forks · 367 comments · 25 languages · 17 talk/training · since 2010</p><table class="vp-table"><thead><tr><th>Gist</th><th>Created</th><th>Files</th><th>Stars</th><th>Forks</th><th>Comments</th></tr></thead><tbody><tr><td>Debugging & Profiling Node.js</td><td>2012-10-24</td><td>1</td><td>270</td><td>22</td><td>19</td></tr><tr><td>Ajaxify a Website with the History API</td><td>2011-03-04</td><td>2</td><td>190</td><td>70</td><td>134</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="education">
+  <div class="case-head"><h2><span class="case-num">14</span>Education · proposals, resources and record detail</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore clearly labelled proposals/resources/offering, aggregate summary and per-record location/topics/links/description.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Conferences</span><strong>12</strong></div><div class="vp-stat"><span>Meetups</span><strong>9</strong></div><div class="vp-stat"><span>Trainings</span><strong>7</strong></div><div class="vp-stat"><span>Slides.com decks</span><strong>10</strong></div></div></div><table class="vp-table"><thead><tr><th>Year</th><th>Kind</th><th>Title</th><th>Host</th></tr></thead><tbody><tr><td>2011</td><td>talk</td><td>Aloha Editor Developer Conference 2011</td><td>Aloha Editor / IKS</td></tr></tbody></table></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Items</span><strong>45</strong></div><div class="vp-stat"><span>Delivered</span><strong>28</strong></div><div class="vp-stat"><span>Proposals</span><strong>11</strong></div><div class="vp-stat"><span>Resources</span><strong>5</strong></div><div class="vp-stat"><span>Hosts</span><strong>32</strong></div><div class="vp-stat"><span>Active years</span><strong>9</strong></div></div></div><table class="vp-table"><thead><tr><th>Year</th><th>Kind</th><th>Status</th><th>Title</th><th>Location / topics</th></tr></thead><tbody><tr><td>2013</td><td>proposal</td><td>proposal</td><td>How to build an open-source community</td><td>Conference proposal</td></tr><tr><td>2013</td><td>resource</td><td>resource</td><td>Talk/Presentation Checklist</td><td>Speaker resources</td></tr><tr><td>2016</td><td>offering</td><td>offering</td><td>Comprehensive Node.js Training</td><td>Bevry training offering</td></tr><tr><td>2011</td><td>talk</td><td>delivered</td><td>Aloha Editor Developer Conference 2011</td><td>Vienna, Austria · Aloha Editor, open source, IKS</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="slides">
+  <div class="case-head"><h2><span class="case-num">15</span>Slides.com · kudos and notes</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore per-deck kudos and notes/descriptions alongside the existing deck table.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><table class="vp-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Kind</th><th>Views</th><th>Linked education</th></tr></thead><tbody><tr><td>2022-04-11</td><td>Dorothy</td><td>delivered</td><td>talk</td><td>1,508</td><td>PLUG 2022 · CampJS XI 2023</td></tr><tr><td>2013-09-25</td><td>Open-Source Life</td><td>delivered</td><td>talk</td><td>3,539</td><td>Talk: A road to open-source</td></tr></tbody></table></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><table class="vp-table"><thead><tr><th>Created</th><th>Deck</th><th>Status</th><th>Kind</th><th>Views</th><th>Kudos</th><th>Note</th></tr></thead><tbody><tr><td>2022-04-11</td><td>Dorothy</td><td>delivered</td><td>talk</td><td>1,508</td><td>0</td><td>Matches PLUG 2022 and CampJS XI 2023</td></tr><tr><td>2013-09-25</td><td>Open-Source Life</td><td>delivered</td><td>talk</td><td>3,539</td><td>1</td><td>Recorded talk links these slides</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="sponsors">
+  <div class="case-head"><h2><span class="case-num">16</span>Sponsors · goal, privacy and public list</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore the monthly goal, public/private/unknown counts and public sponsor list.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>GitHub active</span><strong>$9/mo</strong><small>3 active sponsors</small></div><div class="vp-stat"><span>GitHub total</span><strong>$12,114</strong><small>30 sponsors with payments</small></div><div class="vp-stat"><span>Recurring / one-time</span><strong>$10,531 / $1,583</strong></div><div class="vp-stat"><span>Open Collective</span><strong>$160</strong><small>3 public contributors</small></div></div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>GitHub monthly goal</span><strong>$9 of $500</strong><small>1.8% complete</small></div><div class="vp-stat"><span>Privacy split</span><strong>22 / 5 / 3</strong><small>public / private / unknown</small></div><div class="vp-stat"><span>GitHub total</span><strong>$12,114</strong><small>30 sponsors with payments</small></div><div class="vp-stat"><span>Open Collective</span><strong>$160</strong><small>3 public contributors</small></div></div></div><table class="vp-table"><thead><tr><th>Sponsor</th><th>Platform</th><th>Active</th><th>Monthly</th><th>Total</th><th>Started</th></tr></thead><tbody><tr><td>Roboflow</td><td>GitHub</td><td>yes</td><td>$5</td><td>$140</td><td>2024-08-19</td></tr><tr><td>Poonacha Medappa</td><td>GitHub</td><td>yes</td><td>$3</td><td>$118</td><td>2022-12-15</td></tr><tr><td>Jean-Luc Geering</td><td>Open Collective</td><td>no</td><td>$0</td><td>$75</td><td>2016-11-12</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="funding-registry">
+  <div class="case-head"><h2><span class="case-num">17</span>Funding registry and ThanksDev windows</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore the active funding options registry and last-365-day donor count; keep ThanksDev transaction/payout rows API-only.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><p class="vp-line">Current public page shows sponsor income cards and funding buttons only.</p><div class="vp-empty">No funding option registry or history rows</div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-chips added"><span>GitHub Sponsors · available</span><span>Open Collective · available</span><span>ThanksDev · available</span><span>Liberapay · available</span></div><div class="vp-chips "><span>Patreon · not supported</span><span>Buy Me A Coffee · not supported</span><span>Crypto · not supported</span><span>PayPal</span><span>Wise</span><span>Venmo</span><span>Ko-fi</span><span>Gitcoin</span></div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>ThanksDev · 30d</span><strong>$10.07</strong><small>1 donor</small></div><div class="vp-stat"><span>ThanksDev · 365d</span><strong>$219.74</strong><small>11 donors</small></div></div></div></div>
+  </div>
+</section>
+<section class="case" id="tidelift">
+  <div class="case-head"><h2><span class="case-num">18</span>TideLift · maintainer impact and liftings</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore liftings, estimated monthly income and maintainer-impact metrics; keep package/payment rows API-only.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Funded packages</span><strong>6</strong></div><div class="vp-stat"><span>Payments</span><strong>50</strong><small>Dec 2022–Dec 2026</small></div><div class="vp-stat"><span>Lifespan total</span><strong>$13,200</strong></div><div class="vp-stat"><span>Rolling 12 months</span><strong>$3,900</strong></div></div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Total liftings</span><strong>267</strong></div><div class="vp-stat"><span>Approved / awaiting</span><strong>7 / 260</strong></div><div class="vp-stat"><span>Estimated monthly</span><strong>$300</strong></div><div class="vp-stat"><span>Funded packages</span><strong>6</strong></div><div class="vp-stat"><span>Lifespan total</span><strong>$13,200</strong></div><div class="vp-stat"><span>Rolling 12 months</span><strong>$3,900</strong></div></div></div><div class="vp-record"><div class="vp-record-head"><strong>Maintainer impact</strong></div><div class="vp-stats"><div class="vp-stat"><span>Maintained packages</span><strong>8,386</strong></div><div class="vp-stat"><span>Vulnerability reviews</span><strong>1,780</strong></div><div class="vp-stat"><span>False positives</span><strong>105</strong></div><div class="vp-stat"><span>Ongoing security commitments</span><strong>30,257</strong></div><div class="vp-stat"><span>Lifted releases · 30d</span><strong>5,540</strong></div><div class="vp-stat"><span>Managed dependencies</span><strong>82,962</strong></div></div></div><p class="vp-line added">Packages: binaryextensions · domain-browser · editions · errlop · istextorbinary · textextensions (each $50/mo estimated).</p></div>
+  </div>
+</section>
+<section class="case" id="billing">
+  <div class="case-head"><h2><span class="case-num">19</span>Billing · combined view and client cohorts</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore the combined all-project-invoices view and new/cumulative client columns; keep provider IDs/internal identifiers out.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Bevry invoices</span><strong>20</strong><small>4 clients · USD 2,600 avg/yr</small></div><div class="vp-stat"><span>Consulting invoices</span><strong>90</strong><small>26 clients · AUD 10,884.50 avg/yr</small></div></div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>All project invoices</span><strong>110</strong><small>29 clients · AUD 11,079.50 avg/yr</small></div><div class="vp-stat"><span>Avg invoices / career year</span><strong>5.5</strong></div><div class="vp-stat"><span>Avg new clients / career year</span><strong>1.45</strong></div><div class="vp-stat"><span>Primary currency</span><strong>AUD</strong><small>5 currencies</small></div></div></div><table class="vp-table"><thead><tr><th>Year</th><th>Invoices</th><th>New clients</th><th>Cumulative clients</th><th>Primary currency billed</th></tr></thead><tbody><tr><td>2007</td><td>4</td><td>1</td><td>1</td><td>AUD 3,160</td></tr><tr><td>2008</td><td>4</td><td>2</td><td>3</td><td>AUD 3,150</td></tr><tr><td>2009</td><td>3</td><td>3</td><td>6</td><td>AUD 8,918</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="case" id="coda">
+  <div class="case-head"><h2><span class="case-num">20</span>Coda Packs · drafts and repository aggregates</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore aggregate Coda/repository counts and customer-facing net; keep transaction/payout tables API-only.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Published packs</span><strong>6</strong></div><div class="vp-stat"><span>Releases</span><strong>75</strong></div><div class="vp-stat"><span>Paid subscriptions</span><strong>29</strong></div><div class="vp-stat"><span>Gross MRR</span><strong>$304</strong></div></div></div><p class="vp-line ">Income page sales panels filter correctly by Active / Rolling 12 / Lifespan.</p></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Repo packs / drafts</span><strong>10 / 4</strong></div><div class="vp-stat"><span>Repo stars / forks</span><strong>14 / 1</strong></div><div class="vp-stat"><span>Public docs using packs</span><strong>5</strong></div><div class="vp-stat"><span>Packs with observed sales</span><strong>3</strong></div><div class="vp-stat"><span>Sale notifications</span><strong>27</strong></div><div class="vp-stat"><span>Customer-facing net</span><strong>$6,296.44</strong></div></div></div><div class="vp-chips added"><span>Draft: Crypto.com</span><span>Draft: DAET</span><span>Draft: FTX</span><span>Draft: UpMoney</span></div><p class="vp-line ">1,652 Stripe transactions and 46 payout rows remain in the coda API.</p></div>
+  </div>
+</section>
+<section class="case" id="cloudflare">
+  <div class="case-head"><h2><span class="case-num">21</span>Cloudflare · bytes, visitors, worker and zones</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore bytes, unique visitor days, worker metrics and the per-zone table; add a metric switch for daily requests/pageviews/uniques.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Requests</span><strong>1.4M</strong></div><div class="vp-stat"><span>Page views</span><strong>168.8K</strong></div><div class="vp-stat"><span>Avg daily uniques</span><strong>5,208</strong></div></div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Requests</span><strong>1.4M</strong></div><div class="vp-stat"><span>Page views</span><strong>168.8K</strong></div><div class="vp-stat"><span>Avg daily uniques</span><strong>5,208</strong></div><div class="vp-stat"><span>Bytes</span><strong>22.4 GiB</strong></div><div class="vp-stat"><span>Unique visitor days</span><strong>145,822</strong></div><div class="vp-stat"><span>Worker requests / errors</span><strong>3,300 / 0</strong></div></div></div><table class="vp-table"><thead><tr><th>Zone</th><th>Requests</th><th>Page views</th><th>Unique visitor days</th><th>Bytes</th></tr></thead><tbody><tr><td>bevry.me</td><td>924,386</td><td>141,032</td><td>97,539</td><td>15.1 GiB</td></tr><tr><td>peaceplacepati.org</td><td>255,008</td><td>26,182</td><td>26,657</td><td>6.2 GiB</td></tr><tr><td>balupton.com</td><td>105,085</td><td>1,353</td><td>16,079</td><td>0.7 GiB</td></tr></tbody></table><p class="vp-line added">Series switch: Daily requests · Daily page views · Daily unique visitor days</p></div>
+  </div>
+</section>
+<section class="case" id="career">
+  <div class="case-head"><h2><span class="case-num">22</span>Career · role metrics, evidence and focus</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Restore evidence links, per-role metrics, education and technical focus; backstory can remain optional.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-record-head"><strong>Creator and lead · Dorothy</strong><span>2021–present · Bevry</span></div><p class="vp-line">Created and continues to lead Dorothy, a dotfile ecosystem providing developer operations to indie developers.</p></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-record-head"><strong>Creator and lead · Dorothy</strong><span>2021–present · Bevry</span></div><p class="vp-line">Created and continues to lead Dorothy, a dotfile ecosystem providing developer operations to indie developers.</p><div class="vp-chips added"><span>585 GitHub stars</span><span>37 forks</span><span>12 contributors</span></div><p class="vp-line added">Evidence: <strong>bevry/dorothy on GitHub</strong> · <strong>dorothy.bevry.me</strong></p></div><p class="vp-line added">Education: Curtin University — BSc IT · TAFE — Diploma IT. Technical focus: 18 tags (React, JavaScript, TypeScript, Node.js, Shell scripting, Automation…).</p></div>
+  </div>
+</section>
+<section class="case" id="employee">
+  <div class="case-head"><h2><span class="case-num">23</span>Employee/PAYG · aggregate summary</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Restore aggregate PAYG totals and bank/super metrics; keep the 7 payslip/payment-summary rows API-only.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Platform Interactive</span><strong>AUD 775.39</strong><small>avg/yr · lifespan AUD 15,507.73</small></div><div class="vp-stat"><span>News Corp / CXC</span><strong>AUD 2,005.45</strong><small>avg/yr · lifespan AUD 40,109</small></div></div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-record"><div class="vp-stats"><div class="vp-stat"><span>Employers</span><strong>2</strong></div><div class="vp-stat"><span>Records</span><strong>7</strong><small>5 payslips + 2 PAYG summaries</small></div><div class="vp-stat"><span>Recorded gross</span><strong>$55,616.73</strong></div><div class="vp-stat"><span>Tax withheld</span><strong>$16,707</strong></div><div class="vp-stat"><span>Recorded net</span><strong>$38,899.73</strong></div><div class="vp-stat"><span>Bank wage credits</span><strong>$24,670.45</strong></div><div class="vp-stat"><span>Recorded super</span><strong>$1,395.69</strong></div><div class="vp-stat"><span>Reported deposit</span><strong>$1,788</strong></div></div></div></div>
+  </div>
+</section>
+<section class="case" id="npm-metadata">
+  <div class="case-head"><h2><span class="case-num">24</span>npm download coverage metadata</h2><span class="action partial">Partial restore</span></div>
+  <p class="case-why">Add a downloads-through footnote to npm cards/detail; skip unavailable-package internal count.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><article class="node software"><div class="n-top"><span class="n-name">Bevry npm</span></div><div class="n-value-row"><span class="n-value">176.1M</span><span class="n-metric">downloads in last 30 days</span></div><div class="n-sub">258 packages · 8.1B all-time</div></article></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><article class="node software"><div class="n-top"><span class="n-name">Bevry npm</span></div><div class="n-value-row"><span class="n-value">176.1M</span><span class="n-metric">downloads in last 30 days</span></div><div class="n-sub">258 packages · 8.1B all-time</div></article><p class="vp-line added">Downloads through Nov 2026 · latest complete month · recorded since Jan 2015</p></div>
+  </div>
+</section>
+<section class="case" id="profile-links">
+  <div class="case-head"><h2><span class="case-num">25</span>Social profile links</h2><span class="action restore">Restore</span></div>
+  <p class="case-why">Add a compact profile-link strip in the footer/community area.</p>
+  <div class="compare">
+    <div class="vp-panel current"><div class="vp-label">Current</div><div class="vp-record"><div class="vp-empty">No profile links shown</div></div></div>
+    <div class="vp-panel recommended"><div class="vp-label">Recommended</div><div class="vp-chips added"><span>GitHub · github.com/balupton</span><span>X · x.com/balupton</span><span>Twitch · www.twitch.tv/balupton</span><span>Medium · medium.com/@balupton</span><span>Bluesky · bsky.app/profile/balupton.bsky.social</span><span>iNaturalist · www.inaturalist.org/people/balupton</span><span>Discourse · discourse.bevry.me</span></div></div>
+  </div>
+</section>
+</div>
+</body>
+</html>

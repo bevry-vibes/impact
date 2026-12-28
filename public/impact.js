@@ -467,7 +467,6 @@
       $("hero-lede").textContent = "Verified public records for packages, repositories, talks, community, reach and income.";
       $("site-caption").textContent = "All Benjamin Lupton impact";
     }
-    $("hero-mini").innerHTML = view.hero.map((item) => `<div><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`).join("");
     $("hero-stats").innerHTML = view.hero.map((item) => `<article class="stat"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></article>`).join("");
     renderDetails(view);
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");

@@ -62,7 +62,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
 .owner-billing-detail tr.is-selected td { background:var(--green-soft); font-weight:750; }
 .owner-billing-detail .ob-note { color:var(--muted); font-size:10.5px; line-height:1.45; margin:6px 0 0; }
 .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
-.hero { padding:52px 0 28px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:40px; align-items:end; }
+.hero { padding:52px 0 28px; display:grid; grid-template-columns:minmax(0,1fr); gap:40px; align-items:end; }
 .eyebrow { margin:0 0 10px; color:var(--green); text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:800; }
 h1,h2,h3 { font-family:Georgia, "Times New Roman", serif; letter-spacing:-.025em; margin:0; line-height:1.08; }
 h1 { font-size:clamp(42px, 6vw, 72px); font-weight:500; }
@@ -70,12 +70,6 @@ h2 { font-size:clamp(30px, 4vw, 44px); font-weight:500; }
 h3 { font-size:22px; font-weight:600; }
 .lede { margin:18px 0 0; max-width:650px; font-size:18px; color:#3e4a43; }
 .hero-note { margin:0; color:var(--muted); font-size:12px; }
-.hero-card { background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:22px; box-shadow:var(--shadow); }
-.hero-card .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:800; }
-.hero-mini { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:15px; }
-.hero-mini div { border-top:1px solid var(--line); padding-top:10px; }
-.hero-mini strong { display:block; font:600 28px/1 Georgia, serif; }
-.hero-mini span { color:var(--muted); font-size:12px; }
 .hero-actions { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; align-items:center; }
 .btn { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:9px 15px; font-size:12px; font-weight:750; text-decoration:none; border:1px solid var(--line); background:var(--paper); cursor:pointer; }
 .btn.primary { background:var(--green); border-color:var(--green); color:#fff; }
@@ -254,9 +248,6 @@ body.drawer-open .drawer { transform:none; }
 @media (max-width:700px) {
   .income-columns { grid-template-columns:1fr; }
   .hero { padding:32px 0 20px; gap:22px; }
-  .hero-card { padding:16px; border-radius:18px; }
-  .hero-mini { gap:10px; }
-  .hero-mini strong { font-size:24px; }
   .stats { gap:10px; }
   .stat { padding:14px; border-radius:15px; }
   .detail-panel { padding:14px; border-radius:15px; }
