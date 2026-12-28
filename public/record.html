@@ -783,7 +783,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         ["Versions", num(pkg.versions)],
         ["Dependent repos", num(pkg.dependentRepos)],
         ["Dependent packages", num(pkg.dependentPackages)],
-        ["Repository", esc(pkg.repoId || pkg.repoName || pkg.repository || "—")],
+        ["Repository", (pkg.repoId || pkg.repoName) ? detailAnchor("repository", pkg.repoId || pkg.repoName, pkg.repoId || pkg.repoName) : (pkg.repository ? `<a href="${esc(pkg.repository)}" target="_blank" rel="noreferrer">${esc(pkg.repository)}</a>` : "—")],
         ["Repository stars", pkg.stars != null ? num(pkg.stars) : "—"],
         ["Repository contributors", pkg.contributors != null ? num(pkg.contributors) : "—"],
         ["Repository commits", pkg.commits != null ? num(pkg.commits) : "—"],
@@ -820,7 +820,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">GitHub repository · ${esc(owner)}</p><h1>${esc(repo.name)}</h1><p class="desc">${esc(repo.description || "")}</p><div class="badges"><span class="badge green">Repository</span>${memberships.map((id) => `<span class="badge">${esc(ecoName(id))}</span>`).join("")}<span class="badge">${esc(repo.language || "—")}</span><span class="badge">Created ${esc(repo.createdAt || "—")}</span>${repo.archived ? '<span class="badge inactive">Archived</span>' : '<span class="badge">Public</span>'}</div></div><div class="hero-actions"><a class="btn primary" href="${esc(repo.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>${repo.homepage ? `<a class="btn" href="${esc(repo.homepage)}" target="_blank" rel="noreferrer">Homepage ↗</a>` : ""}</div></div>
       <div class="kpis">${kpiBox("Stars", num(repo.stars), "current public count")}${kpiBox("Forks", num(repo.forks), "current public count")}${kpiBox("Contributors", num(repo.contributors), "public contributor count")}${kpiBox("Commits", num(repo.commits), repo.baluptonRecordedCommits != null ? num(repo.baluptonRecordedCommits) + " by Benjamin Lupton" : "public commit count")}${kpiBox("Created", createdYear || "—", repo.createdAt || "—")}</div>
-      ${hasRelatedSeries ? `<div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${esc(relatedPkg?.name || repo.relatedPackage)} package downloads over time</h2><p class="sub">Yearly npm downloads for this repository's linked package.</p></div></div>${seriesViewCardsHtml()}<div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>${esc(relatedPkg?.name || repo.relatedPackage || "")}</span></div>${seriesTable(viewSeries, false, view === "monthly" ? "Average monthly downloads" : view === "cumulative" ? "Cumulative downloads" : "Downloads")}</div></div>` : `<div class="grid single"><div class="panel"><div class="panel-head"><div><h2>Repository metrics</h2><p class="sub">Current public GitHub counts; GitHub does not publish per-repository daily history.</p></div></div><div class="chart">${chart}</div><div class="chart-foot"><span>Current</span><span>${esc(repo.url)}</span></div></div></div>`}
+      ${hasRelatedSeries ? `<div class="grid single"><div class="panel"><div class="panel-head"><div><h2>${esc(relatedPkg?.name || repo.relatedPackage)} package downloads over time</h2><p class="sub">Yearly npm downloads for this repository's linked package.</p></div></div>${seriesViewCardsHtml()}<div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>${relatedPkg ? detailAnchor("package", relatedPkg.id, relatedPkg.name) : esc(repo.relatedPackage)}</span></div>${seriesTable(viewSeries, false, view === "monthly" ? "Average monthly downloads" : view === "cumulative" ? "Cumulative downloads" : "Downloads")}</div></div>` : `<div class="grid single"><div class="panel"><div class="panel-head"><div><h2>Repository metrics</h2><p class="sub">Current public GitHub counts; GitHub does not publish per-repository daily history.</p></div></div><div class="chart">${chart}</div><div class="chart-foot"><span>Current</span><span>${esc(repo.url)}</span></div></div></div>`}
       <div class="grid" style="margin-top:16px">${detailPanel("Repository details", [
         ["Repository", esc(repo.fullName || repo.name || "—")],
         ["Owner", esc(owner)],
@@ -835,7 +835,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         ["Contributors", num(repo.contributors)],
         ["Commits", num(repo.commits)],
         ["Benjamin Lupton commits", repo.baluptonRecordedCommits != null ? num(repo.baluptonRecordedCommits) : "—"],
-        ["Linked package", esc(relatedPkg?.name || repo.relatedPackage || "—")]
+        ["Linked package", relatedPkg ? detailAnchor("package", relatedPkg.id, relatedPkg.name) : esc(repo.relatedPackage || "—")]
       ])}<div class="panel"><div class="panel-head"><div><h2>Tracked scopes</h2><p class="sub">Where this repository is counted.</p></div></div><ul class="detail-list">${memberships.map((id) => `<li><span>${esc(ecoName(id))}</span><strong>${ecoLink(id, "Open")}</strong></li>`).join("") || '<li><span>Scopes</span><strong>—</strong></li>'}</ul><h3 style="margin-top:18px">Context</h3><p class="note">${num(createdInYear)} tracked repositories were created in ${esc(createdYear || "—")}.</p></div></div>`;
   }
   function territoryMetricsHtml(eco, color) {
@@ -1105,6 +1105,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       ${territoryMetricsHtml(eco, chartColor)}`;
   }
   function renderTopic(topic) {
+    const posts = (D.posts || []).filter((p) => String(p.topicId) === String(topic.id)).sort((a, b) => (a.postNumber || 0) - (b.postNumber || 0));
     const topicsByYear = {};
     for (const t of D.topics || []) { const y = String(t.createdYear || String(t.createdAt || "").slice(0, 4)); if (y) topicsByYear[y] = (topicsByYear[y] || 0) + 1; }
     const yearSeries = Object.entries(topicsByYear).sort(([a], [b]) => a.localeCompare(b)).map(([label, value]) => ({ label, value }));
@@ -1125,7 +1126,8 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         ["Tags", esc((topic.tags || []).join(", ") || "—")],
         ["Flags", esc([topic.closed ? "closed" : null, topic.archived ? "archived" : null, topic.pinned ? "pinned" : null].filter(Boolean).join(", ") || "none")],
         ["Discourse", `<a href="${esc(topic.url)}" target="_blank" rel="noreferrer">${esc(topic.url)}</a>`]
-      ])}<aside class="panel side-panel"><h3>Forum history</h3><p class="note">Topics created per year across the public forum.</p>${yearSeries.length ? `<div class="chart community">${lineChart(yearSeries, { width: 360, height: 170, color: "#006d6f", label: "Topics created per year" })}</div>` : ""}<p class="note" style="margin-top:12px">This topic was created in ${esc(topic.createdYear || "—")} and has ${num(topic.postsCount)} recorded post${topic.postsCount === 1 ? "" : "s"}.</p></aside></div>`;
+      ])}<aside class="panel side-panel"><h3>Forum history</h3><p class="note">Topics created per year across the public forum.</p>${yearSeries.length ? `<div class="chart community">${lineChart(yearSeries, { width: 360, height: 170, color: "#006d6f", label: "Topics created per year" })}</div>` : ""}<p class="note" style="margin-top:12px">This topic was created in ${esc(topic.createdYear || "—")} and has ${num(topic.postsCount)} recorded post${topic.postsCount === 1 ? "" : "s"}.</p></aside></div>
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By post</p><h2>Posts by Benjamin Lupton in this topic</h2><p class="sub">${num(posts.length)} public post${posts.length === 1 ? "" : "s"} created here; the topic has ${num(topic.postsCount)} total posts. Select a post for its detail page.</p></div></div>${dataTable(["#", "Post", "Author", "Created", "Reads", "Replies"], posts.map((p) => [esc(p.postNumber), rowButton("post", p.id, "#" + p.postNumber + " " + (p.topicTitle || topic.title) + (p.excerpt ? " — " + p.excerpt.slice(0, 80) : "")), esc(p.username), esc(String(p.createdAt || "").slice(0, 10)), num(p.reads), num(p.replyCount)]), "No posts by Benjamin Lupton recorded in this topic.")}</div>`;
   }
   function renderPost(post) {
     const topic = (D.topics || []).find((t) => String(t.id) === String(post.topicId));
@@ -1171,7 +1173,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         ["Education event", event ? `<a href="${detailHref("education", event.id)}">${esc(event.name)}</a>` : "—"],
         ["Links", (item.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noreferrer">${esc(l.label || l.url)}</a>`).join(" · ") || "—"],
         ["Sources", esc((item.sources || []).map((s) => s.label || s.url || "").filter(Boolean).join(" · ") || "—")]
-      ])}<aside class="panel side-panel"><h3>Education history</h3><p class="note">Delivered sessions per year across all education.</p>${historySeries.length ? `<div class="chart education">${lineChart(historySeries, { width: 360, height: 170, color: "#6929c4", label: "Delivered sessions by year" })}</div>` : ""}</aside></div>`;
+      ])}<aside class="panel side-panel"><h3>Education history</h3><p class="note">Delivered sessions per year across all education.</p>${historySeries.length ? `<div class="chart education">${lineChart(historySeries, { width: 360, height: 170, color: "#6929c4", label: "Delivered sessions by year" })}</div>` : ""}<h3 style="margin-top:18px">Linked slides</h3><ul class="detail-list">${decks.map((d) => `<li><span><a href="${detailHref("slideDeck", d.id)}">${esc(d.title)}</a></span><strong>${compact(d.views)} views</strong></li>`).join("") || "<li><span>Slides</span><strong>—</strong></li>"}</ul></aside></div>`;
   }
   function renderSlideDeck(deck) {
     const linked = (D.educationItems || []).filter((i) => (deck.linkedEducationIds || []).includes(i.id));
@@ -1196,7 +1198,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
         ["Notes", esc(deck.note || "—")],
         ["Slides.com", `<a href="${esc(deck.url)}" target="_blank" rel="noreferrer">${esc(deck.url)}</a>`]
       ])}<aside class="panel side-panel"><h3>Deck history</h3><p class="note">Current views by deck creation year across ${num(totalDecks)} decks.</p>${viewSeries.length ? `<div class="chart education">${lineChart(viewSeries, { width: 360, height: 170, color: "#6929c4", label: "Deck views by creation year" })}</div>` : ""}<ul class="detail-list" style="margin-top:12px"><li><span>Share of deck views</span><strong>${totalViews ? Math.round((Number(deck.views) / totalViews) * 1000) / 10 + "%" : "—"}</strong></li><li><span>Total deck views</span><strong>${num(totalViews)}</strong></li></ul></aside></div>
-`;
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Linked talks</p><h2>Sessions using this deck</h2><p class="sub">${num(linked.length)} linked education session${linked.length === 1 ? "" : "s"}. Select a session for its detail page.</p></div></div>${dataTable(["Date", "Session", "Kind", "Status", "Host"], linked.map((i) => [esc(String(i.date || i.year || "")), rowButton("educationItem", i.id, i.title), esc(i.kind || "—"), esc(i.status || "—"), esc(i.host || "—")]), "No linked sessions.")}</div>`;
   }
   function twitchHistoryPanelHtml() {
     const t = D.twitch;
@@ -1508,7 +1510,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       <aside class="panel side-panel"><h3>Traffic sources</h3><p class="note">${(studio?.trafficSources || []).map((s) => esc(s.source + " " + s.percent + "%")).join(" · ") || "—"}</p><h3 style="margin-top:18px">Top content</h3><ul class="timeline">${top.map((t) => `<li><span class="t-date">${num(t.views)} views</span><span class="t-title">${esc(t.title)}</span></li>`).join("") || '<li><span class="t-title">—</span></li>'}</ul></aside></div>
       <section style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">History</p><h2>${esc(channel.name)} history</h2><p class="sub">${esc(channel.historyNote || "Archived subscriber snapshots and public video metadata.")}</p></div></div><div class="cards-grid">${channelHistoryPanels(channel)}</div></section>
       <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">Snapshots</p><h2>Archived channel snapshots</h2><p class="sub">Every archived public channel snapshot used in the history charts.</p></div></div><table class="data-table"><thead><tr><th>Date</th><th>Subscribers</th><th>Videos</th><th>Views</th></tr></thead><tbody>${(channel.history || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map((row) => `<tr><td>${esc(row.date || "—")}</td><td>${row.subscribers != null ? num(row.subscribers) : "—"}</td><td>${row.videos != null ? num(row.videos) : "—"}</td><td>${row.views != null ? num(row.views) : "—"}</td></tr>`).join("")}</tbody></table></div>
-`;
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><p class="kicker" style="margin-bottom:4px">By video</p><h2>All ${esc(channel.name)} videos</h2><p class="sub">${num((D.videos || []).filter((video) => video.channelId === channel.id).length)} listed of ${num(channel.videos)} channel videos · select a video for its detail page.</p></div></div>${videosTableHtml((D.videos || []).filter((video) => video.channelId === channel.id), { sort: "date" })}</div>`;
   }
   function rowButton(kind, id, label) {
     return `<button type="button" class="link-btn" data-kind="${esc(kind)}" data-id="${esc(id)}" style="border:0;background:transparent;color:var(--green);font-weight:700;cursor:pointer;padding:0;text-align:left">${esc(label)}</button>`;
