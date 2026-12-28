@@ -118,7 +118,7 @@ test("record page detail copy stays visitor-focused", () => {
   }
   assert.ok(!recordHtml.includes("This card"));
   assert.ok(!recordHtml.includes("service labels consolidated"));
-  for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge", "seriesViewCardsHtml", "data-series-view", "SERIES_VIEWS"]) {
+  for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge", "seriesViewCardsHtml", "data-series-view", "SERIES_VIEWS", "record-suggestions", "renderSuggestions", "loadDirectory", "directory.json"]) {
     assert.ok(recordHtml.includes(marker), marker);
   }
   for (const marker of ["Archived reputation history, 2009–2020", "Archived videos by publish year", "Current story views by publish year", "Daily page views across active domains"]) {

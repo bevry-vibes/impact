@@ -22,7 +22,16 @@ button,input { font:inherit; }
 .back { text-decoration:none; color:var(--green); font-size:12px; font-weight:750; }
 .shell { max-width:1280px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:270px minmax(0,1fr); gap:26px; height:calc(100vh - 58px); overflow:hidden; align-items:stretch; }
 .side { padding:20px 0 60px; overflow-y:auto; height:100%; min-height:0; }
-.side-search { width:100%; border:1px solid var(--line); background:var(--paper); border-radius:9px; padding:7px 9px; font-size:12px; outline:none; margin-bottom:14px; }
+.side-search { width:100%; border:1px solid var(--line); background:var(--paper); border-radius:9px; padding:7px 9px; font-size:12px; outline:none; margin-bottom:8px; }
+.side-suggestions { border:1px solid var(--line); border-radius:11px; background:var(--paper); margin:0 0 12px; max-height:280px; overflow:auto; box-shadow:0 10px 24px rgba(50,42,24,.08); }
+.side-suggestions[hidden] { display:none; }
+.suggestion-item { width:100%; text-align:left; border:0; border-top:1px solid #ece5d8; background:transparent; padding:7px 9px; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:7px; row-gap:1px; align-items:baseline; cursor:pointer; color:var(--ink); font:inherit; }
+.suggestion-item:first-child { border-top:0; }
+.suggestion-item:hover, .suggestion-item.active { background:var(--green-soft); }
+.suggestion-kind { grid-row:span 2; font:800 8px/1.4 ui-sans-serif,sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 5px; white-space:nowrap; }
+.suggestion-item strong { font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.suggestion-item small { grid-column:2; color:var(--muted); font-size:9.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.suggestion-empty { padding:8px 10px; color:var(--muted); font-size:11px; }
 .side-section { margin-bottom:18px; }
 .side h3 { margin:0 0 5px; padding:0 4px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); display:flex; justify-content:space-between; }
 .record-btn { width:100%; text-align:left; border:1px solid var(--line); background:var(--paper); border-radius:11px; padding:8px 10px; margin:5px 0; cursor:pointer; display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
@@ -194,7 +203,8 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
 </div></header>
 <div class="shell">
   <aside class="side">
-    <input class="side-search" id="record-search" type="search" placeholder="Search all records…" autocomplete="off">
+    <input class="side-search" id="record-search" type="search" placeholder="Search packages, repositories and records…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="record-suggestions">
+    <div id="record-suggestions" class="side-suggestions" role="listbox" hidden></div>
     <div id="record-groups"></div>
   </aside>
   <main class="main" id="main"></main>
@@ -210,6 +220,11 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
   const incomeIds = M.ecosystems.filter((e) => e.category === "income").map((e) => e.id);
   const state = { kind: "package", id: "domain-browser", metric: "yearly", seriesView: "yearly", query: "", incomeTimeframe: "yearly", currency: "original", owner: null };
   let ownerBilling = null;
+  let directory = { packages: [], repositories: [] };
+  let directoryPromise = null;
+  let directoryState = "idle";
+  let suggestionItems = [];
+  let suggestionIndex = -1;
   const $ = (id) => document.getElementById(id);
   const compact = (v) => { const n=Number(v)||0; if(Math.abs(n)>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,"")+"B"; if(Math.abs(n)>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if(Math.abs(n)>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K"; return String(Math.round(n)); };
   const fmtMoney = (cents) => "$" + ((Number(cents)||0)/100).toLocaleString("en-US", { minimumFractionDigits: (Number(cents)||0)%100===0?0:2, maximumFractionDigits:2 });
@@ -368,8 +383,106 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     { label: "YouTube channels", kind: "channel", allId: "channels", allLabel: "All channels", items: D.channels.map((c) => ({ id: c.id, name: c.name, meta: num(c.subscribers) + " subs" })) },
     { label: "Income & funding", kind: "income", allId: "income", allLabel: "All income", items: incomeIds.map((id) => { const e = M.ecosystems.find((x) => x.id === id); return { id, name: e?.name || id, meta: e?.value || "", status: e?.status }; }).filter((x) => x.name) },
   ];
+  function allPackages() {
+    const map = new Map();
+    for (const pkg of directory.packages || []) map.set(pkg.name, { ...pkg, kind: "package" });
+    for (const pkg of D.packages || []) map.set(pkg.name, { ...(map.get(pkg.name) || {}), ...pkg, kind: "package" });
+    return [...map.values()];
+  }
+  function allRepositories() {
+    const map = new Map();
+    const keyOf = (repo) => repo.id || repo.name || repo.fullName;
+    for (const repo of directory.repositories || []) map.set(keyOf(repo), { ...repo, kind: "repository" });
+    for (const repo of D.repositories || []) map.set(keyOf(repo), { ...(map.get(keyOf(repo)) || {}), ...repo, kind: "repository" });
+    return [...map.values()];
+  }
+  function loadDirectory() {
+    if (directoryPromise) return directoryPromise;
+    directoryState = "loading";
+    directoryPromise = fetch("/v1/directory.json", { headers: { Accept: "application/json" } })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (data && Array.isArray(data.packages) && Array.isArray(data.repositories)) {
+          directory = { packages: data.packages, repositories: data.repositories };
+          directoryState = "ready";
+        } else {
+          directoryState = "error";
+        }
+      })
+      .catch(() => { directoryState = "error"; })
+      .finally(() => { if (state.query.trim()) renderSuggestions(); });
+    return directoryPromise;
+  }
   function allItems() {
     return groups.flatMap((g) => g.items.map((item) => ({ ...item, kind: g.kind, group: g.label })));
+  }
+  function navigateToRecord(kind, id) {
+    state.kind = kind;
+    state.id = id;
+    state.metric = "yearly";
+    state.focusMetric = null;
+    updateRecordUrl("push");
+    render();
+    $("main").scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function hideSuggestions() {
+    const box = $("record-suggestions");
+    if (box) { box.hidden = true; box.innerHTML = ""; }
+    suggestionItems = [];
+    suggestionIndex = -1;
+    $("record-search")?.setAttribute("aria-expanded", "false");
+  }
+  function updateSuggestionActive() {
+    const box = $("record-suggestions");
+    if (!box) return;
+    box.querySelectorAll(".suggestion-item").forEach((item, index) => item.classList.toggle("active", index === suggestionIndex));
+    if (suggestionIndex >= 0) box.querySelectorAll(".suggestion-item")[suggestionIndex]?.scrollIntoView({ block: "nearest" });
+  }
+  function renderSuggestions() {
+    const box = $("record-suggestions");
+    if (!box) return;
+    const query = state.query.trim().toLowerCase();
+    if (!query) { hideSuggestions(); return; }
+    loadDirectory();
+    if (directoryState === "loading" && !directory.packages.length && !directory.repositories.length) {
+      box.hidden = false;
+      box.innerHTML = '<div class="suggestion-empty">Loading packages and repositories…</div>';
+      $("record-search")?.setAttribute("aria-expanded", "true");
+      return;
+    }
+    const matches = (value) => String(value || "").toLowerCase().includes(query);
+    const rank = (value) => String(value || "").toLowerCase().startsWith(query) ? 1 : 0;
+    const packages = allPackages()
+      .filter((pkg) => matches(pkg.name) || matches(pkg.scope) || matches(pkg.repository))
+      .sort((a, b) => rank(b.name) - rank(a.name) || (Number(b.downloads) || 0) - (Number(a.downloads) || 0) || String(a.name).localeCompare(String(b.name)))
+      .slice(0, 8)
+      .map((pkg) => ({ kind: "package", id: pkg.name, label: pkg.name, kindLabel: "npm", meta: `${pkg.scope || ""} · ${compact(pkg.downloads || 0)}/30d` }));
+    const repositories = allRepositories()
+      .filter((repo) => matches(repo.name || repo.fullName) || matches(repo.owner) || matches(repo.language))
+      .sort((a, b) => rank(b.name || b.fullName) - rank(a.name || a.fullName) || (Number(b.stars) || 0) - (Number(a.stars) || 0) || String(a.name || a.fullName).localeCompare(String(b.name || b.fullName)))
+      .slice(0, 8)
+      .map((repo) => ({ kind: "repository", id: repo.id || repo.fullName || repo.name, label: repo.name || repo.fullName, kindLabel: "repo", meta: `${num(repo.stars || 0)}★${repo.language ? " · " + repo.language : ""}` }));
+    suggestionItems = [...packages, ...repositories];
+    if (!suggestionItems.length) {
+      box.hidden = false;
+      box.innerHTML = '<div class="suggestion-empty">No matching packages or repositories.</div>';
+      $("record-search")?.setAttribute("aria-expanded", "true");
+      return;
+    }
+    if (suggestionIndex >= suggestionItems.length) suggestionIndex = 0;
+    box.hidden = false;
+    box.innerHTML = suggestionItems.map((item, index) => `<button type="button" class="suggestion-item ${index === suggestionIndex ? "active" : ""}" data-suggestion-index="${index}" role="option"><span class="suggestion-kind">${esc(item.kindLabel)}</span><strong>${esc(item.label)}</strong><small>${esc(item.meta)}</small></button>`).join("");
+    $("record-search")?.setAttribute("aria-expanded", "true");
+  }
+  function chooseSuggestion(index) {
+    const item = suggestionItems[index];
+    if (!item) return;
+    state.query = "";
+    const input = $("record-search");
+    if (input) input.value = "";
+    renderSidebar();
+    hideSuggestions();
+    navigateToRecord(item.kind, item.id);
   }
   function renderSidebar() {
     const q = state.query.trim().toLowerCase();
@@ -381,8 +494,8 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
   }
   function findRecord() {
     if (state.kind === "all") return { all: true, group: state.id };
-    if (state.kind === "package") return D.packages.find((p) => p.id === state.id);
-    if (state.kind === "repository") return D.repositories.find((r) => r.id === state.id);
+    if (state.kind === "package") return allPackages().find((p) => p.name === state.id || p.id === state.id);
+    if (state.kind === "repository") return allRepositories().find((r) => r.id === state.id || r.fullName === state.id || r.name === state.id);
     if (state.kind === "ecosystem" || state.kind === "income") return M.ecosystems.find((e) => e.id === state.id);
     if (state.kind === "codaPack") return D.codaPacks.find((p) => p.id === state.id);
     if (state.kind === "education") return state.id === "slides" ? { id: "slides" } : (D.educationGroups.find((e) => e.id === state.id) || D.educationEvents.find((e) => e.id === state.id));
@@ -437,30 +550,39 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     return `<table class="data-table"><thead><tr><th>Year</th><th>${esc(valueLabel)}</th></tr></thead><tbody>${series.slice().reverse().map((r) => `<tr><td>${esc(r.label)}</td><td>${moneyFlag ? (moneyFormatter ? moneyFormatter(r.value) : fmtMoney(r.value)) : (valueFormatter ? valueFormatter(r.value) : num(r.value))}</td></tr>`).join("")}</tbody></table>`;
   }
   function renderPackage(pkg) {
-    const maxYear = pkg.yearly[pkg.yearly.length - 1]?.value || 0;
+    const yearly = Array.isArray(pkg.yearly) ? pkg.yearly : [];
+    const hasYearly = yearly.length > 0;
+    const maxYear = yearly.length ? (yearly[yearly.length - 1]?.value ?? null) : null;
     const view = normalizedSeriesView(state.seriesView);
-    const viewSeries = seriesForView(pkg.yearly);
-    const chart = view === "yearly" ? barChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: pkg.name }) : lineChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: pkg.name });
+    const viewSeries = hasYearly ? seriesForView(yearly) : [];
+    const chart = hasYearly ? (view === "yearly" ? barChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: pkg.name }) : lineChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: pkg.name })) : "";
     const tableLabel = view === "monthly" ? "Average monthly downloads" : view === "cumulative" ? "Cumulative downloads" : "Downloads";
     const valueFormatter = view === "monthly" ? (value) => Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 }) : null;
+    const allTimeText = pkg.allTimeDownloads != null ? compact(pkg.allTimeDownloads) : "—";
+    const starsText = pkg.stars != null ? num(pkg.stars) : "—";
+    const forksText = pkg.forks != null ? num(pkg.forks) : "—";
+    const contributorsText = pkg.contributors != null ? num(pkg.contributors) : "—";
+    const commitsText = pkg.commits != null ? num(pkg.commits) : "—";
     $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><span>Software</span><span>/</span><span>npm ${esc(pkg.scope)}</span><span>/</span><strong>${esc(pkg.name)}</strong>`;
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">npm package · ${esc(pkg.scope)}</p><h1>${esc(pkg.name)}</h1><p class="desc">${esc(pkg.description || "")}</p><div class="badges"><span class="badge green">Package</span><span class="badge">First release ${esc(pkg.firstRelease || "—")}</span><span class="badge">Latest release ${esc(pkg.latestRelease || "—")}</span><span class="badge">${num(pkg.versions)} versions</span></div></div><div class="hero-actions"><a class="btn primary" href="https://www.npmjs.com/package/${esc(pkg.name)}" target="_blank" rel="noreferrer">npm ↗</a><a class="btn" href="${esc(pkg.repository || "#")}" target="_blank" rel="noreferrer">GitHub repo ↗</a></div></div>
-      <div class="kpis"><div class="kpi"><span>Downloads · 30 days</span><strong>${compact(pkg.downloads)}</strong><small>last 30 days</small></div><div class="kpi"><span>2015–2026 downloads</span><strong>${compact(pkg.allTimeDownloads)}</strong><small>sum of recorded years</small></div><div class="kpi"><span>Latest year · 2026</span><strong>${compact(maxYear)}</strong><small>recorded year-to-date</small></div><div class="kpi"><span>Dependent repos</span><strong>${num(pkg.dependentRepos)}</strong><small>${num(pkg.dependentPackages)} dependent packages</small></div><div class="kpi"><span>Versions</span><strong>${num(pkg.versions)}</strong><small>${num(pkg.stars)} repo stars · ${num(pkg.commits)} commits</small></div></div>
-      <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${esc(pkg.name)} over time</h2></div></div>${seriesViewCardsHtml()}<div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>Source: npm</span></div>${seriesTable(viewSeries, false, tableLabel, null, valueFormatter)}</div>
-      <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Scope</span><strong>${esc(pkg.scope)}</strong></li><li><span>Repository</span><strong>${esc(pkg.repoName || "—")}</strong></li><li><span>Stars / forks</span><strong>${num(pkg.stars)} / ${num(pkg.forks)}</strong></li><li><span>Contributors</span><strong>${num(pkg.contributors)}</strong></li><li><span>Commits</span><strong>${num(pkg.commits)}</strong></li><li><span>Language</span><strong>${esc(pkg.language || "—")}</strong></li><li><span>Created</span><strong>${esc(pkg.createdAt || "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(pkg.createdAt || "—")}</span><span class="t-title">Repository created</span><span class="t-note">${esc(pkg.repoName || "")}</span></li><li><span class="t-date">${esc(pkg.firstRelease || "—")}</span><span class="t-title">First npm release</span></li><li><span class="t-date">${esc(pkg.latestRelease || "—")}</span><span class="t-title">Latest npm release</span><span class="t-note">${num(pkg.versions)} versions</span></li></ul><p class="footer">${esc(pkg.repository || "")}</p></aside></div>
+      <div class="kpis"><div class="kpi"><span>Downloads · 30 days</span><strong>${compact(pkg.downloads)}</strong><small>last 30 days</small></div><div class="kpi"><span>2015–2026 downloads</span><strong>${allTimeText}</strong><small>${pkg.allTimeDownloads != null ? "sum of recorded years" : "not recorded"}</small></div><div class="kpi"><span>Latest year · 2026</span><strong>${maxYear != null ? compact(maxYear) : "—"}</strong><small>${maxYear != null ? "recorded year-to-date" : "not recorded"}</small></div><div class="kpi"><span>Dependent repos</span><strong>${num(pkg.dependentRepos)}</strong><small>${num(pkg.dependentPackages)} dependent packages</small></div><div class="kpi"><span>Versions</span><strong>${num(pkg.versions)}</strong><small>${starsText} repo stars · ${commitsText} commits</small></div></div>
+      <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${esc(pkg.name)} over time</h2></div></div>${hasYearly ? `${seriesViewCardsHtml()}<div class="chart">${chart}</div><div class="chart-foot"><span>2015–2026 · npm downloads</span><span>Source: npm</span></div>${seriesTable(viewSeries, false, tableLabel, null, valueFormatter)}` : `<p class="note">No yearly download series recorded for this package.</p>`}</div>
+      <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Scope</span><strong>${esc(pkg.scope)}</strong></li><li><span>Repository</span><strong>${esc(pkg.repoName || "—")}</strong></li><li><span>Stars / forks</span><strong>${starsText} / ${forksText}</strong></li><li><span>Contributors</span><strong>${contributorsText}</strong></li><li><span>Commits</span><strong>${commitsText}</strong></li><li><span>Language</span><strong>${esc(pkg.language || "—")}</strong></li><li><span>Created</span><strong>${esc(pkg.createdAt || "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(pkg.createdAt || "—")}</span><span class="t-title">Repository created</span><span class="t-note">${esc(pkg.repoName || "")}</span></li><li><span class="t-date">${esc(pkg.firstRelease || "—")}</span><span class="t-title">First npm release</span></li><li><span class="t-date">${esc(pkg.latestRelease || "—")}</span><span class="t-title">Latest npm release</span><span class="t-note">${num(pkg.versions)} versions</span></li></ul><p class="footer">${esc(pkg.repository || "")}</p></aside></div>
       ${relatedHtml(relatedFor("package", pkg))}`;
   }
   function renderRepository(repo) {
-    const relatedPkg = repo.relatedPackage ? D.packages.find((p) => p.name === repo.relatedPackage) : null;
+    const relatedPkg = repo.relatedPackage ? allPackages().find((p) => p.name === repo.relatedPackage) : null;
+    const relatedSeries = relatedPkg && Array.isArray(relatedPkg.yearly) && relatedPkg.yearly.length ? relatedPkg.yearly : [];
+    const hasRelatedSeries = relatedSeries.length > 0;
     const view = normalizedSeriesView(state.seriesView);
-    const viewSeries = relatedPkg ? seriesForView(relatedPkg.yearly) : [];
-    const chart = relatedPkg ? (view === "yearly" ? barChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: relatedPkg.name }) : lineChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: relatedPkg.name })) : barChart([{ label: "Stars", value: repo.stars }, { label: "Forks", value: repo.forks }, { label: "Contributors", value: repo.contributors }, { label: "Commits", value: repo.commits }], { width: 720, height: 230, color: "#1d5fd0", label: repo.name });
+    const viewSeries = hasRelatedSeries ? seriesForView(relatedSeries) : [];
+    const chart = hasRelatedSeries ? (view === "yearly" ? barChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: relatedPkg.name }) : lineChart(viewSeries, { width: 720, height: 230, color: "#1d5fd0", label: relatedPkg.name })) : barChart([{ label: "Stars", value: repo.stars }, { label: "Forks", value: repo.forks }, { label: "Contributors", value: repo.contributors }, { label: "Commits", value: repo.commits }], { width: 720, height: 230, color: "#1d5fd0", label: repo.name });
     $("crumbs").innerHTML = `<a href="/">Overview</a><span>/</span><span>Software</span><span>/</span><span>Repositories</span><span>/</span><strong>${esc(repo.name)}</strong>`;
     $("main").innerHTML = `
       <div class="hero"><div><p class="kicker">GitHub repository · ${esc(repo.owner)}</p><h1>${esc(repo.name)}</h1><p class="desc">${esc(repo.description || "")}</p><div class="badges"><span class="badge green">Repository</span><span class="badge">${esc(repo.language || "—")}</span><span class="badge">Created ${esc(repo.createdAt || "—")}</span><span class="badge">${repo.archived ? "Archived" : "Public"}</span></div></div><div class="hero-actions"><a class="btn primary" href="${esc(repo.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>${repo.homepage ? `<a class="btn" href="${esc(repo.homepage)}" target="_blank" rel="noreferrer">Homepage ↗</a>` : ""}</div></div>
       <div class="kpis"><div class="kpi"><span>Stars</span><strong>${num(repo.stars)}</strong><small>current public count</small></div><div class="kpi"><span>Forks</span><strong>${num(repo.forks)}</strong><small>current public count</small></div><div class="kpi"><span>Contributors</span><strong>${num(repo.contributors)}</strong><small>unique human committers</small></div><div class="kpi"><span>Commits</span><strong>${num(repo.commits)}</strong><small>recorded commits</small></div><div class="kpi"><span>Created</span><strong>${esc(String(repo.createdAt || "").slice(0, 4))}</strong><small>${esc(repo.createdAt || "—")}</small></div></div>
-      <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${relatedPkg ? `${esc(relatedPkg.name)} package downloads over time` : "Current repository metrics"}</h2><p class="sub">${relatedPkg ? "Package downloads for this repository's package." : "Current repository metrics. GitHub does not publish per-year history."}</p></div></div>${relatedPkg ? seriesViewCardsHtml() : ""}<div class="chart">${chart}</div><div class="chart-foot"><span>${relatedPkg ? "2015–2026 · npm downloads" : "Current"}</span><span>${esc(repo.url)}</span></div><table class="data-table"><thead><tr><th>Data point</th><th>Value</th></tr></thead><tbody><tr><td>Stars</td><td>${num(repo.stars)}</td></tr><tr><td>Forks</td><td>${num(repo.forks)}</td></tr><tr><td>Contributors</td><td>${num(repo.contributors)}</td></tr><tr><td>Commits</td><td>${num(repo.commits)}</td></tr><tr><td>Created</td><td>${esc(repo.createdAt || "—")}</td></tr><tr><td>Language</td><td>${esc(repo.language || "—")}</td></tr></tbody></table></div>
+      <div class="grid"><div class="panel"><div class="panel-head"><div><h2>${hasRelatedSeries ? `${esc(relatedPkg.name)} package downloads over time` : "Current repository metrics"}</h2><p class="sub">${hasRelatedSeries ? "Package downloads for this repository's package." : "Current repository metrics. GitHub does not publish per-year history."}</p></div></div>${hasRelatedSeries ? seriesViewCardsHtml() : ""}<div class="chart">${chart}</div><div class="chart-foot"><span>${hasRelatedSeries ? "2015–2026 · npm downloads" : "Current"}</span><span>${esc(repo.url)}</span></div><table class="data-table"><thead><tr><th>Data point</th><th>Value</th></tr></thead><tbody><tr><td>Stars</td><td>${num(repo.stars)}</td></tr><tr><td>Forks</td><td>${num(repo.forks)}</td></tr><tr><td>Contributors</td><td>${num(repo.contributors)}</td></tr><tr><td>Commits</td><td>${num(repo.commits)}</td></tr><tr><td>Created</td><td>${esc(repo.createdAt || "—")}</td></tr><tr><td>Language</td><td>${esc(repo.language || "—")}</td></tr></tbody></table></div>
       <aside class="panel side-panel"><h3>Record data</h3><ul class="detail-list"><li><span>Owner</span><strong>${esc(repo.owner)}</strong></li><li><span>Created</span><strong>${esc(repo.createdAt || "—")}</strong></li><li><span>Language</span><strong>${esc(repo.language || "—")}</strong></li><li><span>Archived</span><strong>${repo.archived ? "Yes" : "No"}</strong></li><li><span>Homepage</span><strong>${esc(repo.homepage || "—")}</strong></li></ul><h3 style="margin-top:18px">Timeline</h3><ul class="timeline"><li><span class="t-date">${esc(repo.createdAt || "—")}</span><span class="t-title">Repository created</span></li>${relatedPkg ? `<li><span class="t-date">Package series</span><span class="t-title">${esc(relatedPkg.name)}</span><span class="t-note">First release ${esc(relatedPkg.firstRelease || "—")} · latest ${esc(relatedPkg.latestRelease || "—")} · ${num(relatedPkg.versions)} versions</span></li>` : ""}<li><span class="t-date">Current</span><span class="t-title">${num(repo.stars)} stars · ${num(repo.forks)} forks</span><span class="t-note">${num(repo.contributors)} contributors · ${num(repo.commits)} commits</span></li></ul><p class="footer">${esc(repo.url)}</p></aside></div>
       ${relatedHtml(relatedFor("repository", repo))}`;
   }
@@ -1016,6 +1138,9 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     requestAnimationFrame(scrollActiveSidebarItem);
   }
   document.addEventListener("click", (event) => {
+    const suggestion = event.target.closest("[data-suggestion-index]");
+    if (suggestion) { chooseSuggestion(Number(suggestion.dataset.suggestionIndex)); return; }
+    if (!event.target.closest("#record-search") && !event.target.closest("#record-suggestions")) hideSuggestions();
     if (event.target.closest("[data-owner-open]")) { openOwnerModal(); return; }
     if (event.target.closest("[data-owner-logout]")) { signOutOwner(); return; }
     if (event.target.id === "owner-modal-close" || event.target.id === "owner-modal-back") { closeOwnerModal(); return; }
@@ -1035,13 +1160,8 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     }
     const record = event.target.closest("[data-kind][data-id]");
     if (record) {
-      state.kind = record.dataset.kind;
-      state.id = record.dataset.id;
-      state.metric = "yearly";
-      state.focusMetric = null;
-      updateRecordUrl("push");
-      render();
-      $("main").scrollTo({ top: 0, behavior: "smooth" });
+      hideSuggestions();
+      navigateToRecord(record.dataset.kind, record.dataset.id);
       return;
     }
     const seriesViewBtn = event.target.closest("[data-series-view]");
@@ -1080,8 +1200,16 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     if (event.target.id === "owner-login-form") submitOwnerLogin(event);
   });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && document.body.classList.contains("owner-modal-open")) closeOwnerModal(); });
-  $("record-search").addEventListener("input", (event) => { state.query = event.target.value; renderSidebar(); });
-  window.addEventListener("popstate", () => { applyQueryState(); render(); });
+  $("record-search").addEventListener("input", (event) => { state.query = event.target.value; suggestionIndex = -1; renderSidebar(); renderSuggestions(); });
+  $("record-search").addEventListener("focus", () => { if (state.query.trim()) renderSuggestions(); });
+  $("record-search").addEventListener("keydown", (event) => {
+    if (!suggestionItems.length || $("record-suggestions")?.hidden) return;
+    if (event.key === "ArrowDown") { event.preventDefault(); suggestionIndex = Math.min(suggestionItems.length - 1, suggestionIndex + 1); updateSuggestionActive(); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); suggestionIndex = Math.max(0, suggestionIndex <= 0 ? 0 : suggestionIndex - 1); updateSuggestionActive(); }
+    else if (event.key === "Enter") { event.preventDefault(); chooseSuggestion(suggestionIndex >= 0 ? suggestionIndex : 0); }
+    else if (event.key === "Escape") { event.preventDefault(); hideSuggestions(); }
+  });
+  window.addEventListener("popstate", () => { hideSuggestions(); applyQueryState(); render(); });
   window.addEventListener("resize", scrollActiveSidebarItem);
   applyQueryState();
   render();

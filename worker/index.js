@@ -3,7 +3,7 @@
 
 import bundledSnapshot from "../data/snapshot.json" with { type: "json" };
 import ownerBilling from "../data/billing-owner.json" with { type: "json" };
-import { buildBillingPayload, buildBillingProviderPayload, buildCareerPayload, buildCodaPayload, buildCloudflarePayload, buildCratesPayload, buildDiscoursePayload, buildEducationPayload, buildEmployeeIncomePayload, buildFundingPayload, buildGistsPayload, buildGitlabPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildResearchGatePayload, buildSocialPayload, buildSponsorsPayload, buildStackExchangePayload, buildTideliftPayload } from "../src/api.js";
+import { buildBillingPayload, buildBillingProviderPayload, buildCareerPayload, buildCodaPayload, buildCloudflarePayload, buildCratesPayload, buildDirectoryPayload, buildDiscoursePayload, buildEducationPayload, buildEmployeeIncomePayload, buildFundingPayload, buildGistsPayload, buildGitlabPayload, buildIndexPayload, buildNpmPayload, buildReposPayload, buildResearchGatePayload, buildSocialPayload, buildSponsorsPayload, buildStackExchangePayload, buildTideliftPayload } from "../src/api.js";
 import { BILLING_SCOPES, DEFAULT_DESIGN, DEFAULT_THEME, DISCOURSE_SCOPES, NPM_SCOPES, REPO_SCOPES, SPONSOR_SCOPES, THEMES, findDesign } from "../src/config.js";
 import { buildBillingModel, buildDiscourseModel, buildNpmModel, buildReposModel, buildSponsorsModel } from "../src/model.js";
 import { renderBanner } from "../src/render.js";
@@ -200,6 +200,11 @@ export async function handleRequest(request, env = {}, ctx = {}) {
   if (pathname === "/v1/snapshot.json") {
     const snapshot = await loadSnapshot(env);
     return finish(jsonResponse(snapshot));
+  }
+
+  if (pathname === "/v1/directory.json") {
+    const snapshot = await loadSnapshot(env);
+    return finish(jsonResponse(buildDirectoryPayload(snapshot)));
   }
 
   if (pathname === "/v1/crates.json") {

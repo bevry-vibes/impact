@@ -291,6 +291,18 @@ test("splits Bevry and Benjamin Lupton impact by host and redirects balupton.com
   assert.equal(www.headers.get("location"), "https://impact.balupton.com/");
 });
 
+test("serves the complete package and repository directory", async () => {
+  const response = await get("/v1/directory.json");
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.ok(data.packages.length >= 300);
+  assert.ok(data.repositories.length >= 1000);
+  assert.ok(data.packages.some((pkg) => pkg.name === "domain-browser"));
+  assert.ok(data.packages.some((pkg) => pkg.name === "stream-browserify"));
+  assert.ok(data.repositories.some((repo) => repo.fullName === "docpad/docpad"));
+  assert.ok(data.repositories.some((repo) => repo.fullName === "denoland/deno"));
+});
+
 test("serves the record page from /record", async () => {
   const response = await get("/record?kind=income&id=consulting-development");
   assert.equal(response.status, 200);

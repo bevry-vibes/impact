@@ -536,6 +536,7 @@ export function buildIndexPayload(snapshot) {
       billingBaluptonSvg: "/v1/billing/balupton.svg",
       billingBaluptonJson: "/v1/billing/balupton.json",
       tideliftJson: "/v1/tidelift.json",
+      directoryJson: "/v1/directory.json",
       snapshotJson: "/v1/snapshot.json",
     },
     queryParameters: {
@@ -574,5 +575,104 @@ export function buildIndexPayload(snapshot) {
       tidelift: tideliftMetrics,
       highlights: { topPackages, topRepositories, topRepositoriesByScope },
     },
+  };
+}
+
+export function buildDirectoryPayload(snapshot) {
+  const repoByKey = new Map();
+  const addRepo = (repo, ecosystemId) => {
+    if (!repo?.fullName || repoByKey.has(repo.fullName)) return;
+    repoByKey.set(repo.fullName, {
+      id: repo.fullName,
+      kind: "repository",
+      name: repo.fullName,
+      fullName: repo.fullName,
+      owner: repo.owner || repo.fullName.split("/")[0],
+      description: repo.description || "",
+      url: repo.url || `https://github.com/${repo.fullName}`,
+      homepage: repo.homepage || null,
+      stars: Number(repo.stars) || 0,
+      forks: Number(repo.forks) || 0,
+      contributors: Number(repo.contributors) || 0,
+      commits: Number(repo.commits) || 0,
+      createdAt: repo.createdAt || null,
+      language: repo.language || null,
+      archived: Boolean(repo.archived),
+      baluptonRecordedCommits: repo.baluptonRecordedCommits,
+      ecosystemId,
+    });
+  };
+  for (const repo of snapshot?.repos?.owned?.repositories || []) addRepo(repo, "repos-owned");
+  for (const repo of snapshot?.repos?.["bevry-creations"]?.repositories || []) addRepo(repo, "repos-bevry");
+  for (const repo of snapshot?.repos?.["balupton-contributions"]?.repositories || []) addRepo(repo, "repos-owned");
+  const repoByName = new Map([...repoByKey.values()].map((repo) => [repo.fullName.toLowerCase(), repo]));
+  const repoNameFromUrl = (url) => {
+    const match = String(url || "").match(/github\.com\/([^/]+\/[^/#?]+)/i);
+    return match ? match[1].replace(/\.git$/i, "") : null;
+  };
+  const packages = [];
+  const packageByName = new Map();
+  for (const [scopeKey, scopeLabel] of [["bevryme", "@bevryme"], ["balupton", "@balupton"]]) {
+    for (const pkg of snapshot?.npm?.[scopeKey]?.packages || []) {
+      if (!pkg?.name) continue;
+      const repoName = repoNameFromUrl(pkg.repository);
+      const repo = repoName ? repoByName.get(repoName.toLowerCase()) : null;
+      let record = packageByName.get(pkg.name);
+      if (!record) {
+        record = {
+          id: pkg.name,
+          kind: "package",
+          name: pkg.name,
+          scope: scopeLabel,
+          scopes: [scopeLabel],
+          ecosystemId: scopeKey === "bevryme" ? "npm-bevryme" : "npm-balupton",
+          description: repo?.description || "",
+          downloads: Number(pkg.downloads) || 0,
+          allTimeDownloads: null,
+          yearly: [],
+          firstRelease: pkg.firstRelease || null,
+          latestRelease: pkg.latestRelease || null,
+          versions: Number(pkg.versions) || 0,
+          dependentRepos: Number(pkg.dependentRepos) || 0,
+          dependentPackages: Number(pkg.dependentPackages) || 0,
+          repository: pkg.repository || null,
+          repoName: repo?.fullName || null,
+          stars: repo?.stars ?? null,
+          forks: repo?.forks ?? null,
+          contributors: repo?.contributors ?? null,
+          commits: repo?.commits ?? null,
+          language: repo?.language ?? null,
+          createdAt: repo?.createdAt ?? null,
+          homepage: repo?.homepage ?? null,
+        };
+        packageByName.set(pkg.name, record);
+        packages.push(record);
+      } else if (scopeLabel !== record.scope) {
+        record.scope = `${record.scope} · ${scopeLabel}`;
+        record.scopes.push(scopeLabel);
+      }
+      if (!record.repoName && repo?.fullName) {
+        record.repoName = repo.fullName;
+        record.stars = repo.stars;
+        record.forks = repo.forks;
+        record.contributors = repo.contributors;
+        record.commits = repo.commits;
+        record.language = repo.language;
+        record.createdAt = repo.createdAt;
+        record.homepage = repo.homepage;
+        record.description = record.description || repo.description || "";
+      }
+    }
+  }
+  const packageByRepo = new Map();
+  for (const pkg of packages) if (pkg.repoName && !packageByRepo.has(pkg.repoName.toLowerCase())) packageByRepo.set(pkg.repoName.toLowerCase(), pkg);
+  const repositories = [...repoByKey.values()].map((repo) => {
+    const pkg = packageByRepo.get(repo.fullName.toLowerCase());
+    return pkg ? { ...repo, relatedPackage: pkg.name } : repo;
+  });
+  return {
+    generatedAt: snapshot?.generatedAt || null,
+    packages,
+    repositories,
   };
 }
