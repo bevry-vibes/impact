@@ -426,31 +426,37 @@
     const repoRows = d.topRepositories.map((repo) => [repo.name, `${num(repo.stars)}★ · ${num(repo.forks)} forks · ${num(repo.contributors)} contributors`]);
     const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [`${channel.name}`, `${num(channel.subscribers)} subs · ${num(channel.videos)} videos · ${compact(channel.views)} views`]);
     const zoneRows = d.cloudflare.zoneList.slice().sort((a, b) => (b.requests || 0) - (a.requests || 0)).slice(0, 4).map((zone) => [zone.name, `${num(zone.requests)} req · ${num(zone.avgDailyUniques)} daily uniques`]);
+    const links = {
+      npm: `/record?kind=ecosystem&id=${state.site === "bevry" ? "npm-bevryme" : "npm-balupton"}`,
+      repos: `/record?kind=ecosystem&id=${state.site === "bevry" ? "repos-bevry" : "repos-owned"}`,
+      youtube: "/record?kind=all&id=channels",
+      cloudflare: "/record?kind=ecosystem&id=cloudflare",
+    };
     $("details-grid").innerHTML = `
-      <article class="detail-panel">
+      <a class="detail-panel" href="${esc(links.npm)}">
         <h3>Top npm packages</h3>
         <p class="detail-sub">Last 30 days, highest downloads first.</p>
         <ul class="detail-list">${list(pkgRows)}</ul>
-        <p class="detail-foot">${num(d.npmTotals.packages)} packages · ${compact(d.npmTotals.monthlyDownloads)} last 30 days · ${compact(d.npmTotals.allTimeDownloads)} all-time</p>
-      </article>
-      <article class="detail-panel">
+        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.npmTotals.packages)} packages · ${compact(d.npmTotals.monthlyDownloads)} last 30 days · ${compact(d.npmTotals.allTimeDownloads)} all-time</span></p>
+      </a>
+      <a class="detail-panel" href="${esc(links.repos)}">
         <h3>Top repositories</h3>
         <p class="detail-sub">Public repositories, most starred first.</p>
         <ul class="detail-list">${list(repoRows)}</ul>
-        <p class="detail-foot">${num(d.reposTotals.repositories)} repositories · ${num(d.reposTotals.stars)} stars · ${num(d.reposTotals.contributors)} contributors</p>
-      </article>
-      <article class="detail-panel">
+        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.reposTotals.repositories)} repositories · ${num(d.reposTotals.stars)} stars · ${num(d.reposTotals.contributors)} contributors</span></p>
+      </a>
+      <a class="detail-panel" href="${esc(links.youtube)}">
         <h3>YouTube &amp; forum</h3>
         <p class="detail-sub">Public channels and discourse.bevry.me.</p>
         <ul class="detail-list">${list(channelRows)}</ul>
-        <p class="detail-foot">${num(d.youtubeTotals.channels)} channels · ${num(d.youtubeTotals.subscribers)} subscribers · ${num(d.youtubeTotals.videos)} videos · ${compact(d.youtubeTotals.views)} views · Forum: ${num(d.discourse.topics)} topics · ${num(d.discourse.posts)} posts · ${compact(d.discourse.views)} views · ${num(d.discourse.users)} users.</p>
-      </article>
-      <article class="detail-panel">
+        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.youtubeTotals.channels)} channels · ${num(d.youtubeTotals.subscribers)} subscribers · ${num(d.youtubeTotals.videos)} videos · ${compact(d.youtubeTotals.views)} views · Forum: ${num(d.discourse.topics)} topics · ${num(d.discourse.posts)} posts · ${compact(d.discourse.views)} views · ${num(d.discourse.users)} users</span></p>
+      </a>
+      <a class="detail-panel" href="${esc(links.cloudflare)}">
         <h3>Web reach &amp; open data</h3>
         <p class="detail-sub">Cloudflare 28-day traffic.</p>
         <ul class="detail-list">${list(zoneRows)}</ul>
-        <p class="detail-foot">${num(d.cloudflare.requests)} requests · ${num(d.cloudflare.pageViews)} page views · ${num(d.cloudflare.avgDailyUniques)} avg daily uniques across ${num(d.cloudflare.zones)} domains</p>
-      </article>
+        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.cloudflare.requests)} requests · ${num(d.cloudflare.pageViews)} page views · ${num(d.cloudflare.avgDailyUniques)} avg daily uniques across ${num(d.cloudflare.zones)} domains</span></p>
+      </a>
     `;
   }
   function renderAll() {
@@ -467,7 +473,10 @@
       $("hero-lede").textContent = "Verified public records for packages, repositories, talks, community, reach and income.";
       $("site-caption").textContent = "All Benjamin Lupton impact";
     }
-    $("hero-stats").innerHTML = view.hero.map((item) => `<article class="stat"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></article>`).join("");
+    const statLinks = state.site === "bevry"
+      ? ["/record?kind=ecosystem&id=npm-bevryme", "/record?kind=ecosystem&id=repos-bevry", "/record?kind=ecosystem&id=discourse", "/record?kind=ecosystem&id=youtube"]
+      : ["/record?kind=ecosystem&id=npm-balupton", "/record?kind=ecosystem&id=repos-owned", "/record?kind=ecosystem&id=discourse", "/record?kind=all&id=education"];
+    $("hero-stats").innerHTML = view.hero.map((item, index) => `<a class="stat" href="${esc(statLinks[index] || "/record")}"><span class="s-label">${esc(item.label)}</span><strong>${esc(item.value)}</strong><span class="s-sub">${esc(item.sub)}</span></a>`).join("");
     renderDetails(view);
     $("timeline").innerHTML = all.career.filter((item) => state.site === "balupton" || item.organisation === "Bevry").map((item) => `<article class="tl-item"><div class="tl-period">${esc(item.period)}${item.current ? " · active" : ""}</div><div class="tl-body"><h3>${esc(item.title)} <span style="font-family:inherit;color:var(--muted);font-weight:400">· ${esc(item.organisation)}</span></h3><p>${esc(item.summary)}</p></div></article>`).join("");
     const cats = all.categories;
