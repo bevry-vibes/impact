@@ -282,3 +282,9 @@ test("Cloudflare pages expose historic daily domain analytics", () => {
   assert.ok(recordHtml.includes("Daily history for"));
   assert.ok(recordHtml.includes("Requests over time"));
 });
+
+test("item detail pages do not link to adjacent items", () => {
+  for (const removed of ["Top video on channel", "More videos from", "More from ", "Other sessions at", "Sessions using this deck", "Posts by Benjamin Lupton in topic", "Posts in this topic"]) {
+    assert.ok(!recordHtml.includes(removed), removed);
+  }
+});
