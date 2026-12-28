@@ -5079,7 +5079,183 @@ window.IMPACT_MOCKUP = {
         "/v1/billing.json",
         "/v1/employee-income.json",
         "/v1/tidelift.json"
-      ]
+      ],
+      "scopePanels": {
+        "npm-creations": {
+          "kind": "npm",
+          "title": "npm creations",
+          "sub": "Highest 30-day downloads first.",
+          "href": "/record?kind=ecosystem&id=npm-creations",
+          "rows": [
+            {
+              "name": "domain-browser",
+              "scope": "@bevryme",
+              "downloads": 51301635,
+              "allTimeDownloads": 4247169116
+            },
+            {
+              "name": "binaryextensions",
+              "scope": "@bevryme",
+              "downloads": 24831632,
+              "allTimeDownloads": 679583270
+            },
+            {
+              "name": "textextensions",
+              "scope": "@bevryme",
+              "downloads": 24591603,
+              "allTimeDownloads": 683400806
+            },
+            {
+              "name": "editions",
+              "scope": "@bevryme",
+              "downloads": 23529281,
+              "allTimeDownloads": 644413708
+            },
+            {
+              "name": "istextorbinary",
+              "scope": "@bevryme",
+              "downloads": 22807367,
+              "allTimeDownloads": 603642771
+            }
+          ],
+          "totals": {
+            "packages": 270,
+            "monthlyDownloads": 176077185,
+            "allTimeDownloads": 8225689290
+          }
+        },
+        "npm-contributions": {
+          "kind": "npm",
+          "title": "npm contributions",
+          "sub": "Highest 30-day downloads first.",
+          "href": "/record?kind=ecosystem&id=npm-contributions",
+          "rows": [
+            {
+              "name": "domain-browser",
+              "scope": "@bevryme",
+              "downloads": 51301635,
+              "allTimeDownloads": 4247169116
+            },
+            {
+              "name": "binaryextensions",
+              "scope": "@bevryme",
+              "downloads": 24831632,
+              "allTimeDownloads": 679583270
+            },
+            {
+              "name": "textextensions",
+              "scope": "@bevryme",
+              "downloads": 24591603,
+              "allTimeDownloads": 683400806
+            },
+            {
+              "name": "editions",
+              "scope": "@bevryme",
+              "downloads": 23529281,
+              "allTimeDownloads": 644413708
+            },
+            {
+              "name": "istextorbinary",
+              "scope": "@bevryme",
+              "downloads": 22807367,
+              "allTimeDownloads": 603642771
+            }
+          ],
+          "totals": {
+            "packages": 164,
+            "monthlyDownloads": 182613750,
+            "allTimeDownloads": 8897686456
+          }
+        },
+        "github-creations": {
+          "kind": "github",
+          "title": "GitHub creations",
+          "sub": "Most starred repositories first.",
+          "href": "/record?kind=ecosystem&id=github-creations",
+          "rows": [
+            {
+              "name": "browserstate/history.js",
+              "stars": 10635,
+              "forks": 1294,
+              "contributors": 26
+            },
+            {
+              "name": "docpad/docpad",
+              "stars": 3045,
+              "forks": 235,
+              "contributors": 48
+            },
+            {
+              "name": "bevry/cson",
+              "stars": 1339,
+              "forks": 55,
+              "contributors": 13
+            },
+            {
+              "name": "browserstate/ajaxify",
+              "stars": 596,
+              "forks": 90,
+              "contributors": 6
+            },
+            {
+              "name": "bevry/dorothy",
+              "stars": 585,
+              "forks": 37,
+              "contributors": 12
+            }
+          ],
+          "totals": {
+            "repositories": 397,
+            "stars": 23121,
+            "forks": 3581,
+            "contributors": 655
+          }
+        },
+        "github-contributions": {
+          "kind": "github",
+          "title": "GitHub contributions",
+          "sub": "Most starred repositories first.",
+          "href": "/record?kind=ecosystem&id=github-contributions",
+          "rows": [
+            {
+              "name": "denoland/deno",
+              "stars": 109172,
+              "forks": 6812,
+              "contributors": 1236
+            },
+            {
+              "name": "socketio/socket.io",
+              "stars": 63288,
+              "forks": 10230,
+              "contributors": 590
+            },
+            {
+              "name": "DefinitelyTyped/DefinitelyTyped",
+              "stars": 51529,
+              "forks": 30287,
+              "contributors": 19467
+            },
+            {
+              "name": "Semantic-Org/Semantic-UI",
+              "stars": 50981,
+              "forks": 4814,
+              "contributors": 233
+            },
+            {
+              "name": "nushell/nushell",
+              "stars": 41360,
+              "forks": 2395,
+              "contributors": 994
+            }
+          ],
+          "totals": {
+            "repositories": 940,
+            "stars": 680888,
+            "forks": 115046,
+            "contributors": 46204
+          }
+        }
+      }
     },
     "bevry": {
       "topPackages": [
@@ -5408,7 +5584,96 @@ window.IMPACT_MOCKUP = {
         "/v1/social.json",
         "/v1/cloudflare.json",
         "/v1/funding.json"
-      ]
+      ],
+      "scopePanels": {
+        "npm-creations": {
+          "kind": "npm",
+          "title": "npm creations",
+          "sub": "Highest 30-day downloads first.",
+          "href": "/record?kind=ecosystem&id=npm-creations",
+          "rows": [
+            {
+              "name": "domain-browser",
+              "scope": "bevryme",
+              "downloads": 51301635,
+              "allTimeDownloads": 4247169116
+            },
+            {
+              "name": "binaryextensions",
+              "scope": "bevryme",
+              "downloads": 24831632,
+              "allTimeDownloads": 679583270
+            },
+            {
+              "name": "textextensions",
+              "scope": "bevryme",
+              "downloads": 24591603,
+              "allTimeDownloads": 661449040
+            },
+            {
+              "name": "editions",
+              "scope": "bevryme",
+              "downloads": 23529281,
+              "allTimeDownloads": 623587554
+            },
+            {
+              "name": "istextorbinary",
+              "scope": "bevryme",
+              "downloads": 22807367,
+              "allTimeDownloads": 583659401
+            }
+          ],
+          "totals": {
+            "packages": 258,
+            "monthlyDownloads": 176076596,
+            "allTimeDownloads": 8070099937
+          }
+        },
+        "github-creations": {
+          "kind": "github",
+          "title": "GitHub creations",
+          "sub": "Most starred repositories first.",
+          "href": "/record?kind=ecosystem&id=github-creations",
+          "rows": [
+            {
+              "name": "browserstate/history.js",
+              "stars": 10635,
+              "forks": 1294,
+              "contributors": 26
+            },
+            {
+              "name": "docpad/docpad",
+              "stars": 3045,
+              "forks": 235,
+              "contributors": 48
+            },
+            {
+              "name": "bevry/cson",
+              "stars": 1339,
+              "forks": 55,
+              "contributors": 13
+            },
+            {
+              "name": "browserstate/ajaxify",
+              "stars": 596,
+              "forks": 90,
+              "contributors": 6
+            },
+            {
+              "name": "bevry/dorothy",
+              "stars": 585,
+              "forks": 37,
+              "contributors": 12
+            }
+          ],
+          "totals": {
+            "repositories": 364,
+            "stars": 22931,
+            "forks": 3482,
+            "contributors": 649
+          }
+        }
+      }
     }
   },
   "siteRanking": {

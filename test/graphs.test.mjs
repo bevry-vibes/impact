@@ -229,3 +229,43 @@ test("education and general copy avoid record terminology", () => {
     }
   }
 });
+
+test("mobile topbar keeps currency top right and exposes the site switch", () => {
+  for (const [name, html] of [["index", indexHtml], ["balupton", baluptonHtml]]) {
+    assert.ok(html.includes('class="topbar-tools"'), name);
+    assert.ok(html.includes('class="seg site-seg"'), name);
+    assert.ok(html.includes('All impact'), name);
+    assert.ok(html.includes('Bevry'), name);
+    const tools = html.indexOf('topbar-tools');
+    const currency = html.indexOf('id="currency-toggle"', tools);
+    assert.ok(tools > 0 && currency > tools, name);
+  }
+  assert.ok(recordHtml.includes('class="seg site-seg"'));
+  assert.ok(recordHtml.includes('setupSiteSwitch'));
+  assert.ok(recordHtml.includes('.topbar-tools'));
+  assert.ok(recordHtml.includes('grid-template-areas:"brand tools" "crumbs crumbs"'));
+  assert.ok(impactCss.includes('.topbar-tools'));
+  assert.ok(impactCss.includes('.site-seg'));
+});
+
+test("section 2 uses npm and GitHub scope cards instead of combined tables", () => {
+  for (const marker of ['"scopePanels"', '"title": "npm creations"', '"title": "npm contributions"', '"title": "GitHub creations"', '"title": "GitHub contributions"']) {
+    assert.ok(impactDataJs.includes(marker), marker);
+  }
+  assert.ok(impactJs.includes("scopeKeys"));
+  assert.ok(impactJs.includes("npm-contributions"));
+  assert.ok(impactJs.includes("github-contributions"));
+  assert.ok(!impactJs.includes("<h3>Top npm packages</h3>"));
+  assert.ok(!impactJs.includes("<h3>Top repositories</h3>"));
+});
+
+test("large tables lazy load 100 rows at a time and forum posts list only author posts", () => {
+  assert.ok(recordHtml.includes("LAZY_PAGE_SIZE = 100"));
+  assert.ok(recordHtml.includes('class="lazy-row"'));
+  assert.ok(recordHtml.includes("maybeRevealLazyTables"));
+  assert.ok(recordHtml.includes('post.username === "balupton"'));
+  assert.ok(recordHtml.includes("Posts created by Benjamin Lupton"));
+  assert.ok(recordHtml.includes("Aggregate forum totals include all"));
+  assert.ok(recordHtml.includes("-webkit-text-size-adjust:100%"));
+  assert.ok(recordHtml.includes(".data-table .link-btn"));
+});

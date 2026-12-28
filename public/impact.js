@@ -421,31 +421,27 @@
     const head = (cols) => `<li class="detail-columns">${cols.map((col) => `<span>${esc(col)}</span>`).join("")}</li>`;
     const row = (cells) => `<li>${cells.map((cell, index) => index === 0 ? `<span>${esc(cell)}</span>` : `<strong>${esc(cell)}</strong>`).join("")}</li>`;
     const total = (cells) => `<p class="detail-foot">${cells.map((cell, index) => index === 0 ? `<span><strong>${esc(cell[0])}</strong> ${esc(cell[1])}</span>` : `<span><strong>${esc(cell)}</strong></span>`).join("")}</p>`;
-    const pkgRows = d.topPackages.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads), pkg.allTimeDownloads != null ? compact(pkg.allTimeDownloads) : "—"]);
-    const repoRows = d.topRepositories.map((repo) => [repo.name, num(repo.stars) + "★", num(repo.forks), num(repo.contributors)]);
     const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [channel.name, num(channel.subscribers), num(channel.videos), compact(channel.views)]);
     const forumRows = (d.discourse.topTopics || []).slice(0, 5).map((topic) => [topic.title, num(topic.posts), compact(topic.views), num(topic.likes)]);
     const zoneRows = d.cloudflare.zoneList.slice().sort((a, b) => (b.requests || 0) - (a.requests || 0)).slice(0, 4).map((zone) => [zone.name, num(zone.requests), num(zone.pageViews), num(zone.avgDailyUniques)]);
     const links = {
-      npm: state.site === "bevry" ? "/record?kind=ecosystem&id=npm-creations" : "/record?kind=all&id=packages",
-      repos: state.site === "bevry" ? "/record?kind=ecosystem&id=github-creations" : "/record?kind=all&id=repositories",
       youtube: "/record?kind=all&id=channels",
       forum: "/record?kind=ecosystem&id=discourse",
       cloudflare: "/record?kind=ecosystem&id=cloudflare",
     };
+    const scopeKeys = state.site === "bevry" ? ["npm-creations", "github-creations"] : ["npm-creations", "npm-contributions", "github-creations", "github-contributions"];
+    const scopeHtml = scopeKeys.map((key) => {
+      const panel = d.scopePanels?.[key];
+      if (!panel) return "";
+      if (panel.kind === "npm") {
+        const rows = panel.rows.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads), pkg.allTimeDownloads != null ? compact(pkg.allTimeDownloads) : "—"]);
+        return `<a class="detail-panel detail-npm" href="${esc(panel.href)}"><h3>${esc(panel.title)}</h3><p class="detail-sub">${esc(panel.sub)}</p><ul class="detail-list">${head(["Package", "Last 30 days", "All-time"])}${rows.map(row).join("")}</ul>${total([[num(panel.totals.packages), "packages"], compact(panel.totals.monthlyDownloads), compact(panel.totals.allTimeDownloads)])}</a>`;
+      }
+      const rows = panel.rows.map((repo) => [repo.name, num(repo.stars) + "★", num(repo.forks), num(repo.contributors)]);
+      return `<a class="detail-panel detail-repos" href="${esc(panel.href)}"><h3>${esc(panel.title)}</h3><p class="detail-sub">${esc(panel.sub)}</p><ul class="detail-list">${head(["Repository", "Stars", "Forks", "Contributors"])}${rows.map(row).join("")}</ul>${total([[num(panel.totals.repositories), "repositories"], num(panel.totals.stars), num(panel.totals.forks), num(panel.totals.contributors)])}</a>`;
+    }).join("");
     $("details-grid").innerHTML = `
-      <a class="detail-panel detail-npm" href="${esc(links.npm)}">
-        <h3>Top npm packages</h3>
-        <p class="detail-sub">Last 30 days, highest downloads first.</p>
-        <ul class="detail-list">${head(["Package", "Last 30 days", "All-time"])}${pkgRows.map(row).join("")}</ul>
-        ${total([[num(d.npmTotals.packages), "packages"], compact(d.npmTotals.monthlyDownloads), compact(d.npmTotals.allTimeDownloads)])}
-      </a>
-      <a class="detail-panel detail-repos" href="${esc(links.repos)}">
-        <h3>Top repositories</h3>
-        <p class="detail-sub">Public repositories, most starred first.</p>
-        <ul class="detail-list">${head(["Repository", "Stars", "Forks", "Contributors"])}${repoRows.map(row).join("")}</ul>
-        ${total([[num(d.reposTotals.repositories), "repositories"], num(d.reposTotals.stars), num(d.reposTotals.forks), num(d.reposTotals.contributors)])}
-      </a>
+      ${scopeHtml}
       <a class="detail-panel detail-youtube" href="${esc(links.youtube)}">
         <h3>YouTube</h3>
         <p class="detail-sub">Public channels, highest subscribers first.</p>
