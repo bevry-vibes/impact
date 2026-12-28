@@ -98,6 +98,7 @@ export function buildDiscoursePayload(snapshot) {
     sourceUrl: data.source?.url || "https://discourse.bevry.me",
     metrics: data.metrics,
     series: data.series,
+    categories: data.categories || [],
     topics: data.topics || [],
     posts: data.posts || [],
     methodology: {
