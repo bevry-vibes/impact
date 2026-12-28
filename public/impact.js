@@ -39,17 +39,14 @@
     const pts = series || [];
     if (!pts.length) return "";
     const W = 260, H = 54, left = 4, right = 4, bottom = 14, top = 4;
-    const max = Math.max(...pts.map((p) => Number(p.value) || 0), 1);
-    const step = (W - left - right) / pts.length;
-    const barW = Math.max(4, step - 2);
-    const bars = pts.map((p, i) => {
-      const value = Number(p.value) || 0;
-      const h = value > 0 ? Math.max(4, (value / max) * (H - top - bottom)) : 2;
-      const x = left + i * step + 1;
-      const y = H - bottom - h;
-      return `<rect class="${value > 0 ? "bar" : "zero"}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"><title>${esc(p.label)}: ${isMoney ? money(value) : num(value)}</title></rect>`;
-    }).join("");
-    return `<div class="income-timeline" aria-label="${esc(label)} 2007 to 2026"> <svg viewBox="0 0 ${W} ${H}" width="100%" height="54" role="img">${bars}<text x="${left}" y="${H - 2}" font-size="9" fill="currentColor" fill-opacity=".65">2007</text><text x="${W - right}" y="${H - 2}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity=".65">2026</text></svg></div>`;
+    const values = pts.map((p) => Number(p.value) || 0);
+    const max = Math.max(...values, 1);
+    const step = pts.length > 1 ? (W - left - right) / (pts.length - 1) : 0;
+    const coords = values.map((value, index) => [left + index * step, H - bottom - (value / max) * (H - top - bottom)]);
+    const path = coords.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+    const area = `${path} L${coords.at(-1)[0].toFixed(1)} ${H - bottom} L${coords[0][0].toFixed(1)} ${H - bottom} Z`;
+    const dots = coords.map(([x, y], index) => `<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8"><title>${esc(pts[index].label)}: ${isMoney ? money(values[index]) : num(values[index])}</title></circle>`).join("");
+    return `<div class="income-timeline" aria-label="${esc(label)} 2007 to 2026"><svg viewBox="0 0 ${W} ${H}" width="100%" height="54" role="img"><path class="area" d="${area}"/><path class="line" d="${path}"/>${dots}<text x="${left}" y="${H - 2}" font-size="9" fill="currentColor" fill-opacity=".65">2007</text><text x="${W - right}" y="${H - 2}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity=".65">2026</text></svg></div>`;
   }
   const compact = (value) => {
     const v = Number(value) || 0;
@@ -607,7 +604,7 @@
     const chartColor = categoryColors[eco.category] || "#1d5fd0";
     const chart = isIncome
       ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : ""
-      : hasSeries ? (eco.id.startsWith("education") || eco.category === "community" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";
+      : hasSeries ? (eco.id === "coda-packs" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";
     const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
     const breakdown = isIncome && isBillingIncomeEco(eco) ? cardAmountsBreakdown(tf) : "";
     const timeframeList = isIncome ? `<div class="drawer-tf-title">Sidebar timeframe</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {

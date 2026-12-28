@@ -118,8 +118,6 @@ h3 { font-size:22px; font-weight:600; }
 .node.is-defunct .n-value, .node.is-defunct .n-sub { color:#696b63; }
 .node.is-defunct .n-metric { color:#7b7d75; }
 .node.is-defunct .income-timeline { color:#858177; }
-.node.is-defunct .income-timeline .bar { fill:#8f8b80; }
-.node.is-defunct .income-timeline .zero { fill:#8f8b80; fill-opacity:.25; }
 .node.is-defunct .timeline-note { color:#7b7d75; }
 /* Inactive: very subtle — keep card readable, just slightly desaturated and quieter */
 .node.is-inactive { background:#fbf8f2; border-color:#e1dacc; box-shadow:0 4px 12px rgba(50,42,24,.02); }
@@ -129,8 +127,6 @@ h3 { font-size:22px; font-weight:600; }
 .node.is-inactive .n-sub, .node.is-inactive .n-metric { color:#8b8f88; }
 .node.is-inactive .status-pill.inactive { color:#8a8c84; background:#f7f4ec; border-color:#e2dccf; }
 .node.is-inactive .income-timeline { color:#b8b2a5; }
-.node.is-inactive .income-timeline .bar { fill:#c2bcae; }
-.node.is-inactive .income-timeline .zero { fill:#dcd6c9; fill-opacity:.35; }
 .node.is-inactive .timeline-note { color:#9fa097; }
 .timeline { display:grid; gap:0; border-left:2px solid var(--line); margin-left:8px; }
 .tl-item { display:grid; grid-template-columns:124px minmax(0,1fr); gap:18px; padding:14px 0 14px 18px; position:relative; }
@@ -220,8 +216,9 @@ h3 { font-size:22px; font-weight:600; }
 .income-card .timeline-note { color:var(--income); font-size:10px; font-weight:700; margin-top:6px; text-transform:uppercase; letter-spacing:.05em; }
 .income-timeline { margin-top:10px; color:var(--income); }
 .income-timeline svg { display:block; width:100%; height:54px; }
-.income-timeline .zero { fill:var(--income); fill-opacity:.18; }
-.income-timeline .bar { fill:var(--income); }
+.income-timeline .area { fill:currentColor; fill-opacity:.10; }
+.income-timeline .line { fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.income-timeline .dot { fill:currentColor; }
 /* support callout after income */
 .support { padding:52px 0; border-top:2px solid var(--ink); background:linear-gradient(135deg,#e9f2ea 0%,#f6efe2 100%); }
 .support-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:30px; align-items:center; }
