@@ -31,7 +31,7 @@ test("both public sites use the redesigned A+ impact overview", () => {
     assert.ok(html.includes('<script src="/impact.js'), name);
     assert.ok(!html.includes("/record.html"), name);
   }
-  for (const marker of ["Mobile & tablet layout", "@media (max-width:600px)", ".territories { grid-template-columns:1fr; min-width:0; }", ".owner-only-badge"]) {
+  for (const marker of ["Mobile & tablet layout", "@media (max-width:900px)", "@media (max-width:600px)", ".territories { grid-template-columns:1fr; min-width:0; }", ".owner-only-badge"]) {
     assert.ok(impactCss.includes(marker), marker);
   }
   for (const marker of ["syncFilterHistory", 'history[mode === "replace" ? "replaceState" : "pushState"]', 'window.addEventListener("popstate", applyFiltersFromUrl)', "readFilterStateFromUrl", "data-drawer-timeframe", "data-drawer-currency", "Sidebar timeframe", "Sidebar currency", "const chartHtml = hasSeries ?", "/api/owner/billing", "Owner-only client aggregates · contacts and invoice IDs omitted."]) {
@@ -104,6 +104,11 @@ test("record page detail copy stays visitor-focused", () => {
   assert.ok(recordHtml.includes("codaStripeHtml"));
   assert.ok(recordHtml.includes("Income by timeframe"));
   assert.ok(recordHtml.includes("timeframe-switch"));
+  assert.ok(recordHtml.includes("activeIncomeTimeframe"));
+  assert.ok(recordHtml.includes("income-filter"));
+  for (const removed of ["Selected value", "Record data"]) {
+    assert.ok(!recordHtml.includes(removed), removed);
+  }
   assert.ok(recordHtml.includes("client-aggregates"));
   assert.ok(!recordHtml.includes("The home card sidebar"));
   assert.ok(!recordHtml.includes("Trailing 12 months · 2026 snapshot"));
