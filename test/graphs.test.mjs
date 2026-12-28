@@ -8,7 +8,8 @@ const baluptonHtml = read("public/balupton.html");
 const recordHtml = read("public/record.html");
 const impactDataJs = read("public/impact-data.js");
 const impactCommonJs = read("public/impact-common.js");
-const interactiveChartJs = read("public/interactive-chart.js");
+const impactCss = read("public/impact.css");
+const impactJs = read("public/impact.js");
 const authPageJs = read("public/auth-page.js");
 
 test("both public sites use the redesigned A+ impact overview", () => {
@@ -26,20 +27,18 @@ test("both public sites use the redesigned A+ impact overview", () => {
     assert.ok(!html.includes('mockup-data.js'), name);
     assert.ok(!html.includes('detail-a-record-page.html'), name);
     assert.ok(!html.includes('id="insights"'), name);
-    assert.ok(html.includes("Mobile & tablet layout"), name);
-    assert.ok(html.includes("@media (max-width:600px)"), name);
-    assert.ok(html.includes(".territories { grid-template-columns:1fr; min-width:0; }"), name);
-    assert.ok(html.includes("syncFilterHistory"), name);
-    assert.ok(html.includes('history[mode === "replace" ? "replaceState" : "pushState"]'), name);
-    assert.ok(html.includes("window.addEventListener(\"popstate\", applyFiltersFromUrl)"), name);
-    assert.ok(html.includes("readFilterStateFromUrl"), name);
-    assert.ok(html.includes("data-drawer-timeframe"), name);
-    assert.ok(html.includes("data-drawer-currency"), name);
-    assert.ok(html.includes("Sidebar timeframe"), name);
-    assert.ok(html.includes("Sidebar currency"), name);
-    assert.ok(!html.includes("This card"), name);
+    assert.ok(html.includes('<link rel="stylesheet" href="/impact.css'), name);
+    assert.ok(html.includes('<script src="/impact.js'), name);
     assert.ok(!html.includes("/record.html"), name);
   }
+  for (const marker of ["Mobile & tablet layout", "@media (max-width:600px)", ".territories { grid-template-columns:1fr; min-width:0; }", ".owner-only-badge"]) {
+    assert.ok(impactCss.includes(marker), marker);
+  }
+  for (const marker of ["syncFilterHistory", 'history[mode === "replace" ? "replaceState" : "pushState"]', 'window.addEventListener("popstate", applyFiltersFromUrl)', "readFilterStateFromUrl", "data-drawer-timeframe", "data-drawer-currency", "Sidebar timeframe", "Sidebar currency", "const chartHtml = hasSeries ?", "/api/owner/billing", "Owner-only client aggregates · contacts and invoice IDs omitted."]) {
+    assert.ok(impactJs.includes(marker), marker);
+  }
+  assert.ok(!impactJs.includes("This card"));
+  assert.ok(impactJs.includes("/record?kind="));
   assert.ok(indexHtml.includes("Bevry impact"));
   assert.ok(!indexHtml.includes('data-host-site="balupton"'));
   assert.ok(baluptonHtml.includes("Benjamin Lupton impact"));
@@ -51,11 +50,10 @@ test("owner sign-in lives in the footer and uses bevry-auth", () => {
     const footerIndex = html.indexOf('class="wrap footer-row"');
     const ownerIndex = html.indexOf('id="owner-access-button"');
     assert.ok(footerIndex > 0 && ownerIndex > footerIndex);
-    assert.ok(html.includes("/api/auth/request"));
-    assert.ok(html.includes("/api/auth/session"));
-    assert.ok(html.includes("/api/auth/logout"));
-    assert.ok(html.includes("returnTo: location.pathname + location.search"));
-    assert.ok(html.includes("b@lupton.cc or b@bevry.me"));
+    assert.ok(html.includes("data-owner-open"));
+  }
+  for (const marker of ["/api/auth/request", "/api/auth/session", "/api/auth/logout", "returnTo: location.pathname + location.search", "b@lupton.cc or b@bevry.me"]) {
+    assert.ok(impactJs.includes(marker), marker);
   }
   assert.ok(authPageJs.includes("returnTo: location.pathname + location.search"));
 });
@@ -110,12 +108,7 @@ test("record page detail copy stays visitor-focused", () => {
   assert.ok(!recordHtml.includes("The home card sidebar"));
   assert.ok(!recordHtml.includes("Trailing 12 months · 2026 snapshot"));
   assert.ok(!impactDataJs.includes("Trailing 12 months · 2026 snapshot"));
-  for (const html of [indexHtml, baluptonHtml]) {
-    assert.ok(html.includes("/api/owner/billing"));
-    assert.ok(html.includes("Owner-only client aggregates · contacts and invoice IDs omitted."));
-    assert.ok(html.includes("owner-only-badge"));
-    assert.ok(html.includes("const chartHtml = hasSeries ?"));
-  }
+
   assert.ok(!recordHtml.includes("This card"));
   assert.ok(!recordHtml.includes("service labels consolidated"));
   for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge", "seriesViewCardsHtml", "data-series-view", "SERIES_VIEWS", "record-suggestions", "renderSuggestions", "loadDirectory", "directory.json"]) {
@@ -141,6 +134,5 @@ test("new design data and chart helpers are present", () => {
   assert.ok(impactDataJs.includes('"billingDetails"'));
   assert.ok(impactDataJs.includes('"exchangeRates"'));
   assert.ok(impactCommonJs.includes("window.MockupCommon"));
-  assert.ok(interactiveChartJs.includes("window.InteractiveChart"));
-  assert.ok(!interactiveChartJs.includes("ic-tooltip"));
+  assert.ok(!impactJs.includes("ic-tooltip"));
 });

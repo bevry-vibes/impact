@@ -85,9 +85,6 @@ h2 { margin:0; font:500 23px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .timeframe-card .tf-title { font:600 17px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .timeframe-card .tf-scope { color:var(--muted); font-size:10px; font-weight:700; }
 .timeframe-card p { margin:3px 0 0; color:var(--muted); font-size:10.5px; line-height:1.35; }
-.timeframe-rule { margin:0 0 12px; font-size:11px; font-weight:700; }
-.timeframe-rule.ok { color:var(--green); }
-.timeframe-rule.violation { color:var(--rose); background:var(--rose-soft); border:1px solid #e6a9c2; border-radius:9px; padding:7px 9px; }
 .chart { color:var(--blue); margin-top:8px; }
 .chart.software { color:var(--blue); }
 .chart.education { color:var(--education); }
@@ -329,10 +326,6 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
     if (!target) return tf?.value || "";
     const converted = sumConvertedAmounts(tf?.amounts, target, rateRangeFor(eco, tfKey));
     return converted == null ? (tf?.value || "Not recorded") : formatMoneyAmount(converted, target);
-  }
-  function convertCardText(text, eco, tfKey) {
-    if (state.currency === "original") return text;
-    return convertMoneyText(text, state.currency, rateRangeFor(eco, tfKey));
   }
   function formatCentsMoney(cents, source, range) {
     const amount = (Number(cents) || 0) / 100;
