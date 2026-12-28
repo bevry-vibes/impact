@@ -422,6 +422,7 @@
   function renderDetails(view) {
     const d = view.all.siteDetails[state.site];
     const list = (items) => items.map(([label, value]) => `<li><span>${esc(label)}</span><strong>${esc(value)}</strong></li>`).join("");
+    const totals = (items) => items.map(([value, label]) => `<span><strong>${esc(value)}</strong> ${esc(label)}</span>`).join("");
     const pkgRows = d.topPackages.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads) + " / 30d"]);
     const repoRows = d.topRepositories.map((repo) => [repo.name, `${num(repo.stars)}★ · ${num(repo.forks)} forks · ${num(repo.contributors)} contributors`]);
     const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [`${channel.name}`, `${num(channel.subscribers)} subs · ${num(channel.videos)} videos · ${compact(channel.views)} views`]);
@@ -437,25 +438,25 @@
         <h3>Top npm packages</h3>
         <p class="detail-sub">Last 30 days, highest downloads first.</p>
         <ul class="detail-list">${list(pkgRows)}</ul>
-        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.npmTotals.packages)} packages · ${compact(d.npmTotals.monthlyDownloads)} last 30 days · ${compact(d.npmTotals.allTimeDownloads)} all-time</span></p>
+        <p class="detail-foot">${totals([[num(d.npmTotals.packages), "packages"], [compact(d.npmTotals.monthlyDownloads), "last 30 days"], [compact(d.npmTotals.allTimeDownloads), "all-time"]])}</p>
       </a>
       <a class="detail-panel" href="${esc(links.repos)}">
         <h3>Top repositories</h3>
         <p class="detail-sub">Public repositories, most starred first.</p>
         <ul class="detail-list">${list(repoRows)}</ul>
-        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.reposTotals.repositories)} repositories · ${num(d.reposTotals.stars)} stars · ${num(d.reposTotals.contributors)} contributors</span></p>
+        <p class="detail-foot">${totals([[num(d.reposTotals.repositories), "repositories"], [num(d.reposTotals.stars), "stars"], [num(d.reposTotals.contributors), "contributors"]])}</p>
       </a>
       <a class="detail-panel" href="${esc(links.youtube)}">
         <h3>YouTube &amp; forum</h3>
         <p class="detail-sub">Public channels and discourse.bevry.me.</p>
         <ul class="detail-list">${list(channelRows)}</ul>
-        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.youtubeTotals.channels)} channels · ${num(d.youtubeTotals.subscribers)} subscribers · ${num(d.youtubeTotals.videos)} videos · ${compact(d.youtubeTotals.views)} views · Forum: ${num(d.discourse.topics)} topics · ${num(d.discourse.posts)} posts · ${compact(d.discourse.views)} views · ${num(d.discourse.users)} users</span></p>
+        <p class="detail-foot">${totals([[num(d.youtubeTotals.channels), "channels"], [num(d.youtubeTotals.subscribers), "subscribers"], [num(d.youtubeTotals.videos), "videos"], [compact(d.youtubeTotals.views), "views"], [num(d.discourse.topics), "forum topics"], [num(d.discourse.posts), "forum posts"], [compact(d.discourse.views), "forum views"], [num(d.discourse.users), "forum users"]])}</p>
       </a>
       <a class="detail-panel" href="${esc(links.cloudflare)}">
         <h3>Web reach &amp; open data</h3>
         <p class="detail-sub">Cloudflare 28-day traffic.</p>
         <ul class="detail-list">${list(zoneRows)}</ul>
-        <p class="detail-foot"><span class="detail-total-label">Total</span><span>${num(d.cloudflare.requests)} requests · ${num(d.cloudflare.pageViews)} page views · ${num(d.cloudflare.avgDailyUniques)} avg daily uniques across ${num(d.cloudflare.zones)} domains</span></p>
+        <p class="detail-foot">${totals([[num(d.cloudflare.requests), "requests"], [num(d.cloudflare.pageViews), "page views"], [num(d.cloudflare.avgDailyUniques), "avg daily uniques"], [num(d.cloudflare.zones), "domains"]])}</p>
       </a>
     `;
   }

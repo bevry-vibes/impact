@@ -1,6 +1,6 @@
 :root { --bg:#f4eee2; --paper:#fffdf8; --ink:#1e2a24; --muted:#667069; --green:#1f6b4f; --green-soft:#dfeee5; --line:#d9d0c0; --blue:#1d5fd0; --blue-soft:#e4edfb; --education:#6929c4; --education-soft:#efe7fb; --community:#006d6f; --community-soft:#e0f0ef; --income:#157347; --income-soft:#e2f2e8; --rose:#ad2a5f; --rose-soft:#fae3ed; --shadow:0 18px 50px rgba(50,42,24,.08); }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 a { color:inherit; }
 button { font:inherit; color:inherit; }
@@ -84,7 +84,7 @@ h3 { font-size:22px; font-weight:600; }
 .stat .s-label { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--blue); }
 .stat .s-sub { display:block; margin-top:8px; color:var(--muted); font-size:12px; }
 .details-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
-.detail-panel { display:block; background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:17px; box-shadow:0 8px 24px rgba(50,42,24,.05); text-decoration:none; color:inherit; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.detail-panel { display:block; overflow:hidden; background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:17px 17px 0; box-shadow:0 8px 24px rgba(50,42,24,.05); text-decoration:none; color:inherit; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
 .detail-panel:hover { transform:translateY(-2px); box-shadow:var(--shadow); border-color:#c2b8a5; }
 .detail-panel:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
 .detail-panel h3 { font-size:21px; margin-bottom:3px; color:var(--blue); }
@@ -93,8 +93,8 @@ h3 { font-size:22px; font-weight:600; }
 .detail-list li { display:flex; justify-content:space-between; gap:10px; align-items:baseline; border-top:1px solid var(--line); padding-top:7px; font-size:12px; }
 .detail-list li:first-child { border-top:0; padding-top:0; }
 .detail-list strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
-.detail-foot { margin:12px 0 0; padding:9px 10px; border:1px solid var(--line); border-top:2px solid var(--line); border-radius:10px; background:#f8f3e8; color:var(--blue); font-size:11px; font-weight:650; display:flex; flex-wrap:wrap; gap:5px 7px; align-items:baseline; line-height:1.4; }
-.detail-total-label { display:inline-block; color:var(--blue); background:var(--blue-soft); border:1px solid #c6d8f7; border-radius:999px; padding:1px 6px; font-size:8.5px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+.detail-foot { margin:12px -17px 0; padding:10px 17px; border:0; border-top:1px solid var(--line); border-radius:0; background:#f8f3e8; color:var(--blue); font-size:11.5px; font-weight:650; line-height:1.35; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px 14px; align-items:baseline; }
+.detail-foot strong { font:inherit; font-weight:750; font-variant-numeric:tabular-nums; }
 .status-pill { display:inline-block; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.06em; padding:2px 6px; border-radius:999px; margin-top:6px; border:1px solid; }
 .status-pill.active { color:var(--green); background:var(--green-soft); border-color:#a8cdb8; }
 .status-pill.historical { color:var(--muted); background:#efebe2; border-color:#d6cfc0; }
@@ -255,7 +255,8 @@ body.drawer-open .drawer { transform:none; }
   .hero { padding:32px 0 20px; gap:22px; }
   .stats { gap:10px; }
   .stat { padding:14px; border-radius:15px; }
-  .detail-panel { padding:14px; border-radius:15px; }
+  .detail-panel { padding:14px 14px 0; border-radius:15px; }
+  .detail-foot { margin:10px -14px 0; padding:9px 14px; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .detail-list li { flex-wrap:wrap; }
   .detail-list span { min-width:0; }
   .detail-list strong { white-space:normal; overflow-wrap:anywhere; text-align:right; }
