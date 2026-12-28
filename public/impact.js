@@ -493,7 +493,7 @@
     }).join("");
     $("territories-grid").innerHTML = territoryHtml;
     const allTimeframes = all.incomeTimeframes || [];
-    const avgTimeframe = allTimeframes.find((timeframe) => timeframe.id === "yearly") || { kicker: "Yearly · 2007–2026 avg", title: "Average per career year", scope: "20-year career average · 2007–2026", summary: "Recorded total across 2007–2026 divided by 20 career years." };
+    const avgTimeframe = allTimeframes.find((timeframe) => timeframe.id === "yearly") || { title: "Per career year", scope: "20-year average" };
     const incomeGroups = all.incomeGroups || [];
     const allIncomeItems = view.ecosystems.filter((eco) => eco.category === "income");
     const totals = (state.site === "bevry" ? M.incomeTotalsBevry : M.incomeTotals) || { columns: [], allColumnsAverage: [], allTime: [], note: "" };
@@ -523,15 +523,15 @@
       });
     };
     $("income-average-card").innerHTML = `
-      <div class="avg-header"><div><span class="tf-kicker">${esc(avgTimeframe.kicker)}</span><strong class="avg-title">${esc(avgTimeframe.title)}</strong><span class="avg-scope">${esc(avgTimeframe.scope)}</span><div class="avg-primary"><span>Per career year total</span><strong>${isConverted ? esc(formatMoney(convertedAllAverage, state.currency)) : esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div></div></div>
+      <div class="avg-header"><strong class="avg-title">${esc(avgTimeframe.title)} · ${esc(avgTimeframe.scope)}</strong><strong class="avg-primary">${isConverted ? esc(formatMoney(convertedAllAverage, state.currency)) : esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
       <div class="avg-grid">${visibleGroups.map((group) => {
         const items = sortFor(allIncomeItems.filter((eco) => eco.incomeGroup === group.id), ranking.income || []);
         const colTotals = (totals.columns || []).find((col) => col.id === group.id);
         const colTotal = colTotals?.average || [];
         const convertedCol = convertedSum(items, "yearly");
         const totalHtml = isConverted
-          ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(formatMoney(convertedCol, state.currency))}</strong></div>`
-          : (colTotal.length ? `<div class="avg-col-total"><span>Avg/yr column total</span><strong>${esc(fmtCurrency(colTotal[0]))}</strong>${colTotal.length > 1 ? `<small>+ ${esc(fmtCurrencyList(colTotal.slice(1)))}</small>` : ""}</div>` : "");
+          ? `<div class="avg-col-total"><strong>${esc(formatMoney(convertedCol, state.currency))}</strong></div>`
+          : (colTotal.length ? `<div class="avg-col-total"><strong>${esc(fmtCurrency(colTotal[0]))}</strong>${colTotal.length > 1 ? `<small>+ ${esc(fmtCurrencyList(colTotal.slice(1)))}</small>` : ""}</div>` : "");
         return `<div class="avg-col"><div class="avg-group">${esc(group.label)}</div>${totalHtml}<ul>${items.map((eco) => {
           const rawVal = eco.timeframes?.yearly?.value || "Not recorded";
           const displayVal = convertedCardValue(eco, "yearly", eco.timeframes?.yearly) || rawVal;

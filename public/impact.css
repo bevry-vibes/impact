@@ -134,20 +134,14 @@ h3 { font-size:22px; font-weight:600; }
 .income-columns { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; align-items:start; min-width:1080px; }
 /* Shared income timeframe selector: three joined summary cards */
 .income-average-card { background:linear-gradient(135deg,#f1f8f3 0%,#fffdf8 68%); border:1px solid #b9d6c3; border-left:4px solid var(--income); border-radius:18px; padding:16px 18px; margin-bottom:14px; box-shadow:0 8px 24px rgba(50,42,24,.04); }
-.income-average-card .avg-header { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
-.income-average-card .avg-header .tf-kicker { color:var(--income); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
-.income-average-card .avg-title { display:block; font:600 22px/1.1 Georgia, serif; letter-spacing:-.02em; margin-top:3px; }
-.income-average-card .avg-scope { display:block; color:var(--muted); font-size:11px; font-weight:700; margin-top:3px; }
-.income-average-card .avg-primary { margin-top:10px; display:flex; flex-direction:column; gap:2px; }
-.income-average-card .avg-primary span { color:var(--muted); font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.08em; }
-.income-average-card .avg-primary strong { font:600 clamp(32px,5vw,46px)/1 Georgia, serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-.income-average-card > p { margin:8px 0 12px; color:var(--muted); font-size:11.5px; max-width:900px; }
+.income-average-card .avg-header { display:flex; justify-content:space-between; align-items:center; gap:12px 18px; flex-wrap:wrap; margin-bottom:10px; }
+.income-average-card .avg-title { font:600 22px/1.1 Georgia, serif; letter-spacing:-.02em; }
+.income-average-card .avg-primary { font:600 clamp(28px,4vw,38px)/1 Georgia, serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
 .income-average-card .avg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; align-items:stretch; }
 .income-average-card .avg-col { background:rgba(255,253,248,.72); border:1px solid #c9ddcf; border-radius:13px; padding:10px 11px; min-width:0; display:flex; flex-direction:column; }
 .income-average-card .avg-group { color:var(--income); font-size:9.5px; font-weight:850; text-transform:uppercase; letter-spacing:.1em; padding-bottom:5px; border-bottom:1px solid #c9ddcf; margin-bottom:5px; }
 .income-average-card .avg-col-total { border-bottom:1px solid #e2ece4; padding-bottom:7px; margin-bottom:6px; }
-.income-average-card .avg-col-total span { display:block; color:var(--muted); font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
-.income-average-card .avg-col-total strong { display:block; font:600 18px/1.1 Georgia, serif; letter-spacing:-.02em; margin-top:3px; font-variant-numeric:tabular-nums; }
+.income-average-card .avg-col-total strong { display:block; font:600 18px/1.1 Georgia, serif; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
 .income-average-card .avg-col-total small { display:block; color:var(--muted); font-size:9.5px; line-height:1.35; margin-top:3px; }
 .income-average-card ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
 .income-average-card li { display:flex; justify-content:space-between; gap:8px; font-size:10.5px; line-height:1.35; }
@@ -162,12 +156,12 @@ h3 { font-size:22px; font-weight:600; }
 .timeframe-card:hover { background:#faf5ea; }
 .timeframe-card.active { background:var(--income-soft); box-shadow:inset 0 -3px 0 var(--income); }
 .timeframe-card .tf-kicker { color:var(--income); font-size:10px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
-.timeframe-card .tf-title { font:600 20px/1.1 Georgia, serif; letter-spacing:-.02em; }
+.timeframe-card .tf-title { font:600 20px/1.1 Georgia, serif; letter-spacing:-.02em; color:var(--blue); }
 .timeframe-card .tf-total { display:grid; gap:3px; justify-items:end; text-align:right; }
 .timeframe-card .tf-total-values { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
 .timeframe-card .tf-total-values div { display:flex; align-items:baseline; justify-content:flex-end; gap:4px; white-space:nowrap; }
 .timeframe-card .tf-total-values span { color:var(--muted); font-size:9px; font-weight:850; letter-spacing:.05em; text-transform:uppercase; }
-.timeframe-card .tf-total-values strong { font:600 18px/1.05 Georgia, serif; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; }
+.timeframe-card .tf-total-values strong { font:600 18px/1.05 Georgia, serif; letter-spacing:-.02em; color:var(--blue); font-variant-numeric:tabular-nums; }
 .timeframe-card .tf-total-period { color:var(--muted); font-size:10.5px; font-weight:750; white-space:nowrap; }
 .timeframe-card:focus-visible { outline:2px solid var(--income); outline-offset:-3px; }
 .node.is-violation { background:var(--rose-soft); border:2px solid var(--rose); color:var(--rose); }
@@ -196,12 +190,12 @@ h3 { font-size:22px; font-weight:600; }
 .node { width:100%; text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px; cursor:pointer; box-shadow:0 6px 16px rgba(50,42,24,.04); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
 .node:hover { transform:translateY(-2px); box-shadow:var(--shadow); border-color:#c2b8a5; }
 .node .n-top { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
-.node .n-name { font-weight:750; font-size:13.5px; }
-.node .n-value { font:600 27px/1 Georgia, serif; margin-top:8px; white-space:nowrap; }
+.node .n-name { font-weight:750; font-size:13.5px; color:var(--blue); }
+.node .n-value { font:600 27px/1 Georgia, serif; margin-top:8px; white-space:nowrap; color:var(--blue); }
 .node .n-metric { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
-.node .n-value-row { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:8px; }
-.node .n-value-row .n-value { margin-top:0; }
-.node .n-value-row .n-metric { font-size:10.5px; line-height:1.25; max-width:150px; }
+.node .n-value-row { display:flex; align-items:baseline; gap:8px; flex-wrap:nowrap; margin-top:8px; min-width:0; }
+.node .n-value-row .n-value { margin-top:0; flex:0 0 auto; }
+.node .n-value-row .n-metric { font-size:10.5px; line-height:1.25; flex:1 1 auto; min-width:0; max-width:none; }
 .node .n-sub { color:var(--muted); font-size:11.5px; margin-top:4px; }
 .node .n-spark { margin-top:10px; height:38px; }
 .node.software .n-spark { color:var(--blue); } .node.education .n-spark { color:var(--education); } .node.community .n-spark { color:var(--community); } .node.income .n-spark { color:var(--income); }
@@ -300,6 +294,7 @@ body.drawer-open .drawer { transform:none; }
   .node .n-value-row .n-metric { max-width:none; }
   .avg-col { padding:9px 10px; }
   .timeframe-switch { border-radius:15px; }
+  .income-average-card .avg-header { flex-direction:column; align-items:flex-start; gap:5px; }
   .timeframe-card .tf-title { font-size:17px; }
   .timeframe-card .tf-total-values strong { font-size:16px; }
   .footer { padding-bottom:38px; }
