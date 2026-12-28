@@ -238,9 +238,11 @@ test("mobile topbar keeps currency top right and exposes the site switch", () =>
     assert.ok(html.includes('Bevry'), name);
     const tools = html.indexOf('topbar-tools');
     const currency = html.indexOf('id="currency-toggle"', tools);
-    assert.ok(tools > 0 && currency > tools, name);
+    const siteSeg = html.indexOf('class="seg site-seg"', tools);
+    assert.ok(tools > 0 && currency > tools && siteSeg > currency, name);
   }
   assert.ok(recordHtml.includes('class="seg site-seg"'));
+  assert.ok(recordHtml.indexOf('id="currency-toggle"') < recordHtml.indexOf('class="seg site-seg"'));
   assert.ok(recordHtml.includes('setupSiteSwitch'));
   assert.ok(recordHtml.includes('.topbar-tools'));
   assert.ok(recordHtml.includes('grid-template-areas:"brand tools" "crumbs crumbs"'));
@@ -264,7 +266,8 @@ test("large tables lazy load 100 rows at a time and forum posts list only author
   assert.ok(recordHtml.includes('class="lazy-row"'));
   assert.ok(recordHtml.includes("maybeRevealLazyTables"));
   assert.ok(recordHtml.includes('post.username === "balupton"'));
-  assert.ok(recordHtml.includes("Posts created by Benjamin Lupton"));
+  assert.ok(recordHtml.includes("publicDiscourseCategories"));
+  assert.ok(recordHtml.includes("Publicly accessible posts created by Benjamin Lupton in public categories"));
   assert.ok(recordHtml.includes("Aggregate forum totals include all"));
   assert.ok(recordHtml.includes("-webkit-text-size-adjust:100%"));
   assert.ok(recordHtml.includes(".data-table .link-btn"));

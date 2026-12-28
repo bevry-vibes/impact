@@ -224,12 +224,12 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
   <div class="crumbs" id="crumbs"></div>
   <a class="back" href="/">← Back to overview</a>
   <div class="topbar-tools">
-    <div class="seg site-seg" role="group" aria-label="Site view"><a href="https://impact.balupton.com/" data-site-link="balupton">All impact</a><a href="https://impact.bevry.me/" data-site-link="bevry">Bevry</a></div>
     <div class="seg currency-seg is-dim" id="currency-toggle" role="group" aria-label="Currency display" title="Historical ECB annual average rates">
       <button type="button" data-currency="original">Original</button>
       <button type="button" data-currency="USD">USD</button>
       <button type="button" data-currency="AUD">AUD</button>
     </div>
+    <div class="seg site-seg" role="group" aria-label="Site view"><a href="https://impact.balupton.com/" data-site-link="balupton">All impact</a><a href="https://impact.bevry.me/" data-site-link="bevry">Bevry</a></div>
   </div>
 </div></header>
 <div class="shell">
@@ -247,7 +247,8 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
   const { esc, num, lineChart, barChart } = window.MockupCommon;
   const M = window.IMPACT_MOCKUP;
   const D = Object.assign({}, M.detailData, window.IMPACT_DETAIL_DATA || {});
-  if (Array.isArray(D.posts)) D.posts = D.posts.filter((post) => post.username === "balupton");
+  const publicDiscourseCategories = new Set((D.discourseCategories || []).map((category) => String(category.id)));
+  if (Array.isArray(D.posts)) D.posts = D.posts.filter((post) => post.username === "balupton" && (!publicDiscourseCategories.size || publicDiscourseCategories.has(String(post.categoryId))));
   const ecoIds = M.ecosystems.filter((e) => e.category !== "income").map((e) => e.id);
   const incomeIds = M.ecosystems.filter((e) => e.category === "income").map((e) => e.id);
   const validKinds = new Set(["all", "package", "repository", "crate", "channel", "video", "topic", "post", "educationItem", "slideDeck", "twitchVod", "twitchClip", "twitch", "codaPack", "gist", "mediumArticle", "blueskyPost", "observation", "stackAccount", "gitlabProject", "tideliftPackage", "cloudflareZone", "sponsor", "ecosystem", "income", "education"]);
@@ -983,7 +984,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
       const posts = (D.posts || []).slice().sort((a, b) => (Number(b.reads) || 0) - (Number(a.reads) || 0));
       const topicsTable = ecoNodeTableHtml(`Forum topics (${topics.length})`, "Every public forum topic sorted by lifetime views. Select a topic for posts and activity history.", ["Topic", "Created", "Posts", "Views", "Likes"], topics.map((t) => [rowButton("topic", t.id, t.title), esc(String(t.createdAt || "").slice(0, 10)), num(t.postsCount), compact(t.viewsCount), num(t.likesCount)]));
       const allForumPosts = (D.topics || []).reduce((sum, t) => sum + (Number(t.postsCount) || 0), 0);
-      const postsTable = ecoNodeTableHtml(`Forum posts (${posts.length})`, `Posts created by Benjamin Lupton, sorted by reads. Aggregate forum totals include all ${num(allForumPosts)} public posts.`, ["Post", "Author", "Created", "Reads", "Replies"], posts.map((p) => [rowButton("post", p.id, "#" + p.postNumber + " " + (p.topicTitle || p.topicSlug || "Post")), esc(p.username || "—"), esc(String(p.createdAt || "").slice(0, 10)), num(p.reads), num(p.replyCount)]));
+      const postsTable = ecoNodeTableHtml(`Forum posts (${posts.length})`, `Publicly accessible posts created by Benjamin Lupton in public categories, sorted by reads. Aggregate forum totals include all ${num(allForumPosts)} public posts.`, ["Post", "Author", "Created", "Reads", "Replies"], posts.map((p) => [rowButton("post", p.id, "#" + p.postNumber + " " + (p.topicTitle || p.topicSlug || "Post")), esc(p.username || "—"), esc(String(p.createdAt || "").slice(0, 10)), num(p.reads), num(p.replyCount)]));
       return topicsTable + postsTable;
     }
     if (id === "gists") {

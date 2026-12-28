@@ -473,6 +473,10 @@ test("Discourse public metrics and series agree", () => {
   assert.equal(data.metrics.views, 1133992);
   assert.equal(data.topics.length, data.metrics.topics);
   assert.ok(data.posts.length >= data.metrics.posts);
+  assert.ok(Array.isArray(data.categories) && data.categories.length > 0, "public Discourse categories are present");
+  const publicCategoryIds = new Set(data.categories.map((category) => category.id));
+  assert.ok(data.topics.every((topic) => topic.categoryId == null || publicCategoryIds.has(topic.categoryId)));
+  assert.ok(data.posts.every((post) => publicCategoryIds.has(post.categoryId)), "every listed post is in a public category");
   assert.ok(data.topics.every((topic) => topic.title && topic.url && topic.createdAt));
   assert.ok(data.posts.every((post) => post.id && post.url && post.topicTitle));
 });

@@ -3371,6 +3371,16 @@ export async function syncDiscourse(now = new Date(), previous = null) {
     });
     const about = aboutData?.about;
     if (!about?.stats) throw new Error("Discourse about response has no stats");
+    const { data: categoriesData } = await cachedFetch(`${DISCOURSE_BASE}/categories.json`, {
+      cacheTtlMs: 6 * HOUR_MS,
+      cacheKey: "discourse:categories",
+      timeoutMs: 30_000,
+    });
+    const publicCategories = (categoriesData?.category_list?.categories || [])
+      .filter((category) => !category.read_restricted)
+      .map((category) => ({ id: category.id, name: category.name, slug: category.slug || "", topicCount: Number(category.topic_count) || 0 }));
+    const publicCategoryIds = new Set(publicCategories.map((category) => category.id));
+    if (!publicCategoryIds.size) throw new Error("Discourse public category lookup returned no public categories");
 
     const topics = new Map();
     for (let page = 0; page < 80; page += 1) {
@@ -3384,6 +3394,8 @@ export async function syncDiscourse(now = new Date(), previous = null) {
       let unseen = 0;
       for (const topic of list) {
         if (topics.has(topic.id)) continue;
+        const categoryId = topic.category_id != null ? Number(topic.category_id) : null;
+        if (categoryId != null && !publicCategoryIds.has(categoryId)) continue;
         unseen += 1;
         topics.set(topic.id, {
           id: topic.id,
@@ -3464,6 +3476,10 @@ export async function syncDiscourse(now = new Date(), previous = null) {
         if (!Number.isFinite(id)) continue;
         if (oldest == null || id < oldest) oldest = id;
         if (posts.has(id)) continue;
+        if (post.post_type != null && Number(post.post_type) !== 1) continue;
+        if (post.hidden === true || post.deleted_at) continue;
+        const categoryId = post.category_id != null ? Number(post.category_id) : (topics.get(post.topic_id)?.categoryId ?? null);
+        if (categoryId == null ? !topics.has(post.topic_id) : !publicCategoryIds.has(categoryId)) continue;
         unseen += 1;
         posts.set(id, {
           id,
@@ -3472,6 +3488,7 @@ export async function syncDiscourse(now = new Date(), previous = null) {
           topicSlug: post.topic_slug || "",
           postNumber: post.post_number ?? null,
           createdAt: post.created_at || null,
+          categoryId,
           username: post.username || post.display_username || null,
           excerpt: String(post.excerpt || "").replace(/\s+/g, " ").trim().slice(0, 240),
           url: post.post_url ? `${DISCOURSE_BASE}${post.post_url}` : `${DISCOURSE_BASE}/t/${post.topic_slug || "topic"}/${post.topic_id}/${post.post_number}`,
@@ -3514,6 +3531,7 @@ export async function syncDiscourse(now = new Date(), previous = null) {
         views: viewSeries,
         likes: likeSeries,
       },
+      categories: publicCategories,
       topics: [...topics.values()].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))),
       posts: [...posts.values()].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")) || b.id - a.id),
     };
