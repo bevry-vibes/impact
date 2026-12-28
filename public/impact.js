@@ -424,7 +424,7 @@
     const head = (cols) => `<li class="detail-columns">${cols.map((col) => `<span>${esc(col)}</span>`).join("")}</li>`;
     const row = (cells) => `<li>${cells.map((cell, index) => index === 0 ? `<span>${esc(cell)}</span>` : `<strong>${esc(cell)}</strong>`).join("")}</li>`;
     const total = (cells) => `<p class="detail-foot">${cells.map((cell, index) => index === 0 ? `<span><strong>${esc(cell[0])}</strong> ${esc(cell[1])}</span>` : `<span><strong>${esc(cell)}</strong></span>`).join("")}</p>`;
-    const pkgRows = d.topPackages.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads) + " / 30d"]);
+    const pkgRows = d.topPackages.map((pkg) => [pkg.name + (pkg.scope ? ` · ${pkg.scope}` : ""), compact(pkg.downloads), pkg.allTimeDownloads != null ? compact(pkg.allTimeDownloads) : "—"]);
     const repoRows = d.topRepositories.map((repo) => [repo.name, num(repo.stars) + "★", num(repo.forks), num(repo.contributors)]);
     const channelRows = d.youtubeChannels.slice().sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0)).map((channel) => [channel.name, num(channel.subscribers), num(channel.videos), compact(channel.views)]);
     const forumRows = (d.discourse.topTopics || []).slice(0, 5).map((topic) => [topic.title, num(topic.posts), compact(topic.views), num(topic.likes)]);
@@ -440,8 +440,8 @@
       <a class="detail-panel detail-npm" href="${esc(links.npm)}">
         <h3>Top npm packages</h3>
         <p class="detail-sub">Last 30 days, highest downloads first.</p>
-        <ul class="detail-list">${head(["Package", "Downloads"])}${pkgRows.map(row).join("")}</ul>
-        <p class="detail-foot"><span><strong>${num(d.npmTotals.packages)}</strong> packages</span><span class="detail-total-stack"><span><strong>${compact(d.npmTotals.monthlyDownloads)}</strong> last 30 days</span><span><strong>${compact(d.npmTotals.allTimeDownloads)}</strong> all-time</span></span></p>
+        <ul class="detail-list">${head(["Package", "Last 30 days", "All-time"])}${pkgRows.map(row).join("")}</ul>
+        ${total([[num(d.npmTotals.packages), "packages"], compact(d.npmTotals.monthlyDownloads), compact(d.npmTotals.allTimeDownloads)])}
       </a>
       <a class="detail-panel detail-repos" href="${esc(links.repos)}">
         <h3>Top repositories</h3>

@@ -4315,26 +4315,31 @@ window.IMPACT_MOCKUP = {
         {
           "name": "stream-browserify",
           "downloads": 126828660,
+          "allTimeDownloads": 5317203336,
           "scope": "@balupton"
         },
         {
           "name": "console-browserify",
           "downloads": 52226122,
+          "allTimeDownloads": 4191767083,
           "scope": "@balupton"
         },
         {
           "name": "tty-browserify",
           "downloads": 51436323,
+          "allTimeDownloads": 4257433094,
           "scope": "@balupton"
         },
         {
           "name": "domain-browser",
           "downloads": 51301635,
+          "allTimeDownloads": 4247169116,
           "scope": "@bevryme"
         },
         {
           "name": "vm-browserify",
           "downloads": 49522905,
+          "allTimeDownloads": 4140626795,
           "scope": "@balupton"
         }
       ],
@@ -4721,26 +4726,31 @@ window.IMPACT_MOCKUP = {
         {
           "name": "domain-browser",
           "downloads": 51301635,
+          "allTimeDownloads": 4247169116,
           "scope": "bevryme"
         },
         {
           "name": "binaryextensions",
           "downloads": 24831632,
+          "allTimeDownloads": 679583270,
           "scope": "bevryme"
         },
         {
           "name": "textextensions",
           "downloads": 24591603,
+          "allTimeDownloads": 661449040,
           "scope": "bevryme"
         },
         {
           "name": "editions",
           "downloads": 23529281,
+          "allTimeDownloads": 623587554,
           "scope": "bevryme"
         },
         {
           "name": "istextorbinary",
           "downloads": 22807367,
+          "allTimeDownloads": 583659401,
           "scope": "bevryme"
         }
       ],
