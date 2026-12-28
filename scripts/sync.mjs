@@ -2156,9 +2156,21 @@ export async function syncSocial(now = new Date(), previous = null) {
     }
   }
   youtubeVideos.sort((a, b) => String(a.publishedText || "").localeCompare(String(b.publishedText || "")) || (b.views || 0) - (a.views || 0) || a.title.localeCompare(b.title));
+  const previousYoutubeChannels = new Map((previousSocial?.youtube?.channels || []).map((entry) => [entry.id, entry]));
   for (const channel of youtubeChannels) {
-    const previousChannel = previousSocial?.youtube?.channels?.find((entry) => entry.id === channel.id);
+    const previousChannel = previousYoutubeChannels.get(channel.id);
     if (previousChannel?.studio) channel.studio = previousChannel.studio;
+    for (const key of ["youtubeChannelId", "history", "subscriberSeries", "historyVideosSeries", "historyViewsSeries", "videosByYear", "viewsByYear", "historyNote"]) {
+      if (previousChannel?.[key] != null) channel[key] = previousChannel[key];
+    }
+  }
+  const previousYoutubeVideos = new Map((previousSocial?.youtube?.videos || []).map((entry) => [entry.id, entry]));
+  for (const video of youtubeVideos) {
+    const previousVideo = previousYoutubeVideos.get(video.id);
+    if (!previousVideo) continue;
+    for (const key of ["publishedAt", "durationSeconds", "category", "youtubeChannelId"]) {
+      if (previousVideo[key] != null) video[key] = previousVideo[key];
+    }
   }
   const youtube = {
     status: availableYouTube.length ? "available" : "unavailable",
@@ -2172,7 +2184,7 @@ export async function syncSocial(now = new Date(), previous = null) {
     videos: youtubeVideos,
     videosListed: youtubeVideos.length,
     ...(previousSocial?.youtube?.studios ? { studios: previousSocial.youtube.studios } : {}),
-    note: "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. The videos list comes from the public Videos, Shorts, and Streams tabs. Owner-signed-in YouTube Studio insights supply 28-day views, watch time, subscribers, monthly audience, top content, and traffic sources; YouTube exposes current values only, not a public historical series.",
+    note: "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. The videos list comes from the public Videos, Shorts, and Streams tabs. Historical subscriber snapshots, exact video publish dates, durations, and views are preserved from archived public channel pages and public video metadata. Owner-signed-in YouTube Studio insights supply 28-day views, watch time, subscribers, monthly audience, top content, and traffic sources.",
   };
 
   let twitch;
@@ -2207,6 +2219,10 @@ export async function syncSocial(now = new Date(), previous = null) {
       createdAt: user.createdAt || null,
       note: "Current follower count from Twitch's public channel GraphQL response. Twitch exposes no historical follower series publicly.",
     };
+    const previousTwitch = previousSocial?.twitch || {};
+    for (const key of ["videos", "clips", "byYear", "recordedViews", "vodViews", "clipViews", "vodCount", "clipCount", "vodDurationSeconds", "clipDurationSeconds", "historyNote"]) {
+      if (previousTwitch[key] != null) twitch[key] = previousTwitch[key];
+    }
   } catch (error) {
     twitch = previousSocial?.twitch
       ? { ...previousSocial.twitch, reusedPreviousSnapshot: true }

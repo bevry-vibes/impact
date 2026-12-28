@@ -64,7 +64,7 @@ test("record detail page supports direct links and all metrics", () => {
   assert.ok(recordHtml.includes('params.get("kind")'));
   assert.ok(recordHtml.includes('params.get("id")'));
   assert.ok(recordHtml.includes("territoryMetricsHtml"));
-  assert.ok(recordHtml.includes("All recorded metrics"));
+  assert.ok(recordHtml.includes("All metrics for"));
   assert.ok(recordHtml.includes('href="/"'));
   assert.ok(recordHtml.includes("@media (max-width:760px)"));
   assert.ok(recordHtml.includes("min-width:480px"));
@@ -119,7 +119,7 @@ test("record page detail copy stays visitor-focused", () => {
   for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge", "seriesViewCardsHtml", "data-series-view", "SERIES_VIEWS", "record-suggestions", "renderSuggestions", "loadDirectory", "directory.json"]) {
     assert.ok(recordHtml.includes(marker), marker);
   }
-  for (const marker of ["Archived reputation history, 2009–2020", "Archived videos by publish year", "Current story views by publish year", "Daily page views across active domains"]) {
+  for (const marker of ["Archived reputation history, 2009–2020", "Public videos by publish year, 2010–2026", "Current story views by publish year", "Daily page views across active domains"]) {
     assert.ok(impactDataJs.includes(marker), marker);
   }
 });
@@ -140,4 +140,63 @@ test("new design data and chart helpers are present", () => {
   assert.ok(impactDataJs.includes('"exchangeRates"'));
   assert.ok(impactCommonJs.includes("window.MockupCommon"));
   assert.ok(!impactJs.includes("ic-tooltip"));
+});
+
+test("repository scope cards lead with repository counts and ordered submetrics", () => {
+  for (const marker of [
+    '"metric": "repositories"',
+    '"value": "397"',
+    '"sub": "29,367 contributed commits · 1,115 participated issues · 655 contributors · 23,121 stars"',
+    '"value": "364"',
+    '"sub": "26,535 contributed commits · 1,071 participated issues · 649 contributors · 22,931 stars"',
+    '"id": "repos-contributions"',
+    '"sub": "43,903 contributed commits · 969 participated issues · 46,204 contributors · 680,888 stars"',
+    '"seriesNote": "Contributed repositories by creation year, 2009–2026."',
+  ]) {
+    assert.ok(impactDataJs.includes(marker), marker);
+  }
+  const dataMatch = impactDataJs.match(/"id": "repos-owned"[\s\S]*?"seriesNote"/);
+  assert.ok(!dataMatch || !dataMatch[0].includes('"metric": "GitHub stars"'));
+});
+
+test("Rust crates expose metrics, every-crate table and detail data", () => {
+  for (const marker of ['"sub": "168 all-time · 32 last 90d · 15 versions"', '"kind": "crate"', '"name": "aural"', '"name": "plex-media-location-rename"', '"name": "macos-tcc"']) {
+    assert.ok(impactDataJs.includes(marker), marker);
+  }
+  for (const marker of ["cratesListHtml", "renderCrate", "Every Rust crate", "Crate details", "crates.io"]) {
+    assert.ok(recordHtml.includes(marker), marker);
+  }
+});
+
+test("YouTube has channel history and every video with details", () => {
+  for (const marker of ['"kind": "video"', '"publishedAt": "2026-05-30"', '"subscriberSeries"', '"historyNote"', '"channelName": "Bevry Study Group"']) {
+    assert.ok(impactDataJs.includes(marker), marker);
+  }
+  for (const marker of ["videosTableHtml", "renderVideo", "channelHistoryPanels", "channelSubscriberCards", "Every YouTube video", "Video details"]) {
+    assert.ok(recordHtml.includes(marker), marker);
+  }
+});
+
+test("Twitch card and detail page are public and complete", () => {
+  for (const marker of ['"id": "twitch"', '"sub": "329 recorded views · 17 clips · 3 VODs · since Aug 2015"', '"seriesNote": "Recorded views on public VODs and clips, 2021–2022."']) {
+    assert.ok(impactDataJs.includes(marker), marker);
+  }
+  for (const marker of ["twitchDetailHtml", "Twitch recorded views", "Public VODs", "Public clips"]) {
+    assert.ok(recordHtml.includes(marker), marker);
+  }
+});
+
+test("education and general copy avoid record terminology", () => {
+  for (const marker of ["delivered sessions", "Delivered sessions by year"]) {
+    assert.ok(impactDataJs.includes(marker), marker);
+  }
+  for (const removed of ["Delivered records", "delivered records", "All recorded metrics", "Related records", "All recorded income"]) {
+    assert.ok(!recordHtml.includes(removed), removed);
+    assert.ok(!impactDataJs.includes(removed), removed);
+  }
+  for (const removed of ["Public impact record", "Verified public records", "source record", "Open any card for its record"]) {
+    for (const [name, html] of [["index", indexHtml], ["balupton", baluptonHtml], ["record", recordHtml], ["impact.js", impactJs]]) {
+      assert.ok(!html.includes(removed), name + ": " + removed);
+    }
+  }
 });

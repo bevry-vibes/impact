@@ -141,8 +141,8 @@ export function buildSocialPayload(snapshot) {
     inaturalist: data.inaturalist || null,
     profiles: data.profiles || [],
     methodology: {
-      youtube: "Current subscribers, videos, total views, and join date from each public YouTube channel about page. No historical series is public on YouTube.",
-      twitch: "Current follower total from Twitch's public channel response.",
+      youtube: "Current subscribers, videos, total views, and join date from each public YouTube channel about page. Historical subscriber snapshots, exact video publish dates, durations, and views come from archived public channel pages and public video metadata.",
+      twitch: "Current follower total from Twitch's public channel response. Recorded views are current views on remaining public VODs and clips; expired streams and watch time are not public.",
       medium: "Owner-verified Medium creator Stats and Audience data (followers, email subscribers, story views and reads) plus the public RSS feed latest 10 stories and the 2026-12-27 Medium export summary.",
       bluesky: "Current follower, following, post, and account creation data from the public AT Protocol profile API; no historical series is public.",
       inaturalist: "Current observation, identification, species, and activity totals from the public iNaturalist users API; no historical series is public.",

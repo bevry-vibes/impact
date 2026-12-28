@@ -71796,7 +71796,214 @@
               }
             ],
             "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
-          }
+          },
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw",
+          "history": [
+            {
+              "date": "2015-11-13",
+              "subscribers": 389
+            },
+            {
+              "date": "2020-06-23",
+              "subscribers": 401
+            },
+            {
+              "date": "2022-10-05",
+              "subscribers": 396
+            },
+            {
+              "date": "2022-12-29",
+              "subscribers": 393,
+              "views": 137126
+            },
+            {
+              "date": "2023-04-04",
+              "subscribers": 394,
+              "views": 137382
+            },
+            {
+              "date": "2024-09-29",
+              "subscribers": 404,
+              "videos": 34
+            },
+            {
+              "date": "2024-10-09",
+              "subscribers": 405,
+              "videos": 34
+            },
+            {
+              "date": "2026-01-04",
+              "subscribers": 418,
+              "videos": 36
+            },
+            {
+              "date": "2026-06-05",
+              "subscribers": 422,
+              "videos": 41
+            },
+            {
+              "date": "2026-07-06",
+              "subscribers": 423,
+              "videos": 41
+            },
+            {
+              "date": "2026-12-27",
+              "subscribers": 421,
+              "videos": 41,
+              "views": 142123
+            }
+          ],
+          "subscriberSeries": [
+            {
+              "label": "2015",
+              "value": 389
+            },
+            {
+              "label": "2020",
+              "value": 401
+            },
+            {
+              "label": "2022",
+              "value": 393
+            },
+            {
+              "label": "2023",
+              "value": 394
+            },
+            {
+              "label": "2024",
+              "value": 405
+            },
+            {
+              "label": "2026",
+              "value": 421
+            }
+          ],
+          "historyVideosSeries": [
+            {
+              "label": "2024",
+              "value": 34
+            },
+            {
+              "label": "2026",
+              "value": 41
+            }
+          ],
+          "historyViewsSeries": [
+            {
+              "label": "2022",
+              "value": 137126
+            },
+            {
+              "label": "2023",
+              "value": 137382
+            },
+            {
+              "label": "2026",
+              "value": 142123
+            }
+          ],
+          "videosByYear": [
+            {
+              "label": "2010",
+              "value": 1
+            },
+            {
+              "label": "2011",
+              "value": 6
+            },
+            {
+              "label": "2012",
+              "value": 2
+            },
+            {
+              "label": "2013",
+              "value": 6
+            },
+            {
+              "label": "2014",
+              "value": 3
+            },
+            {
+              "label": "2016",
+              "value": 5
+            },
+            {
+              "label": "2017",
+              "value": 1
+            },
+            {
+              "label": "2019",
+              "value": 1
+            },
+            {
+              "label": "2020",
+              "value": 1
+            },
+            {
+              "label": "2022",
+              "value": 6
+            },
+            {
+              "label": "2024",
+              "value": 1
+            },
+            {
+              "label": "2026",
+              "value": 7
+            }
+          ],
+          "viewsByYear": [
+            {
+              "label": "2010",
+              "value": 764
+            },
+            {
+              "label": "2011",
+              "value": 35499
+            },
+            {
+              "label": "2012",
+              "value": 80278
+            },
+            {
+              "label": "2013",
+              "value": 4016
+            },
+            {
+              "label": "2014",
+              "value": 1231
+            },
+            {
+              "label": "2016",
+              "value": 16871
+            },
+            {
+              "label": "2017",
+              "value": 137
+            },
+            {
+              "label": "2019",
+              "value": 59
+            },
+            {
+              "label": "2020",
+              "value": 88
+            },
+            {
+              "label": "2022",
+              "value": 332
+            },
+            {
+              "label": "2024",
+              "value": 1787
+            },
+            {
+              "label": "2026",
+              "value": 877
+            }
+          ],
+          "historyNote": "Subscriber snapshots from archived public YouTube channel pages (Wayback Machine); video publish dates and durations from YouTube public video metadata; current totals from YouTube public channel pages."
         },
         {
           "id": "bevry-backstage",
@@ -71833,7 +72040,100 @@
             ],
             "trafficSources": [],
             "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
-          }
+          },
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg",
+          "history": [
+            {
+              "date": "2022-12-29",
+              "subscribers": 6
+            },
+            {
+              "date": "2023-04-04",
+              "subscribers": 6
+            },
+            {
+              "date": "2024-09-06",
+              "subscribers": 5,
+              "videos": 30
+            },
+            {
+              "date": "2026-12-27",
+              "subscribers": 5,
+              "videos": 30,
+              "views": 263
+            }
+          ],
+          "subscriberSeries": [
+            {
+              "label": "2022",
+              "value": 6
+            },
+            {
+              "label": "2023",
+              "value": 6
+            },
+            {
+              "label": "2024",
+              "value": 5
+            },
+            {
+              "label": "2026",
+              "value": 5
+            }
+          ],
+          "historyVideosSeries": [
+            {
+              "label": "2024",
+              "value": 30
+            },
+            {
+              "label": "2026",
+              "value": 30
+            }
+          ],
+          "historyViewsSeries": [
+            {
+              "label": "2026",
+              "value": 263
+            }
+          ],
+          "videosByYear": [
+            {
+              "label": "2014",
+              "value": 9
+            },
+            {
+              "label": "2015",
+              "value": 8
+            },
+            {
+              "label": "2016",
+              "value": 5
+            },
+            {
+              "label": "2020",
+              "value": 8
+            }
+          ],
+          "viewsByYear": [
+            {
+              "label": "2014",
+              "value": 25
+            },
+            {
+              "label": "2015",
+              "value": 131
+            },
+            {
+              "label": "2016",
+              "value": 54
+            },
+            {
+              "label": "2020",
+              "value": 53
+            }
+          ],
+          "historyNote": "Subscriber snapshots from archived public YouTube channel pages (Wayback Machine); video publish dates and durations from YouTube public video metadata; current totals from YouTube public channel pages."
         },
         {
           "id": "bevry-study-group",
@@ -71891,7 +72191,185 @@
               }
             ],
             "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
-          }
+          },
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q",
+          "history": [
+            {
+              "date": "2019-01-01",
+              "subscribers": 141
+            },
+            {
+              "date": "2019-12-06",
+              "subscribers": 235
+            },
+            {
+              "date": "2020-05-14",
+              "subscribers": 258
+            },
+            {
+              "date": "2021-07-23",
+              "subscribers": 349
+            },
+            {
+              "date": "2022-04-09",
+              "subscribers": 368
+            },
+            {
+              "date": "2022-07-02",
+              "subscribers": 369
+            },
+            {
+              "date": "2022-08-13",
+              "subscribers": 372
+            },
+            {
+              "date": "2022-12-06",
+              "subscribers": 379
+            },
+            {
+              "date": "2023-02-02",
+              "subscribers": 382
+            },
+            {
+              "date": "2023-02-16",
+              "subscribers": 384
+            },
+            {
+              "date": "2023-04-04",
+              "subscribers": 388
+            },
+            {
+              "date": "2023-12-25",
+              "subscribers": 391
+            },
+            {
+              "date": "2024-01-24",
+              "subscribers": 392
+            },
+            {
+              "date": "2024-05-06",
+              "subscribers": 390
+            },
+            {
+              "date": "2025-08-21",
+              "subscribers": 394,
+              "videos": 127
+            },
+            {
+              "date": "2026-06-01",
+              "subscribers": 399,
+              "videos": 127
+            },
+            {
+              "date": "2026-12-27",
+              "subscribers": 398,
+              "videos": 127,
+              "views": 34720
+            }
+          ],
+          "subscriberSeries": [
+            {
+              "label": "2019",
+              "value": 235
+            },
+            {
+              "label": "2020",
+              "value": 258
+            },
+            {
+              "label": "2021",
+              "value": 349
+            },
+            {
+              "label": "2022",
+              "value": 379
+            },
+            {
+              "label": "2023",
+              "value": 391
+            },
+            {
+              "label": "2024",
+              "value": 390
+            },
+            {
+              "label": "2025",
+              "value": 394
+            },
+            {
+              "label": "2026",
+              "value": 398
+            }
+          ],
+          "historyVideosSeries": [
+            {
+              "label": "2025",
+              "value": 127
+            },
+            {
+              "label": "2026",
+              "value": 127
+            }
+          ],
+          "historyViewsSeries": [
+            {
+              "label": "2026",
+              "value": 34720
+            }
+          ],
+          "videosByYear": [
+            {
+              "label": "2017",
+              "value": 5
+            },
+            {
+              "label": "2018",
+              "value": 36
+            },
+            {
+              "label": "2019",
+              "value": 42
+            },
+            {
+              "label": "2020",
+              "value": 36
+            },
+            {
+              "label": "2021",
+              "value": 7
+            },
+            {
+              "label": "2022",
+              "value": 1
+            }
+          ],
+          "viewsByYear": [
+            {
+              "label": "2017",
+              "value": 707
+            },
+            {
+              "label": "2018",
+              "value": 5302
+            },
+            {
+              "label": "2019",
+              "value": 18515
+            },
+            {
+              "label": "2020",
+              "value": 9038
+            },
+            {
+              "label": "2021",
+              "value": 1054
+            },
+            {
+              "label": "2022",
+              "value": 109
+            }
+          ],
+          "historyNote": "Subscriber snapshots from archived public YouTube channel pages (Wayback Machine); video publish dates and durations from YouTube public video metadata; current totals from YouTube public channel pages."
         },
         {
           "id": "bevry-readings",
@@ -71941,7 +72419,76 @@
               }
             ],
             "note": "Owner-signed-in YouTube Studio channel insights overview, last 28 days (29 Nov – 26 Dec 2026)."
-          }
+          },
+          "youtubeChannelId": "UChocfRaSZusT5B_n8NpbeqQ",
+          "history": [
+            {
+              "date": "2022-12-29",
+              "subscribers": 22
+            },
+            {
+              "date": "2023-04-04",
+              "subscribers": 22
+            },
+            {
+              "date": "2025-11-19",
+              "subscribers": 23,
+              "videos": 6
+            },
+            {
+              "date": "2026-12-27",
+              "subscribers": 24,
+              "videos": 6,
+              "views": 800
+            }
+          ],
+          "subscriberSeries": [
+            {
+              "label": "2022",
+              "value": 22
+            },
+            {
+              "label": "2023",
+              "value": 22
+            },
+            {
+              "label": "2025",
+              "value": 23
+            },
+            {
+              "label": "2026",
+              "value": 24
+            }
+          ],
+          "historyVideosSeries": [
+            {
+              "label": "2025",
+              "value": 6
+            },
+            {
+              "label": "2026",
+              "value": 6
+            }
+          ],
+          "historyViewsSeries": [
+            {
+              "label": "2026",
+              "value": 800
+            }
+          ],
+          "videosByYear": [
+            {
+              "label": "2020",
+              "value": 6
+            }
+          ],
+          "viewsByYear": [
+            {
+              "label": "2020",
+              "value": 800
+            }
+          ],
+          "historyNote": "Subscriber snapshots from archived public YouTube channel pages (Wayback Machine); video publish dates and durations from YouTube public video metadata; current totals from YouTube public channel pages."
         }
       ],
       "totals": {
@@ -71952,684 +72499,18 @@
       },
       "videos": [
         {
-          "id": "ZhA5g2eeKhE",
+          "id": "obUcBUScHJo",
           "channelId": "balupton",
           "channelName": "Benjamin Lupton",
-          "title": "Travel: Bali Carrefour Shopping Centre Walkthrough",
-          "url": "https://www.youtube.com/watch?v=ZhA5g2eeKhE",
-          "views": 12000,
-          "publishedText": "10 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "ACz5SH8Q43k",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: JavaScript can do WHAT?!",
-          "url": "https://www.youtube.com/watch?v=ACz5SH8Q43k",
-          "views": 2700,
-          "publishedText": "10 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "DdvZ-Zr6xyE",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Travel: Bali Mobile Phone & Data Plans for Digital Nomads",
-          "url": "https://www.youtube.com/watch?v=DdvZ-Zr6xyE",
-          "views": 1200,
-          "publishedText": "10 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "F6FXbksUS3w",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Game Review: The Town of Light",
-          "url": "https://www.youtube.com/watch?v=F6FXbksUS3w",
-          "views": 361,
-          "publishedText": "10 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "7_sXXJGhSE4",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: Summary of Learnings & Career",
-          "url": "https://www.youtube.com/watch?v=7_sXXJGhSE4",
-          "views": 98,
-          "publishedText": "10 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "z0XiCY9N0co",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2015-12-09 - Co-Working Hangout 02",
-          "url": "https://www.youtube.com/watch?v=z0XiCY9N0co",
-          "views": 9,
-          "publishedText": "11 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "CDT93nQHIpc",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: Web RTC & Web Components, a match made in heaven",
-          "url": "https://www.youtube.com/watch?v=CDT93nQHIpc",
-          "views": 563,
-          "publishedText": "12 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "anr0heaHXcE",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: ChainyJS at Node.js Berlin",
-          "url": "https://www.youtube.com/watch?v=anr0heaHXcE",
-          "views": 445,
-          "publishedText": "12 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "UuoFBgx9gmM",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: A road to open source",
-          "url": "https://www.youtube.com/watch?v=UuoFBgx9gmM",
-          "views": 223,
-          "publishedText": "12 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "tB4lFVLGLsA",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Travel: How to find Tasty Vegan in Seminyak Bali",
-          "url": "https://www.youtube.com/watch?v=tB4lFVLGLsA",
-          "views": 1000,
-          "publishedText": "13 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "5PxNY9w7Cj0",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: DocPad's Ecosystem",
-          "url": "https://www.youtube.com/watch?v=5PxNY9w7Cj0",
-          "views": 855,
-          "publishedText": "13 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "i6dp_yqVCT0",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: DocPad at Node.js Toronto",
-          "url": "https://www.youtube.com/watch?v=i6dp_yqVCT0",
-          "views": 733,
-          "publishedText": "13 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "gEHXiZ4Wj4I",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: Why DocPad Importers are HUGE!",
-          "url": "https://www.youtube.com/watch?v=gEHXiZ4Wj4I",
-          "views": 611,
-          "publishedText": "13 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "I-qWiRO_Ra8",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: Tackling Client-Side JavaScript",
-          "url": "https://www.youtube.com/watch?v=I-qWiRO_Ra8",
-          "views": 401,
-          "publishedText": "13 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "Ae6YtR7ZyiY",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Vlog: First day of learning guitar (Stand by me)",
-          "url": "https://www.youtube.com/watch?v=Ae6YtR7ZyiY",
-          "views": 334,
-          "publishedText": "13 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "hvQCXDWh7Wg",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: Rapid Web Development with DocPad",
-          "url": "https://www.youtube.com/watch?v=hvQCXDWh7Wg",
-          "views": 46000,
-          "publishedText": "14 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "_l96hPlqzcI",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Talk: Hands on with Node.js / Beginner Guide / Getting Started",
-          "url": "https://www.youtube.com/watch?v=_l96hPlqzcI",
-          "views": 33000,
-          "publishedText": "14 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "btxLv8MPsJI",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Vlog: Aloha! Behind the Vienna DevCon for Aloha Editor!",
-          "url": "https://www.youtube.com/watch?v=btxLv8MPsJI",
-          "views": null,
-          "publishedText": "15 years ago",
-          "tab": "videos"
-        },
-        {
-          "id": "IbgNedrI24o",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Tutorial: Install Node.js on Windows in 2 minutes",
-          "url": "https://www.youtube.com/watch?v=IbgNedrI24o",
-          "views": 27000,
-          "publishedText": "15 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "ijAqBYt0PTg",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Demo: History.js It!",
-          "url": "https://www.youtube.com/watch?v=ijAqBYt0PTg",
-          "views": 6800,
-          "publishedText": "15 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "9xH4Yc4Nqa8",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Demo: Query-Engine",
-          "url": "https://www.youtube.com/watch?v=9xH4Yc4Nqa8",
-          "views": 754,
-          "publishedText": "15 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "XFEk6Ew7-Lo",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Vlog: A million dollars. Day #1",
-          "url": "https://www.youtube.com/watch?v=XFEk6Ew7-Lo",
-          "views": 171,
-          "publishedText": "15 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "gPzPx1lkPHY",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Vlog: A million dollars. Day #1 - What I've learnt",
-          "url": "https://www.youtube.com/watch?v=gPzPx1lkPHY",
-          "views": 151,
-          "publishedText": "15 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "A1MAp8pyA_w",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Demo: jQuery Syntax Highlighter - Copy & Paste",
-          "url": "https://www.youtube.com/watch?v=A1MAp8pyA_w",
-          "views": null,
-          "publishedText": "16 years ago",
-          "tab": "videos"
-        },
-        {
-          "id": "EdoN9rQ2S4w",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Dorothy, a dotfile ecosystem [CampJS 2023]",
-          "url": "https://www.youtube.com/watch?v=EdoN9rQ2S4w",
-          "views": 1700,
-          "publishedText": "2 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "XDOdaq01k6I",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "CoinGecko Coda Pack in 3 Minutes",
-          "url": "https://www.youtube.com/watch?v=XDOdaq01k6I",
-          "views": 123,
-          "publishedText": "4 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "M10OTiFDyZ4",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Bevry v5 Launch Event",
-          "url": "https://www.youtube.com/watch?v=M10OTiFDyZ4",
-          "views": 109,
-          "publishedText": "4 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "-b2m2wcuvNI",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Purpose of Humanities | July 14, 2022",
-          "url": "https://www.youtube.com/watch?v=-b2m2wcuvNI",
-          "views": 77,
-          "publishedText": "4 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "cWpoJiRBTS8",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "CoinGecko Pack for Coda | Walkthrough",
-          "url": "https://www.youtube.com/watch?v=cWpoJiRBTS8",
-          "views": 71,
-          "publishedText": "4 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "WLeSqP_oFUU",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "StepN Scam: Move2Earn, Move2Broke, Move4Free? [Part 1]",
-          "url": "https://www.youtube.com/watch?v=WLeSqP_oFUU",
-          "views": 28,
-          "publishedText": "4 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "ZN4cxVTD468",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "StepN Scam: Move2Earn, Move2Broke, Move4Free? [Part 2]",
-          "url": "https://www.youtube.com/watch?v=ZN4cxVTD468",
-          "views": 18,
-          "publishedText": "4 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "__qhFihFMyQ",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "StepN Scam: Move2Earn, Move2Broke, Move4Free? [Part 3]",
-          "url": "https://www.youtube.com/watch?v=__qhFihFMyQ",
-          "views": 15,
-          "publishedText": "4 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "ALTohs4WLjc",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Interview of Michael Toomim of Invisible College",
-          "url": "https://www.youtube.com/watch?v=ALTohs4WLjc",
-          "views": 325,
-          "publishedText": "5 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "VGI7ib6kjwk",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Internet as a cult",
-          "url": "https://www.youtube.com/watch?v=VGI7ib6kjwk",
-          "views": 183,
-          "publishedText": "5 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "NbVeGUrNtZA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Homer's Iliad & Odyssey",
-          "url": "https://www.youtube.com/watch?v=NbVeGUrNtZA",
-          "views": 174,
-          "publishedText": "5 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "h2dmGQImWf8",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Bevry Version 4 Proposal",
-          "url": "https://www.youtube.com/watch?v=h2dmGQImWf8",
-          "views": 56,
-          "publishedText": "5 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "Doc0zUUOu5A",
-          "channelId": "bevry-readings",
-          "channelName": "Bevry Readings",
-          "title": "'God, Obligation, and The Euthyphro Dilemma' By Ed Feser",
-          "url": "https://www.youtube.com/watch?v=Doc0zUUOu5A",
-          "views": 288,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "shlVKOgbFtE",
-          "channelId": "bevry-readings",
-          "channelName": "Bevry Readings",
-          "title": "'Why I am Not a Property Dualist' By John Searle",
-          "url": "https://www.youtube.com/watch?v=shlVKOgbFtE",
-          "views": 253,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "xopvl_0ssQk",
-          "channelId": "bevry-readings",
-          "channelName": "Bevry Readings",
-          "title": "'Is Justified True Belief Knowledge?' By Edmund Gettier",
-          "url": "https://www.youtube.com/watch?v=xopvl_0ssQk",
-          "views": 199,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "eGo79dpse_w",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Practical solutions to the Migrant Crisis | Analysis of Borderless",
-          "url": "https://www.youtube.com/watch?v=eGo79dpse_w",
-          "views": 139,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "-dxuha3698U",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Peterson's - The Meaning of Meaning (2007)",
-          "url": "https://www.youtube.com/watch?v=-dxuha3698U",
-          "views": 110,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "RGfrEM9ur_E",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Memes at war through entertainment",
-          "url": "https://www.youtube.com/watch?v=RGfrEM9ur_E",
-          "views": 92,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "9GFAtX2OkDU",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Typing Speed Test - Apple QWERTY Keyboard - ~90WPM",
-          "url": "https://www.youtube.com/watch?v=9GFAtX2OkDU",
-          "views": 88,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "zLmqcRT8CGU",
-          "channelId": "bevry-readings",
-          "channelName": "Bevry Readings",
-          "title": "'Creative Exploration and Its Illnesses' By Jordan B. Peterson",
-          "url": "https://www.youtube.com/watch?v=zLmqcRT8CGU",
-          "views": 26,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "Mu1leQH1WoI",
-          "channelId": "bevry-readings",
-          "channelName": "Bevry Readings",
-          "title": "'Pragmatics of Meaning' By Jordan B. Peterson",
-          "url": "https://www.youtube.com/watch?v=Mu1leQH1WoI",
-          "views": 25,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "hFoYheIci_Y",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 34: Ben's Updates",
-          "url": "https://www.youtube.com/watch?v=hFoYheIci_Y",
-          "views": 23,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "QqaamHSWvEw",
-          "channelId": "bevry-readings",
-          "channelName": "Bevry Readings",
-          "title": "'Meaning of Meaning' By Jordan B. Peterson",
-          "url": "https://www.youtube.com/watch?v=QqaamHSWvEw",
-          "views": 9,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "kURifWdqXZ8",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 36: Ben's Updates",
-          "url": "https://www.youtube.com/watch?v=kURifWdqXZ8",
-          "views": 8,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "GEvGE4CYzWQ",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 37, 38, 39: Ben's Contributions",
-          "url": "https://www.youtube.com/watch?v=GEvGE4CYzWQ",
-          "views": 6,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "J7EQPO6P8j0",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 36: Sumit's Updates",
-          "url": "https://www.youtube.com/watch?v=J7EQPO6P8j0",
-          "views": 5,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "b3w1eV4qaIc",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 33: Ben's Updates",
-          "url": "https://www.youtube.com/watch?v=b3w1eV4qaIc",
-          "views": 4,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "cVCwmoM3O04",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 35: Ben's Updates",
-          "url": "https://www.youtube.com/watch?v=cVCwmoM3O04",
-          "views": 3,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "HR4YLw6XHg4",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 33: John's Updates",
-          "url": "https://www.youtube.com/watch?v=HR4YLw6XHg4",
-          "views": 2,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "n28rcSkYuZg",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2020 Week 33: Sumit's Updates",
-          "url": "https://www.youtube.com/watch?v=n28rcSkYuZg",
-          "views": 2,
-          "publishedText": "6 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "fBkldgme6ow",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "The Blank Slate - Steven Pinker",
-          "url": "https://www.youtube.com/watch?v=fBkldgme6ow",
-          "views": 1500,
-          "publishedText": "7 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "qeTdgpnAZxY",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "A Libertarian Case for Veganism",
-          "url": "https://www.youtube.com/watch?v=qeTdgpnAZxY",
-          "views": 164,
-          "publishedText": "7 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "hdXUc46gx8s",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Crime & Punishment - Fyodor Dostoyevsky",
-          "url": "https://www.youtube.com/watch?v=hdXUc46gx8s",
-          "views": 1100,
-          "publishedText": "8 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "EKl9S-ioZI8",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "12 Rules for Life - Jordan B Peterson",
-          "url": "https://www.youtube.com/watch?v=EKl9S-ioZI8",
-          "views": 218,
-          "publishedText": "8 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "52NRSXb9hyg",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Deciphering Jordan B Peterson's Definitions",
-          "url": "https://www.youtube.com/watch?v=52NRSXb9hyg",
-          "views": 203,
-          "publishedText": "8 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "OogDv9AtiyI",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Psychedelics, Comedy, Tragedy, and Heaven",
-          "url": "https://www.youtube.com/watch?v=OogDv9AtiyI",
-          "views": 34,
-          "publishedText": "8 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "m7Y-ocfZPuo",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Peterson's 12 Rules for Life (Action Plan - Part 2)",
-          "url": "https://www.youtube.com/watch?v=m7Y-ocfZPuo",
-          "views": 33,
-          "publishedText": "8 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "OPK_1kx0C9o",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Overcoming Victimhood & Personal Stories",
-          "url": "https://www.youtube.com/watch?v=OPK_1kx0C9o",
-          "views": 28,
-          "publishedText": "8 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "Rsff_V9avI8",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Exhibit: The saddest book excerpt I've heard (The Fountainhead by Ayn Rand)",
-          "url": "https://www.youtube.com/watch?v=Rsff_V9avI8",
-          "views": 137,
-          "publishedText": "9 yr ago",
-          "tab": "videos"
-        },
-        {
-          "id": "tSmbOdVR58g",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2016-01-16 - Co-Working Hangout 01",
-          "url": "https://www.youtube.com/watch?v=tSmbOdVR58g",
-          "views": 23,
-          "publishedText": "Streamed 10 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "vJirLqFz7Mg",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2016-02-02 - Co-Working Hangout 01",
-          "url": "https://www.youtube.com/watch?v=vJirLqFz7Mg",
-          "views": 15,
-          "publishedText": "Streamed 10 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "8MqxunXFcc4",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2016-01-14 - Co-Working Hangout 01",
-          "url": "https://www.youtube.com/watch?v=8MqxunXFcc4",
-          "views": 6,
-          "publishedText": "Streamed 10 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "Z2w610CDvhA",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2016-01-14 - Co-Working Hangout 02",
-          "url": "https://www.youtube.com/watch?v=Z2w610CDvhA",
-          "views": 6,
-          "publishedText": "Streamed 10 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "yEdkDdYhomQ",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2016-01-15 - Co-Working Hangout 01",
-          "url": "https://www.youtube.com/watch?v=yEdkDdYhomQ",
-          "views": 4,
-          "publishedText": "Streamed 10 yr ago",
-          "tab": "streams"
+          "title": "Framework 13\" AMD Mainboard Replacement",
+          "url": "https://www.youtube.com/watch?v=obUcBUScHJo",
+          "views": 117,
+          "publishedText": "Streamed 6 mo ago",
+          "tab": "streams",
+          "publishedAt": "2026-05-30",
+          "durationSeconds": 5233,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
           "id": "B5GqknlFqk0",
@@ -72639,27 +72520,11 @@
           "url": "https://www.youtube.com/watch?v=B5GqknlFqk0",
           "views": 203,
           "publishedText": "Streamed 11 mo ago",
-          "tab": "streams"
-        },
-        {
-          "id": "VsKXjZe0buA",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Cleaning internals of MacBook Pro 2017",
-          "url": "https://www.youtube.com/watch?v=VsKXjZe0buA",
-          "views": 188,
-          "publishedText": "Streamed 11 mo ago",
-          "tab": "streams"
-        },
-        {
-          "id": "0WE3CDL4zz0",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Setting up a new Raspberry Pi 5 with NVMe",
-          "url": "https://www.youtube.com/watch?v=0WE3CDL4zz0",
-          "views": 187,
-          "publishedText": "Streamed 11 mo ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2026-01-05",
+          "durationSeconds": 1867,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
           "id": "JVtbREMSeeg",
@@ -72669,7 +72534,11 @@
           "url": "https://www.youtube.com/watch?v=JVtbREMSeeg",
           "views": 71,
           "publishedText": "Streamed 11 mo ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2026-01-05",
+          "durationSeconds": 3288,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
           "id": "PCQfEl81gtk",
@@ -72679,7 +72548,11 @@
           "url": "https://www.youtube.com/watch?v=PCQfEl81gtk",
           "views": 65,
           "publishedText": "Streamed 11 mo ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2026-01-05",
+          "durationSeconds": 1425,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
           "id": "kF_XjaJ--Jw",
@@ -72689,167 +72562,179 @@
           "url": "https://www.youtube.com/watch?v=kF_XjaJ--Jw",
           "views": 46,
           "publishedText": "Streamed 11 mo ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2026-01-05",
+          "durationSeconds": 2197,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "b1Ea2O4lhDY",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Surge.sh Discussion",
-          "url": "https://www.youtube.com/watch?v=b1Ea2O4lhDY",
-          "views": 76,
-          "publishedText": "Streamed 11 yr ago",
-          "tab": "streams"
+          "id": "VsKXjZe0buA",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Cleaning internals of MacBook Pro 2017",
+          "url": "https://www.youtube.com/watch?v=VsKXjZe0buA",
+          "views": 188,
+          "publishedText": "Streamed 11 mo ago",
+          "tab": "streams",
+          "publishedAt": "2026-01-03",
+          "durationSeconds": 1675,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "_7RTTMYZ2-E",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2015-12-09 - Co-Working Hangout 02",
-          "url": "https://www.youtube.com/watch?v=_7RTTMYZ2-E",
-          "views": 14,
-          "publishedText": "Streamed 11 yr ago",
-          "tab": "streams"
+          "id": "0WE3CDL4zz0",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Setting up a new Raspberry Pi 5 with NVMe",
+          "url": "https://www.youtube.com/watch?v=0WE3CDL4zz0",
+          "views": 187,
+          "publishedText": "Streamed 11 mo ago",
+          "tab": "streams",
+          "publishedAt": "2026-01-03",
+          "durationSeconds": 2671,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "cjxGeYq90hc",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2015-12-12 - Co-Working Hangout 02",
-          "url": "https://www.youtube.com/watch?v=cjxGeYq90hc",
-          "views": 11,
-          "publishedText": "Streamed 11 yr ago",
-          "tab": "streams"
+          "id": "EdoN9rQ2S4w",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Dorothy, a dotfile ecosystem [CampJS 2023]",
+          "url": "https://www.youtube.com/watch?v=EdoN9rQ2S4w",
+          "views": 1787,
+          "publishedText": "2 yr ago",
+          "tab": "videos",
+          "publishedAt": "2024-03-26",
+          "durationSeconds": 6608,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "V-dEHVZ09yE",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2015-12-10 - Co-Working Hangout 02",
-          "url": "https://www.youtube.com/watch?v=V-dEHVZ09yE",
-          "views": 8,
-          "publishedText": "Streamed 11 yr ago",
-          "tab": "streams"
+          "id": "XDOdaq01k6I",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "CoinGecko Coda Pack in 3 Minutes",
+          "url": "https://www.youtube.com/watch?v=XDOdaq01k6I",
+          "views": 123,
+          "publishedText": "4 yr ago",
+          "tab": "videos",
+          "publishedAt": "2022-08-03",
+          "durationSeconds": 176,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "Imp5xVdOfZA",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2015-12-10 - Co-Working Hangout 01",
-          "url": "https://www.youtube.com/watch?v=Imp5xVdOfZA",
-          "views": 5,
-          "publishedText": "Streamed 11 yr ago",
-          "tab": "streams"
+          "id": "cWpoJiRBTS8",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "CoinGecko Pack for Coda | Walkthrough",
+          "url": "https://www.youtube.com/watch?v=cWpoJiRBTS8",
+          "views": 71,
+          "publishedText": "4 yr ago",
+          "tab": "videos",
+          "publishedAt": "2022-08-03",
+          "durationSeconds": 2143,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "cP1s43uEOdw",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2015-12-09 - Co-Working Hangout",
-          "url": "https://www.youtube.com/watch?v=cP1s43uEOdw",
-          "views": 4,
-          "publishedText": "Streamed 11 yr ago",
-          "tab": "streams"
+          "id": "-b2m2wcuvNI",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Purpose of Humanities | July 14, 2022",
+          "url": "https://www.youtube.com/watch?v=-b2m2wcuvNI",
+          "views": 77,
+          "publishedText": "4 yr ago",
+          "tab": "videos",
+          "publishedAt": "2022-07-14",
+          "durationSeconds": 7611,
+          "category": "Gaming",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "raizztd1wMA",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "2015-12-12 - Co-Working Hangout 01",
-          "url": "https://www.youtube.com/watch?v=raizztd1wMA",
-          "views": 4,
-          "publishedText": "Streamed 11 yr ago",
-          "tab": "streams"
+          "id": "WLeSqP_oFUU",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "StepN Scam: Move2Earn, Move2Broke, Move4Free? [Part 1]",
+          "url": "https://www.youtube.com/watch?v=WLeSqP_oFUU",
+          "views": 28,
+          "publishedText": "4 yr ago",
+          "tab": "videos",
+          "publishedAt": "2022-06-29",
+          "durationSeconds": 4315,
+          "category": "Gaming",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "l2jvV34uVSg",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Catchup #20",
-          "url": "https://www.youtube.com/watch?v=l2jvV34uVSg",
-          "views": 6,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
+          "id": "ZN4cxVTD468",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "StepN Scam: Move2Earn, Move2Broke, Move4Free? [Part 2]",
+          "url": "https://www.youtube.com/watch?v=ZN4cxVTD468",
+          "views": 18,
+          "publishedText": "4 yr ago",
+          "tab": "videos",
+          "publishedAt": "2022-06-29",
+          "durationSeconds": 2278,
+          "category": "Gaming",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "kE6A5mxiQTE",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Catchup #19",
-          "url": "https://www.youtube.com/watch?v=kE6A5mxiQTE",
-          "views": 5,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
+          "id": "__qhFihFMyQ",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "StepN Scam: Move2Earn, Move2Broke, Move4Free? [Part 3]",
+          "url": "https://www.youtube.com/watch?v=__qhFihFMyQ",
+          "views": 15,
+          "publishedText": "4 yr ago",
+          "tab": "videos",
+          "publishedAt": "2022-06-29",
+          "durationSeconds": 4218,
+          "category": "Gaming",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "G8pILQxEWKc",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Catchup #14",
-          "url": "https://www.youtube.com/watch?v=G8pILQxEWKc",
-          "views": 3,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
+          "id": "M10OTiFDyZ4",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Bevry v5 Launch Event",
+          "url": "https://www.youtube.com/watch?v=M10OTiFDyZ4",
+          "views": 109,
+          "publishedText": "4 yr ago",
+          "tab": "videos",
+          "publishedAt": "2022-02-21",
+          "durationSeconds": 6942,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "AImQQratvQI",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Catchup #16",
-          "url": "https://www.youtube.com/watch?v=AImQQratvQI",
-          "views": 3,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
+          "id": "VGI7ib6kjwk",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Internet as a cult",
+          "url": "https://www.youtube.com/watch?v=VGI7ib6kjwk",
+          "views": 183,
+          "publishedText": "5 yr ago",
+          "tab": "videos",
+          "publishedAt": "2021-03-27",
+          "durationSeconds": 4179,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "jMVW-n6Ugrc",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Catchup #18",
-          "url": "https://www.youtube.com/watch?v=jMVW-n6Ugrc",
-          "views": 3,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "uRq1n1NhRAs",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Catchup #15",
-          "url": "https://www.youtube.com/watch?v=uRq1n1NhRAs",
-          "views": 2,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "NfP-NAULS6Q",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Bevry Catchup #17",
-          "url": "https://www.youtube.com/watch?v=NfP-NAULS6Q",
-          "views": 1,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "uup-eOHR0Zs",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Interconnect Funding Discussion",
-          "url": "https://www.youtube.com/watch?v=uup-eOHR0Zs",
-          "views": 1,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "3ccjWOtdD4s",
-          "channelId": "bevry-backstage",
-          "channelName": "Bevry Backstage",
-          "title": "Interconnect Funding Discussion: 02",
-          "url": "https://www.youtube.com/watch?v=3ccjWOtdD4s",
-          "views": 1,
-          "publishedText": "Streamed 12 yr ago",
-          "tab": "streams"
+          "id": "NbVeGUrNtZA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Homer's Iliad & Odyssey",
+          "url": "https://www.youtube.com/watch?v=NbVeGUrNtZA",
+          "views": 174,
+          "publishedText": "5 yr ago",
+          "tab": "videos",
+          "publishedAt": "2021-03-25",
+          "durationSeconds": 7213,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "74gMutvLVaY",
@@ -72859,17 +72744,11 @@
           "url": "https://www.youtube.com/watch?v=74gMutvLVaY",
           "views": 203,
           "publishedText": "Streamed 5 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "ehIO9dOGLY8",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Plato's Euthyphro Dialogue - The Blank Slate Bookclub",
-          "url": "https://www.youtube.com/watch?v=ehIO9dOGLY8",
-          "views": 61,
-          "publishedText": "Streamed 5 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2021-03-07",
+          "durationSeconds": 12185,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "g7ip555kCco",
@@ -72879,197 +72758,53 @@
           "url": "https://www.youtube.com/watch?v=g7ip555kCco",
           "views": 52,
           "publishedText": "Streamed 5 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2021-03-01",
+          "durationSeconds": 4810,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "obUcBUScHJo",
-          "channelId": "balupton",
-          "channelName": "Benjamin Lupton",
-          "title": "Framework 13\" AMD Mainboard Replacement",
-          "url": "https://www.youtube.com/watch?v=obUcBUScHJo",
-          "views": 117,
-          "publishedText": "Streamed 6 mo ago",
-          "tab": "streams"
-        },
-        {
-          "id": "FKR-ge0ejd4",
+          "id": "h2dmGQImWf8",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Agape Necessary to Cognition' - Exploring Ep 38 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=FKR-ge0ejd4",
-          "views": null,
-          "publishedText": "Streamed 6 years ago",
-          "tab": "streams"
+          "title": "Bevry Version 4 Proposal",
+          "url": "https://www.youtube.com/watch?v=h2dmGQImWf8",
+          "views": 56,
+          "publishedText": "5 yr ago",
+          "tab": "videos",
+          "publishedAt": "2021-02-09",
+          "durationSeconds": 3554,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "WbEwwG3UAgw",
+          "id": "ALTohs4WLjc",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Religio' - Exploring Ep 33 & 34 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=WbEwwG3UAgw",
-          "views": null,
-          "publishedText": "Streamed 6 years ago",
-          "tab": "streams"
+          "title": "Interview of Michael Toomim of Invisible College",
+          "url": "https://www.youtube.com/watch?v=ALTohs4WLjc",
+          "views": 325,
+          "publishedText": "5 yr ago",
+          "tab": "videos",
+          "publishedAt": "2021-01-19",
+          "durationSeconds": 3183,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "CPe7hXlwrf0",
+          "id": "ehIO9dOGLY8",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Reverse Engineering Enlightenment' - Exploring Ep 36 & 37 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=CPe7hXlwrf0",
-          "views": null,
-          "publishedText": "Streamed 6 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "RVJ7GE3vqcU",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Secular Sacredness' - Exploring Ep 35 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=RVJ7GE3vqcU",
-          "views": null,
-          "publishedText": "Streamed 6 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "KZ8MMjmqVwc",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'The Religion that is not a Religion' - Exploring Ep 39 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=KZ8MMjmqVwc",
-          "views": null,
-          "publishedText": "Streamed 6 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "Gr3y1feJrgA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Interview with Author of 'Answers in Simulation'",
-          "url": "https://www.youtube.com/watch?v=Gr3y1feJrgA",
-          "views": null,
-          "publishedText": "Streamed 6 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "uYM42UR0hPU",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "The Christchurch Manifesto: The Great Replacement",
-          "url": "https://www.youtube.com/watch?v=uYM42UR0hPU",
-          "views": 2400,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "jzLaLmqHqV8",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "The Unabomber Manifesto: Industrial Society and Its Future",
-          "url": "https://www.youtube.com/watch?v=jzLaLmqHqV8",
-          "views": 2000,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "S22phYx6rVE",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Slavoj Zizek's Christian Atheism",
-          "url": "https://www.youtube.com/watch?v=S22phYx6rVE",
-          "views": 883,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "AdrW_ms3mRM",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Slavoj Zizek's Atheistic Christianity",
-          "url": "https://www.youtube.com/watch?v=AdrW_ms3mRM",
-          "views": 644,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "otbpbdrbAUU",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Interview of John Vervaeke",
-          "url": "https://www.youtube.com/watch?v=otbpbdrbAUU",
-          "views": 569,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "yipJzwm_QiA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Interview of Matthew Pirkowski",
-          "url": "https://www.youtube.com/watch?v=yipJzwm_QiA",
-          "views": 235,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "gHVOaPMRBfM",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Political Instability is CYCLIC",
-          "url": "https://www.youtube.com/watch?v=gHVOaPMRBfM",
-          "views": 119,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "ukhwG4LSw6k",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Iain McGilchrist on The Divided Brain",
-          "url": "https://www.youtube.com/watch?v=ukhwG4LSw6k",
-          "views": 117,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "cS1V-ZDy5OQ",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Predicting Political INSTABILITY",
-          "url": "https://www.youtube.com/watch?v=cS1V-ZDy5OQ",
-          "views": 116,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "O8NdyHZeTEE",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Are digital nomads TRAITORS?",
-          "url": "https://www.youtube.com/watch?v=O8NdyHZeTEE",
-          "views": 94,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "AB3jHR5Sc8M",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Is Post-Modernism Destroying SOCIETY???",
-          "url": "https://www.youtube.com/watch?v=AB3jHR5Sc8M",
-          "views": 93,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "wXxgE0hWIn8",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Interview of Randal Rauser",
-          "url": "https://www.youtube.com/watch?v=wXxgE0hWIn8",
-          "views": 87,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "title": "Discussing Plato's Euthyphro Dialogue - The Blank Slate Bookclub",
+          "url": "https://www.youtube.com/watch?v=ehIO9dOGLY8",
+          "views": 61,
+          "publishedText": "Streamed 5 yr ago",
+          "tab": "streams",
+          "publishedAt": "2021-01-10",
+          "durationSeconds": 5340,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "e2Uj83Fv5lc",
@@ -73079,27 +72814,11 @@
           "url": "https://www.youtube.com/watch?v=e2Uj83Fv5lc",
           "views": 84,
           "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "FrKZ5vLGvUA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Reflecting on Awakening from the Meaning Crisis/Debate on Postmodernism",
-          "url": "https://www.youtube.com/watch?v=FrKZ5vLGvUA",
-          "views": 83,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
-        },
-        {
-          "id": "FrGcvkUNvMQ",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "When our identity is threatened",
-          "url": "https://www.youtube.com/watch?v=FrGcvkUNvMQ",
-          "views": 80,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2020-11-14",
+          "durationSeconds": 15325,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "1Q9Zuwf2UII",
@@ -73109,107 +72828,361 @@
           "url": "https://www.youtube.com/watch?v=1Q9Zuwf2UII",
           "views": 76,
           "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2020-11-07",
+          "durationSeconds": 9475,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "3bMEGpwdPUQ",
+          "id": "wXxgE0hWIn8",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'What is Rationality?' - Exploring Ep 40 (& 41) of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=3bMEGpwdPUQ",
-          "views": 67,
+          "title": "Interview of Randal Rauser",
+          "url": "https://www.youtube.com/watch?v=wXxgE0hWIn8",
+          "views": 87,
           "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2020-11-05",
+          "durationSeconds": 4000,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "ElIHhrVGeG0",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Finale' - Exploring Ep 50 of Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=ElIHhrVGeG0",
-          "views": 61,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "id": "GEvGE4CYzWQ",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 37, 38, 39: Ben's Contributions",
+          "url": "https://www.youtube.com/watch?v=GEvGE4CYzWQ",
+          "views": 6,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-09-21",
+          "durationSeconds": 267,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
         },
         {
-          "id": "1-LaSNf2xBs",
+          "id": "O8NdyHZeTEE",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Being-Mode as Relief from Nihilism' - Exploring Ep 47 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=1-LaSNf2xBs",
-          "views": 57,
+          "title": "Are digital nomads TRAITORS?",
+          "url": "https://www.youtube.com/watch?v=O8NdyHZeTEE",
+          "views": 94,
           "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2020-09-07",
+          "durationSeconds": 5885,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "adv9aFRCmQA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Theism That Leads to Nihilism' - Exploring Ep 48 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=adv9aFRCmQA",
-          "views": 55,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "id": "J7EQPO6P8j0",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 36: Sumit's Updates",
+          "url": "https://www.youtube.com/watch?v=J7EQPO6P8j0",
+          "views": 5,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-09-01",
+          "durationSeconds": 50,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
         },
         {
-          "id": "vasi5NjUgSo",
+          "id": "S22phYx6rVE",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Local governance, farming and digital-nomadism",
-          "url": "https://www.youtube.com/watch?v=vasi5NjUgSo",
-          "views": 55,
+          "title": "Slavoj Zizek's Christian Atheism",
+          "url": "https://www.youtube.com/watch?v=S22phYx6rVE",
+          "views": 883,
           "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2020-08-31",
+          "durationSeconds": 7665,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "Dt_pMRK7wwY",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Mormonism & Reinforcing Beliefs",
-          "url": "https://www.youtube.com/watch?v=Dt_pMRK7wwY",
-          "views": 55,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "id": "kURifWdqXZ8",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 36: Ben's Updates",
+          "url": "https://www.youtube.com/watch?v=kURifWdqXZ8",
+          "views": 8,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-30",
+          "durationSeconds": 196,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
         },
         {
-          "id": "wpVv-vGT6EM",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'What Bridges a Former-Self With Its Transformation?' - Exploring Ep 49 of A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=wpVv-vGT6EM",
-          "views": 50,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "id": "zLmqcRT8CGU",
+          "channelId": "bevry-readings",
+          "channelName": "Bevry Readings",
+          "title": "'Creative Exploration and Its Illnesses' By Jordan B. Peterson",
+          "url": "https://www.youtube.com/watch?v=zLmqcRT8CGU",
+          "views": 26,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-29",
+          "durationSeconds": 680,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UChocfRaSZusT5B_n8NpbeqQ"
         },
         {
-          "id": "kOdo8I_cCas",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Coming Towards a Close' - Exploring Ep 46 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=kOdo8I_cCas",
-          "views": 46,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "id": "cVCwmoM3O04",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 35: Ben's Updates",
+          "url": "https://www.youtube.com/watch?v=cVCwmoM3O04",
+          "views": 3,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-23",
+          "durationSeconds": 194,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
         },
         {
-          "id": "pjC189uRfCE",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'What is Wisdom' - Exploring Ep 43-45 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=pjC189uRfCE",
-          "views": 44,
-          "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "id": "hFoYheIci_Y",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 34: Ben's Updates",
+          "url": "https://www.youtube.com/watch?v=hFoYheIci_Y",
+          "views": 23,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-16",
+          "durationSeconds": 442,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
         },
         {
-          "id": "v3JrEuBZ-d8",
+          "id": "AdrW_ms3mRM",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Cognitive Leaping' - Exploring Ep (41 &) 42 of Vervaeke's A.f.t.M.C.",
-          "url": "https://www.youtube.com/watch?v=v3JrEuBZ-d8",
-          "views": 43,
+          "title": "Slavoj Zizek's Atheistic Christianity",
+          "url": "https://www.youtube.com/watch?v=AdrW_ms3mRM",
+          "views": 644,
           "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2020-08-14",
+          "durationSeconds": 9635,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "n28rcSkYuZg",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 33: Sumit's Updates",
+          "url": "https://www.youtube.com/watch?v=n28rcSkYuZg",
+          "views": 2,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-11",
+          "durationSeconds": 75,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "eGo79dpse_w",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Practical solutions to the Migrant Crisis | Analysis of Borderless",
+          "url": "https://www.youtube.com/watch?v=eGo79dpse_w",
+          "views": 139,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-10",
+          "durationSeconds": 5365,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "b3w1eV4qaIc",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 33: Ben's Updates",
+          "url": "https://www.youtube.com/watch?v=b3w1eV4qaIc",
+          "views": 4,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-10",
+          "durationSeconds": 158,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "HR4YLw6XHg4",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2020 Week 33: John's Updates",
+          "url": "https://www.youtube.com/watch?v=HR4YLw6XHg4",
+          "views": 2,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-10",
+          "durationSeconds": 46,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "Doc0zUUOu5A",
+          "channelId": "bevry-readings",
+          "channelName": "Bevry Readings",
+          "title": "'God, Obligation, and The Euthyphro Dilemma' By Ed Feser",
+          "url": "https://www.youtube.com/watch?v=Doc0zUUOu5A",
+          "views": 288,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-07",
+          "durationSeconds": 424,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UChocfRaSZusT5B_n8NpbeqQ"
+        },
+        {
+          "id": "xopvl_0ssQk",
+          "channelId": "bevry-readings",
+          "channelName": "Bevry Readings",
+          "title": "'Is Justified True Belief Knowledge?' By Edmund Gettier",
+          "url": "https://www.youtube.com/watch?v=xopvl_0ssQk",
+          "views": 199,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-08-07",
+          "durationSeconds": 347,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UChocfRaSZusT5B_n8NpbeqQ"
+        },
+        {
+          "id": "uYM42UR0hPU",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "The Christchurch Manifesto: The Great Replacement",
+          "url": "https://www.youtube.com/watch?v=uYM42UR0hPU",
+          "views": 2491,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-08-03",
+          "durationSeconds": 8145,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "jzLaLmqHqV8",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "The Unabomber Manifesto: Industrial Society and Its Future",
+          "url": "https://www.youtube.com/watch?v=jzLaLmqHqV8",
+          "views": 2037,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-07-27",
+          "durationSeconds": 9935,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "shlVKOgbFtE",
+          "channelId": "bevry-readings",
+          "channelName": "Bevry Readings",
+          "title": "'Why I am Not a Property Dualist' By John Searle",
+          "url": "https://www.youtube.com/watch?v=shlVKOgbFtE",
+          "views": 253,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-07-26",
+          "durationSeconds": 1244,
+          "category": "Education",
+          "youtubeChannelId": "UChocfRaSZusT5B_n8NpbeqQ"
+        },
+        {
+          "id": "Mu1leQH1WoI",
+          "channelId": "bevry-readings",
+          "channelName": "Bevry Readings",
+          "title": "'Pragmatics of Meaning' By Jordan B. Peterson",
+          "url": "https://www.youtube.com/watch?v=Mu1leQH1WoI",
+          "views": 25,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-07-26",
+          "durationSeconds": 4667,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UChocfRaSZusT5B_n8NpbeqQ"
+        },
+        {
+          "id": "QqaamHSWvEw",
+          "channelId": "bevry-readings",
+          "channelName": "Bevry Readings",
+          "title": "'Meaning of Meaning' By Jordan B. Peterson",
+          "url": "https://www.youtube.com/watch?v=QqaamHSWvEw",
+          "views": 9,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-07-26",
+          "durationSeconds": 2713,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UChocfRaSZusT5B_n8NpbeqQ"
+        },
+        {
+          "id": "AB3jHR5Sc8M",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Is Post-Modernism Destroying SOCIETY???",
+          "url": "https://www.youtube.com/watch?v=AB3jHR5Sc8M",
+          "views": 93,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-07-11",
+          "durationSeconds": 9765,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "yipJzwm_QiA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Interview of Matthew Pirkowski",
+          "url": "https://www.youtube.com/watch?v=yipJzwm_QiA",
+          "views": 235,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-06-30",
+          "durationSeconds": 10169,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "cS1V-ZDy5OQ",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Predicting Political INSTABILITY",
+          "url": "https://www.youtube.com/watch?v=cS1V-ZDy5OQ",
+          "views": 116,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-06-23",
+          "durationSeconds": 2905,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "gHVOaPMRBfM",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Political Instability is CYCLIC",
+          "url": "https://www.youtube.com/watch?v=gHVOaPMRBfM",
+          "views": 119,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-06-16",
+          "durationSeconds": 7490,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "Cp6k_iqd2qE",
@@ -73219,57 +73192,333 @@
           "url": "https://www.youtube.com/watch?v=Cp6k_iqd2qE",
           "views": 29,
           "publishedText": "Streamed 6 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2020-06-09",
+          "durationSeconds": 4746,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "aiO_dYdsaA8",
+          "id": "FrGcvkUNvMQ",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Cogito Ergo Sum' Exploring Ep. 21 & 22 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=aiO_dYdsaA8",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "title": "When our identity is threatened",
+          "url": "https://www.youtube.com/watch?v=FrGcvkUNvMQ",
+          "views": 80,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-06-02",
+          "durationSeconds": 5930,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "1x_q8vU8qQk",
+          "id": "RGfrEM9ur_E",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Consciousness & Insight' - Exploring Lecture 10 of Vervake's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=1x_q8vU8qQk",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "title": "Memes at war through entertainment",
+          "url": "https://www.youtube.com/watch?v=RGfrEM9ur_E",
+          "views": 92,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-05-27",
+          "durationSeconds": 5062,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "ywxoaZhWrmo",
+          "id": "Dt_pMRK7wwY",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Diverging Our Judgements From Events' - Exploring Lecture 15 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=ywxoaZhWrmo",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "title": "Mormonism & Reinforcing Beliefs",
+          "url": "https://www.youtube.com/watch?v=Dt_pMRK7wwY",
+          "views": 55,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-05-17",
+          "durationSeconds": 8682,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "eWPVwieoC5o",
+          "id": "ukhwG4LSw6k",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Gnosis as Escape to Freedom' - Exploring Ep. (17 &) 18 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=eWPVwieoC5o",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "title": "Discussing Iain McGilchrist on The Divided Brain",
+          "url": "https://www.youtube.com/watch?v=ukhwG4LSw6k",
+          "views": 117,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-05-03",
+          "durationSeconds": 3051,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "u7rnp7JSwEQ",
+          "id": "-dxuha3698U",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "'Higher States of Consciousness' - Exploring Lecture 11 + 12 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=u7rnp7JSwEQ",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "title": "Discussing Peterson's - The Meaning of Meaning (2007)",
+          "url": "https://www.youtube.com/watch?v=-dxuha3698U",
+          "views": 110,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-04-25",
+          "durationSeconds": 6084,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "otbpbdrbAUU",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Interview of John Vervaeke",
+          "url": "https://www.youtube.com/watch?v=otbpbdrbAUU",
+          "views": 569,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-04-21",
+          "durationSeconds": 6865,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "FrKZ5vLGvUA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Reflecting on Awakening from the Meaning Crisis/Debate on Postmodernism",
+          "url": "https://www.youtube.com/watch?v=FrKZ5vLGvUA",
+          "views": 83,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-04-19",
+          "durationSeconds": 9121,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "ElIHhrVGeG0",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Finale' - Exploring Ep 50 of Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=ElIHhrVGeG0",
+          "views": 61,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-04-04",
+          "durationSeconds": 7014,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "wpVv-vGT6EM",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'What Bridges a Former-Self With Its Transformation?' - Exploring Ep 49 of A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=wpVv-vGT6EM",
+          "views": 50,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-03-28",
+          "durationSeconds": 7856,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "adv9aFRCmQA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Theism That Leads to Nihilism' - Exploring Ep 48 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=adv9aFRCmQA",
+          "views": 55,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-03-22",
+          "durationSeconds": 8055,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "1-LaSNf2xBs",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Being-Mode as Relief from Nihilism' - Exploring Ep 47 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=1-LaSNf2xBs",
+          "views": 57,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-03-15",
+          "durationSeconds": 7496,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "9GFAtX2OkDU",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Typing Speed Test - Apple QWERTY Keyboard - ~90WPM",
+          "url": "https://www.youtube.com/watch?v=9GFAtX2OkDU",
+          "views": 88,
+          "publishedText": "6 yr ago",
+          "tab": "videos",
+          "publishedAt": "2020-03-12",
+          "durationSeconds": 305,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "kOdo8I_cCas",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Coming Towards a Close' - Exploring Ep 46 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=kOdo8I_cCas",
+          "views": 46,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-03-07",
+          "durationSeconds": 6914,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "pjC189uRfCE",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'What is Wisdom' - Exploring Ep 43-45 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=pjC189uRfCE",
+          "views": 44,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-03-01",
+          "durationSeconds": 5540,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "v3JrEuBZ-d8",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Cognitive Leaping' - Exploring Ep (41 &) 42 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=v3JrEuBZ-d8",
+          "views": 43,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-02-22",
+          "durationSeconds": 5951,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "vasi5NjUgSo",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Local governance, farming and digital-nomadism",
+          "url": "https://www.youtube.com/watch?v=vasi5NjUgSo",
+          "views": 55,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-02-21",
+          "durationSeconds": 13121,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "3bMEGpwdPUQ",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'What is Rationality?' - Exploring Ep 40 (& 41) of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=3bMEGpwdPUQ",
+          "views": 67,
+          "publishedText": "Streamed 6 yr ago",
+          "tab": "streams",
+          "publishedAt": "2020-02-09",
+          "durationSeconds": 7595,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "KZ8MMjmqVwc",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'The Religion that is not a Religion' - Exploring Ep 39 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=KZ8MMjmqVwc",
+          "views": 45,
+          "publishedText": "Streamed 6 years ago",
+          "tab": "streams",
+          "publishedAt": "2020-02-02",
+          "durationSeconds": 8384,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "FKR-ge0ejd4",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Agape Necessary to Cognition' - Exploring Ep 38 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=FKR-ge0ejd4",
+          "views": 53,
+          "publishedText": "Streamed 6 years ago",
+          "tab": "streams",
+          "publishedAt": "2020-01-25",
+          "durationSeconds": 9187,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "Gr3y1feJrgA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Interview with Author of 'Answers in Simulation'",
+          "url": "https://www.youtube.com/watch?v=Gr3y1feJrgA",
+          "views": 63,
+          "publishedText": "Streamed 6 years ago",
+          "tab": "streams",
+          "publishedAt": "2020-01-18",
+          "durationSeconds": 3615,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "CPe7hXlwrf0",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Reverse Engineering Enlightenment' - Exploring Ep 36 & 37 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=CPe7hXlwrf0",
+          "views": 62,
+          "publishedText": "Streamed 6 years ago",
+          "tab": "streams",
+          "publishedAt": "2020-01-17",
+          "durationSeconds": 9355,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "RVJ7GE3vqcU",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Secular Sacredness' - Exploring Ep 35 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=RVJ7GE3vqcU",
+          "views": 51,
+          "publishedText": "Streamed 6 years ago",
+          "tab": "streams",
+          "publishedAt": "2020-01-11",
+          "durationSeconds": 8673,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "WbEwwG3UAgw",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Religio' - Exploring Ep 33 & 34 of Vervaeke's A.f.t.M.C.",
+          "url": "https://www.youtube.com/watch?v=WbEwwG3UAgw",
+          "views": 53,
+          "publishedText": "Streamed 6 years ago",
+          "tab": "streams",
+          "publishedAt": "2020-01-03",
+          "durationSeconds": 11961,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "vdvhSo0Imdk",
@@ -73277,29 +73526,13 @@
           "channelName": "Bevry Study Group",
           "title": "'Naturalistic Account of R.R.' - Exploring Ep 31 & 32 of Vervaeke's A.f.t.M.C.",
           "url": "https://www.youtube.com/watch?v=vdvhSo0Imdk",
-          "views": null,
+          "views": 30,
           "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "8YvRGorPdXM",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Parasitic Processing' - Exploring Lecture 13 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=8YvRGorPdXM",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "IbD0yWim5XM",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Phenomonology' Exploring Ep. 23 & 24 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=IbD0yWim5XM",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-12-22",
+          "durationSeconds": 5251,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "yFPMjjtQ1o4",
@@ -73307,29 +73540,13 @@
           "channelName": "Bevry Study Group",
           "title": "'Relevance Realization' - Exploring Ep 28-30 of Vervaeke's A.f.t.M.C.",
           "url": "https://www.youtube.com/watch?v=yFPMjjtQ1o4",
-          "views": null,
+          "views": 69,
           "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "X2RU8MiLmbI",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Resolving Suffering Through Rationality' - Exploring Lecture 14 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=X2RU8MiLmbI",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "q9ItgprTVZU",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "'Transformation Through Love & Play' - Exploring Ep. 16 & 17 of Vervaeke's A.F.T.M.C.",
-          "url": "https://www.youtube.com/watch?v=q9ItgprTVZU",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-12-15",
+          "durationSeconds": 8259,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "5xwMtxc5_L8",
@@ -73337,279 +73554,41 @@
           "channelName": "Bevry Study Group",
           "title": "'What is Vervaeke Trying to Do?' - Exploring Ep 25-27 of Vervaeke's A.f.t.M.C.",
           "url": "https://www.youtube.com/watch?v=5xwMtxc5_L8",
-          "views": null,
+          "views": 62,
           "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-12-07",
+          "durationSeconds": 8415,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "I56rKfxr5Eg",
+          "id": "IbD0yWim5XM",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "[Part 2] A Natural History of Rape: Biological Bases of Sexual Coercion",
-          "url": "https://www.youtube.com/watch?v=I56rKfxr5Eg",
-          "views": null,
+          "title": "'Phenomonology' Exploring Ep. 23 & 24 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=IbD0yWim5XM",
+          "views": 46,
           "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-11-30",
+          "durationSeconds": 9632,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "UuLdOQz-tCM",
+          "id": "aiO_dYdsaA8",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "A Natural History of Rape: Biological Bases of Sexual Coercion",
-          "url": "https://www.youtube.com/watch?v=UuLdOQz-tCM",
-          "views": null,
+          "title": "'Cogito Ergo Sum' Exploring Ep. 21 & 22 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=aiO_dYdsaA8",
+          "views": 48,
           "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "b37Tda--dIc",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Bevry Reorganization Progress & Vision",
-          "url": "https://www.youtube.com/watch?v=b37Tda--dIc",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "M6RrNIY-DJQ",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Capitalism, Isolated Cultures, Remedies w/ Nick",
-          "url": "https://www.youtube.com/watch?v=M6RrNIY-DJQ",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "dY50jVilaxc",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Cults, Ethics, and Objective Morality w/ Nick",
-          "url": "https://www.youtube.com/watch?v=dY50jVilaxc",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "Rsj6tygDoSI",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Eastern World War 2 History",
-          "url": "https://www.youtube.com/watch?v=Rsj6tygDoSI",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "3CUIo3Qfry0",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 2 of Vervaeke's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=3CUIo3Qfry0",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "fxtTtU_SI-c",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 3 of Vervaeke's Awaking from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=fxtTtU_SI-c",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "VjYHBwZLMXA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 4 of Vervaeke's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=VjYHBwZLMXA",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "SPoB6UkVqYs",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 5 of Vervaeke's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=SPoB6UkVqYs",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "DJqY_nveiEg",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 6 of Vervake's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=DJqY_nveiEg",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "-fQm0LNPxOc",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 7 of Vervake's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=-fQm0LNPxOc",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "cwwQ4_MRJLY",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 8 of Vervake's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=cwwQ4_MRJLY",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "h69VntWrr8M",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Lecture 9 of Vervake's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=h69VntWrr8M",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "EGRgPVet5Tc",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Vervaeke's Awakening from the Meaning Crisis",
-          "url": "https://www.youtube.com/watch?v=EGRgPVet5Tc",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "vzXFIgqPvyQ",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "History of Philosophy & Religion, Zizek v Peterson w/ Voltaire",
-          "url": "https://www.youtube.com/watch?v=vzXFIgqPvyQ",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "Ie6HR67iCPU",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "How to Read A Book (Reading for Significance, Understanding, Information, Entertainment, Society)",
-          "url": "https://www.youtube.com/watch?v=Ie6HR67iCPU",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "w4sXo_kBtzs",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "How to Read A Book (Syntopical Reading, Journalism, Technology, Existentialism, Perspective)",
-          "url": "https://www.youtube.com/watch?v=w4sXo_kBtzs",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "G2KZR7U6i5E",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "JBP Community ➔ Bevry's Philosophy Club",
-          "url": "https://www.youtube.com/watch?v=G2KZR7U6i5E",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "5lRURhpNcoo",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Jerzy Kosiński's The Painted Bird",
-          "url": "https://www.youtube.com/watch?v=5lRURhpNcoo",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "EqObmVj7Xgw",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Joe Rogan, Jack Dorsey, Tim Pool, Vijaya Gadde",
-          "url": "https://www.youtube.com/watch?v=EqObmVj7Xgw",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "EzEmocn8yb4",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Live-Reading 'THE ANTINATALIST' Script by John Buck",
-          "url": "https://www.youtube.com/watch?v=EzEmocn8yb4",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "ZdfatGHRY2s",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Peterson's Wisdom in Eastern Cinema",
-          "url": "https://www.youtube.com/watch?v=ZdfatGHRY2s",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "-tmRGE-XFCk",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Postmodernism Debate - Live Commentary",
-          "url": "https://www.youtube.com/watch?v=-tmRGE-XFCk",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "dMiInyTp82U",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Rape of Nanking - Iris Chang",
-          "url": "https://www.youtube.com/watch?v=dMiInyTp82U",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "u7Iz5vgLL9U",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Simulations, Idealism, & God - Interview w/ Michael Jones from Inspiring Philosophy",
-          "url": "https://www.youtube.com/watch?v=u7Iz5vgLL9U",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "Bky4dgM2f_A",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "The Principles Behind Duties & Utilitarianism, and Religion as a Language of Existence",
-          "url": "https://www.youtube.com/watch?v=Bky4dgM2f_A",
-          "views": null,
-          "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-11-23",
+          "durationSeconds": 8583,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "FnVBqzU9vQo",
@@ -73617,19 +73596,419 @@
           "channelName": "Bevry Study Group",
           "title": "What is 'Real'?' Exploring Ep. 19 & 20 of Vervaeke's A.F.T.M.C.",
           "url": "https://www.youtube.com/watch?v=FnVBqzU9vQo",
-          "views": null,
+          "views": 83,
           "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-11-16",
+          "durationSeconds": 9075,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "K6gbiRpIlVE",
+          "id": "qeTdgpnAZxY",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "What is Metaphorical Truth? w/ John Buck",
-          "url": "https://www.youtube.com/watch?v=K6gbiRpIlVE",
-          "views": null,
+          "title": "A Libertarian Case for Veganism",
+          "url": "https://www.youtube.com/watch?v=qeTdgpnAZxY",
+          "views": 164,
+          "publishedText": "7 yr ago",
+          "tab": "videos",
+          "publishedAt": "2019-11-10",
+          "durationSeconds": 9461,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "Bky4dgM2f_A",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "The Principles Behind Duties & Utilitarianism, and Religion as a Language of Existence",
+          "url": "https://www.youtube.com/watch?v=Bky4dgM2f_A",
+          "views": 91,
           "publishedText": "Streamed 7 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-11-10",
+          "durationSeconds": 12824,
+          "category": "Entertainment",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "eWPVwieoC5o",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Gnosis as Escape to Freedom' - Exploring Ep. (17 &) 18 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=eWPVwieoC5o",
+          "views": 75,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-11-09",
+          "durationSeconds": 8764,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "q9ItgprTVZU",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Transformation Through Love & Play' - Exploring Ep. 16 & 17 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=q9ItgprTVZU",
+          "views": 78,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-11-04",
+          "durationSeconds": 9474,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "ywxoaZhWrmo",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Diverging Our Judgements From Events' - Exploring Lecture 15 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=ywxoaZhWrmo",
+          "views": 51,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-10-27",
+          "durationSeconds": 7666,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "u7Iz5vgLL9U",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Simulations, Idealism, & God - Interview w/ Michael Jones from Inspiring Philosophy",
+          "url": "https://www.youtube.com/watch?v=u7Iz5vgLL9U",
+          "views": 2114,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-10-12",
+          "durationSeconds": 5398,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "X2RU8MiLmbI",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Resolving Suffering Through Rationality' - Exploring Lecture 14 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=X2RU8MiLmbI",
+          "views": 69,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-10-12",
+          "durationSeconds": 5586,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "8YvRGorPdXM",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Parasitic Processing' - Exploring Lecture 13 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=8YvRGorPdXM",
+          "views": 163,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-09-28",
+          "durationSeconds": 11819,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "-tmRGE-XFCk",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Postmodernism Debate - Live Commentary",
+          "url": "https://www.youtube.com/watch?v=-tmRGE-XFCk",
+          "views": 64,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-09-14",
+          "durationSeconds": 14624,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "EzEmocn8yb4",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Live-Reading 'THE ANTINATALIST' Script by John Buck",
+          "url": "https://www.youtube.com/watch?v=EzEmocn8yb4",
+          "views": 403,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-09-08",
+          "durationSeconds": 13892,
+          "category": "Entertainment",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "u7rnp7JSwEQ",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Higher States of Consciousness' - Exploring Lecture 11 + 12 of Vervaeke's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=u7rnp7JSwEQ",
+          "views": 73,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-09-07",
+          "durationSeconds": 9196,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "1x_q8vU8qQk",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "'Consciousness & Insight' - Exploring Lecture 10 of Vervake's A.F.T.M.C.",
+          "url": "https://www.youtube.com/watch?v=1x_q8vU8qQk",
+          "views": 63,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-08-31",
+          "durationSeconds": 10134,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "h69VntWrr8M",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 9 of Vervake's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=h69VntWrr8M",
+          "views": 78,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-08-24",
+          "durationSeconds": 11419,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "cwwQ4_MRJLY",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 8 of Vervake's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=cwwQ4_MRJLY",
+          "views": 71,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-08-17",
+          "durationSeconds": 7878,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "-fQm0LNPxOc",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 7 of Vervake's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=-fQm0LNPxOc",
+          "views": 231,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-08-10",
+          "durationSeconds": 11832,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "M6RrNIY-DJQ",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Capitalism, Isolated Cultures, Remedies w/ Nick",
+          "url": "https://www.youtube.com/watch?v=M6RrNIY-DJQ",
+          "views": 88,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-07-16",
+          "durationSeconds": 9539,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "DJqY_nveiEg",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 6 of Vervake's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=DJqY_nveiEg",
+          "views": 123,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-07-13",
+          "durationSeconds": 12051,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "SPoB6UkVqYs",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 5 of Vervaeke's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=SPoB6UkVqYs",
+          "views": 116,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-07-06",
+          "durationSeconds": 8315,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "VjYHBwZLMXA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 4 of Vervaeke's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=VjYHBwZLMXA",
+          "views": 130,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-06-29",
+          "durationSeconds": 8065,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "fxtTtU_SI-c",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 3 of Vervaeke's Awaking from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=fxtTtU_SI-c",
+          "views": 202,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-06-22",
+          "durationSeconds": 19571,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "3CUIo3Qfry0",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Lecture 2 of Vervaeke's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=3CUIo3Qfry0",
+          "views": 269,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-06-15",
+          "durationSeconds": 13831,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "EGRgPVet5Tc",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Vervaeke's Awakening from the Meaning Crisis",
+          "url": "https://www.youtube.com/watch?v=EGRgPVet5Tc",
+          "views": 825,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-06-08",
+          "durationSeconds": 14839,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "dY50jVilaxc",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Cults, Ethics, and Objective Morality w/ Nick",
+          "url": "https://www.youtube.com/watch?v=dY50jVilaxc",
+          "views": 117,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-05-17",
+          "durationSeconds": 11625,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "vzXFIgqPvyQ",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "History of Philosophy & Religion, Zizek v Peterson w/ Voltaire",
+          "url": "https://www.youtube.com/watch?v=vzXFIgqPvyQ",
+          "views": 90,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-05-03",
+          "durationSeconds": 14665,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "fBkldgme6ow",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "The Blank Slate - Steven Pinker",
+          "url": "https://www.youtube.com/watch?v=fBkldgme6ow",
+          "views": 1514,
+          "publishedText": "7 yr ago",
+          "tab": "videos",
+          "publishedAt": "2019-04-15",
+          "durationSeconds": 16026,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "UuLdOQz-tCM",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "A Natural History of Rape: Biological Bases of Sexual Coercion",
+          "url": "https://www.youtube.com/watch?v=UuLdOQz-tCM",
+          "views": 2302,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-04-06",
+          "durationSeconds": 9286,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "I56rKfxr5Eg",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "[Part 2] A Natural History of Rape: Biological Bases of Sexual Coercion",
+          "url": "https://www.youtube.com/watch?v=I56rKfxr5Eg",
+          "views": 442,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-04-06",
+          "durationSeconds": 6959,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "dMiInyTp82U",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Rape of Nanking - Iris Chang",
+          "url": "https://www.youtube.com/watch?v=dMiInyTp82U",
+          "views": 2564,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-03-30",
+          "durationSeconds": 19636,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "Rsj6tygDoSI",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Eastern World War 2 History",
+          "url": "https://www.youtube.com/watch?v=Rsj6tygDoSI",
+          "views": 71,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-03-22",
+          "durationSeconds": 12391,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "dFmI6JM_wB8",
@@ -73639,237 +74018,123 @@
           "url": "https://www.youtube.com/watch?v=dFmI6JM_wB8",
           "views": 59,
           "publishedText": "Streamed 7 yr ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2019-03-20",
+          "durationSeconds": 1231,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         },
         {
-          "id": "mA_9C7iB3eI",
+          "id": "ZdfatGHRY2s",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Can we protect society from Ordinary Men?",
-          "url": "https://www.youtube.com/watch?v=mA_9C7iB3eI",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "Peterson's Wisdom in Eastern Cinema",
+          "url": "https://www.youtube.com/watch?v=ZdfatGHRY2s",
+          "views": 162,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-03-16",
+          "durationSeconds": 15781,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "5fc-Aps7vgc",
+          "id": "EqObmVj7Xgw",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Defining Terms of Peterson & Dillahunty",
-          "url": "https://www.youtube.com/watch?v=5fc-Aps7vgc",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "Joe Rogan, Jack Dorsey, Tim Pool, Vijaya Gadde",
+          "url": "https://www.youtube.com/watch?v=EqObmVj7Xgw",
+          "views": 142,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-03-08",
+          "durationSeconds": 22036,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "sIarR0G_6js",
+          "id": "b37Tda--dIc",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #10 w/ Nick Redmark",
-          "url": "https://www.youtube.com/watch?v=sIarR0G_6js",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "Bevry Reorganization Progress & Vision",
+          "url": "https://www.youtube.com/watch?v=b37Tda--dIc",
+          "views": 35,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-02-22",
+          "durationSeconds": 5226,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "LmgnCMNMHHI",
+          "id": "G2KZR7U6i5E",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #11",
-          "url": "https://www.youtube.com/watch?v=LmgnCMNMHHI",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "JBP Community ➔ Bevry's Philosophy Club",
+          "url": "https://www.youtube.com/watch?v=G2KZR7U6i5E",
+          "views": 71,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-02-08",
+          "durationSeconds": 2846,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "U4fS3W6TH5E",
+          "id": "5lRURhpNcoo",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #12",
-          "url": "https://www.youtube.com/watch?v=U4fS3W6TH5E",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "Jerzy Kosiński's The Painted Bird",
+          "url": "https://www.youtube.com/watch?v=5lRURhpNcoo",
+          "views": 3199,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-01-25",
+          "durationSeconds": 14965,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "883sQsYbVeM",
+          "id": "w4sXo_kBtzs",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #13",
-          "url": "https://www.youtube.com/watch?v=883sQsYbVeM",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "How to Read A Book (Syntopical Reading, Journalism, Technology, Existentialism, Perspective)",
+          "url": "https://www.youtube.com/watch?v=w4sXo_kBtzs",
+          "views": 472,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-01-11",
+          "durationSeconds": 13311,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "F3x5IljCNBI",
+          "id": "Ie6HR67iCPU",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #14",
-          "url": "https://www.youtube.com/watch?v=F3x5IljCNBI",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "How to Read A Book (Reading for Significance, Understanding, Information, Entertainment, Society)",
+          "url": "https://www.youtube.com/watch?v=Ie6HR67iCPU",
+          "views": 1455,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2019-01-04",
+          "durationSeconds": 14895,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "pXSHOR0ff0k",
+          "id": "K6gbiRpIlVE",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #15 Joseph and the Coat of Many Colors",
-          "url": "https://www.youtube.com/watch?v=pXSHOR0ff0k",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "tCg77xxqo4E",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #6",
-          "url": "https://www.youtube.com/watch?v=tCg77xxqo4E",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "ksvn5DOEqiU",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Bible #7",
-          "url": "https://www.youtube.com/watch?v=ksvn5DOEqiU",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "MK6gFx_Lt8U",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Haidt on Morality",
-          "url": "https://www.youtube.com/watch?v=MK6gFx_Lt8U",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "8XRmOS6VWuA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Meaning #9 & Bible #9",
-          "url": "https://www.youtube.com/watch?v=8XRmOS6VWuA",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "GP6fqVz1O1g",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Peterson & Pennebaker",
-          "url": "https://www.youtube.com/watch?v=GP6fqVz1O1g",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "dypqwdwccnM",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Peterson at Oxford",
-          "url": "https://www.youtube.com/watch?v=dypqwdwccnM",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "kQP6THBeCwA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Peterson vs Harris",
-          "url": "https://www.youtube.com/watch?v=kQP6THBeCwA",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "SMCjH5Go6Iw",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Discussing Peterson vs Harris on Atheism",
-          "url": "https://www.youtube.com/watch?v=SMCjH5Go6Iw",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "SBVIXvzCvMM",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Exploring Peterson & Blackmore",
-          "url": "https://www.youtube.com/watch?v=SBVIXvzCvMM",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "-PNIO_oTWSg",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "History of Modern Code of Conducts",
-          "url": "https://www.youtube.com/watch?v=-PNIO_oTWSg",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "gqyey3utEcw",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Nietzsche's Beyond Good & Evil",
-          "url": "https://www.youtube.com/watch?v=gqyey3utEcw",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "okI6yFSq_Wk",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "On Death Anxiety",
-          "url": "https://www.youtube.com/watch?v=okI6yFSq_Wk",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "Lopc22xsoBo",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "On Happiness: Quantum Indeterminacy",
-          "url": "https://www.youtube.com/watch?v=Lopc22xsoBo",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "cUvvnmUQZgA",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "Peterson's 12 Rules for Life (Action Plan - Part 1)",
-          "url": "https://www.youtube.com/watch?v=cUvvnmUQZgA",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "XjjOx_SSEmk",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "The Great Mother of JBP's Maps of Meaning",
-          "url": "https://www.youtube.com/watch?v=XjjOx_SSEmk",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "title": "What is Metaphorical Truth? w/ John Buck",
+          "url": "https://www.youtube.com/watch?v=K6gbiRpIlVE",
+          "views": 103,
+          "publishedText": "Streamed 7 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-12-28",
+          "durationSeconds": 14385,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "Gk7_fyhaOeI",
@@ -73877,29 +74142,27 @@
           "channelName": "Bevry Study Group",
           "title": "The Problem with Peterson's Patreon Alternative",
           "url": "https://www.youtube.com/watch?v=Gk7_fyhaOeI",
-          "views": null,
+          "views": 395,
           "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2018-12-21",
+          "durationSeconds": 8851,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "BhgpeN5Ms1o",
+          "id": "mA_9C7iB3eI",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "The Significance of Ordinary Men",
-          "url": "https://www.youtube.com/watch?v=BhgpeN5Ms1o",
-          "views": null,
+          "title": "Can we protect society from Ordinary Men?",
+          "url": "https://www.youtube.com/watch?v=mA_9C7iB3eI",
+          "views": 64,
           "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
-        },
-        {
-          "id": "QPc1jQcOLpY",
-          "channelId": "bevry-study-group",
-          "channelName": "Bevry Study Group",
-          "title": "The Tyrannical Father of JBP's Maps of Meaning",
-          "url": "https://www.youtube.com/watch?v=QPc1jQcOLpY",
-          "views": null,
-          "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2018-12-14",
+          "durationSeconds": 12735,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "yR4UzB2n_lE",
@@ -73907,19 +74170,27 @@
           "channelName": "Bevry Study Group",
           "title": "What drove Ordinary Men to commit atrocities?",
           "url": "https://www.youtube.com/watch?v=yR4UzB2n_lE",
-          "views": null,
+          "views": 157,
           "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2018-12-07",
+          "durationSeconds": 8906,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "ICKhQ9P3O3M",
+          "id": "BhgpeN5Ms1o",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "What is God? Peterson vs Harris",
-          "url": "https://www.youtube.com/watch?v=ICKhQ9P3O3M",
-          "views": null,
+          "title": "The Significance of Ordinary Men",
+          "url": "https://www.youtube.com/watch?v=BhgpeN5Ms1o",
+          "views": 239,
           "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2018-11-30",
+          "durationSeconds": 17815,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "B03QU7q3MPA",
@@ -73927,49 +74198,433 @@
           "channelName": "Bevry Study Group",
           "title": "When Axioms Trigger Us",
           "url": "https://www.youtube.com/watch?v=B03QU7q3MPA",
-          "views": null,
+          "views": 121,
           "publishedText": "Streamed 8 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2018-11-16",
+          "durationSeconds": 16132,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "eYMvD4ttIow",
+          "id": "-PNIO_oTWSg",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing George Orwell - Wigan Pier",
-          "url": "https://www.youtube.com/watch?v=eYMvD4ttIow",
-          "views": null,
-          "publishedText": "Streamed 9 years ago",
-          "tab": "streams"
+          "title": "History of Modern Code of Conducts",
+          "url": "https://www.youtube.com/watch?v=-PNIO_oTWSg",
+          "views": 78,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-10-26",
+          "durationSeconds": 11395,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "djAn5r7fbdE",
+          "id": "QPc1jQcOLpY",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Meaning #1 & Bible #1",
-          "url": "https://www.youtube.com/watch?v=djAn5r7fbdE",
-          "views": null,
-          "publishedText": "Streamed 9 years ago",
-          "tab": "streams"
+          "title": "The Tyrannical Father of JBP's Maps of Meaning",
+          "url": "https://www.youtube.com/watch?v=QPc1jQcOLpY",
+          "views": 179,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-10-08",
+          "durationSeconds": 5825,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "_p0IuITRsgo",
+          "id": "XjjOx_SSEmk",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Meaning #2 & Bible #2",
-          "url": "https://www.youtube.com/watch?v=_p0IuITRsgo",
-          "views": null,
-          "publishedText": "Streamed 9 years ago",
-          "tab": "streams"
+          "title": "The Great Mother of JBP's Maps of Meaning",
+          "url": "https://www.youtube.com/watch?v=XjjOx_SSEmk",
+          "views": 173,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-09-30",
+          "durationSeconds": 8241,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
-          "id": "dPH0HMEclWs",
+          "id": "kQP6THBeCwA",
           "channelId": "bevry-study-group",
           "channelName": "Bevry Study Group",
-          "title": "Discussing Meaning #3 & Bible #3",
-          "url": "https://www.youtube.com/watch?v=dPH0HMEclWs",
-          "views": null,
-          "publishedText": "Streamed 9 years ago",
-          "tab": "streams"
+          "title": "Discussing Peterson vs Harris",
+          "url": "https://www.youtube.com/watch?v=kQP6THBeCwA",
+          "views": 52,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-09-15",
+          "durationSeconds": 6605,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "SMCjH5Go6Iw",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Peterson vs Harris on Atheism",
+          "url": "https://www.youtube.com/watch?v=SMCjH5Go6Iw",
+          "views": 72,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-09-09",
+          "durationSeconds": 4396,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "gqyey3utEcw",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Nietzsche's Beyond Good & Evil",
+          "url": "https://www.youtube.com/watch?v=gqyey3utEcw",
+          "views": 301,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-08-06",
+          "durationSeconds": 15085,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "dypqwdwccnM",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Peterson at Oxford",
+          "url": "https://www.youtube.com/watch?v=dypqwdwccnM",
+          "views": 131,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-07-01",
+          "durationSeconds": 5258,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "ICKhQ9P3O3M",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "What is God? Peterson vs Harris",
+          "url": "https://www.youtube.com/watch?v=ICKhQ9P3O3M",
+          "views": 227,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-06-17",
+          "durationSeconds": 9170,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "SBVIXvzCvMM",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Exploring Peterson & Blackmore",
+          "url": "https://www.youtube.com/watch?v=SBVIXvzCvMM",
+          "views": 214,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-06-10",
+          "durationSeconds": 10501,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "GP6fqVz1O1g",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Peterson & Pennebaker",
+          "url": "https://www.youtube.com/watch?v=GP6fqVz1O1g",
+          "views": 178,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-06-03",
+          "durationSeconds": 9534,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "okI6yFSq_Wk",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "On Death Anxiety",
+          "url": "https://www.youtube.com/watch?v=okI6yFSq_Wk",
+          "views": 127,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-05-20",
+          "durationSeconds": 6726,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "5fc-Aps7vgc",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Defining Terms of Peterson & Dillahunty",
+          "url": "https://www.youtube.com/watch?v=5fc-Aps7vgc",
+          "views": 281,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-05-13",
+          "durationSeconds": 12880,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "Lopc22xsoBo",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "On Happiness: Quantum Indeterminacy",
+          "url": "https://www.youtube.com/watch?v=Lopc22xsoBo",
+          "views": 93,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-05-06",
+          "durationSeconds": 11315,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "MK6gFx_Lt8U",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Haidt on Morality",
+          "url": "https://www.youtube.com/watch?v=MK6gFx_Lt8U",
+          "views": 82,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-04-22",
+          "durationSeconds": 11695,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "m7Y-ocfZPuo",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Peterson's 12 Rules for Life (Action Plan - Part 2)",
+          "url": "https://www.youtube.com/watch?v=m7Y-ocfZPuo",
+          "views": 33,
+          "publishedText": "8 yr ago",
+          "tab": "videos",
+          "publishedAt": "2018-04-16",
+          "durationSeconds": 2256,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "pXSHOR0ff0k",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #15 Joseph and the Coat of Many Colors",
+          "url": "https://www.youtube.com/watch?v=pXSHOR0ff0k",
+          "views": 30,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-04-08",
+          "durationSeconds": 5935,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "cUvvnmUQZgA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Peterson's 12 Rules for Life (Action Plan - Part 1)",
+          "url": "https://www.youtube.com/watch?v=cUvvnmUQZgA",
+          "views": 61,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-04-01",
+          "durationSeconds": 11650,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "EKl9S-ioZI8",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "12 Rules for Life - Jordan B Peterson",
+          "url": "https://www.youtube.com/watch?v=EKl9S-ioZI8",
+          "views": 218,
+          "publishedText": "8 yr ago",
+          "tab": "videos",
+          "publishedAt": "2018-03-26",
+          "durationSeconds": 6916,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "F3x5IljCNBI",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #14",
+          "url": "https://www.youtube.com/watch?v=F3x5IljCNBI",
+          "views": 13,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-03-19",
+          "durationSeconds": 5285,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "883sQsYbVeM",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #13",
+          "url": "https://www.youtube.com/watch?v=883sQsYbVeM",
+          "views": 15,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-03-11",
+          "durationSeconds": 7675,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "U4fS3W6TH5E",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #12",
+          "url": "https://www.youtube.com/watch?v=U4fS3W6TH5E",
+          "views": 12,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-03-04",
+          "durationSeconds": 7514,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "LmgnCMNMHHI",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #11",
+          "url": "https://www.youtube.com/watch?v=LmgnCMNMHHI",
+          "views": 23,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-02-28",
+          "durationSeconds": 7760,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "sIarR0G_6js",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #10 w/ Nick Redmark",
+          "url": "https://www.youtube.com/watch?v=sIarR0G_6js",
+          "views": 71,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-02-18",
+          "durationSeconds": 8185,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "52NRSXb9hyg",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Deciphering Jordan B Peterson's Definitions",
+          "url": "https://www.youtube.com/watch?v=52NRSXb9hyg",
+          "views": 203,
+          "publishedText": "8 yr ago",
+          "tab": "videos",
+          "publishedAt": "2018-02-14",
+          "durationSeconds": 3609,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "OogDv9AtiyI",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Psychedelics, Comedy, Tragedy, and Heaven",
+          "url": "https://www.youtube.com/watch?v=OogDv9AtiyI",
+          "views": 34,
+          "publishedText": "8 yr ago",
+          "tab": "videos",
+          "publishedAt": "2018-02-14",
+          "durationSeconds": 1868,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "OPK_1kx0C9o",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Overcoming Victimhood & Personal Stories",
+          "url": "https://www.youtube.com/watch?v=OPK_1kx0C9o",
+          "views": 28,
+          "publishedText": "8 yr ago",
+          "tab": "videos",
+          "publishedAt": "2018-02-14",
+          "durationSeconds": 2187,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "8XRmOS6VWuA",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Meaning #9 & Bible #9",
+          "url": "https://www.youtube.com/watch?v=8XRmOS6VWuA",
+          "views": 75,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-02-12",
+          "durationSeconds": 13686,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "hdXUc46gx8s",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Crime & Punishment - Fyodor Dostoyevsky",
+          "url": "https://www.youtube.com/watch?v=hdXUc46gx8s",
+          "views": 1135,
+          "publishedText": "8 yr ago",
+          "tab": "videos",
+          "publishedAt": "2018-01-29",
+          "durationSeconds": 14521,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "ksvn5DOEqiU",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #7",
+          "url": "https://www.youtube.com/watch?v=ksvn5DOEqiU",
+          "views": 56,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-01-14",
+          "durationSeconds": 9425,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "tCg77xxqo4E",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Bible #6",
+          "url": "https://www.youtube.com/watch?v=tCg77xxqo4E",
+          "views": 28,
+          "publishedText": "Streamed 8 years ago",
+          "tab": "streams",
+          "publishedAt": "2018-01-07",
+          "durationSeconds": 4625,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
         },
         {
           "id": "FkAFUl40fXk",
@@ -73977,13 +74632,717 @@
           "channelName": "Bevry Study Group",
           "title": "Discussing Meaning #4 & Bible #4",
           "url": "https://www.youtube.com/watch?v=FkAFUl40fXk",
-          "views": null,
+          "views": 39,
           "publishedText": "Streamed 9 years ago",
-          "tab": "streams"
+          "tab": "streams",
+          "publishedAt": "2017-12-24",
+          "durationSeconds": 9156,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "dPH0HMEclWs",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Meaning #3 & Bible #3",
+          "url": "https://www.youtube.com/watch?v=dPH0HMEclWs",
+          "views": 71,
+          "publishedText": "Streamed 9 years ago",
+          "tab": "streams",
+          "publishedAt": "2017-12-17",
+          "durationSeconds": 19130,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "_p0IuITRsgo",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Meaning #2 & Bible #2",
+          "url": "https://www.youtube.com/watch?v=_p0IuITRsgo",
+          "views": 81,
+          "publishedText": "Streamed 9 years ago",
+          "tab": "streams",
+          "publishedAt": "2017-12-10",
+          "durationSeconds": 7576,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "djAn5r7fbdE",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing Meaning #1 & Bible #1",
+          "url": "https://www.youtube.com/watch?v=djAn5r7fbdE",
+          "views": 199,
+          "publishedText": "Streamed 9 years ago",
+          "tab": "streams",
+          "publishedAt": "2017-12-03",
+          "durationSeconds": 12350,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "eYMvD4ttIow",
+          "channelId": "bevry-study-group",
+          "channelName": "Bevry Study Group",
+          "title": "Discussing George Orwell - Wigan Pier",
+          "url": "https://www.youtube.com/watch?v=eYMvD4ttIow",
+          "views": 317,
+          "publishedText": "Streamed 9 years ago",
+          "tab": "streams",
+          "publishedAt": "2017-11-26",
+          "durationSeconds": 6355,
+          "category": "Education",
+          "youtubeChannelId": "UCPkobzBsAIjpItonUT7AU9Q"
+        },
+        {
+          "id": "Rsff_V9avI8",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Exhibit: The saddest book excerpt I've heard (The Fountainhead by Ayn Rand)",
+          "url": "https://www.youtube.com/watch?v=Rsff_V9avI8",
+          "views": 137,
+          "publishedText": "9 yr ago",
+          "tab": "videos",
+          "publishedAt": "2017-01-23",
+          "durationSeconds": 1266,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "7_sXXJGhSE4",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: Summary of Learnings & Career",
+          "url": "https://www.youtube.com/watch?v=7_sXXJGhSE4",
+          "views": 98,
+          "publishedText": "10 yr ago",
+          "tab": "videos",
+          "publishedAt": "2016-10-12",
+          "durationSeconds": 6004,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "F6FXbksUS3w",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Game Review: The Town of Light",
+          "url": "https://www.youtube.com/watch?v=F6FXbksUS3w",
+          "views": 361,
+          "publishedText": "10 yr ago",
+          "tab": "videos",
+          "publishedAt": "2016-03-14",
+          "durationSeconds": 1072,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "ACz5SH8Q43k",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: JavaScript can do WHAT?!",
+          "url": "https://www.youtube.com/watch?v=ACz5SH8Q43k",
+          "views": 2756,
+          "publishedText": "10 yr ago",
+          "tab": "videos",
+          "publishedAt": "2016-02-04",
+          "durationSeconds": 3000,
+          "category": "Entertainment",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "vJirLqFz7Mg",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2016-02-02 - Co-Working Hangout 01",
+          "url": "https://www.youtube.com/watch?v=vJirLqFz7Mg",
+          "views": 15,
+          "publishedText": "Streamed 10 yr ago",
+          "tab": "streams",
+          "publishedAt": "2016-02-02",
+          "durationSeconds": 22185,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "ZhA5g2eeKhE",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Travel: Bali Carrefour Shopping Centre Walkthrough",
+          "url": "https://www.youtube.com/watch?v=ZhA5g2eeKhE",
+          "views": 12384,
+          "publishedText": "10 yr ago",
+          "tab": "videos",
+          "publishedAt": "2016-01-26",
+          "durationSeconds": 110,
+          "category": "Entertainment",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "DdvZ-Zr6xyE",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Travel: Bali Mobile Phone & Data Plans for Digital Nomads",
+          "url": "https://www.youtube.com/watch?v=DdvZ-Zr6xyE",
+          "views": 1272,
+          "publishedText": "10 yr ago",
+          "tab": "videos",
+          "publishedAt": "2016-01-26",
+          "durationSeconds": 102,
+          "category": "Entertainment",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "tSmbOdVR58g",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2016-01-16 - Co-Working Hangout 01",
+          "url": "https://www.youtube.com/watch?v=tSmbOdVR58g",
+          "views": 23,
+          "publishedText": "Streamed 10 yr ago",
+          "tab": "streams",
+          "publishedAt": "2016-01-15",
+          "durationSeconds": 6782,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "yEdkDdYhomQ",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2016-01-15 - Co-Working Hangout 01",
+          "url": "https://www.youtube.com/watch?v=yEdkDdYhomQ",
+          "views": 4,
+          "publishedText": "Streamed 10 yr ago",
+          "tab": "streams",
+          "publishedAt": "2016-01-15",
+          "durationSeconds": 3131,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "8MqxunXFcc4",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2016-01-14 - Co-Working Hangout 01",
+          "url": "https://www.youtube.com/watch?v=8MqxunXFcc4",
+          "views": 6,
+          "publishedText": "Streamed 10 yr ago",
+          "tab": "streams",
+          "publishedAt": "2016-01-14",
+          "durationSeconds": 3866,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "Z2w610CDvhA",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2016-01-14 - Co-Working Hangout 02",
+          "url": "https://www.youtube.com/watch?v=Z2w610CDvhA",
+          "views": 6,
+          "publishedText": "Streamed 10 yr ago",
+          "tab": "streams",
+          "publishedAt": "2016-01-14",
+          "durationSeconds": 3731,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "cjxGeYq90hc",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2015-12-12 - Co-Working Hangout 02",
+          "url": "https://www.youtube.com/watch?v=cjxGeYq90hc",
+          "views": 11,
+          "publishedText": "Streamed 11 yr ago",
+          "tab": "streams",
+          "publishedAt": "2015-12-11",
+          "durationSeconds": 2106,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "z0XiCY9N0co",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2015-12-09 - Co-Working Hangout 02",
+          "url": "https://www.youtube.com/watch?v=z0XiCY9N0co",
+          "views": 9,
+          "publishedText": "11 yr ago",
+          "tab": "videos",
+          "publishedAt": "2015-12-11",
+          "durationSeconds": 6358,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "raizztd1wMA",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2015-12-12 - Co-Working Hangout 01",
+          "url": "https://www.youtube.com/watch?v=raizztd1wMA",
+          "views": 4,
+          "publishedText": "Streamed 11 yr ago",
+          "tab": "streams",
+          "publishedAt": "2015-12-11",
+          "durationSeconds": 4002,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "_7RTTMYZ2-E",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2015-12-09 - Co-Working Hangout 02",
+          "url": "https://www.youtube.com/watch?v=_7RTTMYZ2-E",
+          "views": 14,
+          "publishedText": "Streamed 11 yr ago",
+          "tab": "streams",
+          "publishedAt": "2015-12-09",
+          "durationSeconds": 6856,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "V-dEHVZ09yE",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2015-12-10 - Co-Working Hangout 02",
+          "url": "https://www.youtube.com/watch?v=V-dEHVZ09yE",
+          "views": 8,
+          "publishedText": "Streamed 11 yr ago",
+          "tab": "streams",
+          "publishedAt": "2015-12-09",
+          "durationSeconds": 6300,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "Imp5xVdOfZA",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2015-12-10 - Co-Working Hangout 01",
+          "url": "https://www.youtube.com/watch?v=Imp5xVdOfZA",
+          "views": 5,
+          "publishedText": "Streamed 11 yr ago",
+          "tab": "streams",
+          "publishedAt": "2015-12-09",
+          "durationSeconds": 4655,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "cP1s43uEOdw",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "2015-12-09 - Co-Working Hangout",
+          "url": "https://www.youtube.com/watch?v=cP1s43uEOdw",
+          "views": 4,
+          "publishedText": "Streamed 11 yr ago",
+          "tab": "streams",
+          "publishedAt": "2015-12-08",
+          "durationSeconds": 6680,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "b1Ea2O4lhDY",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Surge.sh Discussion",
+          "url": "https://www.youtube.com/watch?v=b1Ea2O4lhDY",
+          "views": 76,
+          "publishedText": "Streamed 11 yr ago",
+          "tab": "streams",
+          "publishedAt": "2015-04-21",
+          "durationSeconds": 4766,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "uup-eOHR0Zs",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Interconnect Funding Discussion",
+          "url": "https://www.youtube.com/watch?v=uup-eOHR0Zs",
+          "views": 1,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-09-12",
+          "durationSeconds": 5606,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "3ccjWOtdD4s",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Interconnect Funding Discussion: 02",
+          "url": "https://www.youtube.com/watch?v=3ccjWOtdD4s",
+          "views": 1,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-09-12",
+          "durationSeconds": 6086,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "anr0heaHXcE",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: ChainyJS at Node.js Berlin",
+          "url": "https://www.youtube.com/watch?v=anr0heaHXcE",
+          "views": 445,
+          "publishedText": "12 yr ago",
+          "tab": "videos",
+          "publishedAt": "2014-07-03",
+          "durationSeconds": 1201,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "UuoFBgx9gmM",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: A road to open source",
+          "url": "https://www.youtube.com/watch?v=UuoFBgx9gmM",
+          "views": 223,
+          "publishedText": "12 yr ago",
+          "tab": "videos",
+          "publishedAt": "2014-07-01",
+          "durationSeconds": 2464,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "l2jvV34uVSg",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Catchup #20",
+          "url": "https://www.youtube.com/watch?v=l2jvV34uVSg",
+          "views": 6,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-05-29",
+          "durationSeconds": 350,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "CDT93nQHIpc",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: Web RTC & Web Components, a match made in heaven",
+          "url": "https://www.youtube.com/watch?v=CDT93nQHIpc",
+          "views": 563,
+          "publishedText": "12 yr ago",
+          "tab": "videos",
+          "publishedAt": "2014-05-28",
+          "durationSeconds": 2778,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "kE6A5mxiQTE",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Catchup #19",
+          "url": "https://www.youtube.com/watch?v=kE6A5mxiQTE",
+          "views": 5,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-05-28",
+          "durationSeconds": 1920,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "jMVW-n6Ugrc",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Catchup #18",
+          "url": "https://www.youtube.com/watch?v=jMVW-n6Ugrc",
+          "views": 3,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-05-15",
+          "durationSeconds": 2271,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "NfP-NAULS6Q",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Catchup #17",
+          "url": "https://www.youtube.com/watch?v=NfP-NAULS6Q",
+          "views": 1,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-05-14",
+          "durationSeconds": 1041,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "AImQQratvQI",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Catchup #16",
+          "url": "https://www.youtube.com/watch?v=AImQQratvQI",
+          "views": 3,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-05-13",
+          "durationSeconds": 115,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "uRq1n1NhRAs",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Catchup #15",
+          "url": "https://www.youtube.com/watch?v=uRq1n1NhRAs",
+          "views": 2,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-05-10",
+          "durationSeconds": 875,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "G8pILQxEWKc",
+          "channelId": "bevry-backstage",
+          "channelName": "Bevry Backstage",
+          "title": "Bevry Catchup #14",
+          "url": "https://www.youtube.com/watch?v=G8pILQxEWKc",
+          "views": 3,
+          "publishedText": "Streamed 12 yr ago",
+          "tab": "streams",
+          "publishedAt": "2014-05-09",
+          "durationSeconds": 1400,
+          "category": "Entertainment",
+          "youtubeChannelId": "UC0HLq-UQ49GA43aHbxJlXNg"
+        },
+        {
+          "id": "I-qWiRO_Ra8",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: Tackling Client-Side JavaScript",
+          "url": "https://www.youtube.com/watch?v=I-qWiRO_Ra8",
+          "views": 401,
+          "publishedText": "13 yr ago",
+          "tab": "videos",
+          "publishedAt": "2013-12-05",
+          "durationSeconds": 4683,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "Ae6YtR7ZyiY",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Vlog: First day of learning guitar (Stand by me)",
+          "url": "https://www.youtube.com/watch?v=Ae6YtR7ZyiY",
+          "views": 334,
+          "publishedText": "13 yr ago",
+          "tab": "videos",
+          "publishedAt": "2013-11-12",
+          "durationSeconds": 71,
+          "category": "People & Blogs",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "5PxNY9w7Cj0",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: DocPad's Ecosystem",
+          "url": "https://www.youtube.com/watch?v=5PxNY9w7Cj0",
+          "views": 855,
+          "publishedText": "13 yr ago",
+          "tab": "videos",
+          "publishedAt": "2013-09-27",
+          "durationSeconds": 2144,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "tB4lFVLGLsA",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Travel: How to find Tasty Vegan in Seminyak Bali",
+          "url": "https://www.youtube.com/watch?v=tB4lFVLGLsA",
+          "views": 1082,
+          "publishedText": "13 yr ago",
+          "tab": "videos",
+          "publishedAt": "2013-08-12",
+          "durationSeconds": 124,
+          "category": "Travel & Events",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "i6dp_yqVCT0",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: DocPad at Node.js Toronto",
+          "url": "https://www.youtube.com/watch?v=i6dp_yqVCT0",
+          "views": 733,
+          "publishedText": "13 yr ago",
+          "tab": "videos",
+          "publishedAt": "2013-07-25",
+          "durationSeconds": 2861,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "gEHXiZ4Wj4I",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: Why DocPad Importers are HUGE!",
+          "url": "https://www.youtube.com/watch?v=gEHXiZ4Wj4I",
+          "views": 611,
+          "publishedText": "13 yr ago",
+          "tab": "videos",
+          "publishedAt": "2013-07-02",
+          "durationSeconds": 690,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "hvQCXDWh7Wg",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: Rapid Web Development with DocPad",
+          "url": "https://www.youtube.com/watch?v=hvQCXDWh7Wg",
+          "views": 46614,
+          "publishedText": "14 yr ago",
+          "tab": "videos",
+          "publishedAt": "2012-12-01",
+          "durationSeconds": 3490,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "_l96hPlqzcI",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Talk: Hands on with Node.js / Beginner Guide / Getting Started",
+          "url": "https://www.youtube.com/watch?v=_l96hPlqzcI",
+          "views": 33664,
+          "publishedText": "14 yr ago",
+          "tab": "videos",
+          "publishedAt": "2012-12-01",
+          "durationSeconds": 4737,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "IbgNedrI24o",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Tutorial: Install Node.js on Windows in 2 minutes",
+          "url": "https://www.youtube.com/watch?v=IbgNedrI24o",
+          "views": 27120,
+          "publishedText": "15 yr ago",
+          "tab": "videos",
+          "publishedAt": "2011-11-14",
+          "durationSeconds": 141,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "9xH4Yc4Nqa8",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Demo: Query-Engine",
+          "url": "https://www.youtube.com/watch?v=9xH4Yc4Nqa8",
+          "views": 754,
+          "publishedText": "15 yr ago",
+          "tab": "videos",
+          "publishedAt": "2011-08-14",
+          "durationSeconds": 453,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "XFEk6Ew7-Lo",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Vlog: A million dollars. Day #1",
+          "url": "https://www.youtube.com/watch?v=XFEk6Ew7-Lo",
+          "views": 171,
+          "publishedText": "15 yr ago",
+          "tab": "videos",
+          "publishedAt": "2011-08-12",
+          "durationSeconds": 56,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "gPzPx1lkPHY",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Vlog: A million dollars. Day #1 - What I've learnt",
+          "url": "https://www.youtube.com/watch?v=gPzPx1lkPHY",
+          "views": 151,
+          "publishedText": "15 yr ago",
+          "tab": "videos",
+          "publishedAt": "2011-08-12",
+          "durationSeconds": 399,
+          "category": "Howto & Style",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "ijAqBYt0PTg",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Demo: History.js It!",
+          "url": "https://www.youtube.com/watch?v=ijAqBYt0PTg",
+          "views": 6864,
+          "publishedText": "15 yr ago",
+          "tab": "videos",
+          "publishedAt": "2011-04-15",
+          "durationSeconds": 129,
+          "category": "Film & Animation",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "btxLv8MPsJI",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Vlog: Aloha! Behind the Vienna DevCon for Aloha Editor!",
+          "url": "https://www.youtube.com/watch?v=btxLv8MPsJI",
+          "views": 439,
+          "publishedText": "15 years ago",
+          "tab": "videos",
+          "publishedAt": "2011-02-28",
+          "durationSeconds": 300,
+          "category": "Science & Technology",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
+        },
+        {
+          "id": "A1MAp8pyA_w",
+          "channelId": "balupton",
+          "channelName": "Benjamin Lupton",
+          "title": "Demo: jQuery Syntax Highlighter - Copy & Paste",
+          "url": "https://www.youtube.com/watch?v=A1MAp8pyA_w",
+          "views": 764,
+          "publishedText": "16 years ago",
+          "tab": "videos",
+          "publishedAt": "2010-09-23",
+          "durationSeconds": 266,
+          "category": "Film & Animation",
+          "youtubeChannelId": "UCDh-MCltU7QCrFvXMt3p8jw"
         }
       ],
       "videosListed": 203,
-      "note": "Subscribers, videos, total views, and join dates come from each public YouTube channel about page. The videos list comes from the public Videos, Shorts, and Streams tabs; YouTube exposes current values only and relative publish ages, not a public historical series.",
+      "note": "Subscribers, videos, total views, and join dates come from each public YouTube channel page. Historical subscriber snapshots come from archived channel pages; exact video publish dates, durations, and views come from public YouTube video metadata. Owner-signed-in YouTube Studio insights supply 28-day views, watch time, subscribers, monthly audience, top content, and traffic sources.",
       "studios": {
         "observedAt": "2026-12-27T19:24:31.869Z",
         "source": "YouTube Studio owner-signed-in bevryme@gmail.com account",
@@ -74160,7 +75519,200 @@
       "url": "https://www.twitch.tv/balupton",
       "followers": 63,
       "createdAt": "2015-08-14T13:07:18.378337Z",
-      "note": "Current follower count from Twitch's public channel GraphQL response. Twitch exposes no historical follower series publicly."
+      "note": "Current follower total from Twitch public channel GraphQL; recorded views are current views on remaining public VODs and clips (expired streams and watch time are not public).",
+      "videos": [
+        {
+          "id": "1564517291",
+          "title": "Employee vs Consultant Culture | August 17, 2022",
+          "url": "https://www.twitch.tv/videos/1564517291",
+          "lengthSeconds": 1030,
+          "views": 23,
+          "publishedAt": "2022-08-17T13:12:53Z",
+          "year": "2022"
+        },
+        {
+          "id": "1555599806",
+          "title": "Coda Maker of the Month",
+          "url": "https://www.twitch.tv/videos/1555599806",
+          "lengthSeconds": 186,
+          "views": 22,
+          "publishedAt": "2022-08-08T02:40:49Z",
+          "year": "2022"
+        },
+        {
+          "id": "1555589504",
+          "title": "Q&A: How to think about abstractions?",
+          "url": "https://www.twitch.tv/videos/1555589504",
+          "lengthSeconds": 457,
+          "views": 18,
+          "publishedAt": "2022-08-08T02:26:16Z",
+          "year": "2022"
+        }
+      ],
+      "clips": [
+        {
+          "id": "4249006488",
+          "title": "Ooonce, oonce, oonce | Formatting Pack Victory | August 17, 2022",
+          "views": 37,
+          "durationSeconds": 25,
+          "createdAt": "2022-08-17T13:05:17Z",
+          "year": "2022"
+        },
+        {
+          "id": "1737278689",
+          "title": "Coding TypeScript Packages",
+          "views": 35,
+          "durationSeconds": 30,
+          "createdAt": "2021-06-26T17:07:47Z",
+          "year": "2021"
+        },
+        {
+          "id": "2459755633",
+          "title": "Emergency!",
+          "views": 29,
+          "durationSeconds": 30,
+          "createdAt": "2022-08-03T19:55:56Z",
+          "year": "2022"
+        },
+        {
+          "id": "491613768",
+          "title": "Coda Pack for Twitch: Goal Achieved!",
+          "views": 27,
+          "durationSeconds": 15,
+          "createdAt": "2022-08-08T02:14:32Z",
+          "year": "2022"
+        },
+        {
+          "id": "2171664022",
+          "title": "Very lucky Australian ",
+          "views": 23,
+          "durationSeconds": 23,
+          "createdAt": "2022-08-21T15:50:10Z",
+          "year": "2022"
+        },
+        {
+          "id": "4145451385",
+          "title": "Coda Packs for Packathon | August 3, 2022",
+          "views": 15,
+          "durationSeconds": 30,
+          "createdAt": "2022-08-03T19:55:36Z",
+          "year": "2022"
+        },
+        {
+          "id": "3843449846",
+          "title": "Coda Packs for Packathon | August 2, 2022",
+          "views": 13,
+          "durationSeconds": 30,
+          "createdAt": "2022-08-03T01:22:14Z",
+          "year": "2022"
+        },
+        {
+          "id": "3363657299",
+          "title": "Coding TypeScript Packages",
+          "views": 12,
+          "durationSeconds": 29,
+          "createdAt": "2021-07-21T23:51:38Z",
+          "year": "2021"
+        },
+        {
+          "id": "111022031",
+          "title": "Coda Pack for Twitch API | August 6, 2022",
+          "views": 11,
+          "durationSeconds": 30,
+          "createdAt": "2022-08-08T02:37:21Z",
+          "year": "2022"
+        },
+        {
+          "id": "4002125410",
+          "title": "New Week & Streaks | August 7, 2022",
+          "views": 11,
+          "durationSeconds": 30,
+          "createdAt": "2022-08-08T02:23:36Z",
+          "year": "2022"
+        },
+        {
+          "id": "3016993491",
+          "title": "Reviewing Coda Packathon Submissions | August 5, 2022",
+          "views": 11,
+          "durationSeconds": 30,
+          "createdAt": "2022-08-05T07:23:44Z",
+          "year": "2022"
+        },
+        {
+          "id": "178657210",
+          "title": "Coda Pack for Twitch API | August 6, 2022",
+          "views": 9,
+          "durationSeconds": 30,
+          "createdAt": "2022-08-16T11:01:47Z",
+          "year": "2022"
+        },
+        {
+          "id": "155547010",
+          "title": "Coding Dorothy | #bash #unix #dotfiles | September 17, 2022",
+          "views": 7,
+          "durationSeconds": 30,
+          "createdAt": "2022-09-17T17:18:20Z",
+          "year": "2022"
+        },
+        {
+          "id": "2101204817",
+          "title": "Coding Dorothy | #bash #unix #dotfiles | September 17, 2022",
+          "views": 7,
+          "durationSeconds": 30,
+          "createdAt": "2022-09-17T17:16:49Z",
+          "year": "2022"
+        },
+        {
+          "id": "3135754811",
+          "title": "Coding Dorothy for RISC-V | September 4, 2022",
+          "views": 7,
+          "durationSeconds": 30,
+          "createdAt": "2022-09-04T11:31:08Z",
+          "year": "2022"
+        },
+        {
+          "id": "1228342004",
+          "title": "Coding TypeScript Packages",
+          "views": 7,
+          "durationSeconds": 30,
+          "createdAt": "2021-07-22T07:20:49Z",
+          "year": "2021"
+        },
+        {
+          "id": "2535549665",
+          "title": "Coding Dorothy | #bash #unix #dotfiles | September 17, 2022",
+          "views": 5,
+          "durationSeconds": 30,
+          "createdAt": "2022-09-17T17:17:35Z",
+          "year": "2022"
+        }
+      ],
+      "byYear": [
+        {
+          "label": "2021",
+          "vodViews": 0,
+          "clipViews": 54,
+          "views": 54,
+          "vods": 0,
+          "clips": 3
+        },
+        {
+          "label": "2022",
+          "vodViews": 63,
+          "clipViews": 212,
+          "views": 275,
+          "vods": 3,
+          "clips": 14
+        }
+      ],
+      "recordedViews": 329,
+      "vodViews": 63,
+      "clipViews": 266,
+      "vodCount": 3,
+      "clipCount": 17,
+      "vodDurationSeconds": 1673,
+      "clipDurationSeconds": 482,
+      "historyNote": "Current follower total from Twitch public channel GraphQL; recorded views are current views on remaining public VODs and clips (expired streams and watch time are not public)."
     },
     "medium": {
       "status": "partial",

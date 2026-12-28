@@ -473,10 +473,10 @@
     const all = view.all;
     if (state.site === "bevry") {
       $("hero-title").textContent = "The measurable impact of Bevry.";
-      $("hero-lede").textContent = "Verified public records for Bevry packages, repositories, Coda Packs, talks, community, reach and invoices.";
+      $("hero-lede").textContent = "Verified public data for Bevry packages, repositories, Coda Packs, talks, community, reach and invoices.";
     } else {
       $("hero-title").textContent = "The measurable impact of Benjamin Lupton.";
-      $("hero-lede").textContent = "Verified public records for packages, repositories, talks, community, reach and income.";
+      $("hero-lede").textContent = "Verified public data for packages, repositories, talks, community, reach and income.";
     }
     const statLinks = state.site === "bevry"
       ? ["/record?kind=ecosystem&id=npm-bevryme", "/record?kind=ecosystem&id=repos-bevry", "/record?kind=ecosystem&id=discourse", "/record?kind=ecosystem&id=youtube"]
@@ -616,7 +616,7 @@
     const currencyFilter = showCurrencyFilter ? `<div class="drawer-tf-title">Sidebar currency</div><div class="drawer-currency-seg" role="group" aria-label="Sidebar currency">${["original", "USD", "AUD"].map((code) => `<button type="button" class="${drawerCurrency === code ? "active" : ""}" data-drawer-currency="${code}" aria-pressed="${drawerCurrency === code}">${code === "original" ? "Original" : code}</button>`).join("")}</div>` : "";
     const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
     const displayDetail = convertMoneyText(eco.detail, drawerCurrency, detailRange);
-    $("drawer").innerHTML = `<div class="drawer-actions"><a class="more-details" href="${esc(detailUrlFor(eco, drawerTimeframe))}">More details ↗</a><button class="close" type="button" id="drawer-close" aria-label="Close">×</button></div><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}${currencyFilter}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;
+    $("drawer").innerHTML = `<div class="drawer-actions"><a class="more-details" href="${esc(detailUrlFor(eco, drawerTimeframe))}">More details ↗</a><button class="close" type="button" id="drawer-close" aria-label="Close">×</button></div><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}${currencyFilter}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source ↗</a></p>`;
     document.body.classList.add("drawer-open");
     $("drawer-close").onclick = closeDrawer;
     scheduleCurrencyEmphasis();
