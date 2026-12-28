@@ -761,7 +761,7 @@ body.drawer-open .drawer { transform:none; }
     const serviceRows = Object.entries(provider.services || {}).map(([name, row]) => `<tr class="${name === map.service ? "is-selected" : ""}"><td>${esc(name)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
     const yearRows = (provider.series?.invoicesByYear || []).filter((row) => row.invoices > 0 || Object.keys(row.byCurrency || {}).length).map((row) => `<tr><td>${esc(row.year)}</td><td>${num(row.invoices)}</td><td>${esc(Object.entries(row.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</td></tr>`).join("");
     return `<section class="owner-billing-detail">
-      <div class="ob-title">Owner billing data · comprises this card <span class="owner-only-badge">Owner only</span></div>
+      <div class="ob-title">Owner billing detail <span class="owner-only-badge">Owner only</span></div>
       <p class="ob-note">Source: <a href="${esc(def.source.url)}" target="_blank" rel="noreferrer">${esc(def.source.label)}</a> · signed in as ${esc(state.owner.email)}</p>
       <div class="ob-section"><h4>Provider summary · ${esc(provider.label)}</h4><div class="ob-grid">
         <div class="ob-stat"><span>Invoices</span><strong>${num(provider.metrics.invoices)}</strong></div>
@@ -770,7 +770,7 @@ body.drawer-open .drawer { transform:none; }
         <div class="ob-stat"><span>Career span</span><strong>${esc(provider.metrics.firstYear || "—")}–${esc(provider.metrics.lastYear || "—")}</strong></div>
         ${currencyTotals}
       </div></div>
-      <div class="ob-section"><h4>Card component · ${esc(map.serviceLabel || map.service)}</h4><div class="ob-grid">
+      <div class="ob-section"><h4>Service · ${esc(map.service)}</h4><div class="ob-grid">
         <div class="ob-stat"><span>Service row</span><strong>${esc(map.service)}</strong></div>
         <div class="ob-stat"><span>Invoices</span><strong>${num(service?.invoices || 0)}</strong></div>
         <div class="ob-stat" style="grid-column:1/-1"><span>Recorded currencies</span><strong>${esc(Object.entries(service?.byCurrency || {}).map(([code, amount]) => `${code} ${fmtAmount(amount)}`).join(" · ") || "—")}</strong></div>
@@ -800,7 +800,7 @@ body.drawer-open .drawer { transform:none; }
         return `<button type="button" class="node income income-card is-violation" data-eco="${esc(eco.id)}" data-timeframe="violation">
           <div class="n-top"><span class="n-name">${esc(eco.name)}</span><span class="n-metric">Timeframe violation</span></div>
           <div class="n-value">Missing</div>
-          <div class="n-sub">This card has no “${esc(timeframe?.label || state.incomeTimeframe)}” value; refusing to mix timespans.</div>
+          <div class="n-sub">This source has no “${esc(timeframe?.label || state.incomeTimeframe)}” value.</div>
         </button>`;
       }
       const isMoney = !eco.id.startsWith("billing-") && !eco.id.startsWith("consulting-");
@@ -1006,13 +1006,13 @@ body.drawer-open .drawer { transform:none; }
       : hasSeries ? (eco.id.startsWith("education") || eco.category === "community" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : eco.id.startsWith("npm") || eco.id.startsWith("repos") || eco.id === "discourse" || eco.id === "gists" ? lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";
     const status = eco.statusLabel ? `<span class="status-pill ${esc(eco.status || "inactive")}">${esc(eco.statusLabel)}</span>` : "";
     const breakdown = isIncome && isBillingIncomeEco(eco) ? cardAmountsBreakdown(tf) : "";
-    const timeframeList = isIncome ? `<div class="drawer-tf-title">Card timeframe · this sidebar only</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
+    const timeframeList = isIncome ? `<div class="drawer-tf-title">Sidebar timeframe</div><ul class="drawer-tf-list">${(M.incomeTimeframes || []).map((item) => {
       const itemTf = eco.timeframes?.[item.id] || { value: "Not recorded", metric: "Missing" };
       const displayed = convertedCardValue(eco, item.id, itemTf, drawerCurrency);
       return `<li class="${item.id === drawerTimeframe ? "active" : ""}"><button type="button" class="drawer-tf-btn" data-drawer-timeframe="${esc(item.id)}" aria-pressed="${item.id === drawerTimeframe}"><span>${esc(item.label)}</span><strong>${esc(displayed)}<small>${esc(itemTf.metric)}</small></strong></button></li>`;
     }).join("")}</ul>` : "";
     const showCurrencyFilter = isIncome || eco.id === "coda-packs";
-    const currencyFilter = showCurrencyFilter ? `<div class="drawer-tf-title">Card currency · this sidebar only</div><div class="drawer-currency-seg" role="group" aria-label="Sidebar currency">${["original", "USD", "AUD"].map((code) => `<button type="button" class="${drawerCurrency === code ? "active" : ""}" data-drawer-currency="${code}" aria-pressed="${drawerCurrency === code}">${code === "original" ? "Original" : code}</button>`).join("")}</div>` : "";
+    const currencyFilter = showCurrencyFilter ? `<div class="drawer-tf-title">Sidebar currency</div><div class="drawer-currency-seg" role="group" aria-label="Sidebar currency">${["original", "USD", "AUD"].map((code) => `<button type="button" class="${drawerCurrency === code ? "active" : ""}" data-drawer-currency="${code}" aria-pressed="${drawerCurrency === code}">${code === "original" ? "Original" : code}</button>`).join("")}</div>` : "";
     const detailRange = isIncome ? (RATE_RANGES[eco.id] || DEFAULT_RATE_RANGE) : range;
     const displayDetail = convertMoneyText(eco.detail, drawerCurrency, detailRange);
     $("drawer").innerHTML = `<div class="drawer-actions"><a class="more-details" href="${esc(detailUrlFor(eco, drawerTimeframe))}">More details ↗</a><button class="close" type="button" id="drawer-close" aria-label="Close">×</button></div><div class="kicker">${esc(eco.category)}</div><h3>${esc(eco.name)}</h3><div class="big">${esc(displayValue)}</div>${breakdown ? `<div class="drawer-currency-breakdown">${esc(breakdown)}</div>` : ""}<p>${esc(displayMetric)} · ${esc(displaySub)}</p>${status}${timeframeList}${currencyFilter}<div class="chart">${chart}</div>${eco.seriesNote ? `<p><strong>Series note:</strong> ${esc(eco.seriesNote)}</p>` : ""}<p>${esc(displayDetail)}</p>${isBillingIncomeEco(eco) ? billingDetailHtml(eco) : ""}<p><a href="${esc(eco.url)}" target="_blank" rel="noreferrer">Open source record ↗</a></p>`;

@@ -9323,7 +9323,7 @@ window.IMPACT_MOCKUP = {
       "consulting-development": {
         "provider": "consulting",
         "service": "Development",
-        "serviceLabel": "Development (with multi-service labels consolidated)"
+        "serviceLabel": "Development"
       },
       "consulting-education": {
         "provider": "consulting",

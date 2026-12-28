@@ -35,7 +35,9 @@ test("both public sites use the redesigned A+ impact overview", () => {
     assert.ok(html.includes("readFilterStateFromUrl"), name);
     assert.ok(html.includes("data-drawer-timeframe"), name);
     assert.ok(html.includes("data-drawer-currency"), name);
-    assert.ok(html.includes("Card timeframe · this sidebar only"), name);
+    assert.ok(html.includes("Sidebar timeframe"), name);
+    assert.ok(html.includes("Sidebar currency"), name);
+    assert.ok(!html.includes("This card"), name);
     assert.ok(!html.includes("/record.html"), name);
   }
   assert.ok(indexHtml.includes("Bevry impact"));
@@ -114,7 +116,9 @@ test("record page detail copy stays visitor-focused", () => {
     assert.ok(html.includes("owner-only-badge"));
     assert.ok(html.includes("const chartHtml = hasSeries ?"));
   }
-  for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge"]) {
+  assert.ok(!recordHtml.includes("This card"));
+  assert.ok(!recordHtml.includes("service labels consolidated"));
+  for (const marker of ["detectDefaultCurrency", "convertedCardValue", "convertedByCurrencyTotal", "convertedMoney", "data-currency", "currency-toggle", "recordFooterHtml", "owner-access-button", "owner-modal", "owner-only-badge", "seriesViewCardsHtml", "data-series-view", "SERIES_VIEWS"]) {
     assert.ok(recordHtml.includes(marker), marker);
   }
   for (const marker of ["Archived reputation history, 2009–2020", "Archived videos by publish year", "Current story views by publish year", "Daily page views across active domains"]) {
