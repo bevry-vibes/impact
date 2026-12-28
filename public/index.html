@@ -186,6 +186,14 @@ h3 { font-size:22px; font-weight:600; }
 .timeframe-card .tf-title { font:600 20px/1.1 Georgia, serif; letter-spacing:-.02em; }
 .timeframe-card .tf-scope { color:var(--muted); font-size:11px; font-weight:700; }
 .timeframe-card p { margin:4px 0 0; color:var(--muted); font-size:11.5px; line-height:1.4; }
+.timeframe-card .tf-total { margin-top:8px; display:grid; gap:6px; }
+.timeframe-card .tf-total-values { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; }
+.timeframe-card .tf-total-values div { display:flex; align-items:baseline; gap:5px; }
+.timeframe-card .tf-total-values span { color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.06em; text-transform:uppercase; }
+.timeframe-card .tf-total-values strong { font:600 26px/1 Georgia, serif; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.timeframe-card .tf-total-meta { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; color:var(--muted); font-size:10px; }
+.timeframe-card .tf-total-meta strong { color:var(--ink); font-variant-numeric:tabular-nums; }
+.timeframe-card .tf-total-note { color:var(--muted); font-size:9.5px; }
 .timeframe-card:focus-visible { outline:2px solid var(--income); outline-offset:-3px; }
 .node.is-violation { background:var(--rose-soft); border:2px solid var(--rose); color:var(--rose); }
 .tf-card-note { margin-top:10px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
@@ -324,6 +332,7 @@ body.drawer-open .drawer { transform:none; }
   .avg-col { padding:9px 10px; }
   .timeframe-switch { border-radius:15px; }
   .timeframe-card .tf-title { font-size:18px; }
+  .timeframe-card .tf-total-values strong { font-size:22px; }
   .footer { padding-bottom:38px; }
   .footer-row { gap:10px; }
   .owner-modal { padding:16px; border-radius:16px; }
@@ -934,6 +943,22 @@ body.drawer-open .drawer { transform:none; }
     const convertedAllAverage = convertedSum(allIncomeItems, "yearly");
     const convertedAllTime = convertedSum(allIncomeItems, "lifespan");
     const conversionRateYear = M.exchangeRates?.method || "Historical ECB annual average rates";
+    const currencyOrder = ["AUD", "USD", "EUR", "GBP", "CAD"];
+    const timeframeTotals = (tfId) => {
+      const sums = {};
+      for (const eco of allIncomeItems) {
+        for (const row of eco.timeframes?.[tfId]?.amounts || []) {
+          if (!row || !row.currency) continue;
+          const value = Number(row.amount) || 0;
+          if (value > 0) sums[row.currency] = (sums[row.currency] || 0) + value;
+        }
+      }
+      return Object.entries(sums).sort((a, b) => {
+        const ai = currencyOrder.indexOf(a[0]);
+        const bi = currencyOrder.indexOf(b[0]);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+      });
+    };
     $("income-average-card").innerHTML = `
       <div class="avg-header"><div><span class="tf-kicker">${esc(avgTimeframe.kicker)}</span><strong class="avg-title">${esc(avgTimeframe.title)}</strong><span class="avg-scope">${esc(avgTimeframe.scope)}</span></div><span class="avg-note">Reference only · does not filter</span></div>
       <div class="avg-grid">${visibleGroups.map((group) => {
@@ -951,19 +976,23 @@ body.drawer-open .drawer { transform:none; }
           return `<li><span>${esc(eco.name)}</span><strong>${esc(displayVal)}${breakdown ? `<small>${esc(breakdown)}</small>` : ""}</strong></li>`;
         }).join("")}</ul></div>`;
       }).join("")}</div>
-      <div class="avg-grand">
-        <div class="avg-grand-head"><span class="tf-kicker">All-time total across everything · ${esc(totals.span || "2007–2026")}</span><span class="avg-note">${isConverted ? `Converted to ${esc(state.currency)} · historical ECB rates` : "Recorded currencies"}</span></div>
-        <div class="avg-grand-values">${isConverted ? `<div><span>${esc(state.currency)}</span><strong>${esc(convertedAllTime.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</strong></div>` : (totals.allTime || []).map((item) => `<div><span>${esc(item.currency)}</span><strong>${esc(fmtAmount(item.amount))}</strong></div>`).join("")}</div>
-        <div class="avg-grand-sub"><span>All columns average total / yr</span><strong>${isConverted ? esc(formatMoney(convertedAllAverage, state.currency)) : esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>
-        <small>${isConverted ? esc(conversionRateYear) : ""}</small>
-      </div>`;
+      `;
     const timeframes = allTimeframes.filter((timeframe) => timeframe.id === "active" || timeframe.id === "rolling12" || timeframe.id === "lifespan");
-    $("income-timeframes").innerHTML = timeframes.map((timeframe) => `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
+    $("income-timeframes").innerHTML = timeframes.map((timeframe) => {
+      const entries = timeframeTotals(timeframe.id);
+      const convertedTotal = timeframe.id === "lifespan" ? convertedAllTime : convertedSum(allIncomeItems, timeframe.id);
+      const totalValues = isConverted
+        ? `<div><span>${esc(state.currency)}</span><strong>${esc(convertedTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</strong></div>`
+        : entries.map(([code, amount]) => `<div><span>${esc(code)}</span><strong>${esc(fmtAmount(amount))}</strong></div>`).join("");
+      const lifespanMeta = timeframe.id === "lifespan"
+        ? `<div class="tf-total-meta"><span>Avg total / yr</span><strong>${isConverted ? esc(formatMoney(convertedAllAverage, state.currency)) : esc(fmtCurrencyList(totals.allColumnsAverage || []))}</strong></div>${isConverted ? `<small class="tf-total-note">${esc(conversionRateYear)}</small>` : ""}`
+        : "";
+      return `<button type="button" class="timeframe-card ${timeframe.id === state.incomeTimeframe ? "active" : ""}" data-income-timeframe="${esc(timeframe.id)}" aria-pressed="${timeframe.id === state.incomeTimeframe}">
       <span class="tf-kicker">${esc(timeframe.kicker)}</span>
       <strong class="tf-title">${esc(timeframe.title)}</strong>
-      <span class="tf-scope">${esc(timeframe.scope)}</span>
-      <p>${esc(timeframe.summary)}</p>
-    </button>`).join("");
+      <div class="tf-total"><div class="tf-total-values">${totalValues}</div>${lifespanMeta}</div>
+    </button>`;
+    }).join("");
     const incomeItems = sortFor(allIncomeItems, ranking.income || []);
     $("income-columns").innerHTML = incomeGroups.map((group) => {
       const items = incomeItems.filter((eco) => eco.incomeGroup === group.id);
