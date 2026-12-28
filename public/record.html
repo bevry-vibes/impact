@@ -14,7 +14,7 @@ a { color:inherit; }
 button,input { font:inherit; }
 .topbar { position:sticky; top:0; z-index:20; background:rgba(244,238,226,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
 .topbar-inner { max-width:1280px; margin:0 auto; padding:0 24px; height:58px; display:flex; align-items:center; gap:18px; }
-.brand { display:flex; align-items:center; gap:9px; font-weight:750; }
+.brand { display:flex; align-items:center; gap:9px; font-weight:750; color:inherit; text-decoration:none; }
 .brand-mark { width:26px; height:26px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800; }
 .crumbs { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; flex:1; overflow:hidden; white-space:nowrap; }
 .crumbs a { text-decoration:none; }
@@ -192,7 +192,7 @@ body.owner-modal-open .owner-modal-back, body.owner-modal-open .owner-modal { di
 </head>
 <body data-production="true">
 <header class="topbar"><div class="topbar-inner">
-  <div class="brand"><span class="brand-mark">i</span><span>impact</span></div>
+  <a class="brand" href="/" aria-label="impact home"><span class="brand-mark">i</span><span>impact</span></a>
   <div class="crumbs" id="crumbs"></div>
   <div class="seg currency-seg is-dim" id="currency-toggle" role="group" aria-label="Currency display" title="Historical ECB annual average rates">
     <button type="button" data-currency="original">Original</button>
