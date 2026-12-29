@@ -6,7 +6,7 @@ Bevry-branded impact hub: <https://impact.bevry.me/>. Benjamin Lupton's full per
 
 `impact.bevry.me` shows only Bevry-branded impact: Bevry npm, Bevry GitHub creations across the bevry/.github org list plus bevry-vibes (with top repositories ordered only from those orgs), Open Collective, Discourse, Bevry YouTube channels, Bevry Cloudflare zones, Rust crates, Bevry consulting aggregates, and active Bevry funding options. `impact.balupton.com` shows all of Benjamin Lupton's impact: both npm scopes, contributions, owned repositories, GitHub Sponsors, personal social channels (Twitch, Medium, Bluesky, iNaturalist), all Cloudflare zones, consulting work for both provider ids, and both Bevry and personal consulting aggregates.
 
-The public sites now use the selected **A+ overview** and **Detail A record page** (`/record?kind=…&id=…`), with the same historical-currency toggle and footer owner sign-in available on detail pages: a narrative hero, headline numbers, snapshot details, experience timeline, Software / Education / Community & reach cards, an Income pane with shared Active / Rolling 12 months / Lifespan timeframes and historical-currency toggle, and sponsorship calls after income. The footer has a small owner sign-in control. Embeddable SVG and JSON banners remain available for GitHub profile READMEs and GitHub Sponsors pages. The owner-only design preview at <https://impact.bevry.me/preview> is gated by [bevry-auth](https://github.com/bevry-vibes/bevry-auth) magic-link sessions and shows every design, theme, and embed snippet.
+Both public pages support light and **Aubergine Dusk** dark themes: they follow the system preference by default and the topbar theme button cycles Auto → Light → Dark (choice remembered in `localStorage`). The public sites use the selected **A+ overview** and **Detail A record page** (`/record?kind=…&id=…`), with the same historical-currency toggle, theme toggle, and footer owner sign-in available on detail pages: a narrative hero, headline numbers, snapshot details, experience timeline, Software / Education / Community & reach cards, an Income pane with shared Active / Rolling 12 months / Lifespan timeframes and historical-currency toggle, and sponsorship calls after income. The footer has a small owner sign-in control. Embeddable SVG and JSON banners remain available for GitHub profile READMEs and GitHub Sponsors pages. The owner-only design preview at <https://impact.bevry.me/preview> is gated by [bevry-auth](https://github.com/bevry-vibes/bevry-auth) magic-link sessions and shows every design, theme, and embed snippet.
 
 <p align="center">
   <picture>
@@ -56,7 +56,7 @@ All banners carry three metrics, and each metric has a graph over the years. JSO
 | parameter | values | default | meaning |
 | --- | --- | --- | --- |
 | `design` | `aurora`, `ledger`, `compact` | `aurora` | visual design |
-| `theme` | `auto`, `light`, `dark` | `auto` | colour theme |
+| `theme` | `auto`, `light`, `dark` | `auto` | colour theme (dark uses the Aubergine Dusk palette) |
 
 The `auto` theme returns one SVG that contains a `prefers-color-scheme` media query. Use explicit `light` and `dark` URLs with the HTML `<picture>` element for GitHub Markdown.
 

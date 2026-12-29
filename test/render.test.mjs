@@ -249,6 +249,23 @@ test("themeCss exposes light, dark, and auto palettes", () => {
   assert.ok(themeCss("aurora", "dark").includes(PALETTES.aurora.dark.bg));
 });
 
+test("dark banner palettes use Aubergine Dusk", () => {
+  for (const design of ["aurora", "ledger", "compact"]) {
+    const palette = PALETTES[design].dark;
+    assert.equal(palette.bg, "#131019", design);
+    assert.equal(palette.text, "#F5F0F8", design);
+    assert.equal(palette.muted, "#ACA1B8", design);
+    assert.equal(palette.accentA, "#62D5A2", design);
+    assert.equal(palette.accentB, "#8FB4FF", design);
+    assert.equal(palette.accentC, "#D2A2FF", design);
+    assert.equal(palette.pillBg, "#163528", design);
+  }
+  assert.equal(PALETTES.aurora.dark.surface, "#1C1726");
+  assert.equal(PALETTES.aurora.dark.frame, "#443A55");
+  assert.equal(PALETTES.aurora.dark.glowA, "#62D5A2");
+  assert.equal(PALETTES.aurora.dark.glowB, "#8FB4FF");
+});
+
 test("JSON payload builders return documented fields", () => {
   const npmPayload = buildNpmPayload(snapshot, "bevryme");
   assert.equal(npmPayload.scope, "npm");

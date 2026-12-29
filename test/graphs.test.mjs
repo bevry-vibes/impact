@@ -11,6 +11,8 @@ const impactDetailDataJs = read("public/impact-detail-data.js");
 const impactCommonJs = read("public/impact-common.js");
 const impactCss = read("public/impact.css");
 const impactJs = read("public/impact.js");
+const impactThemeJs = read("public/impact-theme.js");
+const stylesCss = read("public/styles.css");
 const authPageJs = read("public/auth-page.js");
 
 test("both public sites use the redesigned A+ impact overview", () => {
@@ -44,6 +46,58 @@ test("both public sites use the redesigned A+ impact overview", () => {
   assert.ok(!indexHtml.includes('data-host-site="balupton"'));
   assert.ok(baluptonHtml.includes("Benjamin Lupton impact"));
   assert.ok(baluptonHtml.includes('data-host-site="balupton"'));
+});
+
+test("public pages expose the Aubergine Dusk dark theme with an Auto/Light/Dark switch", () => {
+  for (const [name, html] of [["index", indexHtml], ["balupton", baluptonHtml]]) {
+    assert.ok(html.includes('<script src="/impact-theme.js'), name);
+    assert.ok(html.includes("data-theme-toggle"), name);
+    const tools = html.indexOf('class="topbar-tools"');
+    const toggle = html.indexOf("data-theme-toggle", tools);
+    const currency = html.indexOf('id="currency-toggle"', tools);
+    const siteSeg = html.indexOf('class="seg site-seg"', tools);
+    assert.ok(tools > 0 && toggle > tools && currency > toggle && siteSeg > currency, name);
+  }
+  for (const marker of [
+    "Aubergine Dusk",
+    ':root[data-theme="dark"]',
+    "--bg:#131019",
+    "--paper:#1c1726",
+    "--ink:#f5f0f8",
+    "--green:#62d5a2",
+    "--blue:#8fb4ff",
+    "--education:#d2a2ff",
+    "--community:#58cfc5",
+    "--income:#6cdca5",
+    ".theme-toggle",
+  ]) {
+    assert.ok(impactCss.includes(marker), marker);
+  }
+  for (const marker of [
+    'STORAGE_KEY = "impact_theme"',
+    'const CHOICES = ["auto", "light", "dark"]',
+    '"(prefers-color-scheme: dark)"',
+    "dataset.themeChoice = choice",
+    "dataset.theme = resolved",
+    'addEventListener("change", onSystemChange)',
+    'window.addEventListener("storage"',
+    "window.ImpactTheme",
+  ]) {
+    assert.ok(impactThemeJs.includes(marker), marker);
+  }
+  assert.ok(recordHtml.includes('<script src="/impact-theme.js'));
+  assert.ok(recordHtml.includes("data-theme-toggle"));
+  assert.ok(recordHtml.includes(':root[data-theme="dark"]'));
+  assert.ok(recordHtml.includes("--bg:#131019"));
+  assert.ok(recordHtml.includes("--green:#62d5a2"));
+  for (const legacy of ['"#1d5fd0"', '"#6929c4"', '"#006d6f"', '"#157347"']) {
+    assert.ok(!recordHtml.includes(legacy), "record charts use theme variables: " + legacy);
+  }
+  assert.ok(impactJs.includes('software: "var(--blue)"'));
+  assert.ok(impactJs.includes('education: "var(--education)"'));
+  assert.ok(stylesCss.includes("--bg: #131019"));
+  assert.ok(stylesCss.includes("--accent: #62d5a2"));
+  assert.ok(stylesCss.includes("--accent-2: #8fb4ff"));
 });
 
 test("owner sign-in lives in the footer and uses bevry-auth", () => {

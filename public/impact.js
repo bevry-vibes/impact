@@ -596,8 +596,8 @@
     const displayMetric = tf?.metric || eco.metric;
     const drawerSubRaw = isIncome && isBillingIncomeEco(eco) ? (tf?.sub || eco.sub).replace(/\s*·\s*also\b.*$/i, "") : (tf?.sub || eco.sub);
     const displaySub = convertMoneyText(drawerSubRaw, drawerCurrency, range);
-    const categoryColors = { software: "#1d5fd0", education: "#6929c4", community: "#006d6f", income: "#157347" };
-    const chartColor = categoryColors[eco.category] || "#1d5fd0";
+    const categoryColors = { software: "var(--blue)", education: "var(--education)", community: "var(--community)", income: "var(--income)" };
+    const chartColor = categoryColors[eco.category] || "var(--blue)";
     const chart = isIncome
       ? hasSeries ? incomeTimeline(eco.series, isMoney, eco.name) : ""
       : hasSeries ? (eco.id === "coda-packs" ? barChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" }) : lineChart(eco.series, { width: 400, height: 180, color: chartColor, label: eco.name + " series" })) : "";

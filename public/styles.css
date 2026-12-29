@@ -28,25 +28,26 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #071116;
-    --surface: #0d1c22;
-    --surface-alt: #0b171c;
-    --surface-raised: #10242b;
-    --text: #f0faf6;
-    --muted: #9ab8af;
-    --faint: #6b8a82;
-    --border: #1c333a;
-    --border-strong: #284a54;
-    --accent: #34d399;
-    --accent-strong: #6ee7b7;
-    --accent-2: #38bdf8;
-    --accent-3: #a78bfa;
-    --accent-soft: #11312a;
-    --accent-contrast: #06130f;
-    --warning: #fbbf24;
-    --danger: #f87171;
-    --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.25);
+    /* Aubergine Dusk dark palette shared with the public overview and record pages. */
+    --bg: #131019;
+    --surface: #1c1726;
+    --surface-alt: #17131f;
+    --surface-raised: #231d2f;
+    --text: #f5f0f8;
+    --muted: #aca1b8;
+    --faint: #8a7f9a;
+    --border: #2f283b;
+    --border-strong: #443a55;
+    --accent: #62d5a2;
+    --accent-strong: #86e4bb;
+    --accent-2: #8fb4ff;
+    --accent-3: #d2a2ff;
+    --accent-soft: #163528;
+    --accent-contrast: #07150f;
+    --warning: #f0b86a;
+    --danger: #ff8fb5;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
   }
 }
 
